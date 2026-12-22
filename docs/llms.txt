@@ -14,11 +14,12 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 ## Measured results
 
 - Corpus: 18 public captures from Malware Traffic Analysis and one Elastic iodine DNS tunnel capture: 14 malware, 3 controls, 1 DNS tunnel. 1,803,589 packets, 491,025 flows.
-- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 13 of 18 endpoints found, 12 of 14 malware captures detected, precision 0.812, recall 0.722 (13 TP, 3 FP, 5 FN).
-- Each detector alone: Same corpus. Beacon: 7 TP, 1 FP, 11 FN, precision 0.875, recall 0.389; session: 12 TP, 2 FP, 7 FN, precision 0.857, recall 0.611.
-- Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon 6 TP, 1 FP, 12 FN (precision 0.857, recall 0.333); session 11 TP, 2 FP, 7 FN (precision 0.846, recall 0.611).
+- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 14 of 18 endpoints found, 12 of 14 malware captures detected, precision 0.824, recall 0.778 (14 TP, 3 FP, 4 FN).
+- Periodic-beacon detector alone: Same corpus, cutoff 55. 9 TP, 1 FP, precision 0.900, recall 0.444 (8 of the 18 endpoints).
+- Sustained-session detector alone: Same corpus, cutoff 50. 12 TP, 2 FP, precision 0.857, recall 0.611 (11 of the 18 endpoints).
+- DNS tunnelling: The one labelled domain in the corpus, cutoff 50. 1 of 1 found, top score 76.7; no DNS flags on the three control captures.
+- Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon: 8 TP, 1 FP, 10 FN, precision 0.889, recall 0.444 (cutoff 55 chosen in all 18 folds); session: 11 TP, 2 FP, 7 FN, precision 0.846, recall 0.611 (cutoff 50 in all 18 folds).
 - RITA v5 scoring port on the same corpus: Same labelled endpoints, different units and filtering. 2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111.
-- DNS tunnel: The one labelled domain in the corpus. Found at score cutoff 50, top score 76.7; no DNS flags on the three control captures.
 - Throughput: 668.7 MB, 1,803,589 packets, one CPU, Python 3.10. 11.33 s total, 59.0 MB/s, median capture 0.175 s, peak RSS 400.2 MiB.
 
 ## What it does not do
@@ -50,4 +51,4 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - Write-up: https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg
 - Suite hub: https://samrudh2006.github.io/soc-suite/
 
-Facts last checked 2026-12-23 against commit cfaba1e.
+Facts last checked 2026-12-23 against commit 8a35916.
