@@ -113,7 +113,7 @@ The port has no whitelists, requires four connections per host pair and assumes 
 
 - **Interactive C2 is not a beacon.** When an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.
 - **Short polls are missed.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and hours apart between bursts, with no fixed cadence.
-- **JA3 is fragile.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s (20 distinct values in one capture). A blocklist match is strong evidence; a missing match means nothing. JA4 or JA3S would be more stable and is the obvious next step.
+- **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it. JA3S and JA4 for QUIC and DTLS are not implemented.
 - **Encrypted DNS defeats the tunnel heuristics.** The DNS module only sees classic port-53 traffic.
 - **Suppression is a trade-off.** A C2 hosted on a hyperscaler ASN or behind a popular CDN SNI is discounted. The reasons field always shows the discount, so nothing is dropped silently.
 - **Server-side captures need care.** Beaconing is outbound behaviour; the tool detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it, so inbound scans are not scored as beacons.
@@ -168,6 +168,7 @@ python scripts/charts.py
 
 | module | job |
 |---|---|
+| `ja4.py` | JA4 client fingerprints, checked against the specification's worked examples |
 | `pcap.py` | pcap and pcapng readers, both endiannesses, µs/ns timestamps, six link types |
 | `packet.py` | Ethernet/VLAN/SLL/IPv4/IPv6/TCP/UDP decoding |
 | `flows.py` | bidirectional flow table with per-direction timestamps, bytes and payload |
@@ -184,7 +185,7 @@ The scoring maths, every weight and every penalty are written out in [`docs/METH
 
 ## Roadmap
 
-- JA4 and JA3S fingerprints, which survive Chrome's extension randomisation.
+- JA3S server fingerprints, and JA4 for QUIC and DTLS hellos.
 - Zeek `conn.log` and Suricata `eve.json` input, so the detector can run on sensor output instead of pcaps.
 - A larger corpus with per-family breakdowns, and a held-out set that is not used for tuning.
 - Live capture mode with a rolling window, for use on a span port.

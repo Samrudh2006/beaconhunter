@@ -188,16 +188,18 @@ def analyze_capture(
         if not f.client_ts:
             continue
         ja3 = None
+        ja4 = None
         sni = None
         alpn: list[str] = []
         if f.proto == 6 and f.client_payload:
             hello = tls.parse_client_hello(f.client_payload)
             if hello:
-                ja3, sni, alpn = hello.ja3, hello.sni, hello.alpn
+                ja3, ja4, sni, alpn = hello.ja3, hello.ja4, hello.sni, hello.alpn
                 entry = ja3_table.setdefault(ja3, {
-                    "ja3": ja3, "count": 0, "snis": [], "clients": [],
+                    "ja3": ja3, "ja4": ja4, "count": 0, "snis": [], "clients": [],
                     "blocklisted": ja3 in blocklist, "label": blocklist.get(ja3),
                 })
+                entry.setdefault("ja4", ja4)
                 entry["count"] += 1
                 if sni and sni not in entry["snis"] and len(entry["snis"]) < 5:
                     entry["snis"].append(sni)
@@ -277,7 +279,7 @@ def analyze_capture(
                     "proto": "TCP", "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
                     "duration_s": round(f.duration, 1), "packets": f.packets, "bytes": f.bytes,
                     "client_bytes": f.client_bytes, "server_bytes": f.server_bytes,
-                    "ja3": ja3, "sni": sni, **sess.to_dict(),
+                    "ja3": ja3, "ja4": ja4, "sni": sni, **sess.to_dict(),
                 })
         groups[(f.client, f.server, f.sport_srv, f.proto)].append(f)
 
@@ -305,6 +307,7 @@ def analyze_capture(
         flow_rows.append({
             "flow": rep,
             "ja3": None,
+            "ja4": None,
             "sni": None,
             "alpn": [],
             "score": score,
