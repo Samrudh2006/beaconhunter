@@ -370,7 +370,7 @@
      "interval": 1.15,
      "events": 8,
      "method": "reconnect",
-     "sni": null,
+     "sni": "fonts.gstatic.com",
      "tier": "none",
      "is_c2": false
     },
@@ -425,7 +425,7 @@
      "interval": 62.0,
      "events": 5,
      "method": "reconnect",
-     "sni": null,
+     "sni": "z.clarity.ms",
      "tier": "none",
      "is_c2": false
     },
@@ -843,7 +843,7 @@
      "interval": 2.0,
      "events": 6,
      "method": "reconnect",
-     "sni": null,
+     "sni": "heatingoilstoragetanks.com",
      "tier": "none",
      "is_c2": false
     }
@@ -964,7 +964,7 @@
      "interval": 1.67,
      "events": 5,
      "method": "reconnect",
-     "sni": null,
+     "sni": "www.gstatic.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1717,7 +1717,7 @@
      "interval": 300.32,
      "events": 15,
      "method": "reconnect",
-     "sni": null,
+     "sni": "ecs.office.com",
      "tier": "medium",
      "is_c2": false
     },
@@ -1783,7 +1783,7 @@
      "interval": 7.2,
      "events": 4,
      "method": "reconnect",
-     "sni": null,
+     "sni": "v10.events.data.microsoft.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1794,7 +1794,7 @@
      "interval": 300.27,
      "events": 5,
      "method": "reconnect",
-     "sni": null,
+     "sni": "ecs.office.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1805,7 +1805,7 @@
      "interval": 934.57,
      "events": 6,
      "method": "reconnect",
-     "sni": null,
+     "sni": "www.google-analytics.com",
      "tier": "none",
      "is_c2": false
     },

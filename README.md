@@ -83,7 +83,7 @@ These rows count endpoints, and the session detector now keeps one row per endpo
 
 ### External check: a capture that is not in the corpus
 
-[`docs/EXTERNAL.md`](docs/EXTERNAL.md) measures captures that are not part of the 18 and keeps them out of the table above, each with its dataset named and dated. The first is the 2026-11-13 ClearFake ClickFix capture, measured 2026-12-23: its five published C2 domains all sit on Cloudflare addresses, so it can only be scored by name, and 1 of 5 is found at the published cutoffs (0 of 5 before the shared-CDN fix below), with the corpus numbers unchanged. The four that are missed are payload downloads with no timing shape, and that file says so.
+[`docs/EXTERNAL.md`](docs/EXTERNAL.md) measures captures that are not part of the 18 and keeps them out of the table above, each with its dataset named and dated. Two ClearFake ClickFix captures are measured there (2026-12-23): six published C2 names, all on Cloudflare addresses, so they can only be scored by name, and 2 of 6 are found at the published cutoffs (1 of 5 in the Windows ACR/Amatera capture, 0 of 5 before the shared-CDN fix below, and 1 of 1 in the macOS Essential capture). The four that are missed are one-shot payload downloads with no timing shape, and that file says so rather than implying a family-wide win.
 
 ### Where it fails, by family
 

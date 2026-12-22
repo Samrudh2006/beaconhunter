@@ -93,10 +93,10 @@
    "last_seen": 1773347439.93,
    "packets": 101,
    "bytes": 71863,
-   "ja3": null,
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
    "ja3s": null,
    "quic": false,
-   "sni": null,
+   "sni": "heatingoilstoragetanks.com",
    "alpn": [],
    "benign_evidence": 0.0,
    "asn": {
