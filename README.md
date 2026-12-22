@@ -128,6 +128,8 @@ python -m beaconhunter fetch-captures
 python -m beaconhunter analyze 2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap --asn data/ip2asn-v4.tsv.gz
 ```
 
+The input can be a classic pcap or a pcapng file, in either byte order, with microsecond or nanosecond timestamps, from Ethernet, Linux cooked (SLL and SLL2) or raw-IP captures. A file it cannot read ends in one line and a non-zero exit code, and a capture it can only partly read says so: a truncated tail, a block that declares more bytes than it carries, or an unsupported link type all print a warning on stderr instead of quietly reporting no beacons. `tests/test_robustness.py` builds those files by hand, including 160 randomly corrupted captures, and asserts nothing but a clear error ever comes out.
+
 Real output from that third command, on the 5.3-hour NetSupport capture:
 
 ```text

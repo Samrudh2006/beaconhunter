@@ -111,7 +111,8 @@ def analyze_capture(
     first_ts = None
     last_ts = None
 
-    for rec in pcap.iter_records(path):
+    scan: dict = {}
+    for rec in pcap.iter_records(path, scan):
         total += 1
         if linktype is None:
             linktype = rec.linktype
@@ -364,6 +365,18 @@ def analyze_capture(
             h = hosts.setdefault(t.client, {"host": t.client, "flows": 0, "beacons": 0, "max_score": 0.0, "dns_tunnels": 0})
             h["dns_tunnels"] += 1
 
+    warnings = []
+    if scan.get("truncated_tail"):
+        warnings.append("the capture ends inside a packet record, so the last frame was ignored")
+    if scan.get("truncated_records"):
+        warnings.append("%d packet block(s) declared more bytes than they carried"
+                        % scan["truncated_records"])
+    if total and not parsed:
+        warnings.append("no frame could be parsed: unsupported link type %s"
+                        % ", ".join(str(t) for t in sorted(scan.get("linktypes") or [])))
+    if not total and not scan.get("truncated_tail"):
+        warnings.append("the capture holds no packet records")
+
     result = {
         "file": os.path.basename(path),
         "path": path,
@@ -387,5 +400,7 @@ def analyze_capture(
         "dns_queries": len(dns_queries),
         "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),
         "flagged_dns": sum(1 for t in tunnels if t.score >= FLAG_THRESHOLD),
+        "linktypes": sorted(scan.get("linktypes") or []),
+        "capture_warnings": warnings,
     }
     return result
