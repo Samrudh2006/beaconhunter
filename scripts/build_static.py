@@ -134,12 +134,23 @@ def main() -> None:
     # Engine bundle for the in-browser Pyodide run.
     import zipfile
     pkg = os.path.join(ROOT, "beaconhunter")
+    # Byte-identical on every checkout: a plain write() records each file's
+    # mtime, so the same sources produced a different bundle in every clone and
+    # a rebuild always left the tree dirty. Fixed timestamps and attributes make
+    # the bundle a function of the file bytes alone.
+    def add(zf, path, arcname):
+        info = zipfile.ZipInfo(arcname, date_time=(1980, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        with open(path, "rb") as fh:
+            zf.writestr(info, fh.read())
+
     with zipfile.ZipFile(os.path.join(OUT, "beaconhunter.zip"), "w", zipfile.ZIP_DEFLATED) as zf:
         for name in sorted(os.listdir(pkg)):
             if name.endswith(".py"):
-                zf.write(os.path.join(pkg, name), "beaconhunter/" + name)
-        zf.write(os.path.join(ROOT, "data", "popular-domains-top100k.csv"),
-                 "data/popular-domains-top100k.csv")
+                add(zf, os.path.join(pkg, name), "beaconhunter/" + name)
+        add(zf, os.path.join(ROOT, "data", "popular-domains-top100k.csv"),
+            "data/popular-domains-top100k.csv")
 
     with open(os.path.join(ROOT, "results", "eval.json")) as fh:
         evaluated = json.load(fh)
