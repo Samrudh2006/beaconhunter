@@ -38,3 +38,5 @@ jobs:
         run: python -m tests.regression.gate
       - name: Held-out check reproduces the published numbers
         run: python scripts/holdout.py
+      - name: README numbers still match the committed results
+        run: python scripts/check_readme.py

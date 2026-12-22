@@ -169,6 +169,8 @@ python -m tests.regression.gate
 python -m comparison.run --captures /tmp/cap/out
 python scripts/holdout.py
 python scripts/bench.py --captures /tmp/cap/out
+python scripts/quic_summary.py --captures /tmp/cap/out
+python scripts/check_readme.py
 python scripts/charts.py
 ```
 
