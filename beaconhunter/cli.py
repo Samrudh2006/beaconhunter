@@ -1,0 +1,217 @@
+"""Command line interface."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+from . import analyze, asn, evaluate
+
+DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
+
+
+def _load_intel(args):
+    popular = analyze.load_popular_domains(args.popular) if getattr(args, "popular", None) else {}
+    blocklist = analyze.load_ja3_blocklist(args.ja3) if getattr(args, "ja3", None) else {}
+    asn_lookup = asn.load(args.asn) if getattr(args, "asn", None) else None
+    return popular, blocklist, asn_lookup
+
+
+def _fmt_span(seconds: float) -> str:
+    if seconds is None:
+        return "-"
+    if seconds < 120:
+        return "%.0fs" % seconds
+    if seconds < 7200:
+        return "%.0fm" % (seconds / 60)
+    if seconds < 172800:
+        return "%.1fh" % (seconds / 3600)
+    return "%.1fd" % (seconds / 86400)
+
+
+def _print_capture(result: dict, min_score: float) -> None:
+    print("%s  (%s, %s, %d packets, %d flows, %s)"
+          % (result["file"], _fmt_span(result["duration_s"]),
+             "%.1f MB" % (result["size_bytes"] / 1e6), result["packets_total"],
+             result["flows"], ", ".join(result["monitored_hosts"]) or "no host"))
+    beacons = [b for b in result["beacons"] if b["score"] >= min_score]
+    if beacons:
+        print("  beacons")
+        print("  %5s  %-15s %-15s %5s %-9s %6s %8s %7s %-6s %s"
+              % ("score", "client", "server", "port", "method", "events", "interval", "jitter", "tier", "context"))
+        for b in beacons:
+            ctx = b.get("sni") or (b.get("org") or "")
+            print("  %5.1f  %-15s %-15s %5d %-9s %6d %8.1f %6.1f%% %-6s %s"
+                  % (b["score"], b["client"], b["server"], b["server_port"], b["method"],
+                     b["events"], b["interval_median"], b["jitter_pct"], b["tier"], ctx[:38]))
+    sessions = [s for s in result.get("sessions", []) if s["score"] >= 50]
+    if sessions:
+        print("  sustained sessions")
+        for s in sessions[:6]:
+            print("  %5.1f  %-15s %-15s %5d  %6d pkts  %8s  %s"
+                  % (s["score"], s["client"], s["server"], s["server_port"], s["packets"],
+                     _fmt_span(s["duration_s"]), "; ".join(s["reasons"][:2])[:60]))
+    tunnels = [t for t in result.get("dns_tunnels", []) if t["score"] >= 50]
+    if tunnels:
+        print("  DNS tunnels")
+        for t in tunnels[:5]:
+            print("  %5.1f  %-15s %-30s %5d queries  %5d unique  %.1f%% TXT"
+                  % (t["score"], t["client"], t["domain"], t["queries"], t["unique_names"],
+                     100 * t["txt_share"]))
+    print()
+
+
+def cmd_analyze(args) -> int:
+    popular, blocklist, asn_lookup = _load_intel(args)
+    results = []
+    for path in args.pcaps:
+        result = analyze.analyze_capture(
+            path,
+            ja3_blocklist=blocklist,
+            popular_domains=popular,
+            asn_lookup=asn_lookup,
+            min_score=args.min_score,
+            monitored_hosts=args.host or None,
+            include_internal=args.include_internal,
+        )
+        results.append(result)
+        if not args.json:
+            _print_capture(result, args.min_score)
+        elif args.verbose:
+            print("analysed %s: %d beacons, %d sessions, %d dns" %
+                  (result["file"], result["flagged_beacons"], result["flagged_sessions"], result["flagged_dns"]),
+                  file=sys.stderr)
+    payload = results[0] if len(results) == 1 else {"captures": results}
+    if args.json:
+        text = json.dumps(payload, indent=1)
+        if args.json == "-":
+            print(text)
+        else:
+            with open(args.json, "w") as fh:
+                fh.write(text)
+            print("wrote %s" % args.json, file=sys.stderr)
+    if args.markdown:
+        with open(args.markdown, "w") as fh:
+            fh.write(render_markdown(results))
+        print("wrote %s" % args.markdown, file=sys.stderr)
+    return 0
+
+
+def render_markdown(results: list[dict]) -> str:
+    lines = ["# BeaconHunter report", ""]
+    for r in results:
+        lines.append("## %s" % r["file"])
+        lines.append("")
+        lines.append("- packets: %d (%d parsed), flows: %d, duration: %s"
+                     % (r["packets_total"], r["packets_parsed"], r["flows"], _fmt_span(r["duration_s"])))
+        lines.append("- sha256: `%s`" % r["sha256"])
+        lines.append("")
+        beacons = [b for b in r["beacons"] if b["score"] >= 55]
+        if beacons:
+            lines.append("| score | client | server | port | interval | jitter | events | method | context |")
+            lines.append("|---:|---|---|---:|---:|---:|---:|---|---|")
+            for b in beacons:
+                lines.append("| %.1f | %s | %s | %d | %.1fs | %.1f%% | %d | %s | %s |"
+                             % (b["score"], b["client"], b["server"], b["server_port"],
+                                b["interval_median"], b["jitter_pct"], b["events"], b["method"],
+                                (b.get("sni") or b.get("org") or "")))
+            lines.append("")
+        tunnels = [t for t in r.get("dns_tunnels", []) if t["score"] >= 50]
+        for t in tunnels:
+            lines.append("- DNS tunnel candidate **%s** from %s: %d queries, %d unique names, score %.1f"
+                         % (t["domain"], t["client"], t["queries"], t["unique_names"], t["score"]))
+    return "\n".join(lines) + "\n"
+
+
+def cmd_eval(args) -> int:
+    out = evaluate.run(args.manifest, args.captures, args.out,
+                       popular_path=args.popular, ja3_path=args.ja3, asn_path=args.asn)
+    with open(os.path.join(args.out, "eval.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    print("%-10s %4s %4s %4s %9s %8s %8s" % ("threshold", "TP", "FP", "FN", "precision", "recall", "captures"))
+    for row in out["thresholds"]:
+        print("%-10d %4d %4d %4d %9.3f %8.3f %4d/%-3d"
+              % (row["threshold"], row["tp"], row["fp"], row["fn"], row["precision"],
+                 row["recall"], row["captures_detected"], row["malware_captures"]))
+    s = out["sessions"]
+    print("\nsessions (threshold 50): precision %.3f recall %.3f, %d/%d captures"
+          % (s["precision"], s["recall"], s["captures_detected"], s["malware_captures"]))
+    c = out["combined"]
+    print("combined: precision %.3f recall %.3f, %d/%d captures, %d endpoints"
+          % (c["precision"], c["recall"], c["captures_detected"], c["malware_captures"], len(c["endpoints"])))
+    d = out["dns"]
+    print("dns tunnels: %d/%d captures, benign false positives %d" % (d["detected"], d["captures"], d["benign_false_positives"]))
+    print("wrote %s" % os.path.join(args.out, "eval.json"))
+    return 0
+
+
+def cmd_serve(args) -> int:
+    from .web.server import serve
+    serve(args.results, port=args.port, host=args.bind, intel=args)
+    return 0
+
+
+def cmd_fetch_intel(args) -> int:
+    from . import fetch
+    fetch.intel(args.dest)
+    return 0
+
+
+def cmd_fetch_captures(args) -> int:
+    from . import fetch
+    fetch.captures(args.manifest, args.dest, only=args.only)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="beaconhunter", description="C2 beacon, session, DNS tunnel and TLS fingerprint detector for real pcaps")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    a = sub.add_parser("analyze", help="score one or more capture files")
+    a.add_argument("pcaps", nargs="+")
+    a.add_argument("--json", nargs="?", const="-", help="write JSON to this path, or '-' for stdout")
+    a.add_argument("--markdown", help="write a markdown report")
+    a.add_argument("--min-score", type=float, default=55.0)
+    a.add_argument("--host", action="append", help="monitored host IP (repeatable); default: auto-detect")
+    a.add_argument("--include-internal", action="store_true", help="also score LAN/multicast destinations")
+    a.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
+    a.add_argument("--ja3", help="JA3 blocklist CSV (abuse.ch format)")
+    a.add_argument("--asn", help="ip2asn TSV table (optionally .gz)")
+    a.add_argument("--verbose", action="store_true")
+    a.set_defaults(func=cmd_analyze)
+
+    e = sub.add_parser("eval", help="run the labelled corpus evaluation")
+    e.add_argument("--manifest", default="data/manifest.json")
+    e.add_argument("--captures", default="captures")
+    e.add_argument("--out", default="results")
+    e.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
+    e.add_argument("--ja3")
+    e.add_argument("--asn")
+    e.set_defaults(func=cmd_eval)
+
+    s = sub.add_parser("serve", help="serve the local web demo")
+    s.add_argument("--results", default="results")
+    s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--bind", default="127.0.0.1")
+    s.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
+    s.add_argument("--ja3")
+    s.add_argument("--asn")
+    s.set_defaults(func=cmd_serve)
+
+    fi = sub.add_parser("fetch-intel", help="download the public intel tables (Tranco, abuse.ch JA3, iptoasn)")
+    fi.add_argument("--dest", default="data")
+    fi.set_defaults(func=cmd_fetch_intel)
+
+    fc = sub.add_parser("fetch-captures", help="download and unpack the labelled captures")
+    fc.add_argument("--manifest", default="data/manifest.json")
+    fc.add_argument("--dest", default="captures")
+    fc.add_argument("--only", action="append")
+    fc.set_defaults(func=cmd_fetch_captures)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)

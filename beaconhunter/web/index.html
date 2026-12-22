@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeaconHunter — C2 beacon detector</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <circle cx="17" cy="17" r="15" fill="none" stroke="#2dd4bf" stroke-opacity=".35"/>
+      <circle cx="17" cy="17" r="9" fill="none" stroke="#2dd4bf" stroke-opacity=".55"/>
+      <circle cx="17" cy="17" r="2.6" fill="#2dd4bf"/>
+      <path d="M17 17 L28 9" stroke="#fbbf24" stroke-width="1.6"/>
+      <circle cx="28" cy="9" r="2.2" fill="#fbbf24"/>
+    </svg>
+    <div>
+      <h1>BeaconHunter</h1>
+      <p>periodic C2 detection over real packet captures</p>
+    </div>
+  </div>
+  <div class="corpus" id="corpus"></div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <div class="side-head">
+      <h2>Captures</h2>
+      <button id="upload-btn" class="ghost" title="Analyse your own pcap">+ pcap</button>
+    </div>
+    <ul id="capture-list" class="captures"></ul>
+    <div class="side-foot">
+      <span id="source-note">Public malware-traffic captures, labelled by their publisher.</span>
+    </div>
+  </aside>
+
+  <section class="detail" id="detail">
+    <div class="empty" id="empty">
+      <h2>Pick a capture</h2>
+      <p>Every number on this page comes from analysing the capture on the left with the detector in this repo. Nothing is hard-coded.</p>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="file-input" accept=".pcap,.pcapng,.cap" hidden>
+<div class="drop" id="drop"><div>Drop a pcap to analyse locally</div></div>
+
+<footer class="foot">
+  <span>BeaconHunter v1.0</span>
+  <span id="foot-stats"></span>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

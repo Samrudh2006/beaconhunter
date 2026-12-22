@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+captures/
+data/ip2asn-v4.tsv.gz
+data/tranco-top1m.csv
+data/ja3-blocklist.csv

@@ -1,0 +1,391 @@
+"""One-pass capture analysis: flows -> TLS/DNS context -> beacon ranking."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import time
+from collections import Counter, defaultdict
+from typing import Optional
+
+from . import asn as asnmod
+from . import beacon, dnsq, dnstunnel, flows, packet as pkt, pcap, session, tls
+
+FLAG_THRESHOLD = 55.0
+COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25, 21, 22}
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _asn_fields(asn_lookup, ip: str) -> dict:
+    if asn_lookup is None:
+        return {}
+    num, org = asn_lookup(ip)
+    return {"asn": num, "org": org} if num else {}
+
+
+def _apply_penalties(score, destination_ports: int) -> None:
+    """Down-rank patterns that are periodic but not C2-shaped."""
+    if destination_ports >= 5:
+        score.score = round(min(score.score * 0.35, 42.0), 1)
+        score.reasons.append("destination contacted on %d ports (scanner-like)" % destination_ports)
+    if score.interval_median > 3600:
+        score.score = round(score.score * 0.55, 1)
+        score.reasons.append("check-in interval longer than an hour")
+    score.tier = "high" if score.score >= 75 else "medium" if score.score >= 60 else "low" if score.score >= 45 else "none"
+
+
+def _non_routable(ip: str) -> bool:
+    if pkt.is_local(ip):
+        return True
+    if ip.startswith(("224.", "225.", "226.", "227.", "228.", "229.", "230.",
+                      "231.", "232.", "233.", "234.", "235.", "236.", "237.",
+                      "238.", "239.", "255.")):
+        return True
+    return ip.endswith(".255")
+
+
+def load_ja3_blocklist(path: Optional[str]) -> dict[str, str]:
+    """Return {ja3_md5: label} from an abuse.ch-style CSV (or plain list)."""
+    if not path or not os.path.exists(path):
+        return {}
+    out: dict[str, str] = {}
+    with open(path, "r", errors="ignore") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.replace(",", " ").split()]
+            md5 = next((p for p in parts if len(p) == 32 and all(c in "0123456789abcdef" for c in p.lower())), None)
+            if md5:
+                out[md5.lower()] = "abuse.ch JA3 blocklist"
+    return out
+
+
+def load_popular_domains(path: Optional[str], limit: int = 200000) -> dict[str, int]:
+    """Return {registered_domain: best_rank} from a Tranco/Umbrella style CSV."""
+    if not path or not os.path.exists(path):
+        return {}
+    out: dict[str, int] = {}
+    with open(path, "r", errors="ignore") as fh:
+        for i, line in enumerate(fh):
+            if i >= limit:
+                break
+            parts = line.strip().split(",")
+            if len(parts) < 2:
+                continue
+            try:
+                rank = int(parts[0])
+            except ValueError:
+                continue
+            dom = dnsq.registered_domain(parts[1].strip().lower())
+            if dom and dom not in out:
+                out[dom] = rank
+    return out
+
+
+def analyze_capture(
+    path: str,
+    *,
+    ja3_blocklist: Optional[dict[str, str]] = None,
+    popular_domains: Optional[dict[str, int]] = None,
+    min_score: float = 50.0,
+    keep: int = 40,
+    include_internal: bool = False,
+    monitored_hosts: Optional[list[str]] = None,
+    asn_lookup=None,
+) -> dict:
+    started = time.time()
+    table = flows.FlowTable()
+    dns_queries: list[dict] = []
+    dns_responses: list[dict] = []
+    total = 0
+    parsed = 0
+    linktype = None
+    first_ts = None
+    last_ts = None
+
+    for rec in pcap.iter_records(path):
+        total += 1
+        if linktype is None:
+            linktype = rec.linktype
+        if first_ts is None:
+            first_ts = rec.ts
+        last_ts = rec.ts
+        p = pkt.parse(rec.ts, rec.linktype, rec.data)
+        if p is None:
+            continue
+        parsed += 1
+        if p.proto == 17 and (p.sport == 53 or p.dport == 53) and p.payload:
+            msg = dnsq.parse(p.payload)
+            if msg is not None:
+                if msg.is_response:
+                    dns_responses.append({
+                        "ts": p.ts, "client": p.dst if p.dport == 53 else p.src,
+                        "qname": msg.qname, "size": p.ip_len, "answers": msg.answers,
+                    })
+                else:
+                    dns_queries.append({
+                        "ts": p.ts, "client": p.src if p.dport == 53 else p.dst,
+                        "qname": msg.qname, "qtype": msg.qtype,
+                    })
+        table.add(p)
+
+    blocklist = ja3_blocklist or {}
+    popular = popular_domains or {}
+
+    # Destination popularity from the point of view of each client host.
+    dest_flows: Counter = Counter()
+    dest_ports: dict[tuple, set] = defaultdict(set)
+    client_counts: Counter = Counter()
+    server_counts: Counter = Counter()
+    for f in table.flows():
+        dest_flows[(f.client, f.server)] += 1
+        dest_ports[(f.client, f.server)].add(f.sport_srv)
+        client_counts[f.client] += 1
+        server_counts[f.server] += 1
+
+    # Which hosts are we protecting?  Beaconing is an outbound behaviour, so
+    # only flows that leave a monitored host are scored.  Private-space
+    # clients are the monitored hosts; in a server-side capture (no private
+    # clients) the host that receives the most connections is the endpoint.
+    private_clients = [ip for ip in client_counts if pkt.is_local(ip)]
+    if monitored_hosts:
+        protected = set(monitored_hosts)
+    elif private_clients:
+        protected = set(private_clients)
+    else:
+        protected = {ip for ip, _ in server_counts.most_common(3)}
+    result_meta = {"monitored_hosts": sorted(protected)}
+
+    flow_rows: list[dict] = []
+    session_rows: list[dict] = []
+    ja3_table: dict[str, dict] = {}
+    groups: dict[tuple, list[flows.Flow]] = defaultdict(list)
+
+    for f in table.flows():
+        if f.proto == 17 and (f.cport == 53 or f.sport_srv == 53):
+            continue  # DNS is scored by the tunnel module
+        if f.client not in protected:
+            continue
+        if not include_internal and _non_routable(f.server):
+            continue  # LAN broadcast, multicast and gateway chatter is not C2
+        if f.proto == 6:
+            # Only established, answered sessions can be C2 check-ins.  Port
+            # scanners that are refused or reset are noise, however regular
+            # their timing looks.
+            if f.synack == 0 and f.rst > 0:
+                continue
+            if f.packets < 6 or not f.server_ts:
+                continue
+        if not f.client_ts:
+            continue
+        ja3 = None
+        sni = None
+        alpn: list[str] = []
+        if f.proto == 6 and f.client_payload:
+            hello = tls.parse_client_hello(f.client_payload)
+            if hello:
+                ja3, sni, alpn = hello.ja3, hello.sni, hello.alpn
+                entry = ja3_table.setdefault(ja3, {
+                    "ja3": ja3, "count": 0, "snis": [], "clients": [],
+                    "blocklisted": ja3 in blocklist, "label": blocklist.get(ja3),
+                })
+                entry["count"] += 1
+                if sni and sni not in entry["snis"] and len(entry["snis"]) < 5:
+                    entry["snis"].append(sni)
+                if f.client not in entry["clients"] and len(entry["clients"]) < 5:
+                    entry["clients"].append(f.client)
+        anomaly = 0.0
+        reasons: list[str] = []
+        benign_evidence = 0.0
+        benign_reasons: list[str] = []
+        if sni:
+            rank = popular.get(dnsq.registered_domain(sni))
+            if rank is not None:
+                if rank <= 10000:
+                    benign_evidence = 1.0
+                elif rank <= 100000:
+                    benign_evidence = 0.7
+                else:
+                    benign_evidence = 0.35
+                benign_reasons.append(
+                    "SNI %s is popular web infrastructure (Tranco rank %d)" % (sni, rank))
+        if asn_lookup is not None:
+            asn_num, org = asn_lookup(f.server)
+            if asn_num in asnmod.TELEMETRY_ASNS:
+                benign_evidence = max(benign_evidence, 0.85)
+                benign_reasons.append(
+                    "destination is %s (AS%d), a large telemetry network" % (asnmod.TELEMETRY_ASNS[asn_num], asn_num))
+        if ja3 and ja3 in blocklist:
+            anomaly = 1.0
+            reasons.append("JA3 matches the abuse.ch blocklist")
+        if f.proto == 6 and f.sport_srv == 443 and f.client_payload.startswith(b"\x16") and not sni:
+            anomaly = max(anomaly, 0.5)
+            reasons.append("TLS ClientHello without SNI")
+        if f.proto == 6 and f.sport_srv == 443 and f.client_payload and not f.client_payload.startswith(b"\x16"):
+            anomaly = max(anomaly, 0.6)
+            reasons.append("payload on port 443 is not TLS")
+        if f.sport_srv not in COMMON_SERVER_PORTS:
+            anomaly = max(anomaly, 0.55)
+            reasons.append("non-standard destination port %d" % f.sport_srv)
+        if len(dest_ports[(f.client, f.server)]) >= 5:
+            reasons.append("destination contacted on %d ports (scanner-like)" % len(dest_ports[(f.client, f.server)]))
+        score = beacon.score_events(
+            list(f.client_ts),
+            list(f.client_sizes),
+            destination_flow_count=dest_flows[(f.client, f.server)],
+            anomaly=anomaly,
+            anomaly_reasons=reasons,
+            benign_evidence=benign_evidence,
+            benign_reasons=benign_reasons,
+        )
+        _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
+        flow_rows.append({
+            "flow": f,
+            "ja3": ja3,
+            "sni": sni,
+            "alpn": alpn,
+            "score": score,
+            "method": "single-flow",
+            "benign": benign_evidence,
+        })
+        if f.proto == 6 and f.packets >= 10:
+            sess = session.score_session(
+                port=f.sport_srv, proto=f.proto, payload=f.client_payload,
+                server_payload=f.server_payload, tls_hello_seen=bool(f.client_payload[:1] == b"\x16"),
+                sni=sni,
+                ja3_blocklisted=bool(ja3 and ja3 in blocklist),
+                duration=f.duration, packets=f.packets,
+                client_bytes=f.client_bytes, server_bytes=f.server_bytes,
+                client_sizes=list(f.client_sizes),
+                destination_flow_count=dest_flows[(f.client, f.server)],
+                destination_ports=len(dest_ports[(f.client, f.server)]),
+                common_ports=COMMON_SERVER_PORTS,
+                benign_evidence=benign_evidence,
+            )
+            if sess.score >= 40:
+                session_rows.append({
+                    "client": f.client, "server": f.server, "server_port": f.sport_srv,
+                    "proto": "TCP", "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
+                    "duration_s": round(f.duration, 1), "packets": f.packets, "bytes": f.bytes,
+                    "client_bytes": f.client_bytes, "server_bytes": f.server_bytes,
+                    "ja3": ja3, "sni": sni, **sess.to_dict(),
+                })
+        groups[(f.client, f.server, f.sport_srv, f.proto)].append(f)
+
+    # Reconnect beacons: one connection per check-in.
+    for key, members in groups.items():
+        if len(members) < 4:
+            continue
+        starts = sorted(m.start for m in members)
+        sizes = [int(sum(m.client_sizes)) for m in members]
+        anomaly = 0.0
+        reasons = []
+        if key[2] not in COMMON_SERVER_PORTS:
+            anomaly = 0.55
+            reasons.append("non-standard destination port %d" % key[2])
+        score = beacon.score_events(
+            starts, sizes,
+            destination_flow_count=dest_flows[(key[0], key[1])],
+            anomaly=anomaly,
+            anomaly_reasons=reasons,
+        )
+        _apply_penalties(score, len(dest_ports[(key[0], key[1])]))
+        if score.score <= 0:
+            continue
+        rep = members[0]
+        flow_rows.append({
+            "flow": rep,
+            "ja3": None,
+            "sni": None,
+            "alpn": [],
+            "score": score,
+            "method": "reconnect",
+            "sessions": len(members),
+        })
+
+    flow_rows.sort(key=lambda r: r["score"].score, reverse=True)
+
+    beacons: list[dict] = []
+    seen: set[tuple] = set()
+    for row in flow_rows:
+        f = row["flow"]
+        key = (f.client, f.server, f.sport_srv, row["method"])
+        if key in seen:
+            continue
+        seen.add(key)
+        if row["score"].score < min_score and len(beacons) >= keep:
+            break
+        if row["score"].score < 10:
+            break
+        beacons.append({
+            "client": f.client,
+            "server": f.server,
+            "server_port": f.sport_srv,
+            "proto": "TCP" if f.proto == 6 else "UDP",
+            "method": row["method"],
+            "sessions": row.get("sessions", 1),
+            "first_seen": round(f.start, 3),
+            "last_seen": round(f.end, 3),
+            "packets": f.packets,
+            "bytes": f.bytes,
+            "ja3": row["ja3"],
+            "sni": row["sni"],
+            "alpn": row["alpn"],
+            "benign_evidence": row.get("benign", 0.0),
+            "asn": _asn_fields(asn_lookup, f.server),
+            "timeline": [round(t - f.start, 2) for t in list(f.client_ts)[:400]],
+            **row["score"].to_dict(),
+        })
+        if len(beacons) >= keep:
+            break
+
+    session_rows.sort(key=lambda r: r["score"], reverse=True)
+    tunnels = dnstunnel.analyse(dns_queries, dns_responses)
+
+    hosts: dict[str, dict] = {}
+    for f in table.flows():
+        h = hosts.setdefault(f.client, {"host": f.client, "flows": 0, "beacons": 0, "max_score": 0.0, "dns_tunnels": 0})
+        h["flows"] += 1
+    for b in beacons:
+        if b["score"] >= min_score:
+            h = hosts.setdefault(b["client"], {"host": b["client"], "flows": 0, "beacons": 0, "max_score": 0.0, "dns_tunnels": 0})
+            h["beacons"] += 1
+            h["max_score"] = max(h["max_score"], b["score"])
+    for t in tunnels:
+        if t.score >= min_score:
+            h = hosts.setdefault(t.client, {"host": t.client, "flows": 0, "beacons": 0, "max_score": 0.0, "dns_tunnels": 0})
+            h["dns_tunnels"] += 1
+
+    result = {
+        "file": os.path.basename(path),
+        "path": path,
+        "sha256": sha256_file(path),
+        "size_bytes": os.path.getsize(path),
+        "linktype": linktype,
+        "packets_total": total,
+        "packets_parsed": parsed,
+        "flows": len(table),
+        "start_ts": round(first_ts, 3) if first_ts else None,
+        "end_ts": round(last_ts, 3) if last_ts else None,
+        "duration_s": round((last_ts - first_ts), 1) if first_ts and last_ts else None,
+        "elapsed_s": round(time.time() - started, 1),
+        "monitored_hosts": sorted(protected),
+        "beacons": beacons,
+        "sessions": session_rows[:keep],
+        "flagged_sessions": sum(1 for r in session_rows if r["score"] >= 50),
+        "dns_tunnels": [t.to_dict() for t in tunnels[:keep]],
+        "ja3": sorted(ja3_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
+        "hosts": sorted(hosts.values(), key=lambda h: (h["beacons"], h["max_score"]), reverse=True)[:keep],
+        "dns_queries": len(dns_queries),
+        "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),
+        "flagged_dns": sum(1 for t in tunnels if t.score >= FLAG_THRESHOLD),
+    }
+    return result
