@@ -27,6 +27,8 @@
    "packets": 27,
    "bytes": 1504,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -92,6 +94,8 @@
    "packets": 84,
    "bytes": 22134,
    "ja3": null,
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -201,6 +205,8 @@
    "packets": 19,
    "bytes": 3297,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -268,6 +274,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -327,6 +335,8 @@
    "packets": 32,
    "bytes": 14423,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -389,6 +399,8 @@
    "packets": 42,
    "bytes": 13953,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -458,6 +470,8 @@
    "packets": 13,
    "bytes": 3509,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -512,6 +526,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -571,6 +587,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -630,6 +648,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -689,6 +709,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -748,6 +770,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -807,6 +831,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -866,6 +892,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -925,6 +953,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -983,6 +1013,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1041,6 +1073,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1099,6 +1133,8 @@
    "packets": 7,
    "bytes": 306,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1160,6 +1196,8 @@
    "client_bytes": 8303769,
    "server_bytes": 495206,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 70.0,
    "tier": "medium",
@@ -1274,6 +1312,138 @@
   }
  ],
  "ja3": [],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 22,
+   "servers": [
+    "38.146.27.85",
+    "4.150.223.102",
+    "150.171.109.152",
+    "23.220.251.83",
+    "23.220.251.69"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "version": 771,
+   "cipher": 4865,
+   "count": 10,
+   "servers": [
+    "142.251.152.119",
+    "172.253.135.97",
+    "142.250.114.94",
+    "142.251.152.120",
+    "142.250.115.149"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 7,
+   "servers": [
+    "192.225.179.126",
+    "82.27.71.69",
+    "143.204.130.76",
+    "13.32.104.31",
+    "13.224.53.101"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "0f14538e1c9070becdad7739c67d6363",
+   "version": 771,
+   "cipher": 49200,
+   "count": 5,
+   "servers": [
+    "150.171.28.11"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "version": 771,
+   "cipher": 49200,
+   "count": 4,
+   "servers": [
+    "13.89.179.12",
+    "20.184.175.11",
+    "4.150.223.114"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "142.250.138.95"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "23.194.75.224"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "8.8.4.4"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "52.123.129.14"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.11.12.57",
@@ -1286,6 +1456,10 @@
  "dns_queries": 99,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-11-12-cncmachinerms",
  "kind": "malware",
  "family": "CNCmachineRMS RAT",

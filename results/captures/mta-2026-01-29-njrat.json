@@ -18,6 +18,62 @@
   {
    "client": "10.1.29.101",
    "server": "104.248.130.195",
+   "server_port": 10042,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 97,
+   "first_seen": 1769655854.508,
+   "last_seen": 1769655857.527,
+   "packets": 10,
+   "bytes": 460,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 14061,
+    "org": "DIGITALOCEAN-ASN - DigitalOcean, LLC"
+   },
+   "timeline": [
+    0.0,
+    0.7,
+    1.41,
+    2.12,
+    2.82
+   ],
+   "score": 68.0,
+   "tier": "medium",
+   "interval_median": 4.02,
+   "jitter_pct": 0.4,
+   "events": 97,
+   "span_seconds": 390.9,
+   "beat_coverage": 0.99,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.991,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 0.178,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "97 events over 7 min, median gap 4.0s",
+    "99% of gaps land on a multiple of the median",
+    "jitter 0.4% of the interval",
+    "non-standard destination port 10042"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 96
+    }
+   ]
+  },
+  {
+   "client": "10.1.29.101",
+   "server": "104.248.130.195",
    "server_port": 7492,
    "proto": "TCP",
    "method": "single-flow",
@@ -27,6 +83,8 @@
    "packets": 1281,
    "bytes": 1459610,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -251,6 +309,8 @@
    "client_bytes": 10567,
    "server_bytes": 1449043,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 50.0,
    "tier": "low",
@@ -267,6 +327,7 @@
  "ja3": [
   {
    "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
    "count": 1,
    "snis": [
     "api.telegram.org"
@@ -279,6 +340,7 @@
   },
   {
    "ja3": "8fffe46776bf62f45716b436b6dbc131",
+   "ja4": "t10d060600_4dc025c38c38_950472255fe9",
    "count": 1,
    "snis": [
     "reallyfreegeoip.org"
@@ -290,18 +352,56 @@
    "label": null
   }
  ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "149.154.166.110"
+   ],
+   "clients": [
+    "10.1.29.101"
+   ]
+  },
+  {
+   "ja3s": "f8cb7426ea09faef21c6ff723a632f2d",
+   "version": 769,
+   "cipher": 49161,
+   "count": 1,
+   "servers": [
+    "104.21.67.152"
+   ],
+   "clients": [
+    "10.1.29.101"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.1.29.101",
    "flows": 109,
-   "beacons": 1,
-   "max_score": 61.7,
+   "beacons": 2,
+   "max_score": 68.0,
    "dns_tunnels": 0
   }
  ],
  "dns_queries": 5,
- "flagged_beacons": 1,
+ "flagged_beacons": 2,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-01-29-njrat",
  "kind": "malware",
  "family": "njRAT / MassLogger",

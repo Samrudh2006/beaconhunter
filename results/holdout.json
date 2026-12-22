@@ -4,14 +4,15 @@
    "name": "beacons@55 reproduces results/eval.json",
    "ok": true,
    "eval": [
-    7,
+    8,
     1,
-    11
+    10
    ],
+   "eval_findings": 9,
    "here": [
-    7,
+    8,
     1,
-    11
+    10
    ]
   },
   {
@@ -42,12 +43,12 @@
  "published": {
   "beacons": {
    "threshold": 55,
-   "tp": 7,
+   "tp": 8,
    "fp": 1,
-   "fn": 11,
-   "precision": 0.875,
-   "recall": 0.389,
-   "f1": 0.538
+   "fn": 10,
+   "precision": 0.889,
+   "recall": 0.444,
+   "f1": 0.593
   },
   "sessions": {
    "threshold": 50,
@@ -63,24 +64,23 @@
   "beacons": {
    "detector": "beacons",
    "folds": 18,
-   "tp": 6,
+   "tp": 8,
    "fp": 1,
-   "fn": 12,
-   "precision": 0.857,
-   "recall": 0.333,
-   "f1": 0.48,
+   "fn": 10,
+   "precision": 0.889,
+   "recall": 0.444,
+   "f1": 0.593,
    "threshold_min": 55,
-   "threshold_max": 60,
+   "threshold_max": 55,
    "threshold_median": 55,
    "threshold_counts": {
-    "55": 17,
-    "60": 1
+    "55": 18
    },
    "per_fold": [
     {
      "held_out": "mta-2026-01-22-remcos",
      "threshold": 55,
-     "train_f1": 0.56,
+     "train_f1": 0.615,
      "tp": 0,
      "fp": 0,
      "fn": 1
@@ -88,7 +88,7 @@
     {
      "held_out": "mta-2026-01-29-njrat",
      "threshold": 55,
-     "train_f1": 0.5,
+     "train_f1": 0.56,
      "tp": 1,
      "fp": 0,
      "fn": 0
@@ -96,31 +96,31 @@
     {
      "held_out": "mta-2026-02-02-ghostweaver",
      "threshold": 55,
-     "train_f1": 0.583,
+     "train_f1": 0.64,
      "tp": 0,
      "fp": 0,
      "fn": 2
     },
     {
      "held_out": "mta-2026-03-12-remcos",
-     "threshold": 60,
-     "train_f1": 0.5,
-     "tp": 0,
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 1,
      "fp": 0,
-     "fn": 1
+     "fn": 0
     },
     {
      "held_out": "mta-2026-05-22-netsupport",
      "threshold": 55,
      "train_f1": 0.522,
-     "tp": 1,
+     "tp": 2,
      "fp": 0,
-     "fn": 1
+     "fn": 0
     },
     {
      "held_out": "mta-2026-05-27-netsupport",
      "threshold": 55,
-     "train_f1": 0.522,
+     "train_f1": 0.583,
      "tp": 1,
      "fp": 0,
      "fn": 1
@@ -128,7 +128,7 @@
     {
      "held_out": "mta-2026-08-06-remcos",
      "threshold": 55,
-     "train_f1": 0.5,
+     "train_f1": 0.56,
      "tp": 1,
      "fp": 0,
      "fn": 0
@@ -136,7 +136,7 @@
     {
      "held_out": "mta-2026-08-12-two-rats",
      "threshold": 55,
-     "train_f1": 0.583,
+     "train_f1": 0.64,
      "tp": 0,
      "fp": 0,
      "fn": 2
@@ -144,7 +144,7 @@
     {
      "held_out": "mta-2026-09-08-xworm",
      "threshold": 55,
-     "train_f1": 0.5,
+     "train_f1": 0.56,
      "tp": 1,
      "fp": 0,
      "fn": 0
@@ -152,7 +152,7 @@
     {
      "held_out": "mta-2026-09-15-meshagent",
      "threshold": 55,
-     "train_f1": 0.56,
+     "train_f1": 0.615,
      "tp": 0,
      "fp": 0,
      "fn": 1
@@ -160,7 +160,7 @@
     {
      "held_out": "mta-2026-09-30-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.56,
+     "train_f1": 0.615,
      "tp": 0,
      "fp": 0,
      "fn": 1
@@ -168,7 +168,7 @@
     {
      "held_out": "mta-2026-11-12-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.56,
+     "train_f1": 0.615,
      "tp": 0,
      "fp": 0,
      "fn": 1
@@ -176,7 +176,7 @@
     {
      "held_out": "mta-2026-11-16-netsupport",
      "threshold": 55,
-     "train_f1": 0.522,
+     "train_f1": 0.583,
      "tp": 1,
      "fp": 1,
      "fn": 0
@@ -184,7 +184,7 @@
     {
      "held_out": "mta-2026-12-01-downthedrain",
      "threshold": 55,
-     "train_f1": 0.56,
+     "train_f1": 0.615,
      "tp": 0,
      "fp": 0,
      "fn": 1
@@ -192,7 +192,7 @@
     {
      "held_out": "mta-2026-08-06-initial-download",
      "threshold": 55,
-     "train_f1": 0.538,
+     "train_f1": 0.593,
      "tp": 0,
      "fp": 0,
      "fn": 0
@@ -200,7 +200,7 @@
     {
      "held_out": "mta-2026-11-25-web-server",
      "threshold": 55,
-     "train_f1": 0.538,
+     "train_f1": 0.593,
      "tp": 0,
      "fp": 0,
      "fn": 0
@@ -208,7 +208,7 @@
     {
      "held_out": "mta-2026-12-04-web-server",
      "threshold": 55,
-     "train_f1": 0.538,
+     "train_f1": 0.593,
      "tp": 0,
      "fp": 0,
      "fn": 0
@@ -216,7 +216,7 @@
     {
      "held_out": "elastic-dns-tunnel-iodine",
      "threshold": 55,
-     "train_f1": 0.538,
+     "train_f1": 0.593,
      "tp": 0,
      "fp": 0,
      "fn": 0
@@ -438,14 +438,14 @@
   {
    "family": "NetSupport RAT + unidentified RAT",
    "captures": 2,
-   "tp": 2,
-   "fn": 2,
+   "tp": 3,
+   "fn": 1,
    "fp": 0,
-   "recall": 0.5,
-   "combined_tp": 3,
-   "combined_fn": 1,
+   "recall": 0.75,
+   "combined_tp": 4,
+   "combined_fn": 0,
    "combined_fp": 0,
-   "combined_recall": 0.75
+   "combined_recall": 1.0
   },
   {
    "family": "Remcos RAT",

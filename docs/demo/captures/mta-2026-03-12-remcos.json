@@ -27,6 +27,8 @@
    "packets": 28,
    "bytes": 3438,
    "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -92,6 +94,8 @@
    "packets": 101,
    "bytes": 71863,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -168,6 +172,7 @@
  "ja3": [
   {
    "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
    "count": 25,
    "snis": [
     "heatingoilstoragetanks.com",
@@ -184,6 +189,7 @@
   },
   {
    "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
    "count": 2,
    "snis": [
     "forcebiturg.com"
@@ -196,6 +202,7 @@
   },
   {
    "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
    "count": 1,
    "snis": [
     "ecs.office.com"
@@ -208,6 +215,7 @@
   },
   {
    "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "ja4": "t13i010400_0f2cb44170f4_5c4c70b73fa0",
    "count": 1,
    "snis": [],
    "clients": [
@@ -217,6 +225,146 @@
    "label": null
   }
  ],
+ "ja3s": [
+  {
+   "ja3s": "b31c0b82752ea0e2c48b8ce46e9263e5",
+   "version": 771,
+   "cipher": 49195,
+   "count": 9,
+   "servers": [
+    "173.194.208.97",
+    "142.251.116.106",
+    "142.250.114.155",
+    "104.18.94.41",
+    "216.239.34.178"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "fd4bc6cea4877646ccd62f0792ec0b62",
+   "version": 771,
+   "cipher": 49200,
+   "count": 5,
+   "servers": [
+    "107.180.27.68"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "466556e923186364e82cbdb4cad8df2c",
+   "version": 771,
+   "cipher": 49195,
+   "count": 3,
+   "servers": [
+    "104.21.8.48",
+    "162.159.138.60",
+    "104.18.94.41"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 3,
+   "servers": [
+    "52.123.128.14",
+    "159.65.191.64"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "567bb420d39046dbfd1f68b558d86382",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "107.180.27.68",
+    "24.199.121.166"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "84aaf6d03fc8c5bfb56d1d188735b268",
+   "version": 771,
+   "cipher": 49195,
+   "count": 2,
+   "servers": [
+    "216.239.34.178",
+    "173.194.208.97"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "b8d072db1f2e5be0acbae44d5808eca0",
+   "version": 771,
+   "cipher": 49195,
+   "count": 2,
+   "servers": [
+    "157.240.24.13",
+    "57.144.132.1"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "9093bffeb3b0821a1fd59954ea30de97",
+   "version": 771,
+   "cipher": 49196,
+   "count": 1,
+   "servers": [
+    "142.251.186.95"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "2ab44dd8c27bdce434a961463587356a",
+   "version": 771,
+   "cipher": 49199,
+   "count": 1,
+   "servers": [
+    "13.219.197.84"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "version": 771,
+   "cipher": 4865,
+   "count": 1,
+   "servers": [
+    "193.178.170.155"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.3.12.101",
@@ -229,6 +377,10 @@
  "dns_queries": 23,
  "flagged_beacons": 1,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-03-12-remcos",
  "kind": "malware",
  "family": "Remcos RAT",

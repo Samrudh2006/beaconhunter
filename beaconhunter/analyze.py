@@ -181,10 +181,15 @@ def analyze_capture(
         if not include_internal and _non_routable(f.server):
             continue  # LAN broadcast, multicast and gateway chatter is not C2
         if f.proto == 6:
-            # Only established, answered sessions can be C2 check-ins.  Port
-            # scanners that are refused or reset are noise, however regular
-            # their timing looks.
-            if f.synack == 0 and f.rst > 0:
+            # Only established, answered sessions can be C2 check-ins.  A
+            # connection that was refused or reset before the server sent
+            # anything is a scan, however regular its timing looks.  A reset
+            # after the server answered is not: several of the RATs in the
+            # corpus tear their check-in down that way, and dropping those
+            # threw away two labelled endpoints (njRAT on 10042 and the
+            # second NetSupport host).
+            if f.synack == 0 and f.rst > 0 and (f.server_bytes == 0 or f.server_bytes > 512
+                                                or f.client_bytes > 2048):
                 continue
             if f.packets < 6 or not f.server_ts:
                 continue

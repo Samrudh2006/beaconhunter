@@ -4,16 +4,16 @@
 <text x="0" y="34" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="start" font-weight="400">filled = flagged by either detector, dark = missed</text>
 <text x="0" y="63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#93a4b8" text-anchor="start" font-weight="400">njRAT / MassLo… 01-29</text>
 <rect x="129.0" y="54" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
-<rect x="225.0" y="54" width="93.0" height="11" rx="2" fill="#1f2b38"/>
-<text x="360" y="63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/2</text>
+<rect x="225.0" y="54" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
+<text x="360" y="63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="83" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#93a4b8" text-anchor="start" font-weight="400">GhostWeaver RA… 02-02</text>
 <rect x="129.0" y="74" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
 <rect x="225.0" y="74" width="93.0" height="11" rx="2" fill="#1f2b38"/>
 <text x="360" y="83" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/2</text>
 <text x="0" y="103" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#93a4b8" text-anchor="start" font-weight="400">NetSupport RAT… 05-22</text>
 <rect x="129.0" y="94" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
-<rect x="225.0" y="94" width="93.0" height="11" rx="2" fill="#1f2b38"/>
-<text x="360" y="103" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/2</text>
+<rect x="225.0" y="94" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
+<text x="360" y="103" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#93a4b8" text-anchor="start" font-weight="400">NetSupport RAT… 05-27</text>
 <rect x="129.0" y="114" width="93.0" height="11" rx="2" fill="#2dd4bf"/>
 <rect x="225.0" y="114" width="93.0" height="11" rx="2" fill="#2dd4bf"/>

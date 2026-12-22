@@ -48,6 +48,15 @@
   }
  ],
  "ja3": [],
+ "ja3s": [],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.0.2.30",
@@ -60,6 +69,10 @@
  "dns_queries": 222,
  "flagged_beacons": 0,
  "flagged_dns": 1,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "elastic-dns-tunnel-iodine",
  "kind": "dnstunnel",
  "family": "iodine DNS tunnel",

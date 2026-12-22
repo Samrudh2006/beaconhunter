@@ -29,6 +29,8 @@
    "client_bytes": 1339496,
    "server_bytes": 36493,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 70.0,
    "tier": "medium",
@@ -51,6 +53,8 @@
    "client_bytes": 50739,
    "server_bytes": 867771,
    "ja3": null,
+   "ja4": null,
+   "ja3s": "15af977ce25de452b96affa2addb1036",
    "sni": null,
    "score": 50.0,
    "tier": "low",
@@ -65,6 +69,42 @@
  "flagged_sessions": 2,
  "dns_tunnels": [],
  "ja3": [],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 5,
+   "servers": [
+    "64.176.223.143",
+    "207.148.25.29",
+    "37.120.237.197"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "8.8.8.8"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.9.15.207",
@@ -77,6 +117,10 @@
  "dns_queries": 4,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-09-15-meshagent",
  "kind": "malware",
  "family": "unidentified RAT + MeshAgent",
