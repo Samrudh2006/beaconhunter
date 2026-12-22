@@ -366,12 +366,27 @@ function selectRow(i) {
 
 function renderTls(wrap) {
   const ja3 = (state.data && state.data.ja3) || [];
-  wrap.innerHTML = ja3.length ? `<table><thead><tr><th>JA3</th><th>flows</th><th>SNI seen</th><th>intel</th></tr></thead><tbody>
-    ${ja3.map((j) => `<tr><td data-label="JA3" class="mono">${esc(j.ja3)}</td><td data-label="flows" class="mono">${j.count}</td>
-      <td data-label="SNI seen">${esc((j.snis || []).join(", ") || "–")}</td>
-      <td data-label="intel">${j.blocklisted ? '<span class="score high">blocklisted</span>' : "–"}</td></tr>`).join("")}
-    </tbody></table><p class="note">JA3 comes from each ClientHello. Chrome randomises extension order per connection, so one browser yields many fingerprints; a blocklist match is strong, a missing match means nothing.</p>`
+  const ja3s = (state.data && state.data.ja3s) || [];
+  const quic = (state.data && state.data.quic) || {};
+  const client = ja3.length ? `<table><thead><tr><th>JA3</th><th>JA4</th><th>flows</th><th>SNI seen</th><th>intel</th></tr></thead><tbody>
+    ${ja3.map((j) => `<tr><td data-label="JA3" class="mono">${esc(j.ja3)}</td>
+      <td data-label="JA4" class="mono">${esc(j.ja4 || "-")}</td>
+      <td data-label="flows" class="mono">${j.count}</td>
+      <td data-label="SNI seen">${esc((j.snis || []).join(", ") || "-")}</td>
+      <td data-label="intel">${j.blocklisted ? '<span class="score high">blocklisted</span>' : "-"}</td></tr>`).join("")}
+    </tbody></table><p class="note">JA3 hashes the order of the client's lists, so Chrome's per-connection shuffling gives one browser many values. JA4 sorts before hashing and keeps one value per client build. A blocklist match is strong evidence; a missing match means nothing.</p>`
     : `<p class="note">No TLS ClientHello parsed in this capture.</p>`;
+  const server = ja3s.length ? `<h3 class="sub">Server fingerprints</h3><table><thead><tr><th>JA3S</th><th>version</th><th>cipher</th><th>flows</th><th>servers seen</th></tr></thead><tbody>
+    ${ja3s.map((j) => `<tr><td data-label="JA3S" class="mono">${esc(j.ja3s)}</td>
+      <td data-label="version" class="mono">${esc(String(j.version))}</td>
+      <td data-label="cipher" class="mono">${esc(String(j.cipher))}</td>
+      <td data-label="flows" class="mono">${j.count}</td>
+      <td data-label="servers seen" class="mono">${esc((j.servers || []).slice(0, 3).join(", ") || "-")}</td></tr>`).join("")}
+    </tbody></table><p class="note">JA3S is the server's answer: version, chosen cipher and extension list. A server keeps one value across every connection it accepts.</p>` : "";
+  const quicNote = quic.flows
+    ? `<p class="note">${quic.flows} QUIC flow${quic.flows === 1 ? "" : "s"} (${esc((quic.versions || []).join(", ") || "unknown version")}), ${quic.initial} of them Initial. The header is read; the handshake inside it is encrypted, so these flows are scored on timing and packet sizes and carry no TLS fingerprint.</p>`
+    : (quic.unparsed_udp ? `<p class="note">${quic.unparsed_udp} UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted.</p>` : "");
+  wrap.innerHTML = client + server + quicNote;
 }
 
 /* ----------------------------------------------------------------- detail */

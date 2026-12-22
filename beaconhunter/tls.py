@@ -136,3 +136,62 @@ def parse_client_hello(data: bytes) -> Optional[ClientHello]:
     )
     return ClientHello(version, sni, alpn, ja3, raw, len(ciphers), len(extensions),
                        ja4, ja4_raw)
+
+
+class ServerHello(NamedTuple):
+    tls_version: int
+    cipher: int
+    extensions: list[int]
+    ja3s: str
+    ja3s_raw: str
+
+
+def parse_server_hello(data: bytes) -> Optional[ServerHello]:
+    """Parse the first ServerHello in a TCP payload, or return None.
+
+    JA3S is the same idea as JA3 on the server side: the MD5 of the protocol
+    version, the chosen cipher suite and the extension types, with GREASE
+    values removed.  A server chooses one cipher and answers with one set of
+    extensions, so this fingerprint is far steadier than the client's.
+    """
+    if len(data) < 6 or data[0] != 0x16:
+        return None
+    handshake = bytearray()
+    pos = 0
+    while pos + 5 <= len(data) and data[pos] == 0x16:
+        rec_len = _u16(data, pos + 3)
+        handshake += data[pos + 5:pos + 5 + rec_len]
+        pos += 5 + rec_len
+        if len(handshake) >= 4:
+            need = 4 + int.from_bytes(handshake[1:4], "big")
+            if len(handshake) >= need:
+                break
+    if len(handshake) < 4 or handshake[0] != 0x02:
+        return None
+    body = bytes(handshake[4:])
+    if len(body) < 38:
+        return None
+    try:
+        version = _u16(body, 0)
+        off = 2 + 32
+        sid_len = body[off]
+        off += 1 + sid_len
+        cipher = _u16(body, off)
+        off += 2
+        off += 1  # compression method
+        extensions: list[int] = []
+        if off + 2 <= len(body):
+            ext_total = _u16(body, off)
+            off += 2
+            end = min(len(body), off + ext_total)
+            while off + 4 <= end:
+                ext_type = _u16(body, off)
+                ext_len = _u16(body, off + 2)
+                extensions.append(ext_type)
+                off += 4 + ext_len
+    except (IndexError, ValueError):
+        return None
+
+    extensions = [e for e in extensions if not _is_grease(e)]
+    raw = ",".join([str(version), str(cipher), "-".join(str(e) for e in extensions)])
+    return ServerHello(version, cipher, extensions, hashlib.md5(raw.encode()).hexdigest(), raw)

@@ -86,6 +86,16 @@ The same corpus grouped by the publisher's own family label, at the published th
 
 The beacon detector is weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, which the session detector catches, and DowntheDRAIN polls in user-driven HTTP bursts, which neither detector catches. GhostWeaver, the MeshAgent chain and the follow-up RAT each lose one endpoint to a single short connection. Remcos is the family the method fits best and it still misses one endpoint out of three.
 
+### What it reads besides TCP
+
+The corpus carries two kinds of traffic a TCP-only reader would have reported nothing about, and the tool now says what it found instead of showing an empty page.
+
+**The server side.** Every flow that answers a ClientHello gets a JA3S fingerprint: the server's chosen version, cipher and extension list, which is one value per server configuration instead of one per connection. The 5.3-hour NetSupport capture yields 12 distinct JA3S values across 161 flows, so a host that keeps one server fingerprint while talking to many destinations is visible without any intel feed.
+
+**QUIC.** 22 QUIC version 1 flows appear across 4 of the 18 captures (GhostWeaver, both SmartApeSG NetSupport captures, DowntheDRAIN), every one of them to a CDN address in the Akamai and Amazon ranges. The header is parsed: version, packet type, connection IDs, and the flow is scored for periodicity like any other flow. The handshake inside an Initial packet is encrypted with keys derived from the connection ID, so no TLS fingerprint is claimed for it, and the tool says that rather than leaving a blank. A UDP flow to a QUIC port that does not parse as QUIC raises a warning instead of being dropped quietly.
+
+**What that measures and what it does not.** QUIC support is exercised on real traffic for identification and scoring, not for detection: none of the labelled C2 endpoints in this corpus used QUIC, so there is no QUIC detection number to report and none is claimed. DTLS is not parsed at all.
+
 ![Beacon threshold sweep](docs/charts/threshold-sweep.svg)
 
 The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 7 endpoints with 1 false positive. Dropping to 50 keeps the same 7 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses a true positive without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
@@ -113,7 +123,9 @@ The port has no whitelists, requires four connections per host pair and assumes 
 
 - **Interactive C2 is not a beacon.** When an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.
 - **Short polls are missed.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and hours apart between bursts, with no fixed cadence.
-- **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it. JA3S and JA4 for QUIC and DTLS are not implemented.
+- **QUIC has no fingerprint here.** Its handshake is encrypted; the tool reads the header and scores the flow on timing only, and the corpus has no QUIC-based C2 to measure against.
+- **DTLS is not parsed.** A DTLS ClientHello is not fingerprinted, and its flow is only scored if it looks periodic.
+- **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it, and the server side gets JA3S. JA4 inside QUIC and DTLS is not implemented.
 - **Encrypted DNS defeats the tunnel heuristics.** The DNS module only sees classic port-53 traffic.
 - **Suppression is a trade-off.** A C2 hosted on a hyperscaler ASN or behind a popular CDN SNI is discounted. The reasons field always shows the discount, so nothing is dropped silently.
 - **Server-side captures need care.** Beaconing is outbound behaviour; the tool detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it, so inbound scans are not scored as beacons.
@@ -169,6 +181,7 @@ python scripts/charts.py
 | module | job |
 |---|---|
 | `ja4.py` | JA4 client fingerprints, checked against the specification's worked examples |
+| `quic.py` | QUIC long-header reader: version, packet type, connection IDs, and what stays encrypted |
 | `pcap.py` | pcap and pcapng readers, both endiannesses, µs/ns timestamps, six link types |
 | `packet.py` | Ethernet/VLAN/SLL/IPv4/IPv6/TCP/UDP decoding |
 | `flows.py` | bidirectional flow table with per-direction timestamps, bytes and payload |
@@ -185,7 +198,7 @@ The scoring maths, every weight and every penalty are written out in [`docs/METH
 
 ## Roadmap
 
-- JA3S server fingerprints, and JA4 for QUIC and DTLS hellos.
+- JA4 for QUIC and DTLS hellos, which needs the Initial packet decryption the header reader stops short of.
 - Zeek `conn.log` and Suricata `eve.json` input, so the detector can run on sensor output instead of pcaps.
 - A larger corpus with per-family breakdowns, and a held-out set that is not used for tuning.
 - Live capture mode with a rolling window, for use on a span port.
