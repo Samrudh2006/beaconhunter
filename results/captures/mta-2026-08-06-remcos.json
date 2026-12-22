@@ -1,6 +1,6 @@
 {
  "file": "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
- "path": "/tmp/cap/out/2026-08-06-Remcos-RAT-traffic-2-pcaps/2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
+ "path": "/tmp/cap/out/2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
  "sha256": "a48aac50133d9e2094d92b64b15880a64b2b07aeaedbe1f80afdcbc122fa4b1b",
  "size_bytes": 534586,
  "linktype": 1,
@@ -27,6 +27,8 @@
    "packets": 199,
    "bytes": 15623,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -145,6 +147,8 @@
    "client_bytes": 8852,
    "server_bytes": 6771,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 50.0,
    "tier": "low",
@@ -167,6 +171,8 @@
    "client_bytes": 6615,
    "server_bytes": 493588,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 50.0,
    "tier": "low",
@@ -180,6 +186,15 @@
  "flagged_sessions": 2,
  "dns_tunnels": [],
  "ja3": [],
+ "ja3s": [],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.8.6.101",
@@ -192,6 +207,10 @@
  "dns_queries": 1,
  "flagged_beacons": 1,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-08-06-remcos",
  "kind": "malware",
  "family": "Remcos RAT",

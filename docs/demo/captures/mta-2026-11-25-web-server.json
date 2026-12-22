@@ -10,7 +10,7 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 4.9,
+ "elapsed_s": 4.8,
  "monitored_hosts": [
   "141.98.83.48",
   "203.161.44.208",
@@ -29,6 +29,8 @@
    "packets": 1,
    "bytes": 9,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -84,6 +86,8 @@
    "packets": 1,
    "bytes": 48,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -139,6 +143,8 @@
    "packets": 1,
    "bytes": 98,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -195,6 +201,8 @@
    "packets": 1,
    "bytes": 12,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -327,6 +335,15 @@
   }
  ],
  "ja3": [],
+ "ja3s": [],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "141.98.83.48",
@@ -612,6 +629,10 @@
  "dns_queries": 213,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-11-25-web-server",
  "kind": "benign",
  "family": "web server scans and probes",

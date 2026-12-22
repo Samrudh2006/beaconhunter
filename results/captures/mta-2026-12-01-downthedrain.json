@@ -27,6 +27,8 @@
    "packets": 13,
    "bytes": 1185,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -88,6 +90,8 @@
    "packets": 25,
    "bytes": 10867,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -149,6 +153,7 @@
  "ja3": [
   {
    "ja3": "ecdf4f49dd59effc439639da29186671",
+   "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
    "count": 10,
    "snis": [
     "sable-thistle-plaixvio.pro",
@@ -165,6 +170,7 @@
   },
   {
    "ja3": "375c6162a492dfbf2795909110ce8424",
+   "ja4": "t13d4907h2_0d8feac7bc37_7395dae3b2f3",
    "count": 1,
    "snis": [
     "sable-thistle-plaixvio.pro"
@@ -176,6 +182,110 @@
    "label": null
   }
  ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 8,
+   "servers": [
+    "69.163.178.36",
+    "45.83.85.233",
+    "23.60.174.31",
+    "17.171.47.40",
+    "17.111.103.39"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ]
+  },
+  {
+   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "version": 771,
+   "cipher": 4866,
+   "count": 3,
+   "servers": [
+    "142.251.150.120",
+    "17.253.127.198",
+    "17.253.127.197"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 2,
+   "servers": [
+    "192.0.77.2",
+    "192.0.77.37"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ]
+  },
+  {
+   "ja3s": "475c9302dc42b2751db9edcac3b74891",
+   "version": 771,
+   "cipher": 4867,
+   "count": 1,
+   "servers": [
+    "45.83.85.233"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 4,
+  "initial": 4,
+  "versions": [
+   "v1"
+  ],
+  "by_server": [
+   {
+    "client": "10.12.1.234",
+    "server": "17.248.195.73",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "8b81008cf74b3b5b",
+    "packets": 86
+   },
+   {
+    "client": "10.12.1.234",
+    "server": "17.248.195.56",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "8e2157560413956a",
+    "packets": 28
+   },
+   {
+    "client": "10.12.1.234",
+    "server": "17.248.195.64",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "4ccc981858eaa0c1",
+    "packets": 58
+   },
+   {
+    "client": "10.12.1.234",
+    "server": "17.248.195.70",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "0e5c4a8c1c9f4010",
+    "packets": 52
+   }
+  ],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.12.1.234",
@@ -188,6 +298,10 @@
  "dns_queries": 24,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-12-01-downthedrain",
  "kind": "malware",
  "family": "DowntheDRAIN infostealer",

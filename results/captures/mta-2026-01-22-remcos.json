@@ -27,6 +27,8 @@
    "packets": 14,
    "bytes": 6387,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -89,6 +91,8 @@
    "packets": 43,
    "bytes": 22382,
    "ja3": "12d7713a1b59ef52bf590aac486ab231",
+   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "quic": false,
    "sni": "cdn.jsdelivr.net",
    "alpn": [
     "h2",
@@ -162,6 +166,8 @@
    "packets": 22,
    "bytes": 7814,
    "ja3": "6af465881a9612a77f007f25194ba17e",
+   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "quic": false,
    "sni": "fonts.gstatic.com",
    "alpn": [
     "h2",
@@ -225,6 +231,8 @@
    "packets": 111,
    "bytes": 102894,
    "ja3": "d8109774b30431ccec4b3b4c4b800ec3",
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "quic": false,
    "sni": "code.jquery.com",
    "alpn": [
     "h2",
@@ -304,6 +312,8 @@
    "packets": 42,
    "bytes": 17176,
    "ja3": "3e4af10e74a613216804ae88e25de696",
+   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "quic": false,
    "sni": "ajax.googleapis.com",
    "alpn": [
     "h2",
@@ -377,6 +387,8 @@
    "packets": 69,
    "bytes": 43780,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -457,6 +469,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -514,6 +528,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -571,6 +587,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -628,6 +646,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -685,6 +705,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -742,6 +764,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -799,6 +823,8 @@
    "packets": 7,
    "bytes": 284,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -855,6 +881,8 @@
    "packets": 13,
    "bytes": 563,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -912,6 +940,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -968,6 +998,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1024,6 +1056,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1080,6 +1114,8 @@
    "packets": 9,
    "bytes": 365,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
@@ -1136,6 +1172,8 @@
    "packets": 11,
    "bytes": 1026,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -1181,6 +1219,69 @@
      "count": 2
     }
    ]
+  },
+  {
+   "client": "10.1.22.101",
+   "server": "13.107.213.66",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 4,
+   "first_seen": 1769097864.091,
+   "last_seen": 1769097864.687,
+   "packets": 25,
+   "bytes": 11648,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 8075,
+    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
+   },
+   "timeline": [
+    0.0,
+    0.03,
+    0.03,
+    0.03,
+    0.1,
+    0.12,
+    0.13,
+    0.2,
+    0.55,
+    0.6
+   ],
+   "score": 11.1,
+   "tier": "none",
+   "interval_median": 1.17,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 34.7,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.231,
+    "payload": 0.0,
+    "rarity": 0.419,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "4 events over 35s, median gap 1.2s",
+    "jitter 0.0% of the interval"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
   }
  ],
  "sessions": [],
@@ -1215,6 +1316,7 @@
  "ja3": [
   {
    "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
    "count": 7,
    "snis": [
     "login.live.com",
@@ -1231,6 +1333,7 @@
   },
   {
    "ja3": "585f958d8c79349398d33ad2714547b0",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "cloudflare-ech.com"
@@ -1243,6 +1346,7 @@
   },
   {
    "ja3": "5eb7f665202f54be9965f579715d836d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.googletagmanager.com"
@@ -1255,6 +1359,7 @@
   },
   {
    "ja3": "c652af68c1d950566758f2356e9397b0",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.googletagmanager.com"
@@ -1267,6 +1372,7 @@
   },
   {
    "ja3": "3e4af10e74a613216804ae88e25de696",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "ajax.googleapis.com"
@@ -1279,6 +1385,7 @@
   },
   {
    "ja3": "56156619ce43c18305ea3c500be133d6",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1291,6 +1398,7 @@
   },
   {
    "ja3": "4405a3b8fc8f233116175533aa88359b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1303,6 +1411,7 @@
   },
   {
    "ja3": "7b95f58eff4daa9e9f61e12bb02e2d7d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1315,6 +1424,7 @@
   },
   {
    "ja3": "ad13d942d78e1aab3cfe48166710d2ef",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1327,6 +1437,7 @@
   },
   {
    "ja3": "6c5b4d156a30a4826d149eb33a97e079",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1339,6 +1450,7 @@
   },
   {
    "ja3": "28fd4c301cb49bb4e13fd6e10d1d910b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.googleapis.com"
@@ -1351,6 +1463,7 @@
   },
   {
    "ja3": "d8109774b30431ccec4b3b4c4b800ec3",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "code.jquery.com"
@@ -1363,6 +1476,7 @@
   },
   {
    "ja3": "972ce881961e21ed20b823e7fbc8ceb7",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "code.jquery.com"
@@ -1375,6 +1489,7 @@
   },
   {
    "ja3": "dcf2dd3722f498089435ce3b58bcb30f",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "flautister.com"
@@ -1387,6 +1502,7 @@
   },
   {
    "ja3": "768bb86eb1807c809445e39b47de2819",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.secretsof.com"
@@ -1399,6 +1515,7 @@
   },
   {
    "ja3": "12d7713a1b59ef52bf590aac486ab231",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "cdn.jsdelivr.net"
@@ -1411,6 +1528,7 @@
   },
   {
    "ja3": "0cf04b6ff0a6472d904c2394a7a2aab9",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.gstatic.com"
@@ -1423,6 +1541,7 @@
   },
   {
    "ja3": "f2a8a5ead5174e41d2f645324a67259b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.gstatic.com"
@@ -1435,6 +1554,7 @@
   },
   {
    "ja3": "b9ba52050dba1581cd342239be0adfd5",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.gstatic.com"
@@ -1447,6 +1567,7 @@
   },
   {
    "ja3": "f76b6ac0ad442ad58533516834d55c5d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.google-analytics.com"
@@ -1459,6 +1580,7 @@
   },
   {
    "ja3": "c08b35eb495a4f905a513c0c5e0e4bc2",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "accounts.google.com"
@@ -1471,6 +1593,7 @@
   },
   {
    "ja3": "aef0914dacf4b8f8e8040ce5de812be4",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "connect.facebook.net"
@@ -1483,6 +1606,7 @@
   },
   {
    "ja3": "6302dface7f250bb1dad3bdf3c7cccce",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "connect.facebook.net"
@@ -1495,6 +1619,7 @@
   },
   {
    "ja3": "8b3cf97ed5d86170e162ee8781087b41",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "static.cloudflareinsights.com"
@@ -1507,6 +1632,7 @@
   },
   {
    "ja3": "f8cedc04ddeb713450c6c2429a2a8bb6",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "edge.microsoft.com"
@@ -1519,6 +1645,7 @@
   },
   {
    "ja3": "049ce0dbe538635a9020f347caef667d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "arc.msn.com"
@@ -1531,6 +1658,7 @@
   },
   {
    "ja3": "eb6d0b3a2f0bc26c71cce0833ee6be0b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "connect.facebook.net"
@@ -1543,6 +1671,7 @@
   },
   {
    "ja3": "befa035e3328be7a55d943c5592c8919",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "accounts.google.com"
@@ -1555,6 +1684,7 @@
   },
   {
    "ja3": "8d4e107ebc88bb69effdad7058c17843",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "accounts.google.com"
@@ -1567,6 +1697,7 @@
   },
   {
    "ja3": "55775f67d892dfda56d46b9c435fae3d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.facebook.com"
@@ -1579,6 +1710,7 @@
   },
   {
    "ja3": "9948e72a08d171f6637f5beacffda763",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.facebook.com"
@@ -1591,6 +1723,7 @@
   },
   {
    "ja3": "6af465881a9612a77f007f25194ba17e",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.gstatic.com"
@@ -1603,6 +1736,7 @@
   },
   {
    "ja3": "04eaae4562775e4f1dd1a886f1b4c923",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "fonts.gstatic.com"
@@ -1615,6 +1749,7 @@
   },
   {
    "ja3": "2823f99557418538fd5a5cce1a61acb2",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "windows.msn.com"
@@ -1627,6 +1762,7 @@
   },
   {
    "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
    "count": 1,
    "snis": [
     "mobile.events.data.microsoft.com"
@@ -1639,6 +1775,7 @@
   },
   {
    "ja3": "e4e82ff8bab61553ad68158b7a098223",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "assets.msn.com"
@@ -1651,6 +1788,7 @@
   },
   {
    "ja3": "1cfbd1cbcd26dcc1c376024d264cab10",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "c.msn.com"
@@ -1663,6 +1801,7 @@
   },
   {
    "ja3": "a8d1b5a0487998561a02685c5da9973b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "assets.msn.com"
@@ -1675,6 +1814,7 @@
   },
   {
    "ja3": "22a34a058f08c3ea868affce9a2493ef",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "www.bing.com"
@@ -1687,6 +1827,7 @@
   },
   {
    "ja3": "77fab735253ea7f08b13ea37fb60b728",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
    "count": 1,
    "snis": [
     "c.bing.com"
@@ -1698,11 +1839,173 @@
    "label": null
   }
  ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 22,
+   "servers": [
+    "23.205.110.213",
+    "20.42.73.28",
+    "23.205.110.198",
+    "13.107.213.66",
+    "23.221.24.60"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "version": 771,
+   "cipher": 4865,
+   "count": 15,
+   "servers": [
+    "104.21.2.21",
+    "142.251.186.97",
+    "172.67.128.152",
+    "104.16.174.226",
+    "142.250.115.94"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 9,
+   "servers": [
+    "151.101.2.137",
+    "89.46.38.67",
+    "157.240.24.13",
+    "157.240.24.35",
+    "18.160.156.41"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "version": 771,
+   "cipher": 4866,
+   "count": 7,
+   "servers": [
+    "142.250.115.95"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "0f14538e1c9070becdad7739c67d6363",
+   "version": 771,
+   "cipher": 49200,
+   "count": 6,
+   "servers": [
+    "150.171.27.11",
+    "150.171.22.17",
+    "52.123.128.14",
+    "52.110.7.1"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "d154fcfa5bb4f0748e1dd1992c681104",
+   "version": 771,
+   "cipher": 49200,
+   "count": 6,
+   "servers": [
+    "4.153.187.221",
+    "52.184.222.228"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 5,
+   "servers": [
+    "23.205.110.198",
+    "23.221.24.80",
+    "23.219.160.43",
+    "23.219.160.57"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "67bfe5d15ae567fb35fd7837f0116eec",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "20.1.248.118",
+    "52.109.8.89"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "7d8fd34fdb13a7fff30d5a52846b6c4c",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "20.190.157.3"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "13.69.109.131"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "version": 771,
+   "cipher": 4865,
+   "count": 1,
+   "servers": [
+    "109.172.91.23"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.1.22.101",
    "flows": 172,
-   "beacons": 19,
+   "beacons": 20,
    "max_score": 34.7,
    "dns_tunnels": 1
   }
@@ -1710,6 +2013,10 @@
  "dns_queries": 65,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-01-22-remcos",
  "kind": "malware",
  "family": "Remcos RAT",

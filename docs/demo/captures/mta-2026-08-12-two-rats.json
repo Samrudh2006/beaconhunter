@@ -27,6 +27,8 @@
    "packets": 14,
    "bytes": 5537,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -87,6 +89,8 @@
    "packets": 35,
    "bytes": 23303,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -158,6 +162,8 @@
    "client_bytes": 739447,
    "server_bytes": 14398465,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 65.0,
    "tier": "medium",
@@ -181,6 +187,8 @@
    "client_bytes": 55740,
    "server_bytes": 1898550,
    "ja3": null,
+   "ja4": null,
+   "ja3s": "15af977ce25de452b96affa2addb1036",
    "sni": null,
    "score": 50.0,
    "tier": "low",
@@ -221,6 +229,183 @@
   }
  ],
  "ja3": [],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 13,
+   "servers": [
+    "192.145.236.38",
+    "5.161.67.220",
+    "150.171.110.5",
+    "4.150.223.98",
+    "5.161.124.201"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "version": 771,
+   "cipher": 49200,
+   "count": 10,
+   "servers": [
+    "85.210.196.11",
+    "52.168.117.169",
+    "40.79.141.153",
+    "51.11.192.51",
+    "4.247.188.224"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "7d8fd34fdb13a7fff30d5a52846b6c4c",
+   "version": 771,
+   "cipher": 49200,
+   "count": 5,
+   "servers": [
+    "20.190.157.14",
+    "20.190.135.16"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 3,
+   "servers": [
+    "192.145.236.38",
+    "23.219.89.17"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 3,
+   "servers": [
+    "172.217.72.95",
+    "8.8.8.8"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "f590053ff246338aff7c203dbe7164d6",
+   "version": 771,
+   "cipher": 4866,
+   "count": 2,
+   "servers": [
+    "142.250.26.102"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "104.208.203.89"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "23.220.200.44"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 1,
+   "servers": [
+    "186.2.171.26"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "fcb2d4d0991292272fcb1e464eedfd43",
+   "version": 771,
+   "cipher": 4865,
+   "count": 1,
+   "servers": [
+    "186.2.171.26"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "678aeaf909676262acfb913ccb78a126",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "20.190.157.14"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "87b9bed0515be16c82bdc44d88a4a0ec",
+   "version": 771,
+   "cipher": 49196,
+   "count": 1,
+   "servers": [
+    "74.178.240.51"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja3s": "98f6b31fe171e77414f0ac03122e4896",
+   "version": 771,
+   "cipher": 49196,
+   "count": 1,
+   "servers": [
+    "72.154.7.102"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.8.12.152",
@@ -233,6 +418,10 @@
  "dns_queries": 24,
  "flagged_beacons": 0,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-08-12-two-rats",
  "kind": "malware",
  "family": "unidentified RAT + follow-up RAT",

@@ -1,8 +1,8 @@
 {
  "combined": {
-  "tp": 13,
+  "tp": 14,
   "fp": 3,
-  "fn": 5,
+  "fn": 4,
   "captures_detected": 12,
   "malware_captures": 14,
   "endpoints": [
@@ -27,8 +27,10 @@
     "capture": "mta-2026-01-29-njrat",
     "ip": "104.248.130.195",
     "port": 10042,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "beacon"
+    ]
    },
    {
     "capture": "mta-2026-02-02-ghostweaver",
@@ -69,8 +71,10 @@
     "capture": "mta-2026-05-22-netsupport",
     "ip": "194.180.191.223",
     "port": 443,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "beacon"
+    ]
    },
    {
     "capture": "mta-2026-05-27-netsupport",
@@ -171,10 +175,10 @@
     "detectors": []
    }
   ],
-  "endpoints_matched": 13,
+  "endpoints_matched": 14,
   "endpoints_total": 18,
-  "precision": 0.812,
-  "recall": 0.722
+  "precision": 0.824,
+  "recall": 0.778
  },
  "dns": {
   "captures": 1,
@@ -197,74 +201,74 @@
  "thresholds": [
   {
    "threshold": 40,
-   "tp": 8,
+   "tp": 10,
    "fp": 10,
-   "fn": 10,
-   "endpoints_matched": 8,
+   "fn": 9,
+   "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.444,
-   "recall": 0.444,
+   "precision": 0.5,
+   "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
   },
   {
    "threshold": 45,
-   "tp": 8,
+   "tp": 10,
    "fp": 6,
-   "fn": 10,
-   "endpoints_matched": 8,
+   "fn": 9,
+   "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.571,
-   "recall": 0.444,
+   "precision": 0.625,
+   "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
   },
   {
    "threshold": 50,
-   "tp": 7,
+   "tp": 9,
    "fp": 3,
-   "fn": 11,
-   "endpoints_matched": 7,
+   "fn": 10,
+   "endpoints_matched": 8,
    "endpoints_total": 18,
-   "precision": 0.7,
-   "recall": 0.389,
+   "precision": 0.75,
+   "recall": 0.444,
    "captures_detected": 7,
    "malware_captures": 14
   },
   {
    "threshold": 55,
-   "tp": 7,
+   "tp": 9,
    "fp": 1,
-   "fn": 11,
-   "endpoints_matched": 7,
+   "fn": 10,
+   "endpoints_matched": 8,
    "endpoints_total": 18,
-   "precision": 0.875,
-   "recall": 0.389,
+   "precision": 0.9,
+   "recall": 0.444,
    "captures_detected": 7,
    "malware_captures": 14
   },
   {
    "threshold": 60,
-   "tp": 6,
+   "tp": 7,
    "fp": 1,
    "fn": 12,
    "endpoints_matched": 6,
    "endpoints_total": 18,
-   "precision": 0.857,
+   "precision": 0.875,
    "recall": 0.333,
    "captures_detected": 6,
    "malware_captures": 14
   },
   {
    "threshold": 65,
-   "tp": 5,
+   "tp": 6,
    "fp": 0,
-   "fn": 13,
-   "endpoints_matched": 5,
+   "fn": 12,
+   "endpoints_matched": 6,
    "endpoints_total": 18,
    "precision": 1.0,
-   "recall": 0.278,
-   "captures_detected": 5,
+   "recall": 0.333,
+   "captures_detected": 6,
    "malware_captures": 14
   },
   {
@@ -508,6 +512,17 @@
    "duration_s": 448.9,
    "flows": 109,
    "beacons": [
+    {
+     "server": "104.248.130.195",
+     "port": 10042,
+     "score": 68.0,
+     "interval": 4.02,
+     "events": 97,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "medium",
+     "is_c2": true
+    },
     {
      "server": "104.248.130.195",
      "port": 7492,
@@ -823,6 +838,17 @@
      "method": "single-flow",
      "sni": null,
      "tier": "medium",
+     "is_c2": true
+    },
+    {
+     "server": "194.180.191.223",
+     "port": 443,
+     "score": 58.4,
+     "interval": 85.86,
+     "events": 12,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "low",
      "is_c2": true
     },
     {

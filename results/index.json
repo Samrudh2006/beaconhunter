@@ -24,10 +24,10 @@
    "duration_s": 448.9,
    "flows": 109,
    "packets": 2621,
-   "flagged_beacons": 1,
+   "flagged_beacons": 2,
    "flagged_sessions": 1,
    "flagged_dns": 0,
-   "top_score": 61.7,
+   "top_score": 68.0,
    "monitored_hosts": [
     "10.1.29.101"
    ]
@@ -72,7 +72,7 @@
    "duration_s": 1473.7,
    "flows": 190,
    "packets": 51200,
-   "flagged_beacons": 1,
+   "flagged_beacons": 2,
    "flagged_sessions": 1,
    "flagged_dns": 0,
    "top_score": 74.2,

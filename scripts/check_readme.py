@@ -143,7 +143,7 @@ def main() -> int:
 
     # --- held-out table ----------------------------------------------------
     held = hold["held_out"]["beacons"]
-    m = c.find(r"\| periodic beacons \| (\d+) in (\d+) folds, (\d+) in (\d+) \| "
+    m = c.find(r"\| periodic beacons \| (\d+) in (?:all )?(\d+) folds(?:, (\d+) in (\d+))? \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \|",
                "held-out beacon row")
@@ -153,8 +153,9 @@ def main() -> int:
         c.equal("beacon threshold mode", m.group(1), top)
         c.equal("folds at the mode threshold", m.group(2), str(counts[top]))
         other = [k for k in counts if k != top]
-        c.equal("folds at the other threshold", m.group(4), str(counts[other[0]]) if other else "0")
-        c.equal("beacon folds", str(int(m.group(2)) + int(m.group(4))),
+        c.equal("folds at the other threshold", m.group(4) or "0",
+                str(counts[other[0]]) if other else "0")
+        c.equal("beacon folds", str(int(m.group(2)) + int(m.group(4) or 0)),
                 str(sum(counts.values())))
         pub = hold["published"]["beacons"]
         c.equal("tuned tp", m.group(5), str(pub["tp"]))

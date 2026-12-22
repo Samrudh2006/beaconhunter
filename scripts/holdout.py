@@ -211,11 +211,17 @@ def main() -> int:
     checks = []
     published_rows = {row["threshold"]: row for row in data["thresholds"]}
     pub_beacon = published_rows[55]
+    # eval.json counts a flagged finding; this module counts a labelled
+    # endpoint.  One host flagged on two ports is two findings and one
+    # endpoint, so the comparison is against endpoints_matched, which is the
+    # number the recall column divides by.
+    eval_endpoint_tp = pub_beacon["endpoints_matched"]
     checks.append({"name": "beacons@55 reproduces results/eval.json",
                    "ok": (published["beacons"]["tp"], published["beacons"]["fp"],
                           published["beacons"]["fn"])
-                         == (pub_beacon["tp"], pub_beacon["fp"], pub_beacon["fn"]),
-                   "eval": [pub_beacon["tp"], pub_beacon["fp"], pub_beacon["fn"]],
+                         == (eval_endpoint_tp, pub_beacon["fp"], pub_beacon["fn"]),
+                   "eval": [eval_endpoint_tp, pub_beacon["fp"], pub_beacon["fn"]],
+                   "eval_findings": pub_beacon["tp"],
                    "here": [published["beacons"]["tp"], published["beacons"]["fp"],
                             published["beacons"]["fn"]]})
     pub_sessions = data["sessions"]

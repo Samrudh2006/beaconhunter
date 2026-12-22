@@ -21,14 +21,14 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
-| periodic beacons | 55 | 7 | 1 | **0.875** | 0.389 | 7 / 14 |
+| periodic beacons | 55 | 9 | 1 | **0.900** | 0.444 | 7 / 14 |
 | sustained sessions | 50 | 12 | 2 | **0.857** | 0.611 | 10 / 14 |
-| both detectors | – | 13 | 3 | **0.812** | **0.722** | 12 / 14 |
+| both detectors | – | 14 | 3 | **0.824** | **0.778** | 12 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
 ![Precision and recall per detector](docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so 13 of the 18 endpoints were flagged across 12 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/`](results) and the labels in [`data/manifest.json`](data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so 14 of the 18 endpoints were flagged across 12 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/`](results) and the labels in [`data/manifest.json`](data/manifest.json).
 
 ![Labelled C2 endpoints per capture](docs/charts/per-capture.svg)
 
@@ -37,10 +37,10 @@ Per-capture outcome, including the two honest misses:
 | capture | duration | flows | C2 endpoints detected |
 |---|---:|---:|---:|
 | Remcos RAT (2026-01-22) | 4 min | 172 | 0 / 1 |
-| njRAT + MassLogger (2026-01-29) | 7 min | 109 | 1 / 2 |
+| njRAT + MassLogger (2026-01-29) | 7 min | 109 | 2 / 2 |
 | GhostWeaver RAT (2026-02-02) | 5 min | 124 | 1 / 2 |
 | Remcos RAT (2026-03-12) | 4 min | 44 | 1 / 1 |
-| NetSupport RAT (2026-05-22) | 25 min | 190 | 1 / 2 |
+| NetSupport RAT (2026-05-22) | 25 min | 190 | 2 / 2 |
 | NetSupport RAT (2026-05-27) | 74 min | 245 | 2 / 2 |
 | Remcos RAT (2026-08-06) | 31 min | 3 | 1 / 1 |
 | two RATs (2026-08-12) | 10 min | 70 | 1 / 2 |
@@ -63,12 +63,12 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| periodic beacons | 55 in 17 folds, 60 in 1 | 7 TP / 1 FP / 11 FN, precision 0.875, recall 0.389 | 6 TP / 1 FP / 12 FN, precision 0.857, recall 0.333 |
+| periodic beacons | 55 in all 18 folds | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 |
 | sustained sessions | 50 in all 18 folds | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 |
 
 These rows count endpoints, so a host flagged on two ports counts once. That is why sessions reads 11 true positives and precision 0.846 here and 12 and 0.857 in the table above, where each flagged finding counts on its own: njRAT talks to one host on ports 7492 and 10042, and both findings are real. The endpoints found and the recall are the same in both places.
 
-The tuning costs one endpoint, not a slice of the headline. The session detector chooses the same threshold whether or not it can see the capture it is about to score, and its held-out row is identical to its published one. The beacon detector chooses 55 in 17 of 18 folds; the single fold that lands on 60 is a capture that was missed at 55 anyway, so the only thing that changes is one endpoint lost out of 18. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
+The tuning costs nothing measurable here: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
 
 ### Where it fails, by family
 
@@ -80,7 +80,7 @@ The same corpus grouped by the publisher's own family label, at the published th
 | DowntheDRAIN infostealer | 1 | 0 / 1 | 0 / 1 |
 | GhostWeaver RAT / MintsLoader | 1 | 0 / 2 | 1 / 2 |
 | NetSupport RAT | 1 | 1 / 1 | 1 / 1 |
-| NetSupport RAT + unidentified RAT | 2 | 2 / 4 | 3 / 4 |
+| NetSupport RAT + unidentified RAT | 2 | 3 / 4 | 4 / 4 |
 | Remcos RAT | 3 | 2 / 3 | 2 / 3 |
 | XWorm | 1 | 1 / 1 | 1 / 1 |
 | njRAT / MassLogger | 1 | 1 / 1 | 1 / 1 |

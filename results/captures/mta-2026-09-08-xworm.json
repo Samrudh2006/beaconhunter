@@ -27,6 +27,8 @@
    "packets": 146,
    "bytes": 8875,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -143,6 +145,15 @@
  "flagged_sessions": 0,
  "dns_tunnels": [],
  "ja3": [],
+ "ja3s": [],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.9.8.128",
@@ -155,6 +166,10 @@
  "dns_queries": 0,
  "flagged_beacons": 1,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-09-08-xworm",
  "kind": "malware",
  "family": "XWorm",

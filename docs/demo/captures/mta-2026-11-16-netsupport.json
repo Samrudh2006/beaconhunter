@@ -27,6 +27,8 @@
    "packets": 646,
    "bytes": 100910,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -401,6 +403,8 @@
    "packets": 21,
    "bytes": 5243,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -463,6 +467,8 @@
    "packets": 666,
    "bytes": 36962,
    "ja3": "0706ef64bdfb5b21b08ceff5f7c1ccb6",
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "quic": false,
    "sni": "p-ring-fallback.msedge.net",
    "alpn": [
     "h2",
@@ -850,6 +856,8 @@
    "packets": 663,
    "bytes": 35704,
    "ja3": "bd71b2a3a5be5ba0d7626074d20a95f1",
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "quic": false,
    "sni": "6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com",
    "alpn": [
     "h2",
@@ -1236,6 +1244,8 @@
    "packets": 201,
    "bytes": 18424,
    "ja3": "2fd131aa8fa85c2a68108ad8cca60bfc",
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "quic": false,
    "sni": "lamr-prod-t-tunicast.msedge.net",
    "alpn": [
     "h2",
@@ -1390,6 +1400,8 @@
    "packets": 251,
    "bytes": 25562,
    "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "quic": false,
    "sni": "client.wns.windows.com",
    "alpn": [],
    "benign_evidence": 1.0,
@@ -1569,6 +1581,8 @@
    "packets": 33,
    "bytes": 10314,
    "ja3": "36776c62369dc0e975c53cb7c85ee4f9",
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "quic": false,
    "sni": "www.bing.com",
    "alpn": [
     "h2",
@@ -1637,6 +1651,8 @@
    "packets": 16,
    "bytes": 5666,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -1696,6 +1712,8 @@
    "packets": 30,
    "bytes": 15028,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -1757,6 +1775,8 @@
    "packets": 270,
    "bytes": 79476,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -1945,6 +1965,8 @@
    "packets": 11,
    "bytes": 946,
    "ja3": null,
+   "ja3s": null,
+   "quic": false,
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
@@ -2004,6 +2026,8 @@
    "client_bytes": 87453,
    "server_bytes": 13457,
    "ja3": null,
+   "ja4": null,
+   "ja3s": null,
    "sni": null,
    "score": 75.0,
    "tier": "high",
@@ -2171,6 +2195,7 @@
  "ja3": [
   {
    "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
    "count": 36,
    "snis": [
     "fd.api.iris.microsoft.com",
@@ -2187,6 +2212,7 @@
   },
   {
    "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
    "count": 31,
    "snis": [
     "settings-win.data.microsoft.com",
@@ -2203,6 +2229,7 @@
   },
   {
    "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
    "count": 27,
    "snis": [
     "ecs.office.com",
@@ -2216,6 +2243,7 @@
   },
   {
    "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
    "count": 23,
    "snis": [
     "crownherliving.com",
@@ -2232,6 +2260,7 @@
   },
   {
    "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
    "count": 22,
    "snis": [
     "crownherliving.com",
@@ -2248,6 +2277,7 @@
   },
   {
    "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
    "count": 6,
    "snis": [
     "ecs.office.com"
@@ -2260,6 +2290,7 @@
   },
   {
    "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
    "count": 3,
    "snis": [
     "edge.microsoft.com",
@@ -2273,6 +2304,7 @@
   },
   {
    "ja3": "36776c62369dc0e975c53cb7c85ee4f9",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "www.bing.com"
@@ -2285,6 +2317,7 @@
   },
   {
    "ja3": "d7268fba5c8ebdc86121861931c04402",
+   "ja4": "t13d2014h2_2b729b4bf6f3_1ea369dc5faa",
    "count": 1,
    "snis": [
     "login.live.com"
@@ -2297,6 +2330,7 @@
   },
   {
    "ja3": "6dba3382d47db76b5a7b296186261a66",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "fp.msedge.net"
@@ -2309,6 +2343,7 @@
   },
   {
    "ja3": "079488e07b32c8265e8d449ede3bb376",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "l-ring.msedge.net"
@@ -2321,6 +2356,7 @@
   },
   {
    "ja3": "9074a9e12ad4085af0a6957a2a1824a3",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "ax-ring.msedge.net"
@@ -2333,6 +2369,7 @@
   },
   {
    "ja3": "942e36b2af65c8ddcefc293a2a2cfc3f",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "wac-ring.msedge.net"
@@ -2345,6 +2382,7 @@
   },
   {
    "ja3": "0706ef64bdfb5b21b08ceff5f7c1ccb6",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "p-ring-fallback.msedge.net"
@@ -2357,6 +2395,7 @@
   },
   {
    "ja3": "bd71b2a3a5be5ba0d7626074d20a95f1",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com"
@@ -2369,6 +2408,7 @@
   },
   {
    "ja3": "ed8f5aca72231411a08c3eae0c0d990d",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com"
@@ -2381,6 +2421,7 @@
   },
   {
    "ja3": "2e908848c7926ce07b2ce54a04f39168",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "fp-afd-nocache-ccp.azureedge.net"
@@ -2393,6 +2434,7 @@
   },
   {
    "ja3": "2fd131aa8fa85c2a68108ad8cca60bfc",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "lamr-prod-t-tunicast.msedge.net"
@@ -2405,6 +2447,7 @@
   },
   {
    "ja3": "8df98747521d6828d782567fabf96032",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "ow1.res.office365.com"
@@ -2417,6 +2460,7 @@
   },
   {
    "ja3": "1511aff1c8259bf2ab42c445ded15b87",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
    "count": 1,
    "snis": [
     "fp.msedge.net"
@@ -2428,6 +2472,184 @@
    "label": null
   }
  ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 72,
+   "servers": [
+    "66.223.49.89",
+    "40.126.28.18",
+    "74.151.238.134",
+    "23.219.89.37",
+    "52.123.129.14"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "version": 771,
+   "cipher": 49200,
+   "count": 28,
+   "servers": [
+    "40.84.85.40",
+    "74.144.159.204",
+    "20.52.64.207",
+    "57.155.101.212",
+    "74.151.238.129"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "f590053ff246338aff7c203dbe7164d6",
+   "version": 771,
+   "cipher": 4866,
+   "count": 21,
+   "servers": [
+    "142.250.138.94",
+    "104.21.35.159",
+    "142.250.113.156",
+    "142.251.116.95",
+    "142.251.150.119"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 12,
+   "servers": [
+    "66.223.49.89",
+    "52.123.129.14",
+    "52.123.128.14",
+    "52.123.250.31"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 10,
+   "servers": [
+    "172.67.165.144",
+    "104.21.45.172",
+    "142.250.138.94",
+    "104.21.35.159",
+    "172.253.156.99"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "67bfe5d15ae567fb35fd7837f0116eec",
+   "version": 771,
+   "cipher": 49200,
+   "count": 5,
+   "servers": [
+    "20.80.60.135",
+    "20.96.236.177",
+    "4.152.92.219"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "version": 771,
+   "cipher": 49200,
+   "count": 4,
+   "servers": [
+    "150.171.87.254",
+    "40.90.67.15",
+    "150.171.110.177"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 3,
+   "servers": [
+    "3.5.129.0",
+    "167.82.48.223"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "104.208.203.89"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "a02d7ceb8c8cbb4da2e6007f5a1c91e4",
+   "version": 771,
+   "cipher": 49196,
+   "count": 2,
+   "servers": [
+    "4.209.250.170"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "678aeaf909676262acfb913ccb78a126",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "150.171.28.11"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  },
+  {
+   "ja3s": "87b9bed0515be16c82bdc44d88a4a0ec",
+   "version": 771,
+   "cipher": 49196,
+   "count": 1,
+   "servers": [
+    "134.33.4.23"
+   ],
+   "clients": [
+    "10.11.16.128"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
  "hosts": [
   {
    "host": "10.11.16.128",
@@ -2440,6 +2662,10 @@
  "dns_queries": 189,
  "flagged_beacons": 2,
  "flagged_dns": 0,
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
  "id": "mta-2026-11-16-netsupport",
  "kind": "malware",
  "family": "NetSupport RAT",
