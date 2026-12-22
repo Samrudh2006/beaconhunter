@@ -2,6 +2,8 @@
 
 A C2 beacon detector for real packet captures. It scores periodic check-ins, sustained RAT sessions, DNS tunnelling and TLS fingerprints, and every number below is measured on public malware captures that ship with their own IOC write-ups.
 
+**Live demo:** https://samrudh2006.github.io/beaconhunter/ (static build of the measured corpus; the local `serve` command adds drag-and-drop analysis)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 The detector is pure Python, standard library only: it parses pcap and pcapng itself, computes JA3 from ClientHellos, decodes DNS, and reconstructs flows. No Scapy, no tshark, no install step.
