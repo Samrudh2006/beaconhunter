@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 from . import asn as asnmod
-from . import beacon, dnsq, dnstunnel, flows, packet as pkt, pcap, session, tls
+from . import beacon, dnsq, dnstunnel, flows, packet as pkt, pcap, quic as quicmod, session, tls
 
 FLAG_THRESHOLD = 55.0
 COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25, 21, 22}
@@ -168,6 +168,9 @@ def analyze_capture(
     flow_rows: list[dict] = []
     session_rows: list[dict] = []
     ja3_table: dict[str, dict] = {}
+    ja3s_table: dict[str, dict] = {}
+    quic_flows: list[dict] = []
+    quic_unparsed = 0
     groups: dict[tuple, list[flows.Flow]] = defaultdict(list)
 
     for f in table.flows():
@@ -189,6 +192,8 @@ def analyze_capture(
             continue
         ja3 = None
         ja4 = None
+        ja3s = None
+        is_quic = False
         sni = None
         alpn: list[str] = []
         if f.proto == 6 and f.client_payload:
@@ -205,6 +210,30 @@ def analyze_capture(
                     entry["snis"].append(sni)
                 if f.client not in entry["clients"] and len(entry["clients"]) < 5:
                     entry["clients"].append(f.client)
+        if f.proto == 6 and f.server_payload:
+            answer = tls.parse_server_hello(f.server_payload)
+            if answer:
+                ja3s = answer.ja3s
+                entry_s = ja3s_table.setdefault(ja3s, {
+                    "ja3s": ja3s, "version": answer.tls_version, "cipher": answer.cipher,
+                    "count": 0, "servers": [], "clients": [],
+                })
+                entry_s["count"] += 1
+                if f.server not in entry_s["servers"] and len(entry_s["servers"]) < 5:
+                    entry_s["servers"].append(f.server)
+                if f.client not in entry_s["clients"] and len(entry_s["clients"]) < 5:
+                    entry_s["clients"].append(f.client)
+        if f.proto == 17 and f.client_payload:
+            header = quicmod.parse_header(f.client_payload)
+            if header:
+                is_quic = True
+                quic_flows.append({
+                    "client": f.client, "server": f.server, "server_port": f.sport_srv,
+                    "version": header.version_name, "packet_type": header.packet_type,
+                    "dcid": header.dcid, "packets": f.packets,
+                })
+            elif f.sport_srv in (443, 80, 8443) and len(f.client_payload) >= 20:
+                quic_unparsed += 1
         anomaly = 0.0
         reasons: list[str] = []
         benign_evidence = 0.0
@@ -253,6 +282,8 @@ def analyze_capture(
         flow_rows.append({
             "flow": f,
             "ja3": ja3,
+            "ja3s": ja3s,
+            "quic": is_quic,
             "sni": sni,
             "alpn": alpn,
             "score": score,
@@ -279,7 +310,7 @@ def analyze_capture(
                     "proto": "TCP", "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
                     "duration_s": round(f.duration, 1), "packets": f.packets, "bytes": f.bytes,
                     "client_bytes": f.client_bytes, "server_bytes": f.server_bytes,
-                    "ja3": ja3, "ja4": ja4, "sni": sni, **sess.to_dict(),
+                    "ja3": ja3, "ja4": ja4, "ja3s": ja3s, "sni": sni, **sess.to_dict(),
                 })
         groups[(f.client, f.server, f.sport_srv, f.proto)].append(f)
 
@@ -341,6 +372,8 @@ def analyze_capture(
             "packets": f.packets,
             "bytes": f.bytes,
             "ja3": row["ja3"],
+            "ja3s": row.get("ja3s"),
+            "quic": row.get("quic", False),
             "sni": row["sni"],
             "alpn": row["alpn"],
             "benign_evidence": row.get("benign", 0.0),
@@ -377,6 +410,9 @@ def analyze_capture(
     if total and not parsed:
         warnings.append("no frame could be parsed: unsupported link type %s"
                         % ", ".join(str(t) for t in sorted(scan.get("linktypes") or [])))
+    if quic_unparsed:
+        warnings.append("%d UDP flow(s) to a QUIC port did not parse as QUIC and were not"
+                        " fingerprinted" % quic_unparsed)
     if not total and not scan.get("truncated_tail"):
         warnings.append("the capture holds no packet records")
 
@@ -399,6 +435,17 @@ def analyze_capture(
         "flagged_sessions": sum(1 for r in session_rows if r["score"] >= 50),
         "dns_tunnels": [t.to_dict() for t in tunnels[:keep]],
         "ja3": sorted(ja3_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
+        "ja3s": sorted(ja3s_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
+        "quic": {
+            "flows": len(quic_flows),
+            "initial": sum(1 for q in quic_flows if q["packet_type"] == "initial"),
+            "versions": sorted({q["version"] for q in quic_flows}),
+            "by_server": quic_flows[:keep],
+            "unparsed_udp": quic_unparsed,
+            "note": ("QUIC headers are parsed; the handshake inside an Initial packet is "
+                     "encrypted with keys derived from the connection ID, so QUIC flows are "
+                     "scored on timing and packet sizes, not on a TLS fingerprint."),
+        },
         "hosts": sorted(hosts.values(), key=lambda h: (h["beacons"], h["max_score"]), reverse=True)[:keep],
         "dns_queries": len(dns_queries),
         "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),

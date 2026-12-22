@@ -61,6 +61,16 @@ def _print_capture(result: dict, min_score: float) -> None:
             print("  %5.1f  %-15s %-30s %5d queries  %5d unique  %.1f%% TXT"
                   % (t["score"], t["client"], t["domain"], t["queries"], t["unique_names"],
                      100 * t["txt_share"]))
+    quic = result.get("quic") or {}
+    if quic.get("flows"):
+        versions = ", ".join(quic.get("versions") or []) or "unknown version"
+        print("  QUIC  %d flows (%d initial), %s - headers parsed, handshake encrypted,"
+              " scored on timing" % (quic["flows"], quic.get("initial", 0), versions))
+    elif quic.get("unparsed_udp"):
+        print("  QUIC  %d UDP flows to a QUIC port did not parse as QUIC; their payload was"
+              " not scored" % quic["unparsed_udp"])
+    if result.get("ja3s"):
+        print("  server fingerprints (JA3S): %d distinct" % len(result["ja3s"]))
     print()
 
 

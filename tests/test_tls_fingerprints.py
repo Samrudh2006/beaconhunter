@@ -1,0 +1,121 @@
+"""JA3S and the QUIC header reader, on hand-built bytes.
+
+Both are checked against the published definitions rather than against their
+own output: the JA3S string is recomputed from the fields the test wrote, and
+the QUIC offsets are asserted field by field.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import struct
+import unittest
+
+from beaconhunter import quic, tls
+
+
+def server_hello(version=0x0303, cipher=0x1301, extensions=(0x002B, 0x0033, 0x0000, 0x0A0A),
+                 session_id=b"\x11" * 32) -> bytes:
+    body = struct.pack("!H", version) + b"\x22" * 32
+    body += bytes([len(session_id)]) + session_id
+    body += struct.pack("!H", cipher)
+    body += b"\x00"  # compression method
+    ext = b""
+    for ext_type in extensions:
+        payload = b"\x00\x00" if ext_type in (0x002B, 0x0000) else b"\x00"
+        ext += struct.pack("!HH", ext_type, len(payload)) + payload
+    body += struct.pack("!H", len(ext)) + ext
+    handshake = b"\x02" + len(body).to_bytes(3, "big") + body
+    return b"\x16\x03\x03" + struct.pack("!H", len(handshake)) + handshake
+
+
+class Ja3sTest(unittest.TestCase):
+    def test_fingerprint_is_the_md5_of_version_cipher_extensions(self):
+        payload = server_hello(version=0x0303, cipher=0x1301,
+                               extensions=(0x002B, 0x0033, 0x0000, 0x0A0A))
+        hello = tls.parse_server_hello(payload)
+        self.assertIsNotNone(hello)
+        expected_raw = "771,4865,43-51-0"
+        self.assertEqual(hello.ja3s_raw, expected_raw)
+        self.assertEqual(hello.ja3s, hashlib.md5(expected_raw.encode()).hexdigest())
+        self.assertEqual(hello.tls_version, 0x0303)
+        self.assertEqual(hello.cipher, 0x1301)
+
+    def test_grease_extension_is_dropped(self):
+        payload = server_hello(extensions=(0x1A1A, 0x002B, 0x0033))
+        hello = tls.parse_server_hello(payload)
+        self.assertEqual(hello.ja3s_raw, "771,4865,43-51")
+
+    def test_client_hello_is_not_mistaken_for_a_server_hello(self):
+        client = b"\x16\x03\x01\x00\x30" + b"\x01" + (0x2C).to_bytes(3, "big") + b"\x00" * 44
+        self.assertIsNone(tls.parse_server_hello(client))
+
+    def test_truncated_server_hello_is_rejected(self):
+        payload = server_hello()
+        self.assertIsNone(tls.parse_server_hello(payload[:20]))
+        self.assertIsNone(tls.parse_server_hello(b""))
+
+
+def quic_initial(version=1, dcid=b"\x01\x02\x03\x04\x05\x06\x07\x08", scid=b"\xaa\xbb",
+                 token=b"", payload_len=1162, first_byte=0xC3) -> bytes:
+    out = bytes([first_byte]) + version.to_bytes(4, "big")
+    out += bytes([len(dcid)]) + dcid
+    out += bytes([len(scid)]) + scid
+    if (first_byte & 0x30) >> 4 == 0:  # Initial in version 1 carries a token length
+        out += b"\x00" + token
+    out += (0x4000 | payload_len).to_bytes(2, "big")  # QUIC varint, 2-byte form
+    return out + b"\x00" * payload_len
+
+
+class QuicTest(unittest.TestCase):
+    def test_initial_header_fields(self):
+        header = quic.parse_header(quic_initial())
+        self.assertIsNotNone(header)
+        self.assertEqual(header.version, 1)
+        self.assertEqual(header.version_name, "v1")
+        self.assertEqual(header.packet_type, "initial")
+        self.assertEqual(header.dcid, "0102030405060708")
+        self.assertEqual(header.scid, "aabb")
+        self.assertTrue(header.is_initial)
+        self.assertEqual(header.payload_offset, 1 + 4 + 1 + 8 + 1 + 2 + 1 + 2)
+
+    def test_handshake_packet_type(self):
+        header = quic.parse_header(quic_initial(first_byte=0xE3))
+        self.assertEqual(header.packet_type, "handshake")
+
+    def test_version_two_swaps_the_type_bits(self):
+        header = quic.parse_header(quic_initial(version=quic.VERSION_2, first_byte=0xD3))
+        self.assertEqual(header.version_name, "v2")
+        self.assertEqual(header.packet_type, "initial")
+
+    def test_version_negotiation(self):
+        packet = bytes([0xC0]) + b"\x00\x00\x00\x00" + b"\x08" + b"\x00" * 8 + b"\x00" + b"\x00" * 16
+        header = quic.parse_header(packet)
+        self.assertIsNotNone(header)
+        self.assertEqual(header.version, 0)
+
+    def test_tls_record_is_not_quic(self):
+        self.assertFalse(quic.looks_like_quic(b"\x16\x03\x01\x02\x00" + b"\x00" * 40))
+        self.assertIsNone(quic.parse_header(b"\x16\x03\x01\x02\x00" + b"\x00" * 40))
+
+    def test_short_header_is_not_called_quic_without_a_long_header(self):
+        self.assertIsNone(quic.parse_header(bytes([0x41]) + b"\x00" * 40))
+
+    def test_ntp_packet_is_not_called_quic(self):
+        # A stray byte can look like a long header; an unknown version must
+        # not be reported as QUIC.
+        ntp = bytes([0xE3, 0x00, 0x11, 0xe9, 0x00, 0x04, 0x02]) + b"\x00" * 40
+        self.assertFalse(quic.looks_like_quic(ntp))
+        self.assertIsNone(quic.parse_header(ntp))
+
+    def test_absurd_connection_id_length_is_rejected(self):
+        packet = bytes([0xC3]) + b"\x00\x00\x00\x01" + bytes([200]) + b"\x00" * 40
+        self.assertFalse(quic.looks_like_quic(packet))
+
+    def test_short_buffer_is_rejected(self):
+        self.assertIsNone(quic.parse_header(b"\xc3\x00"))
+        self.assertFalse(quic.looks_like_quic(b""))
+
+
+if __name__ == "__main__":
+    unittest.main()
