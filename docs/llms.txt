@@ -1,0 +1,53 @@
+# BeaconHunter
+
+> C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.
+
+Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
+
+## What it does
+
+- Parses pcap and pcapng itself, builds a bidirectional flow table, and infers the initiating side from TCP handshake evidence first, then port and arrival heuristics.
+- Three detectors on separate evidence: beacon timing, sustained sessions with protocol context, and DNS query structure; TLS ClientHello/ServerHello metadata supplies JA3, JA3S and JA4.
+- Every finding carries the reason fields and the packet evidence an analyst can check.
+- The console runs the same engine in the browser through Pyodide; a capture never leaves the tab.
+
+## Measured results
+
+- Corpus: 18 public captures from Malware Traffic Analysis and one Elastic iodine DNS tunnel capture: 14 malware, 3 controls, 1 DNS tunnel. 1,803,589 packets, 491,025 flows.
+- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 13 of 18 endpoints found, 12 of 14 malware captures detected, precision 0.812, recall 0.722 (13 TP, 3 FP, 5 FN).
+- Each detector alone: Same corpus. Beacon: 7 TP, 1 FP, 11 FN, precision 0.875, recall 0.389; session: 12 TP, 2 FP, 7 FN, precision 0.857, recall 0.611.
+- Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon 6 TP, 1 FP, 12 FN (precision 0.857, recall 0.333); session 11 TP, 2 FP, 7 FN (precision 0.846, recall 0.611).
+- RITA v5 scoring port on the same corpus: Same labelled endpoints, different units and filtering. 2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111.
+- DNS tunnel: The one labelled domain in the corpus. Found at score cutoff 50, top score 76.7; no DNS flags on the three control captures.
+- Throughput: 668.7 MB, 1,803,589 packets, one CPU, Python 3.10. 11.33 s total, 59.0 MB/s, median capture 0.175 s, peak RSS 400.2 MiB.
+
+## What it does not do
+
+- The three negative captures are publisher traces (an initial-download trace and two web-server traces), not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.
+- The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.
+- The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.
+- Interactive C2 is not a beacon, and short polls are missed: the DowntheDRAIN capture is not found by either detector.
+- JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos in the 5.3-hour NetSupport capture, where JA4 gives 9.
+- QUIC carries no fingerprint here and DTLS is not parsed; encrypted DNS defeats the tunnel heuristics.
+
+## How to reproduce
+
+    git clone https://github.com/Samrudh2006/beaconhunter && cd beaconhunter && pip install -e .
+    python -m beaconhunter fetch-intel && python -m beaconhunter fetch-captures
+    python -m beaconhunter eval
+    python -m tests.regression.run --captures /tmp/bh-captures && python -m tests.regression.gate
+    python scripts/holdout.py
+    python -m comparison.run --captures /tmp/cap/out
+    python scripts/bench.py --captures /tmp/cap/out
+    python -m unittest discover -s tests -v
+
+## Links
+
+- Console: https://samrudh2006.github.io/beaconhunter/
+- Source: https://github.com/Samrudh2006/beaconhunter
+- Measured facts page: https://samrudh2006.github.io/beaconhunter/facts.html
+- Technical report (PDF): https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf
+- Write-up: https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg
+- Suite hub: https://samrudh2006.github.io/soc-suite/
+
+Facts last checked 2026-12-23 against commit cfaba1e.

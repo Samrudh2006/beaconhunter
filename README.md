@@ -11,6 +11,7 @@ A C2 detection console for real packet captures: periodic beacons, sustained RAT
 **Live console:** https://samrudh2006.github.io/beaconhunter/ — drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere.
 
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
+**Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
 
 ![Console](docs/screenshots/console.png)
 
