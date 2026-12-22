@@ -14,7 +14,7 @@ A C2 detection console for real packet captures: periodic beacons, sustained RAT
 
 ## Results
 
-Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 552 MB, analysed in about 12 seconds single-threaded.
+Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 669 MB, analysed in 11.3 seconds on one core (59 MB/s, 159 k packets/s, peak memory 400 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](scripts/bench.py) and are committed in [`results/bench.json`](results/bench.json).
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
@@ -154,6 +154,7 @@ python -m tests.regression.run --captures /tmp/bh-captures
 python -m tests.regression.gate
 python -m comparison.run --captures /tmp/cap/out
 python scripts/holdout.py
+python scripts/bench.py --captures /tmp/cap/out
 python scripts/charts.py
 ```
 
