@@ -1,0 +1,511 @@
+{
+ "checks": [
+  {
+   "name": "beacons@55 reproduces results/eval.json",
+   "ok": true,
+   "eval": [
+    7,
+    1,
+    11
+   ],
+   "here": [
+    7,
+    1,
+    11
+   ]
+  },
+  {
+   "name": "sessions@50 recall reproduces results/eval.json",
+   "ok": true,
+   "eval": 0.611,
+   "here": 0.611
+  }
+ ],
+ "corpus": {
+  "captures": 18,
+  "labelled_endpoints": 18
+ },
+ "thresholds_scanned": [
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90
+ ],
+ "selection_rule": "max F1 on the training captures, ties to the higher threshold",
+ "published": {
+  "beacons": {
+   "threshold": 55,
+   "tp": 7,
+   "fp": 1,
+   "fn": 11,
+   "precision": 0.875,
+   "recall": 0.389,
+   "f1": 0.538
+  },
+  "sessions": {
+   "threshold": 50,
+   "tp": 11,
+   "fp": 2,
+   "fn": 7,
+   "precision": 0.846,
+   "recall": 0.611,
+   "f1": 0.71
+  }
+ },
+ "held_out": {
+  "beacons": {
+   "detector": "beacons",
+   "folds": 18,
+   "tp": 6,
+   "fp": 1,
+   "fn": 12,
+   "precision": 0.857,
+   "recall": 0.333,
+   "f1": 0.48,
+   "threshold_min": 55,
+   "threshold_max": 60,
+   "threshold_median": 55,
+   "threshold_counts": {
+    "55": 17,
+    "60": 1
+   },
+   "per_fold": [
+    {
+     "held_out": "mta-2026-01-22-remcos",
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-01-29-njrat",
+     "threshold": 55,
+     "train_f1": 0.5,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-02-02-ghostweaver",
+     "threshold": 55,
+     "train_f1": 0.583,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2
+    },
+    {
+     "held_out": "mta-2026-03-12-remcos",
+     "threshold": 60,
+     "train_f1": 0.5,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-05-22-netsupport",
+     "threshold": 55,
+     "train_f1": 0.522,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-05-27-netsupport",
+     "threshold": 55,
+     "train_f1": 0.522,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-08-06-remcos",
+     "threshold": 55,
+     "train_f1": 0.5,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-08-12-two-rats",
+     "threshold": 55,
+     "train_f1": 0.583,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2
+    },
+    {
+     "held_out": "mta-2026-09-08-xworm",
+     "threshold": 55,
+     "train_f1": 0.5,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-09-15-meshagent",
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-09-30-cncmachinerms",
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-11-12-cncmachinerms",
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-11-16-netsupport",
+     "threshold": 55,
+     "train_f1": 0.522,
+     "tp": 1,
+     "fp": 1,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-12-01-downthedrain",
+     "threshold": 55,
+     "train_f1": 0.56,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-08-06-initial-download",
+     "threshold": 55,
+     "train_f1": 0.538,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-11-25-web-server",
+     "threshold": 55,
+     "train_f1": 0.538,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-12-04-web-server",
+     "threshold": 55,
+     "train_f1": 0.538,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "elastic-dns-tunnel-iodine",
+     "threshold": 55,
+     "train_f1": 0.538,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    }
+   ]
+  },
+  "sessions": {
+   "detector": "sessions",
+   "folds": 18,
+   "tp": 11,
+   "fp": 2,
+   "fn": 7,
+   "precision": 0.846,
+   "recall": 0.611,
+   "f1": 0.71,
+   "threshold_min": 50,
+   "threshold_max": 50,
+   "threshold_median": 50,
+   "threshold_counts": {
+    "50": 18
+   },
+   "per_fold": [
+    {
+     "held_out": "mta-2026-01-22-remcos",
+     "threshold": 50,
+     "train_f1": 0.733,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-01-29-njrat",
+     "threshold": 50,
+     "train_f1": 0.69,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-02-02-ghostweaver",
+     "threshold": 50,
+     "train_f1": 0.714,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-03-12-remcos",
+     "threshold": 50,
+     "train_f1": 0.733,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-05-22-netsupport",
+     "threshold": 50,
+     "train_f1": 0.714,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-05-27-netsupport",
+     "threshold": 50,
+     "train_f1": 0.667,
+     "tp": 2,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-08-06-remcos",
+     "threshold": 50,
+     "train_f1": 0.69,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-08-12-two-rats",
+     "threshold": 50,
+     "train_f1": 0.741,
+     "tp": 1,
+     "fp": 1,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-09-08-xworm",
+     "threshold": 50,
+     "train_f1": 0.733,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-09-15-meshagent",
+     "threshold": 50,
+     "train_f1": 0.714,
+     "tp": 1,
+     "fp": 1,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-09-30-cncmachinerms",
+     "threshold": 50,
+     "train_f1": 0.69,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-11-12-cncmachinerms",
+     "threshold": 50,
+     "train_f1": 0.69,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-11-16-netsupport",
+     "threshold": 50,
+     "train_f1": 0.69,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-12-01-downthedrain",
+     "threshold": 50,
+     "train_f1": 0.733,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    {
+     "held_out": "mta-2026-08-06-initial-download",
+     "threshold": 50,
+     "train_f1": 0.71,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-11-25-web-server",
+     "threshold": 50,
+     "train_f1": 0.71,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "mta-2026-12-04-web-server",
+     "threshold": 50,
+     "train_f1": 0.71,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    {
+     "held_out": "elastic-dns-tunnel-iodine",
+     "threshold": 50,
+     "train_f1": 0.71,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    }
+   ]
+  }
+ },
+ "families": [
+  {
+   "family": "CNCmachineRMS RAT",
+   "captures": 2,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "recall": 0.0,
+   "combined_tp": 2,
+   "combined_fn": 0,
+   "combined_fp": 0,
+   "combined_recall": 1.0
+  },
+  {
+   "family": "DowntheDRAIN infostealer",
+   "captures": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "recall": 0.0,
+   "combined_tp": 0,
+   "combined_fn": 1,
+   "combined_fp": 0,
+   "combined_recall": 0.0
+  },
+  {
+   "family": "GhostWeaver RAT / MintsLoader",
+   "captures": 1,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "recall": 0.0,
+   "combined_tp": 1,
+   "combined_fn": 1,
+   "combined_fp": 0,
+   "combined_recall": 0.5
+  },
+  {
+   "family": "NetSupport RAT",
+   "captures": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "recall": 1.0,
+   "combined_tp": 1,
+   "combined_fn": 0,
+   "combined_fp": 1,
+   "combined_recall": 1.0
+  },
+  {
+   "family": "NetSupport RAT + unidentified RAT",
+   "captures": 2,
+   "tp": 2,
+   "fn": 2,
+   "fp": 0,
+   "recall": 0.5,
+   "combined_tp": 3,
+   "combined_fn": 1,
+   "combined_fp": 0,
+   "combined_recall": 0.75
+  },
+  {
+   "family": "Remcos RAT",
+   "captures": 3,
+   "tp": 2,
+   "fn": 1,
+   "fp": 0,
+   "recall": 0.667,
+   "combined_tp": 2,
+   "combined_fn": 1,
+   "combined_fp": 0,
+   "combined_recall": 0.667
+  },
+  {
+   "family": "XWorm",
+   "captures": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "recall": 1.0,
+   "combined_tp": 1,
+   "combined_fn": 0,
+   "combined_fp": 0,
+   "combined_recall": 1.0
+  },
+  {
+   "family": "njRAT / MassLogger",
+   "captures": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "recall": 1.0,
+   "combined_tp": 1,
+   "combined_fn": 0,
+   "combined_fp": 0,
+   "combined_recall": 1.0
+  },
+  {
+   "family": "unidentified RAT + MeshAgent",
+   "captures": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "recall": 0.0,
+   "combined_tp": 1,
+   "combined_fn": 0,
+   "combined_fp": 1,
+   "combined_recall": 1.0
+  },
+  {
+   "family": "unidentified RAT + follow-up RAT",
+   "captures": 1,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "recall": 0.0,
+   "combined_tp": 1,
+   "combined_fn": 1,
+   "combined_fp": 1,
+   "combined_recall": 0.5
+  }
+ ]
+}
