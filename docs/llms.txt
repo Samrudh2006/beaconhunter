@@ -15,6 +15,7 @@
 - Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 18 of 18 endpoints found, 14 of 14 malware captures detected, precision 0.857, recall 1.000 (18 TP, 3 FP, 0 FN).
 - Periodic-beacon detector alone: Same corpus, cutoff 55. 9 TP, 1 FP, precision 0.900, recall 0.444 (8 of the 18 endpoints).
 - Sustained-session detector alone: Same corpus, cutoff 50. 16 TP, 2 FP, precision 0.889, recall 0.889 (16 of the 18 endpoints).
+- External check (not part of the corpus): Malware Traffic Analysis 2026-11-13 ClearFake ClickFix to ACR/Amatera, measured 2026-12-23. Its five published C2 domains are Cloudflare-hosted, so it is scored by name: 1 of 5 found at the published cutoffs (0 of 5 before the shared-CDN fix); the corpus numbers are unchanged. Detail: docs/EXTERNAL.md.
 - DNS tunnelling: The one labelled domain in the corpus, cutoff 50. 1 of 1 found, top score 76.7; no DNS flags on the three control captures.
 - Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon: 8 TP, 1 FP, 10 FN, precision 0.889, recall 0.444 (cutoff 55 chosen in all 18 folds); session: 16 TP, 2 FP, 2 FN, precision 0.889, recall 0.889 (cutoff 50 in all 18 folds).
 - RITA v5 scoring port on the same corpus: Same labelled endpoints, different units and filtering. 2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111.

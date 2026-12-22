@@ -81,6 +81,10 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The tuning costs nothing measurable on this corpus: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
 
+### External check: a capture that is not in the corpus
+
+[`docs/EXTERNAL.md`](docs/EXTERNAL.md) measures captures that are not part of the 18 and keeps them out of the table above, each with its dataset named and dated. The first is the 2026-11-13 ClearFake ClickFix capture, measured 2026-12-23: its five published C2 domains all sit on Cloudflare addresses, so it can only be scored by name, and 1 of 5 is found at the published cutoffs (0 of 5 before the shared-CDN fix below), with the corpus numbers unchanged. The four that are missed are payload downloads with no timing shape, and that file says so.
+
 ### Where it fails, by family
 
 The same corpus grouped by the publisher's own family label, at the published thresholds.
@@ -143,7 +147,7 @@ The port has no whitelists, requires four connections per host pair and assumes 
 - **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it, and the server side gets JA3S. JA4 inside QUIC and DTLS is not implemented.
 - **One JA3 can hide several JA4s, and the first version of this did.** JA3 hashes the cipher and extension lists but not ALPN, the supported versions or the signature algorithms; JA4 hashes all of them. Counting JA4s per JA3 therefore dropped some: the DowntheDRAIN capture has 3 distinct JA4s behind 2 JA3s, and the 2026-01-22 Remcos capture has 8 behind 40. JA4s are now counted in their own table, in `results/quic.json` under `ja4_distinct`.
 - **Encrypted DNS defeats the tunnel heuristics.** The DNS module only sees classic port-53 traffic.
-- **Suppression is a trade-off.** A C2 hosted on a hyperscaler ASN or behind a popular CDN SNI is discounted. The reasons field always shows the discount, so nothing is dropped silently.
+- **Suppression is a trade-off.** A C2 behind a popular CDN SNI is discounted, and a hyperscaler address is discounted only when the name the client asked for is the platform's own: a Cloudflare address alone is shared by thousands of names and says nothing about the peer. The reasons field always shows the discount, so nothing is dropped silently.
 - **Server-side captures need care.** Beaconing is outbound behaviour; the tool detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it, so inbound scans are not scored as beacons.
 - **The corpus is small.** 18 captures, 18 labelled endpoints. These numbers are a measurement, not a benchmark.
 - **The browser engine is the same code, not a port.** It runs under Pyodide and is roughly an order of magnitude slower than the native CLI; an 8 KB capture takes a few seconds including engine start-up, and very large captures are limited by tab memory.
