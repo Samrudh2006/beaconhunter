@@ -6,8 +6,9 @@ which network a destination belongs to and discount the big platform
 networks, while still reporting the ASN next to every finding so the analyst
 can judge it.
 
-The table is not vendored: `beaconhunter fetch-intel` downloads it.  Without
-it the detector simply runs without the ASN signal.
+The table is vendored at data/ip2asn-v4.tsv.gz, the exact file the published
+numbers were measured with, so `python -m beaconhunter eval` reproduces them
+without a download; `beaconhunter fetch-intel` rebuilds it from iptoasn.com.
 """
 
 from __future__ import annotations
@@ -69,4 +70,5 @@ def load(path: Optional[str]) -> Optional[Callable[[str], tuple[int, str]]]:
             return (asns[idx], orgs[idx])
         return (0, "")
 
+    lookup.ranges = len(starts)  # reported with the eval so the table is identifiable
     return lookup

@@ -1,6 +1,6 @@
 {
  "file": "dns-tunnel-iodine.pcap",
- "path": "/tmp/cap/out/dns-tunnel-iodine.pcap",
+ "path": "captures/dns-tunnel-iodine.pcap",
  "sha256": "91fd221e07107507c8327a9d9487cd7f7531a1fd87cf543b1a76160ff0609b7b",
  "size_bytes": 77524,
  "linktype": 1,
@@ -48,6 +48,7 @@
   }
  ],
  "ja3": [],
+ "ja4": [],
  "ja3s": [],
  "quic": {
   "flows": 0,

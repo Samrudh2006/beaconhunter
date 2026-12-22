@@ -71,6 +71,46 @@
       "must": {
         "max_findings": 0
       }
+    },
+    {
+      "id": "mta-2026-01-22-remcos",
+      "detector": "session",
+      "must": {
+        "server": "109.172.91.23",
+        "port": 443,
+        "min_score": 50
+      },
+      "why": "one 22-packet TLS 1.3 session with no SNI: the client addressed the server by IP literal and sent more than it received"
+    },
+    {
+      "id": "mta-2026-02-02-ghostweaver",
+      "detector": "session",
+      "must": {
+        "server": "85.137.253.64",
+        "port": 3456,
+        "min_score": 45
+      },
+      "why": "GET /o and POST /m to a Host that is an IP literal, each request behind six NUL bytes; the request only parses through the length prefix"
+    },
+    {
+      "id": "mta-2026-08-12-two-rats",
+      "detector": "session",
+      "must": {
+        "server": "5.252.177.69",
+        "port": 80,
+        "min_score": 55
+      },
+      "why": "2.2 MB of JSON POSTed to a bare IP address in one 2519-packet flow: NUL-prefixed HTTP, client-dominant"
+    },
+    {
+      "id": "mta-2026-12-01-downthedrain",
+      "detector": "session",
+      "must": {
+        "server": "83.141.88.113",
+        "port": 8133,
+        "min_score": 50
+      },
+      "why": "every check-in is an HTTP POST addressed to an IP literal; the beacon detector measures the timing as non-periodic (45.7)"
     }
   ]
 }

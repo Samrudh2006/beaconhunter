@@ -1,7 +1,9 @@
 """Download the public captures and intel tables the project is measured on.
 
-Everything here is fetched from the original publisher.  Nothing is
-re-hosted in the repository.
+Everything here is fetched from the original publisher.  The two tables the
+committed defaults point at are re-hosted in `data/` so that the published
+numbers reproduce with no network access; `fetch-intel` rebuilds both of them
+from their publishers, byte for byte.
 """
 
 from __future__ import annotations
@@ -30,12 +32,18 @@ def intel(dest: str = "data") -> None:
     with zipfile.ZipFile(tmp) as zf:
         name = zf.namelist()[0]
         with zf.open(name) as src, open(os.path.join(dest, "tranco-top1m.csv"), "wb") as out:
+            for _i, line in enumerate(src):
+                out.write(line)
+    with zipfile.ZipFile(tmp) as zf:
+        name = zf.namelist()[0]
+        with zf.open(name) as src, open(os.path.join(dest, "popular-domains-top100k.csv"), "wb") as out:
             for i, line in enumerate(src):
                 if i >= 100000:
                     break
                 out.write(line)
     os.remove(tmp)
-    print("  data/tranco-top1m.csv (top 100,000 rows)")
+    print("  data/tranco-top1m.csv (all 1,000,000 rows)")
+    print("  data/popular-domains-top100k.csv (top 100,000 rows, the committed default)")
 
     print("abuse.ch JA3 blocklist ...")
     _get("https://sslbl.abuse.ch/blacklist/ja3_fingerprints.csv", os.path.join(dest, "ja3-blocklist.csv"))

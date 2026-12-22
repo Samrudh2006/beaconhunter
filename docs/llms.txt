@@ -12,27 +12,27 @@
 ## Measured results
 
 - Corpus: 18 public captures from Malware Traffic Analysis and one Elastic iodine DNS tunnel capture: 14 malware, 3 controls, 1 DNS tunnel. 1,803,589 packets, 491,025 flows.
-- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 14 of 18 endpoints found, 12 of 14 malware captures detected, precision 0.824, recall 0.778 (14 TP, 3 FP, 4 FN).
+- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 18 of 18 endpoints found, 14 of 14 malware captures detected, precision 0.857, recall 1.000 (18 TP, 3 FP, 0 FN).
 - Periodic-beacon detector alone: Same corpus, cutoff 55. 9 TP, 1 FP, precision 0.900, recall 0.444 (8 of the 18 endpoints).
-- Sustained-session detector alone: Same corpus, cutoff 50. 12 TP, 2 FP, precision 0.857, recall 0.611 (11 of the 18 endpoints).
+- Sustained-session detector alone: Same corpus, cutoff 50. 16 TP, 2 FP, precision 0.889, recall 0.889 (16 of the 18 endpoints).
 - DNS tunnelling: The one labelled domain in the corpus, cutoff 50. 1 of 1 found, top score 76.7; no DNS flags on the three control captures.
-- Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon: 8 TP, 1 FP, 10 FN, precision 0.889, recall 0.444 (cutoff 55 chosen in all 18 folds); session: 11 TP, 2 FP, 7 FN, precision 0.846, recall 0.611 (cutoff 50 in all 18 folds).
+- Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon: 8 TP, 1 FP, 10 FN, precision 0.889, recall 0.444 (cutoff 55 chosen in all 18 folds); session: 16 TP, 2 FP, 2 FN, precision 0.889, recall 0.889 (cutoff 50 in all 18 folds).
 - RITA v5 scoring port on the same corpus: Same labelled endpoints, different units and filtering. 2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111.
-- Throughput: 668.7 MB, 1,803,589 packets, one CPU, Python 3.10. 11.33 s total, 59.0 MB/s, median capture 0.175 s, peak RSS 400.2 MiB.
+- Throughput: 668.7 MB, 1,803,589 packets, one CPU, Python 3.10. 14.02 s total, 47.7 MB/s, median capture 0.317 s, peak RSS 400.3 MiB.
 
 ## What it does not do
 
 - The three negative captures are publisher traces (an initial-download trace and two web-server traces), not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.
 - The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.
 - The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.
-- Interactive C2 is not a beacon, and short polls are missed: the DowntheDRAIN capture is not found by either detector.
+- Interactive C2 is not a beacon, and short polls are only caught by the session detector: DowntheDRAIN scores 45.7 as a beacon (69 POSTs in 16 bursts over 545 s) and the session detector catches it because every check-in is an HTTP POST addressed to an IP literal.
 - JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos in the 5.3-hour NetSupport capture, where JA4 gives 9.
 - QUIC carries no fingerprint here and DTLS is not parsed; encrypted DNS defeats the tunnel heuristics.
 
 ## How to reproduce
 
     git clone https://github.com/Samrudh2006/beaconhunter && cd beaconhunter && pip install -e .
-    python -m beaconhunter fetch-intel && python -m beaconhunter fetch-captures
+    python -m beaconhunter fetch-captures
     python -m beaconhunter eval
     python -m tests.regression.run --captures /tmp/bh-captures && python -m tests.regression.gate
     python scripts/holdout.py
@@ -47,4 +47,4 @@
 - Measured facts page: https://samrudh2006.github.io/beaconhunter/facts.html
 - Write-up: https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg
 
-Facts last checked 2026-12-23 against commit 7d74c67.
+Facts last checked 2026-12-23 against the results committed in this repository: results/eval.json sha256 f1edeb47a268, results/bench.json sha256 fe53b11b617d.

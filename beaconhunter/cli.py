@@ -10,6 +10,7 @@ import sys
 from . import analyze, asn, evaluate, pcap
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
+DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
 
 
 def _load_intel(args):
@@ -155,10 +156,26 @@ def render_markdown(results: list[dict]) -> str:
 
 
 def cmd_eval(args) -> int:
+    # --no-intel is the explicit way to score without the tables: it drops
+    # them, it does not merely stop insisting on them.
     out = evaluate.run(args.manifest, args.captures, args.out,
-                       popular_path=args.popular, ja3_path=args.ja3, asn_path=args.asn)
+                       popular_path=None if args.no_intel else args.popular,
+                       ja3_path=args.ja3,
+                       asn_path=None if args.no_intel else args.asn,
+                       require_intel=not args.no_intel)
     with open(os.path.join(args.out, "eval.json"), "w") as fh:
         json.dump(out, fh, indent=1)
+    intel = out["intel"]
+    for name in ("popular", "asn", "ja3"):
+        row = intel.get(name)
+        if not row:
+            print("intel %-8s none" % name)
+        elif name == "popular":
+            print("intel %-8s %s (%d domains, sha256 %s)" % (name, row["path"], row["domains"], row["sha256"][:12]))
+        elif name == "asn":
+            print("intel %-8s %s (%s ranges, sha256 %s)" % (name, row["path"], row["ranges"], row["sha256"][:12]))
+        else:
+            print("intel %-8s %s (%d fingerprints, sha256 %s)" % (name, row["path"], row["fingerprints"], row["sha256"][:12]))
     print("%-10s %4s %4s %4s %9s %8s %8s" % ("threshold", "TP", "FP", "FN", "precision", "recall", "captures"))
     for row in out["thresholds"]:
         print("%-10d %4d %4d %4d %9.3f %8.3f %4d/%-3d"
@@ -207,7 +224,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--include-internal", action="store_true", help="also score LAN/multicast destinations")
     a.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
     a.add_argument("--ja3", help="JA3 blocklist CSV (abuse.ch format)")
-    a.add_argument("--asn", help="ip2asn TSV table (optionally .gz)")
+    a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
+                   help="ip2asn TSV table (optionally .gz)")
     a.add_argument("--verbose", action="store_true")
     a.set_defaults(func=cmd_analyze)
 
@@ -215,9 +233,13 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--manifest", default="data/manifest.json")
     e.add_argument("--captures", default="captures")
     e.add_argument("--out", default="results")
-    e.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
+    e.add_argument("--popular", default=DEFAULT_POPULAR,
+                   help="Tranco-style popularity CSV (default: the committed top-100k list)")
     e.add_argument("--ja3")
-    e.add_argument("--asn")
+    e.add_argument("--asn", default=DEFAULT_ASN,
+                   help="ip2asn TSV table (default: the committed table)")
+    e.add_argument("--no-intel", action="store_true",
+                   help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
 
     s = sub.add_parser("serve", help="serve the local web demo")
@@ -226,7 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--bind", default="127.0.0.1")
     s.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
     s.add_argument("--ja3")
-    s.add_argument("--asn")
+    s.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None)
     s.set_defaults(func=cmd_serve)
 
     fi = sub.add_parser("fetch-intel", help="download the public intel tables (Tranco, abuse.ch JA3, iptoasn)")

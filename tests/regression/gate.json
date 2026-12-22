@@ -1,10 +1,10 @@
 {
   "note": "Minimum published metrics. Computed by tests/regression/gate.py from results/captures/*.json and data/manifest.json; CI fails below these.",
   "minimum": {
-    "beacon_precision": 0.875,
+    "beacon_precision": 0.889,
     "beacon_recall": 0.389,
-    "session_precision": 0.857,
-    "session_recall": 0.611,
+    "session_precision": 0.889,
+    "session_recall": 0.889,
     "dns_detected": 1
   }
 }

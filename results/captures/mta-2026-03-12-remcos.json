@@ -1,6 +1,6 @@
 {
  "file": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
- "path": "/tmp/cap/out/2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
+ "path": "captures/2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
  "sha256": "fb71a205be193739d31271b71c034cb6825f4519356e6deacb1b3e574b3484c0",
  "size_bytes": 99008261,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1773347299.759,
  "end_ts": 1773347532.692,
  "duration_s": 232.9,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.8,
  "monitored_hosts": [
   "10.3.12.101"
  ],
@@ -166,8 +166,36 @@
    ]
   }
  ],
- "sessions": [],
- "flagged_sessions": 0,
+ "sessions": [
+  {
+   "client": "10.3.12.101",
+   "server": "193.178.170.155",
+   "server_port": 443,
+   "proto": "TCP",
+   "first_seen": 1773347458.504,
+   "last_seen": 1773347532.692,
+   "duration_s": 74.2,
+   "packets": 28,
+   "bytes": 3438,
+   "client_bytes": 1976,
+   "server_bytes": 1462,
+   "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "ja4": "t13i010400_0f2cb44170f4_5c4c70b73fa0",
+   "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
+   "score": 55.0,
+   "tier": "low",
+   "reasons": [
+    "TLS ClientHello without SNI",
+    "client addressed this server by IP literal and sent at least half of the session's bytes",
+    "host almost never talks to this destination"
+   ]
+  }
+ ],
+ "flagged_sessions": 1,
  "dns_tunnels": [],
  "ja3": [
   {
@@ -223,6 +251,54 @@
    ],
    "blocklisted": false,
    "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "count": 25,
+   "snis": [
+    "heatingoilstoragetanks.com",
+    "ajax.googleapis.com",
+    "www.googletagmanager.com",
+    "cpajoliette.com",
+    "www.google-analytics.com"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 2,
+   "snis": [
+    "forcebiturg.com"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.3.12.101"
+   ]
+  },
+  {
+   "ja4": "t13i010400_0f2cb44170f4_5c4c70b73fa0",
+   "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "count": 1,
+   "snis": [],
+   "clients": [
+    "10.3.12.101"
+   ]
   }
  ],
  "ja3s": [

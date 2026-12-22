@@ -1,6 +1,6 @@
 {
  "file": "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
- "path": "/tmp/cap/out/2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
+ "path": "captures/2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
  "sha256": "488b92e4cfa5b9d7a7942c4e875be38a7fac4dd7343be13178ce9d4e67149735",
  "size_bytes": 20403444,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1789491661.969,
  "end_ts": 1789492165.313,
  "duration_s": 503.3,
- "elapsed_s": 0.1,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.9.15.207"
  ],
@@ -32,6 +32,9 @@
    "ja4": null,
    "ja3s": null,
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 70.0,
    "tier": "medium",
    "reasons": [
@@ -56,6 +59,9 @@
    "ja4": null,
    "ja3s": "15af977ce25de452b96affa2addb1036",
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 50.0,
    "tier": "low",
    "reasons": [
@@ -69,6 +75,7 @@
  "flagged_sessions": 2,
  "dns_tunnels": [],
  "ja3": [],
+ "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",

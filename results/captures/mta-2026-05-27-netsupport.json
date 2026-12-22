@@ -1,6 +1,6 @@
 {
  "file": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
- "path": "/tmp/cap/out/2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
+ "path": "captures/2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
  "sha256": "ff656ea531e14b11b3f845891a85072f0871c347cc81baa87834ed3024155a45",
  "size_bytes": 38649169,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1779914751.588,
  "end_ts": 1779919217.051,
  "duration_s": 4465.5,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.4,
  "monitored_hosts": [
   "10.5.27.101"
  ],
@@ -936,6 +936,9 @@
    "ja4": null,
    "ja3s": null,
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 70.0,
    "tier": "medium",
    "reasons": [
@@ -960,6 +963,9 @@
    "ja4": null,
    "ja3s": null,
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 65.0,
    "tier": "medium",
    "reasons": [
@@ -1049,6 +1055,7 @@
   }
  ],
  "ja3": [],
+ "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",

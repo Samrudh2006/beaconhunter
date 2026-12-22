@@ -183,6 +183,21 @@ def main() -> int:
         if not any(cap["flows"] == found for cap in caps.values()):
             c.failures.append("per-capture table: no capture has %d flows" % found)
 
+    # --- intel provenance --------------------------------------------------
+    # The README says which tables the published numbers were measured with.
+    # results/eval.json records the path and sha256 of each one, so the claim
+    # is checkable instead of trusted.
+    intel = ev.get("intel") or {}
+    for name in ("popular", "asn"):
+        row = intel.get(name)
+        if not row:
+            c.failures.append("results/eval.json records no %s intel, so the README claim "
+                              "cannot be checked" % name)
+            continue
+        c.checked += 1
+        if row["path"] not in readme:
+            c.failures.append("intel %s: README does not name %s" % (name, row["path"]))
+
     # --- QUIC and JA3S claims ---------------------------------------------
     m = c.find(r"(\d+) QUIC version 1 flows appear across (\d+) of the (\d+) captures", "QUIC claim")
     if m:
