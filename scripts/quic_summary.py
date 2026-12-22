@@ -68,6 +68,7 @@ def main() -> int:
             "quic_initial": quic["initial"],
             "quic_unparsed_udp": quic["unparsed_udp"],
             "ja3s_distinct": len(result["ja3s"]),
+            "ja4_distinct": len(result["ja4"]),
             "ja3_distinct": len(result["ja3"]),
             "client_hellos": sum(j["count"] for j in result["ja3"]),
         })
@@ -82,6 +83,7 @@ def main() -> int:
             "initial": initial,
             "versions": versions,
             "ja3s_distinct_summed": ja3s_total,
+            "ja4_distinct_summed": sum(r["ja4_distinct"] for r in rows),
         },
         "servers": servers,
         "note": ("QUIC handshakes inside Initial packets are encrypted, so these flows carry no "

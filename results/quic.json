@@ -7,6 +7,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 11,
+   "ja4_distinct": 8,
    "ja3_distinct": 40,
    "client_hellos": 46
   },
@@ -17,6 +18,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 2,
+   "ja4_distinct": 2,
    "ja3_distinct": 2,
    "client_hellos": 2
   },
@@ -27,6 +29,7 @@
    "quic_initial": 1,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 8,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -37,6 +40,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 10,
+   "ja4_distinct": 4,
    "ja3_distinct": 4,
    "client_hellos": 29
   },
@@ -47,6 +51,7 @@
    "quic_initial": 9,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 12,
+   "ja4_distinct": 9,
    "ja3_distinct": 30,
    "client_hellos": 86
   },
@@ -57,6 +62,7 @@
    "quic_initial": 8,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 12,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -67,6 +73,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 0,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -77,6 +84,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 13,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -87,6 +95,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 0,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -97,6 +106,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 2,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -107,6 +117,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 4,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -117,6 +128,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 9,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -127,6 +139,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 12,
+   "ja4_distinct": 9,
    "ja3_distinct": 20,
    "client_hellos": 161
   },
@@ -137,6 +150,7 @@
    "quic_initial": 4,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 4,
+   "ja4_distinct": 3,
    "ja3_distinct": 2,
    "client_hellos": 11
   },
@@ -147,6 +161,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 3,
+   "ja4_distinct": 1,
    "ja3_distinct": 1,
    "client_hellos": 3
   },
@@ -157,6 +172,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 0,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -167,6 +183,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 0,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   },
@@ -177,6 +194,7 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 0,
+   "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
   }
@@ -189,7 +207,8 @@
   "versions": {
    "v1": 4
   },
-  "ja3s_distinct_summed": 102
+  "ja3s_distinct_summed": 102,
+  "ja4_distinct_summed": 36
  },
  "servers": [
   {

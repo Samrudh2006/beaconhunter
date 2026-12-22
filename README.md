@@ -55,7 +55,7 @@ Per-capture outcome, including the two honest misses:
 | web-server scans (2026-12-04) | 7 days | 223 183 | – |
 | iodine DNS tunnel | 25 s | 1 | – |
 
-The two misses are the limits of the method, not bugs swept aside: DowntheDRAIN polls in short user-driven HTTP bursts with no fixed interval, and one Remcos sample opened a single 20-second connection instead of checking in on a schedule.
+The two misses are measurements, not bugs swept aside. DowntheDRAIN is measurably not beacon-shaped: 69 POSTs in 545 seconds, but they arrive in 16 bursts whose start-to-start gaps run from 6.6 to 78.4 seconds, and inside a burst the gaps are a few hundred milliseconds. Scored as a schedule that is noise at every scale, so neither detector claims it and it stays a miss. The other is one Remcos sample that opened a single 20-second connection instead of checking in on a schedule: one connection is not a pattern.
 
 ### Does the number survive a capture it has never seen?
 
@@ -87,7 +87,7 @@ The same corpus grouped by the publisher's own family label, at the published th
 | RAT to MeshAgent | 1 | 0 / 1 | 1 / 1 |
 | RAT with follow-up RAT | 1 | 0 / 2 | 1 / 2 |
 
-The beacon detector is weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, which the session detector catches, and DowntheDRAIN polls in user-driven HTTP bursts, which neither detector catches. GhostWeaver, the MeshAgent chain and the follow-up RAT each lose one endpoint to a single short connection. Remcos is the family the method fits best and it still misses one endpoint out of three.
+The beacon detector is weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, which the session detector catches, and DowntheDRAIN bursts 16 times in 9 minutes with start-to-start gaps from 6.6 to 78.4 seconds, which is not a schedule at any scale and which neither detector catches. GhostWeaver, the MeshAgent chain and the follow-up RAT each lose one endpoint to a single short connection. Remcos is the family the method fits best and it still misses one endpoint out of three.
 
 ### What it reads besides TCP
 
@@ -129,6 +129,7 @@ The port has no whitelists, requires four connections per host pair and assumes 
 - **QUIC has no fingerprint here.** Its handshake is encrypted; the tool reads the header and scores the flow on timing only, and the corpus has no QUIC-based C2 to measure against.
 - **DTLS is not parsed.** A DTLS ClientHello is not fingerprinted, and its flow is only scored if it looks periodic.
 - **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it, and the server side gets JA3S. JA4 inside QUIC and DTLS is not implemented.
+- **One JA3 can hide several JA4s, and the first version of this did.** JA3 hashes the cipher and extension lists but not ALPN, the supported versions or the signature algorithms; JA4 hashes all of them. Counting JA4s per JA3 therefore dropped some: the DowntheDRAIN capture has 3 distinct JA4s behind 2 JA3s, and the 2026-01-22 Remcos capture has 8 behind 40. JA4s are now counted in their own table, in `results/quic.json` under `ja4_distinct`.
 - **Encrypted DNS defeats the tunnel heuristics.** The DNS module only sees classic port-53 traffic.
 - **Suppression is a trade-off.** A C2 hosted on a hyperscaler ASN or behind a popular CDN SNI is discounted. The reasons field always shows the discount, so nothing is dropped silently.
 - **Server-side captures need care.** Beaconing is outbound behaviour; the tool detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it, so inbound scans are not scored as beacons.

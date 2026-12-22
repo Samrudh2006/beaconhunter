@@ -168,6 +168,7 @@ def analyze_capture(
     flow_rows: list[dict] = []
     session_rows: list[dict] = []
     ja3_table: dict[str, dict] = {}
+    ja4_table: dict[str, dict] = {}
     ja3s_table: dict[str, dict] = {}
     quic_flows: list[dict] = []
     quic_unparsed = 0
@@ -210,6 +211,20 @@ def analyze_capture(
                     "blocklisted": ja3 in blocklist, "label": blocklist.get(ja3),
                 })
                 entry.setdefault("ja4", ja4)
+                # JA3 leaves out ALPN, the supported versions and the
+                # signature algorithms, all of which JA4 hashes, so one JA3
+                # can cover several JA4s.  Counting JA4s in their own table
+                # keeps those instead of collapsing them into the first one
+                # seen for the JA3 key.
+                if ja4:
+                    ja4_entry = ja4_table.setdefault(ja4, {
+                        "ja4": ja4, "ja3": ja3, "count": 0, "snis": [], "clients": [],
+                    })
+                    ja4_entry["count"] += 1
+                    if sni and sni not in ja4_entry["snis"] and len(ja4_entry["snis"]) < 5:
+                        ja4_entry["snis"].append(sni)
+                    if f.client not in ja4_entry["clients"] and len(ja4_entry["clients"]) < 5:
+                        ja4_entry["clients"].append(f.client)
                 entry["count"] += 1
                 if sni and sni not in entry["snis"] and len(entry["snis"]) < 5:
                     entry["snis"].append(sni)
@@ -440,6 +455,7 @@ def analyze_capture(
         "flagged_sessions": sum(1 for r in session_rows if r["score"] >= 50),
         "dns_tunnels": [t.to_dict() for t in tunnels[:keep]],
         "ja3": sorted(ja3_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
+        "ja4": sorted(ja4_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "ja3s": sorted(ja3s_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "quic": {
             "flows": len(quic_flows),
