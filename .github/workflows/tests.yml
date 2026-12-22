@@ -19,3 +19,20 @@ jobs:
         run: |
           python -m beaconhunter --help
           python -m beaconhunter analyze --help
+
+  detection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache real captures
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bh-captures
+          key: bh-captures-v1
+      - name: Every detector must still fire on its real capture
+        run: python -m tests.regression.run --captures /tmp/bh-captures
+      - name: Precision gate on the committed measurement
+        run: python -m tests.regression.gate

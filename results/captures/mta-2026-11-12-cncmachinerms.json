@@ -10,7 +10,7 @@
  "start_ts": 1794515286.079,
  "end_ts": 1794518288.483,
  "duration_s": 3002.4,
- "elapsed_s": 0.5,
+ "elapsed_s": 0.6,
  "monitored_hosts": [
   "10.11.12.57"
  ],

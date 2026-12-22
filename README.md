@@ -21,11 +21,11 @@ The detector is pure Python, standard library only: it parses pcap and pcapng it
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | periodic beacons | 55 | 7 | 1 | **0.875** | 0.389 | 7 / 14 |
-| sustained sessions | 50 | 12 | 2 | **0.857** | 0.632 | 10 / 14 |
+| sustained sessions | 50 | 12 | 2 | **0.857** | 0.611 | 10 / 14 |
 | both detectors | – | 13 | 3 | **0.812** | **0.722** | 12 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
-*Recall is measured per C2 endpoint: 13 of the 18 labelled C2 endpoints in the corpus were flagged, across 12 of the 14 malware captures.*
+*Precision is counted per flagged finding; recall is counted per labelled C2 endpoint: 13 of the 18 endpoints were flagged, across 12 of the 14 malware captures.*
 *The three benign captures (one file download, two week-long web-server scan captures with 489 k flows between them) produced three false positives in total.*
 *The full corpus is analysed in about 12 seconds single-threaded (~150 k packets/s) on the machine this was built on.*
 
