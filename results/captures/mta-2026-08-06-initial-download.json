@@ -1,0 +1,56 @@
+{
+ "file": "2026-08-06-example-of-initial-file-download.pcap",
+ "path": "/tmp/cap/out/2026-08-06-Remcos-RAT-traffic-2-pcaps/2026-08-06-example-of-initial-file-download.pcap",
+ "sha256": "c64c82c5de7dcfed2e57abc7530544efa3951036485f0b3be5dda965ae3deecc",
+ "size_bytes": 1216167,
+ "linktype": 1,
+ "packets_total": 1022,
+ "packets_parsed": 1022,
+ "flows": 6,
+ "start_ts": 1785983577.949,
+ "end_ts": 1785983580.273,
+ "duration_s": 2.3,
+ "elapsed_s": 0.0,
+ "monitored_hosts": [
+  "10.8.6.101"
+ ],
+ "beacons": [],
+ "sessions": [],
+ "flagged_sessions": 0,
+ "dns_tunnels": [],
+ "ja3": [
+  {
+   "ja3": "3b5074b1b5d032e5620f69f9f700ff0e",
+   "count": 3,
+   "snis": [
+    "accounts.google.com",
+    "motionboxstudio.us",
+    "beeflex.online"
+   ],
+   "clients": [
+    "10.8.6.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "hosts": [
+  {
+   "host": "10.8.6.101",
+   "flows": 6,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  }
+ ],
+ "dns_queries": 3,
+ "flagged_beacons": 0,
+ "flagged_dns": 0,
+ "id": "mta-2026-08-06-initial-download",
+ "kind": "benign",
+ "family": "file download (no C2)",
+ "source": "https://www.malware-traffic-analysis.net/2026/08/06/index.html",
+ "label_source": "post notes (download only, no post-infection traffic)",
+ "c2": [],
+ "tunnel_domain": null
+}
