@@ -35,7 +35,8 @@ function setEngine(s, note) {
   state.engine = s;
   const pill = $("#engine-pill");
   if (pill) {
-    pill.textContent = "engine " + s + (note ? " · " + note : "");
+    pill.textContent = "engine " + s;
+    pill.title = note || "";
     pill.className = "pill " + (s === "ready" ? "ok" : s === "error" ? "bad" : s === "loading" ? "busy" : "");
   }
 }
@@ -148,8 +149,22 @@ function renderSidebar() {
 
 /* ---------------------------------------------------------------- capture */
 async function openCapture(id) {
-  const meta = state.captures.find((c) => c.id === id);
-  const data = await fetch(API.capture(id)).then((r) => r.json());
+  const meta = state.captures.find((c) => c.id === id) || { id, family: id, file: id };
+  $("#detail").innerHTML = `<div class="state"><h3>${esc(meta.family || meta.file)}</h3>
+    <div style="width:min(420px,100%)"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:55%"></div></div>
+    <p><span class="spinner"></span> loading the measured result</p></div>`;
+  let data;
+  try {
+    const res = await fetch(API.capture(id));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = await res.json();
+  } catch (err) {
+    $("#detail").innerHTML = `<div class="error">Could not load this capture (${esc(err.message)}).
+      <div style="margin-top:12px"><button class="ghost" id="retry">retry</button></div></div>`;
+    const b = $("#retry");
+    if (b) b.onclick = () => openCapture(id);
+    return;
+  }
   state.meta = meta; state.data = data;
   state.tab = "beacons"; state.selected = null; state.q = ""; state.filter = "all";
   resetReplay();
@@ -214,18 +229,19 @@ function renderCapture() {
         ${["all", "new", "assigned", "fp", "closed"].map((f) => `<button class="fchip ${state.filter === f ? "on" : ""}" data-filter="${f}">${f === "fp" ? "false positive" : f}</button>`).join("")}
       </div>
       <div class="replay">
-        <button id="replay-btn" class="ghost" title="Replay alerts (R)">${state.replay.playing ? "❚❚" : "▶"} replay</button>
+        <button id="replay-btn" class="ghost" title="Replay alerts (R)">${icon(state.replay.playing ? "close" : "replay", 13)} replay</button>
         <select id="speed" title="Replay speed">
           ${[60, 600, 3600, 86400].map((s) => `<option value="${s}" ${state.replay.speed === s ? "selected" : ""}>${s}×</option>`).join("")}
         </select>
         <div class="progress" id="progress" title="Seek"><i id="progress-fill"></i></div>
         <span class="clock mono" id="clock">${clock(d.start_ts)}</span>
       </div>
-      <button class="ghost" id="cases-btn">cases <b id="case-count">0</b></button>
+      <button class="ghost" id="cases-btn">${icon("case", 13)} cases <b id="case-count">0</b></button>
     </div>
     <div class="tabs" id="tabs">
-      ${[["beacons", "Beacons"], ["sessions", "Sessions"], ["dns", "DNS tunnels"], ["tls", "TLS / JA3"]].map(([k, label]) =>
-        `<button data-tab="${k}" class="${state.tab === k ? "active" : ""}">${label}</button>`).join("")}
+      ${[["overview", "Overview", "overview"], ["beacons", "Beacons", "beacon"], ["sessions", "Sessions", "session"],
+         ["dns", "DNS tunnels", "dns"], ["tls", "TLS / JA3", "tls"]].map(([k, label, ico]) =>
+        `<button data-tab="${k}" class="${state.tab === k ? "active" : ""}">${icon(ico, 14)}<span>${label}</span></button>`).join("")}
     </div>
     <div id="table-wrap"></div>
     <div id="detail-panel"></div>`;
@@ -233,6 +249,8 @@ function renderCapture() {
   $("#search").oninput = (e) => { state.q = e.target.value; renderTable(); };
   $("#filters").querySelectorAll("button").forEach((b) => { b.onclick = () => { state.filter = b.dataset.filter; renderCapture(); }; });
   $("#tabs").querySelectorAll("button").forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
+  const tb = document.querySelector(".toolbar");
+  if (tb) tb.style.display = state.tab === "overview" ? "none" : "";
   $("#replay-btn").onclick = toggleReplay;
   $("#speed").onchange = (e) => { state.replay.speed = Number(e.target.value); };
   $("#progress").onclick = (e) => {
@@ -258,6 +276,10 @@ function verdictChip(id) {
 
 function setTab(tab) {
   state.tab = tab;
+  const tb = document.querySelector(".toolbar");
+  if (tb) tb.style.display = tab === "overview" ? "none" : "";
+  const panel = $("#detail-panel");
+  if (panel) panel.style.display = tab === "overview" ? "none" : "";
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   state.selected = null;
   renderTable(); renderDetail();
@@ -290,10 +312,13 @@ function statusBadge(f) {
 function renderTable() {
   const wrap = $("#table-wrap");
   if (!wrap) return;
+  if (state.tab === "overview") return renderOverview(wrap);
   if (state.tab === "tls") return renderTls(wrap);
   const rows = visibleFindings();
   if (!rows.length) {
-    wrap.innerHTML = `<p class="note">${state.data && state.data.beacons && state.data.beacons.length ? "No findings match this filter." : "No findings in this capture for this detector. Beacon detection needs repeated, evenly spaced check-ins; an interactive RAT session can be real C2 and still not look periodic."}</p>`;
+    const hasAny = state.data && ((state.data.beacons || []).length || (state.data.sessions || []).length || (state.data.dns_tunnels || []).length);
+    wrap.innerHTML = `<div class="state">${icon("empty", 28)}<h3>${hasAny ? "No findings match this filter" : "No findings in this capture"}</h3>
+      <p>${hasAny ? "Clear the search or switch the status filter to see the rest." : "Beacon detection needs repeated, evenly spaced check-ins. An interactive RAT session can be real C2 and still not look periodic."}</p></div>`;
     return;
   }
   wrap.innerHTML = `<table><thead><tr>
@@ -301,13 +326,13 @@ function renderTable() {
   </tr></thead><tbody>${rows.map((f, i) => {
     const extra = f.det === "beacon" ? `${num(f.raw.interval_median, 2)}s` : f.det === "session" ? `${(f.raw.packets || 0).toLocaleString()} pkts` : `${f.raw.queries} q`;
     return `<tr data-i="${i}" class="${state.selected === i ? "sel" : ""}">
-      <td><span class="score ${esc(f.tier)}">${num(f.score)}</span></td>
-      <td>${esc(f.det)}</td>
-      <td class="mono">${esc(f.label)}</td>
-      <td class="mono">${f.port}</td>
-      <td class="mono">${esc(extra)}</td>
-      <td>${esc((f.context || "").slice(0, 46))}</td>
-      <td>${statusBadge(f)}</td>
+      <td data-label="score"><span class="score ${esc(f.tier)}">${num(f.score)}</span></td>
+      <td data-label="detector">${esc(f.det)}</td>
+      <td data-label="flow" class="mono">${esc(f.label)}</td>
+      <td data-label="port" class="mono">${f.port}</td>
+      <td data-label="evidence" class="mono">${esc(extra)}</td>
+      <td data-label="context">${esc((f.context || "").slice(0, 46))}</td>
+      <td data-label="status">${statusBadge(f)}</td>
       <td class="actions-col">${rowActions()}</td></tr>`;
   }).join("")}</tbody></table>`;
   wrap.querySelectorAll("tbody tr").forEach((tr) => {
@@ -342,9 +367,9 @@ function selectRow(i) {
 function renderTls(wrap) {
   const ja3 = (state.data && state.data.ja3) || [];
   wrap.innerHTML = ja3.length ? `<table><thead><tr><th>JA3</th><th>flows</th><th>SNI seen</th><th>intel</th></tr></thead><tbody>
-    ${ja3.map((j) => `<tr><td class="mono">${esc(j.ja3)}</td><td class="mono">${j.count}</td>
-      <td>${esc((j.snis || []).join(", ") || "–")}</td>
-      <td>${j.blocklisted ? '<span class="score high">blocklisted</span>' : "–"}</td></tr>`).join("")}
+    ${ja3.map((j) => `<tr><td data-label="JA3" class="mono">${esc(j.ja3)}</td><td data-label="flows" class="mono">${j.count}</td>
+      <td data-label="SNI seen">${esc((j.snis || []).join(", ") || "–")}</td>
+      <td data-label="intel">${j.blocklisted ? '<span class="score high">blocklisted</span>' : "–"}</td></tr>`).join("")}
     </tbody></table><p class="note">JA3 comes from each ClientHello. Chrome randomises extension order per connection, so one browser yields many fingerprints; a blocklist match is strong, a missing match means nothing.</p>`
     : `<p class="note">No TLS ClientHello parsed in this capture.</p>`;
 }
@@ -352,7 +377,7 @@ function renderTls(wrap) {
 /* ----------------------------------------------------------------- detail */
 function renderDetail() {
   const panel = $("#detail-panel");
-  if (!panel) return;
+  if (!panel || state.tab === "overview") { if (panel) panel.innerHTML = ""; return; }
   const rows = visibleFindings();
   const f = rows[state.selected == null ? 0 : state.selected] || rows[0];
   if (!f) { panel.innerHTML = ""; return; }
@@ -389,7 +414,7 @@ function renderDetail() {
       <button class="rowbtn" data-act="fp">mark false positive</button>
       <button class="rowbtn" data-act="assign">assign to me</button>
       <button class="rowbtn" data-act="close">close</button>
-      <button class="rowbtn" data-act="export">export ticket</button>
+      <button class="rowbtn" data-act="export">${icon("export", 12)} export ticket</button>
       ${c.status !== "new" ? `<span class="case-note">${esc(c.status)}${c.owner ? " · " + esc(c.owner) : ""}${c.reason ? " · " + esc(c.reason) : ""}</span>` : ""}
     </div>
   </div>`;
@@ -631,6 +656,11 @@ async function analyseFile(file) {
     toast(`Analysed ${file.name}: ${data.flagged_beacons} beacons, ${data.flagged_sessions} sessions, ${data.flagged_dns} DNS`, "ok");
   } catch (err) {
     toast("Analysis failed: " + err.message, "bad");
+    $("#detail").innerHTML = `<div class="error">Analysis failed: ${esc(err.message)}.
+      <p class="note" style="margin-top:8px">The engine runs locally; if it could not start, check that the page could download Pyodide, then try again.</p>
+      <div style="margin-top:12px"><button class="ghost" id="retry-upload">load another pcap</button></div></div>`;
+    const b = $("#retry-upload");
+    if (b) b.onclick = () => $("#file-input").click();
   } finally {
     clearInterval(timer);
     drop.classList.remove("on");
@@ -710,5 +740,37 @@ document.addEventListener("drop", (e) => {
   else $("#drop").classList.remove("on");
 });
 window.addEventListener("resize", () => { if (state.data && state.tab === "beacons") renderDetail(); });
+
+
+/* ---------------------------------------------------------------- overview */
+function renderOverview(wrap) {
+  const ev = state.eval;
+  if (!ev) {
+    wrap.innerHTML = `<div class="state">${icon("alert", 26)}<h3>No evaluation data</h3><p>This build has no results/eval.json next to it.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="panel"><div class="scrollx"><img class="chart" src="charts/precision-recall.svg" alt="Precision and recall for the beacon, session and DNS detectors on the 18-capture corpus"></div></div>
+    <div class="panel"><div class="scrollx"><img class="chart" src="charts/threshold-sweep.svg" alt="Precision and recall as the beacon threshold moves from 40 to 90"></div></div>
+    <div class="panel"><div class="scrollx"><img class="chart" src="charts/per-capture.svg" alt="Labelled C2 endpoints per capture and whether either detector flagged them"></div></div>
+    <div class="panel"><h3>${icon("overview", 15)} Corpus in this build</h3>
+      <div class="stats" id="ov-stats"></div>
+      <p class="note">Capture counts from results/index.json, scores from results/captures/, precision and recall from results/eval.json. The charts above are drawn from those same files by scripts/charts.py, so the pictures and the tables cannot drift.</p></div>
+    <div class="panel"><h3>${icon("case", 15)} How a capture becomes a finding</h3>
+      <div class="scrollx"><img class="chart" src="charts/pipeline.svg" alt="Pipeline: pcap reader, packet parser, flow builder, four detectors, scoring, then CLI, console, evaluation and CI gate"></div>
+      <p class="note">Same engine in the CLI and in this page: the browser runs beaconhunter/ through Pyodide, no server involved.</p></div>`;
+  const caps = state.captures || [];
+  const sum = (k) => caps.reduce((a, c) => a + (c[k] || 0), 0);
+  const kinds = caps.reduce((a, c) => { a[c.kind] = (a[c.kind] || 0) + 1; return a; }, {});
+  const cells = [
+    ["captures", caps.length],
+    ["malware traffic", kinds.malware || 0],
+    ["benign", kinds.benign || 0],
+    ["DNS tunnel", kinds.dnstunnel || 0],
+    ["packets", sum("packets").toLocaleString()],
+    ["flows", sum("flows").toLocaleString()],
+  ];
+  const el = document.querySelector("#ov-stats");
+  if (el) el.innerHTML = cells.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
+}
 
 boot();

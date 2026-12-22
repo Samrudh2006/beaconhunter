@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="430" viewBox="0 0 700 430" role="img">
+<rect width="700" height="430" fill="#111821"/>
+<text x="0" y="20" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="start" font-weight="400">module names are the files in beaconhunter/; the same code runs in the CLI and in the browser</text>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a6178"/></marker></defs>
+<rect x="0" y="40" width="166" height="58" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="10" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">pcap / pcapng</text>
+<text x="10" y="75" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">fetch.py pulls the corpus,</text>
+<text x="10" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">manifest.json pins sha256</text>
+<rect x="178" y="40" width="166" height="58" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="188" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">pcap.py</text>
+<text x="188" y="75" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">record reader, both magic</text>
+<text x="188" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">numbers, no libpcap</text>
+<rect x="356" y="40" width="166" height="58" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="366" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">packet.py</text>
+<text x="366" y="75" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">ethernet, IPv4/IPv6, TCP,</text>
+<text x="366" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">UDP, DNS, TLS hello</text>
+<rect x="534" y="40" width="166" height="58" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="544" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">flows.py</text>
+<text x="544" y="75" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">5-tuple flows, per-</text>
+<text x="544" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">direction bytes and times</text>
+<line x1="166" y1="69" x2="176" y2="69" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="344" y1="69" x2="354" y2="69" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="522" y1="69" x2="532" y2="69" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="0" y="150" width="166" height="76" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="10" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">beacon.py</text>
+<text x="10" y="185" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">interval regularity,</text>
+<text x="10" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">beat coverage, jitter,</text>
+<text x="10" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">payload constancy</text>
+<rect x="178" y="150" width="166" height="76" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="188" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">session.py</text>
+<text x="188" y="185" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">long-lived outbound</text>
+<text x="188" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">sessions, byte ratios,</text>
+<text x="188" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">port and server rarity</text>
+<rect x="356" y="150" width="166" height="76" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="366" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">dnstunnel.py</text>
+<text x="366" y="185" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">label entropy, TXT share,</text>
+<text x="366" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">unique-name rate, query</text>
+<text x="366" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">volume per host</text>
+<rect x="534" y="150" width="166" height="76" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="544" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">tls.py / asn.py</text>
+<text x="544" y="185" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">JA3 from ClientHello,</text>
+<text x="544" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">ASN and org per IP,</text>
+<text x="544" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">DNS popularity list</text>
+<path d="M617,98 L617,128 L83,128" fill="none" stroke="#4a6178" stroke-width="1.1"/>
+<line x1="83" y1="128" x2="83" y2="148" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="261" y1="128" x2="261" y2="148" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="439" y1="128" x2="439" y2="148" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="617" y1="128" x2="617" y2="148" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="0" y="270" width="344" height="58" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="10" y="289" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#fbbf24" text-anchor="start" font-weight="600">analyze.py</text>
+<text x="10" y="305" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">weighted 0-100 score per finding, tier, and the</text>
+<text x="10" y="318" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">reasons behind it; detectors that agree merge</text>
+<path d="M83,226 L617,226" fill="none" stroke="#4a6178" stroke-width="1.1"/>
+<line x1="83" y1="226" x2="83" y2="268" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="0" y="370" width="166" height="46" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="10" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">cli.py</text>
+<text x="10" y="405" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">one capture, table or json</text>
+<rect x="178" y="370" width="166" height="46" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="188" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">web/ console</text>
+<text x="188" y="405" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">same engine in Pyodide</text>
+<rect x="356" y="370" width="166" height="46" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="366" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">evaluate.py</text>
+<text x="366" y="405" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">scores the labelled corpus</text>
+<rect x="534" y="370" width="166" height="46" rx="5" fill="#0d141c" stroke="#1f2b38" stroke-width="1.1"/>
+<text x="544" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">tests/regression</text>
+<text x="544" y="405" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#93a4b8" text-anchor="start" font-weight="400">precision gate in CI</text>
+<path d="M83,328 L617,328" fill="none" stroke="#4a6178" stroke-width="1.1"/>
+<line x1="83" y1="328" x2="83" y2="368" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="261" y1="328" x2="261" y2="368" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="439" y1="328" x2="439" y2="368" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+<line x1="617" y1="328" x2="617" y2="368" stroke="#4a6178" stroke-width="1.1" marker-end="url(#a)"/>
+</svg>

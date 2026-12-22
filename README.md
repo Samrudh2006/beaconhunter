@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logos/beaconhunter-mark.png" width="84" height="84" alt="BeaconHunter mark"></p>
+<p align="center"><img src="docs/logos/header.svg" width="880" alt="BeaconHunter - C2 beacon, session, DNS-tunnel and JA3 detection over real packet captures"></p>
 
 # BeaconHunter
 
@@ -23,7 +23,11 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 | both detectors | – | 13 | 3 | **0.812** | **0.722** | 12 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
+![Precision and recall per detector](docs/charts/precision-recall.svg)
+
 What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so 13 of the 18 endpoints were flagged across 12 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/`](results) and the labels in [`data/manifest.json`](data/manifest.json).
+
+![Labelled C2 endpoints per capture](docs/charts/per-capture.svg)
 
 Per-capture outcome, including the two honest misses:
 
@@ -49,6 +53,12 @@ Per-capture outcome, including the two honest misses:
 | iodine DNS tunnel | 25 s | 1 | – |
 
 The two misses are the limits of the method, not bugs swept aside: DowntheDRAIN polls in short user-driven HTTP bursts with no fixed interval, and one Remcos sample opened a single 20-second connection instead of checking in on a schedule.
+
+![Beacon threshold sweep](docs/charts/threshold-sweep.svg)
+
+The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 7 endpoints with 1 false positive. Dropping to 50 keeps the same 7 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses a true positive without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
+
+![Console overview](docs/screenshots/overview.png)
 
 ![Case actions and ticket export](docs/screenshots/cases.png)
 
@@ -78,7 +88,27 @@ The port has no whitelists, requires four connections per host pair and assumes 
 - **The corpus is small.** 18 captures, 18 labelled endpoints. These numbers are a measurement, not a benchmark.
 - **The browser engine is the same code, not a port.** It runs under Pyodide and is roughly an order of magnitude slower than the native CLI; an 8 KB capture takes a few seconds including engine start-up, and very large captures are limited by tab memory.
 
-## Reproduce
+## Quickstart
+
+```bash
+pip install -e .
+python -m beaconhunter fetch-captures
+python -m beaconhunter analyze 2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap --asn data/ip2asn-v4.tsv.gz
+```
+
+Real output from that third command, on the 5.3-hour NetSupport capture:
+
+```text
+2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap  (5.3h, 30.0 MB, 30269 packets, 272 flows, 10.11.16.128)
+  beacons
+  score  client          server           port method    events interval  jitter tier   context
+   91.6  10.11.16.128    93.152.209.36     443 single-flow    323     60.1    0.1% high
+   62.4  10.11.16.128    52.123.128.14     443 reconnect     15    300.3    0.0% medium
+  sustained sessions
+   75.0  10.11.16.128    93.152.209.36     443     646 pkts      5.3h  port 443 carries a non-TLS protocol; host almost never talks
+```
+
+Every command used to produce the numbers in this README:
 
 ```bash
 pip install -e .
@@ -91,19 +121,14 @@ python -m unittest discover -s tests -v
 python -m tests.regression.run --captures /tmp/bh-captures
 python -m tests.regression.gate
 python -m comparison.run --captures /tmp/cap/out
+python scripts/charts.py
 ```
 
 `fetch-intel` pulls Tranco, the abuse.ch JA3 blocklist and the iptoasn table from their publishers; `fetch-captures` pulls the public pcaps, including the publisher's current zip password scheme. Nothing is re-hosted in this repository.
 
 ## Architecture
 
-```
-pcap/pcapng ──► packet decode ──► flow table ──┬─► beacon scoring ──┐
-                                              ├─► session scoring ──┼─► ranked findings ──► CLI / JSON / console
-   DNS messages ──► tunnel heuristics ─────────┤                     │
-   TLS ClientHello ──► JA3 + intel ────────────┘                     │
-                                                                     └─► evaluate.py vs manifest labels
-```
+![Pipeline](docs/charts/pipeline.svg)
 
 | module | job |
 |---|---|
