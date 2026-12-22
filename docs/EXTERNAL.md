@@ -85,6 +85,38 @@ that the finding says `zhxnmxcm.lol` instead of nothing, so it can be matched
 against a name label. On the 18-capture corpus the change moves no number:
 18 TP / 3 FP / 0 FN, same thresholds in all 18 folds.
 
+## What the shared-CDN change touches in the corpus
+
+Withholding the discount is a change in the other direction, so it needs a
+blast radius rather than an assurance. `scripts/shared_cdn_audit.py`
+counts every flow in the 18 captures whose destination is on a telemetry ASN
+and carries a name, and splits them by whether that name is in the popularity
+list:
+
+| | flows |
+|---|---:|
+| named flows on a telemetry ASN | 329 |
+| discount kept (the name is the platform's own) | 312 |
+| discount withheld (the name is not in the list) | 17 |
+| of the withheld, in the infected captures | 16 |
+| of the withheld, in a benign capture | 1 |
+| of the withheld, reported as a finding at any score | 0 |
+
+The single benign one is `beeflex.online` in the initial-download capture: 975
+packets in 0.8 s, a download, not a schedule. None of the 17 is reported as a
+finding at all, at any score, in any of the 18 captures: they are one-shot
+flows, and the discount was the only thing the detector would have had to say
+about them. That is why the three false positives are the same three findings
+before and after the change, and the script prints the score of each one so the
+claim can be checked rather than trusted.
+
+**What is not measured.** A legitimate service that polls its own
+Cloudflare-hosted name on a schedule. The corpus has no such traffic, so that
+risk is stated rather than measured: such a client now keeps its score instead
+of being discounted, and could cross the beacon cutoff if its timing is regular.
+The reason field says the discount was withheld and why, so the analyst sees it
+rather than being handed a silent score.
+
 ## The family so far
 
 Two ClearFake captures, six published C2 names, both captures measured
