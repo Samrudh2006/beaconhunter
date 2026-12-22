@@ -383,10 +383,17 @@ function renderTls(wrap) {
       <td data-label="flows" class="mono">${j.count}</td>
       <td data-label="servers seen" class="mono">${esc((j.servers || []).slice(0, 3).join(", ") || "-")}</td></tr>`).join("")}
     </tbody></table><p class="note">JA3S is the server's answer: version, chosen cipher and extension list. A server keeps one value across every connection it accepts.</p>` : "";
+  const ja4 = (state.data && state.data.ja4) || [];
+  const clientJa4 = ja4.length ? `<h3 class="sub">Client fingerprints (JA4)</h3><table><thead><tr><th>JA4</th><th>flows</th><th>JA3 behind it</th><th>SNI seen</th></tr></thead><tbody>
+    ${ja4.map((j) => `<tr><td data-label="JA4" class="mono">${esc(j.ja4)}</td>
+      <td data-label="flows" class="mono">${j.count}</td>
+      <td data-label="JA3 behind it" class="mono">${esc(j.ja3 || "-")}</td>
+      <td data-label="SNI seen">${esc((j.snis || []).slice(0, 2).join(", ") || "-")}</td></tr>`).join("")}
+    </tbody></table><p class="note">JA4 sorts the cipher and extension lists before hashing and folds in ALPN, the supported versions and the signature algorithms, so a client build keeps one value where JA3 drifts. One JA3 can cover several JA4s, which is why this table is counted on its own.</p>` : "";
   const quicNote = quic.flows
     ? `<p class="note">${quic.flows} QUIC flow${quic.flows === 1 ? "" : "s"} (${esc((quic.versions || []).join(", ") || "unknown version")}), ${quic.initial} of them Initial. The header is read; the handshake inside it is encrypted, so these flows are scored on timing and packet sizes and carry no TLS fingerprint.</p>`
     : (quic.unparsed_udp ? `<p class="note">${quic.unparsed_udp} UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted.</p>` : "");
-  wrap.innerHTML = client + server + quicNote;
+  wrap.innerHTML = client + server + clientJa4 + quicNote;
 }
 
 /* ----------------------------------------------------------------- detail */

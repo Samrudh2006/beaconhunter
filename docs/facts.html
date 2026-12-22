@@ -142,8 +142,9 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <li>The three negative captures are publisher traces (an initial-download trace and two web-server traces), not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.</li>
       <li>The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.</li>
       <li>The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.</li>
-      <li>Interactive C2 is not a beacon, and short polls are missed: the DowntheDRAIN capture is not found by either detector.</li>
+      <li>Interactive C2 is not a beacon, and short polls are missed: the DowntheDRAIN capture is not found by either detector. That is a measurement, not an excuse: its 69 POSTs arrive in 16 bursts over 545 seconds with start-to-start gaps from 6.6 to 78.4 seconds, which is not a schedule at any scale.</li>
       <li>JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos in the 5.3-hour NetSupport capture, where JA4 gives 9.</li>
+      <li>JA3 and JA4 are counted separately, because JA3 omits ALPN, the supported versions and the signature algorithms that JA4 hashes: the DowntheDRAIN capture has 3 distinct JA4s behind 2 JA3s.</li>
       <li>QUIC carries no fingerprint here and DTLS is not parsed; encrypted DNS defeats the tunnel heuristics.</li>
 </ul>
 

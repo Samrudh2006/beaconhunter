@@ -9,79 +9,6 @@
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="style.css">
-<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "SoftwareApplication",
- "name": "BeaconHunter",
- "description": "C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.",
- "url": "https://samrudh2006.github.io/beaconhunter/",
- "codeRepository": "https://github.com/Samrudh2006/beaconhunter",
- "license": "https://opensource.org/licenses/MIT",
- "programmingLanguage": "Python",
- "applicationCategory": "SecurityApplication",
- "applicationSubCategory": "SOC analyst tool",
- "operatingSystem": "Linux, macOS, Windows",
- "isAccessibleForFree": true,
- "author": {
-  "@type": "Person",
-  "name": "Samrudh Dwivedula",
-  "url": "https://github.com/Samrudh2006"
- },
- "sameAs": [
-  "https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg",
-  "https://samrudh2006.github.io/soc-suite/"
- ],
- "additionalProperty": [
-  {
-   "@type": "PropertyValue",
-   "name": "Captures evaluated",
-   "value": "18"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Packets parsed",
-   "value": "1803589"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Flows parsed",
-   "value": "491025"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Labelled C2 endpoints found",
-   "value": "13 of 18"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Combined precision",
-   "value": "0.812"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Combined recall",
-   "value": "0.722"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Malware captures detected",
-   "value": "12 of 14"
-  },
-  {
-   "@type": "PropertyValue",
-   "name": "Throughput megabytes per second",
-   "value": "59.0"
-  }
- ],
- "subjectOf": {
-  "@type": "TechArticle",
-  "url": "https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf",
-  "name": "BeaconHunter technical report (PDF)"
- }
-}
-</script>
 </head>
 <body>
 <header class="top">
@@ -140,7 +67,7 @@
 <div class="drop" id="drop"><div class="drop-card"><b>Drop a pcap</b><span>analysed locally with Pyodide</span></div></div>
 
 <footer class="foot">
-  <span>BeaconHunter v1.1 · C2 detection console · engine: pure Python, standard library only &middot; <a href="../facts.html" style="color:inherit;text-decoration:underline">measured results and limits</a></span>
+  <span>BeaconHunter v1.1 · C2 detection console · engine: pure Python, standard library only</span>
   <span id="foot-stats"></span>
 </footer>
 <script src="icons.js"></script>
