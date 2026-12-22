@@ -12,10 +12,26 @@ function dur(s) {
 }
 const num = (v, d = 1) => (v == null ? "–" : Number(v).toFixed(d));
 
+const API = { index: "/api/index.json", eval: "/api/eval.json", capture: (id) => `/api/capture/${id}.json`, upload: true };
+
+async function resolveApi() {
+  try {
+    const probe = await fetch("/api/index.json");
+    if (probe.ok) return;
+  } catch (e) { /* static build */ }
+  API.index = "index.json";
+  API.eval = "eval.json";
+  API.capture = (id) => `captures/${id}.json`;
+  API.upload = false;
+  const btn = $("#upload-btn");
+  if (btn) btn.style.display = "none";
+}
+
 async function boot() {
+  await resolveApi();
   const [index, ev] = await Promise.all([
-    fetch("/api/index.json").then((r) => r.json()).catch(() => ({ captures: [] })),
-    fetch("/api/eval.json").then((r) => r.json()).catch(() => null),
+    fetch(API.index).then((r) => r.json()).catch(() => ({ captures: [] })),
+    fetch(API.eval).then((r) => r.json()).catch(() => null),
   ]);
   state.captures = index.captures || [];
   state.eval = ev;
@@ -70,7 +86,7 @@ function renderList() {
 async function selectCapture(id) {
   document.querySelectorAll("#capture-list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
   const meta = state.captures.find((c) => c.id === id);
-  const data = await fetch(`/api/capture/${id}.json`).then((r) => r.json());
+  const data = await fetch(API.capture(id)).then((r) => r.json());
   state.current = meta;
   state.data = data;
   state.tab = "beacons";
@@ -231,7 +247,7 @@ function drawHistogram(b) {
   ctx.clearRect(0, 0, W, H);
   const hist = b.histogram || [];
   const max = Math.max(1, ...hist.map((h) => h.count));
-  const slot = (W - pad * 2) / Math.max(1, hist.length);
+  const slot = Math.min(120, (W - pad * 2) / Math.max(1, hist.length));
   const bw = Math.max(26, Math.min(72, slot - 14));
   ctx.font = "11px ui-monospace,monospace";
   hist.forEach((h, i) => {
