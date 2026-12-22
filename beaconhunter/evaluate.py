@@ -257,6 +257,7 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         json.dump({"captures": index}, fh, indent=1)
 
     return {
+        "engine": analyze.engine_identity(),
         "combined": combined,
         "dns": dns,
         "sessions": session_metrics,
