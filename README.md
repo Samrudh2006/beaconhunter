@@ -145,6 +145,19 @@ The 2026 captures use the publisher's current zip password scheme, documented on
 
 ---
 
+## Comparison with RITA
+
+RITA v5 is the established open-source beacon detector. Its Go binary ingests captures into MongoDB, which this build environment cannot run, so [docs/COMPARISON.md](docs/COMPARISON.md) uses a line-by-line port of `analysis/beacons.go` (commit `bf1a126`) validated against RITA's own timestamp-score test vectors.
+
+On the same 18 captures, at RITA's `base` threshold of 50:
+
+| tool | C2 endpoints | captures | false positives | precision | recall |
+|---|---:|---:|---:|---:|---:|
+| RITA v5 scoring (port) | 2 / 18 | 2 / 14 | 232 | 0.009 | 0.111 |
+| BeaconHunter | 13 / 18 | 12 / 14 | 3 | 0.812 | 0.722 |
+
+The port has no whitelists, requires four connections per host pair and assumes six hours of data, which is why it misses the single-connection beacons and flags scanners on the week-long server captures. Read the caveats in that document before quoting these numbers; they are not a verdict on RITA in its intended deployment.
+
 ## What this does not do
 
 - **Interactive C2 is not a beacon.** If an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.

@@ -1,0 +1,1399 @@
+{
+ "tool": "RITA v5 scoring (port of analysis/beacons.go)",
+ "threshold": 50,
+ "endpoints_matched": 2,
+ "endpoints_total": 18,
+ "captures_hit": 2,
+ "malware_captures": 14,
+ "false_positives": 232,
+ "precision": 0.009,
+ "recall": 0.111,
+ "captures": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "kind": "malware",
+   "file": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+   "pairs_scored": 6,
+   "flagged": 1,
+   "false_positives": 1,
+   "c2": [
+    "109.172.91.23"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.1.22.101",
+     "server": "10.1.22.1",
+     "score": 68.6,
+     "severity": "base",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.876,
+      "dur": 0.868,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.1.22.101",
+     "server": "142.250.115.95",
+     "score": 40.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.599,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.1.22.101",
+     "server": "142.250.115.94",
+     "score": 37.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.481,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.1.22.101",
+     "server": "52.184.222.228",
+     "score": 27.1,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.617,
+      "ds": 0.467,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.1.22.101",
+     "server": "23.205.110.198",
+     "score": 25.7,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.529,
+      "ds": 0.498,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.1.22.101",
+     "server": "98.142.251.63",
+     "score": 21.1,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 0.552,
+      "ds": 0.293,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "kind": "malware",
+   "file": "2026-01-29-njRAT-infection-with-MassLogger.pcap",
+   "pairs_scored": 0,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "104.248.130.195",
+    "104.248.130.195"
+   ],
+   "c2_matched": [],
+   "top": []
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "kind": "malware",
+   "file": "2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
+   "pairs_scored": 3,
+   "flagged": 1,
+   "false_positives": 1,
+   "c2": [
+    "173.232.146.62",
+    "85.137.253.64"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.2.2.37",
+     "server": "10.2.2.1",
+     "score": 83.2,
+     "severity": "low",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.504,
+      "dur": 0.977,
+      "hist": 0.846
+     },
+     "error": null
+    },
+    {
+     "client": "10.2.2.37",
+     "server": "142.250.114.94",
+     "score": 29.7,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.751,
+      "ds": 0.439,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.2.2.37",
+     "server": "173.232.146.62",
+     "score": 12.4,
+     "severity": "none",
+     "ports": [
+      25658
+     ],
+     "subscores": {
+      "ts": 0.339,
+      "ds": 0.156,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-03-12-remcos",
+   "kind": "malware",
+   "file": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
+   "pairs_scored": 4,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "193.178.170.155"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.3.12.101",
+     "server": "142.251.116.106",
+     "score": 39.2,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.569,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.3.12.101",
+     "server": "107.180.27.68",
+     "score": 38.3,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.533,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.3.12.101",
+     "server": "159.65.191.64",
+     "score": 29.4,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.177,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.3.12.101",
+     "server": "10.3.12.1",
+     "score": 14.8,
+     "severity": "none",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 0.117,
+      "ds": 0.476,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-05-22-netsupport",
+   "kind": "malware",
+   "file": "2026-05-22-SmartApeSG-activity.pcap",
+   "pairs_scored": 7,
+   "flagged": 1,
+   "false_positives": 1,
+   "c2": [
+    "89.110.110.119",
+    "194.180.191.223"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.5.22.101",
+     "server": "10.5.22.1",
+     "score": 55.6,
+     "severity": "base",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 0.177,
+      "ds": 0.551,
+      "dur": 0.998,
+      "hist": 0.5
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "142.251.157.119",
+     "score": 47.4,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.895,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "142.250.113.94",
+     "score": 39.8,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.592,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "74.178.76.128",
+     "score": 32.6,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.5,
+      "ds": 0.803,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "23.219.89.34",
+     "score": 24.1,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.503,
+      "ds": 0.463,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "23.219.89.25",
+     "score": 23.5,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.5,
+      "ds": 0.441,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.22.101",
+     "server": "89.110.110.119",
+     "score": 10.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.123,
+      "ds": 0.276,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "kind": "malware",
+   "file": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
+   "pairs_scored": 7,
+   "flagged": 2,
+   "false_positives": 1,
+   "c2": [
+    "89.110.110.119",
+    "185.163.47.217"
+   ],
+   "c2_matched": [
+    "89.110.110.119"
+   ],
+   "top": [
+    {
+     "client": "10.5.27.101",
+     "server": "10.5.27.1",
+     "score": 66.2,
+     "severity": "base",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.65,
+      "dur": 1.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "89.110.110.119",
+     "score": 57.2,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.5,
+      "ds": 0.864,
+      "dur": 0.922,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "20.190.135.19",
+     "score": 42.7,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.709,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "2.20.178.238",
+     "score": 33.9,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.658,
+      "ds": 0.696,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "150.171.28.11",
+     "score": 28.5,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.504,
+      "ds": 0.635,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "150.171.27.11",
+     "score": 22.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.082,
+      "ds": 0.797,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.5.27.101",
+     "server": "199.232.214.172",
+     "score": 10.1,
+     "severity": "none",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 0.023,
+      "ds": 0.381,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "kind": "malware",
+   "file": "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
+   "pairs_scored": 0,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "185.14.92.102"
+   ],
+   "c2_matched": [],
+   "top": []
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "kind": "malware",
+   "file": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
+   "pairs_scored": 6,
+   "flagged": 1,
+   "false_positives": 1,
+   "c2": [
+    "144.124.242.171",
+    "5.252.177.69"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.8.12.152",
+     "server": "10.8.12.1",
+     "score": 54.3,
+     "severity": "base",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.471,
+      "ds": 0.705,
+      "dur": 0.997,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.8.12.152",
+     "server": "192.145.236.38",
+     "score": 44.4,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.776,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.8.12.152",
+     "server": "4.247.188.224",
+     "score": 43.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.72,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.8.12.152",
+     "server": "4.150.223.98",
+     "score": 35.2,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.409,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.8.12.152",
+     "server": "5.161.124.201",
+     "score": 29.2,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.167,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.8.12.152",
+     "server": "20.190.157.14",
+     "score": 15.1,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.067,
+      "ds": 0.536,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "kind": "malware",
+   "file": "2026-09-08-XWorm-post-infection-traffic.pcap",
+   "pairs_scored": 0,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "43.228.157.141"
+   ],
+   "c2_matched": [],
+   "top": []
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "kind": "malware",
+   "file": "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
+   "pairs_scored": 2,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "144.124.242.171"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.9.15.207",
+     "server": "10.9.15.1",
+     "score": 40.8,
+     "severity": "none",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.665,
+      "ds": 0.966,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.9.15.207",
+     "server": "207.148.25.29",
+     "score": 28.6,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.144,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "kind": "malware",
+   "file": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+   "pairs_scored": 2,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "195.63.128.106"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.9.30.101",
+     "server": "35.170.55.9",
+     "score": 28.5,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.142,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.9.30.101",
+     "server": "10.9.30.1",
+     "score": 23.6,
+     "severity": "none",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.335,
+      "ds": 0.609,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-11-12-cncmachinerms",
+   "kind": "malware",
+   "file": "2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+   "pairs_scored": 6,
+   "flagged": 1,
+   "false_positives": 1,
+   "c2": [
+    "87.199.205.61"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.11.12.57",
+     "server": "10.11.12.1",
+     "score": 64.9,
+     "severity": "base",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.696,
+      "dur": 0.902,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.12.57",
+     "server": "23.220.251.69",
+     "score": 33.6,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.344,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.12.57",
+     "server": "52.123.129.14",
+     "score": 31.4,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.5,
+      "ds": 0.757,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.12.57",
+     "server": "38.146.27.85",
+     "score": 28.9,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.157,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.12.57",
+     "server": "150.171.28.11",
+     "score": 28.3,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.5,
+      "ds": 0.632,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.12.57",
+     "server": "151.101.182.172",
+     "score": 11.1,
+     "severity": "none",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 0.021,
+      "ds": 0.422,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "kind": "malware",
+   "file": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+   "pairs_scored": 12,
+   "flagged": 2,
+   "false_positives": 2,
+   "c2": [
+    "93.152.209.36"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.11.16.128",
+     "server": "10.11.16.2",
+     "score": 66.7,
+     "severity": "base",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.128,
+      "ds": 0.731,
+      "dur": 1.0,
+      "hist": 0.81
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "52.123.128.14",
+     "score": 61.1,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.999,
+      "ds": 0.676,
+      "dur": 0.769,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "150.171.110.177",
+     "score": 47.2,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.889,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "104.21.35.159",
+     "score": 44.4,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.776,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "184.29.91.124",
+     "score": 43.6,
+     "severity": "none",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 0.746,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "150.171.110.180",
+     "score": 42.8,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.711,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "66.223.49.89",
+     "score": 42.1,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.683,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.11.16.128",
+     "server": "142.250.138.94",
+     "score": 41.6,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.664,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "kind": "malware",
+   "file": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+   "pairs_scored": 2,
+   "flagged": 1,
+   "false_positives": 0,
+   "c2": [
+    "83.141.88.113"
+   ],
+   "c2_matched": [
+    "83.141.88.113"
+   ],
+   "top": [
+    {
+     "client": "10.12.1.234",
+     "server": "83.141.88.113",
+     "score": 65.5,
+     "severity": "base",
+     "ports": [
+      8133
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.384,
+      "dur": 0.736,
+      "hist": 0.5
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.1.234",
+     "server": "10.12.1.1",
+     "score": 19.3,
+     "severity": "none",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.072,
+      "ds": 0.702,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "kind": "benign",
+   "file": "2026-08-06-example-of-initial-file-download.pcap",
+   "pairs_scored": 0,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [],
+   "c2_matched": [],
+   "top": []
+  },
+  {
+   "id": "mta-2026-11-25-web-server",
+   "kind": "benign",
+   "file": "2026-11-25-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+   "pairs_scored": 642,
+   "flagged": 111,
+   "false_positives": 111,
+   "c2": [],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "185.224.128.16",
+     "server": "203.161.44.208",
+     "score": 99.4,
+     "severity": "medium",
+     "ports": [
+      8080
+     ],
+     "subscores": {
+      "ts": 0.975,
+      "ds": 1.0,
+      "dur": 1.0,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "185.242.226.97",
+     "server": "203.161.44.208",
+     "score": 97.3,
+     "severity": "medium",
+     "ports": [
+      7810,
+      7857,
+      7867,
+      7877,
+      7887,
+      7936
+     ],
+     "subscores": {
+      "ts": 0.893,
+      "ds": 1.0,
+      "dur": 1.0,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "139.162.116.160",
+     "server": "203.161.44.208",
+     "score": 97.3,
+     "severity": "medium",
+     "ports": [
+      500
+     ],
+     "subscores": {
+      "ts": 0.911,
+      "ds": 1.0,
+      "dur": 0.979,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "185.242.226.68",
+     "server": "203.161.44.208",
+     "score": 95.9,
+     "severity": "medium",
+     "ports": [
+      23900,
+      24296,
+      24576,
+      24874,
+      25000,
+      25080
+     ],
+     "subscores": {
+      "ts": 0.902,
+      "ds": 1.0,
+      "dur": 0.932,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "185.242.226.166",
+     "server": "203.161.44.208",
+     "score": 93.3,
+     "severity": "medium",
+     "ports": [
+      11,
+      49,
+      51,
+      80,
+      129,
+      137
+     ],
+     "subscores": {
+      "ts": 0.773,
+      "ds": 1.0,
+      "dur": 0.96,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "77.90.185.78",
+     "server": "203.161.44.208",
+     "score": 93.2,
+     "severity": "medium",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 0.782,
+      "ds": 1.0,
+      "dur": 0.947,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "66.132.172.252",
+     "server": "203.161.44.208",
+     "score": 87.8,
+     "severity": "low",
+     "ports": [
+      104,
+      4442,
+      11678,
+      21017,
+      21565,
+      24809
+     ],
+     "subscores": {
+      "ts": 0.634,
+      "ds": 0.94,
+      "dur": 0.94,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "45.204.146.203",
+     "server": "203.161.44.208",
+     "score": 87.5,
+     "severity": "low",
+     "ports": [
+      123,
+      11211
+     ],
+     "subscores": {
+      "ts": 0.534,
+      "ds": 1.0,
+      "dur": 0.964,
+      "hist": 1.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "kind": "benign",
+   "file": "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+   "pairs_scored": 650,
+   "flagged": 113,
+   "false_positives": 113,
+   "c2": [],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "185.224.128.16",
+     "server": "203.161.44.208",
+     "score": 99.4,
+     "severity": "medium",
+     "ports": [
+      8080
+     ],
+     "subscores": {
+      "ts": 0.975,
+      "ds": 1.0,
+      "dur": 1.0,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "185.242.226.166",
+     "server": "203.161.44.208",
+     "score": 96.8,
+     "severity": "medium",
+     "ports": [
+      11,
+      49,
+      51,
+      80,
+      129,
+      137
+     ],
+     "subscores": {
+      "ts": 0.928,
+      "ds": 1.0,
+      "dur": 0.942,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "154.58.4.13",
+     "server": "203.161.44.208",
+     "score": 94.8,
+     "severity": "medium",
+     "ports": [
+      5060
+     ],
+     "subscores": {
+      "ts": 0.843,
+      "ds": 0.998,
+      "dur": 0.952,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "66.132.172.247",
+     "server": "203.161.44.208",
+     "score": 94.6,
+     "severity": "medium",
+     "ports": [
+      4331,
+      9344,
+      11207,
+      13682,
+      25689,
+      35340
+     ],
+     "subscores": {
+      "ts": 0.811,
+      "ds": 1.0,
+      "dur": 0.973,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "185.242.226.68",
+     "server": "203.161.44.208",
+     "score": 91.7,
+     "severity": "medium",
+     "ports": [
+      28027,
+      28034,
+      28109,
+      28159,
+      28672,
+      28975
+     ],
+     "subscores": {
+      "ts": 0.725,
+      "ds": 1.0,
+      "dur": 0.944,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "77.90.185.78",
+     "server": "203.161.44.208",
+     "score": 91.6,
+     "severity": "medium",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 0.871,
+      "ds": 0.871,
+      "dur": 0.923,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "139.162.116.160",
+     "server": "203.161.44.208",
+     "score": 91.4,
+     "severity": "medium",
+     "ports": [
+      500
+     ],
+     "subscores": {
+      "ts": 0.735,
+      "ds": 1.0,
+      "dur": 0.921,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "147.93.176.170",
+     "server": "203.161.44.208",
+     "score": 91.3,
+     "severity": "medium",
+     "ports": [
+      5060
+     ],
+     "subscores": {
+      "ts": 0.655,
+      "ds": 0.997,
+      "dur": 1.0,
+      "hist": 1.0
+     },
+     "error": null
+    }
+   ]
+  }
+ ]
+}
