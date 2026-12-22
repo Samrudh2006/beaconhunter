@@ -6,7 +6,6 @@ bytes of the payload (for TLS/DNS) and nothing else.
 
 from __future__ import annotations
 
-import socket
 import struct
 from typing import NamedTuple, Optional
 
@@ -23,6 +22,31 @@ class Packet(NamedTuple):
     tcp_flags: int      # 0 for UDP
     payload: bytes      # transport payload, truncated by the caller
     ip_len: int         # total IP length as seen on the wire
+
+
+def _ipv4(raw: bytes) -> str:
+    return "%d.%d.%d.%d" % (raw[0], raw[1], raw[2], raw[3])
+
+
+def _ipv6(raw: bytes) -> str:
+    """RFC 5952 text form, pure Python so it also runs under Pyodide."""
+    groups = ["%x" % ((raw[i] << 8) | raw[i + 1]) for i in range(0, 16, 2)]
+    best_start, best_len, i = -1, 0, 0
+    while i < 8:
+        if groups[i] == "0":
+            j = i
+            while j < 8 and groups[j] == "0":
+                j += 1
+            if j - i > best_len:
+                best_start, best_len = i, j - i
+            i = j
+        else:
+            i += 1
+    if best_len >= 2:
+        left = ":".join(groups[:best_start])
+        right = ":".join(groups[best_start + best_len:])
+        return left + "::" + right
+    return ":".join(groups)
 
 
 TCP_FIN = 0x01
@@ -90,8 +114,8 @@ def parse(ts: float, linktype: int, data: bytes, payload_cap: int = 1600) -> Opt
             return None
         total_len = struct.unpack("!H", data[offset + 2:offset + 4])[0]
         proto = data[offset + 9]
-        src = socket.inet_ntoa(data[offset + 12:offset + 16])
-        dst = socket.inet_ntoa(data[offset + 16:offset + 20])
+        src = _ipv4(data[offset + 12:offset + 16])
+        dst = _ipv4(data[offset + 16:offset + 20])
         l4 = offset + ihl
         # Fragments other than the first carry no transport header.
         frag = struct.unpack("!H", data[offset + 6:offset + 8])[0]
@@ -105,8 +129,8 @@ def parse(ts: float, linktype: int, data: bytes, payload_cap: int = 1600) -> Opt
         payload_len = struct.unpack("!H", data[offset + 4:offset + 6])[0]
         total_len = payload_len + 40
         nxt = data[offset + 6]
-        src = socket.inet_ntop(socket.AF_INET6, data[offset + 8:offset + 24])
-        dst = socket.inet_ntop(socket.AF_INET6, data[offset + 24:offset + 40])
+        src = _ipv6(data[offset + 8:offset + 24])
+        dst = _ipv6(data[offset + 24:offset + 40])
         l4 = offset + 40
         # Walk a couple of extension headers; anything else is skipped.
         hops = 0

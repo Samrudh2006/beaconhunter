@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 /captures/
+node_modules/
+package-lock.json
 data/ip2asn-v4.tsv.gz
 data/tranco-top1m.csv
 data/ja3-blocklist.csv
