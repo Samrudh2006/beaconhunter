@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 from . import asn as asnmod
-from . import beacon, dnsq, dnstunnel, flows, packet as pkt, pcap, quic as quicmod, session, tls
+from . import beacon, dnsq, dnstunnel, flows, http as httpmod, packet as pkt, pcap, quic as quicmod, session, tls
 
 FLAG_THRESHOLD = 55.0
 COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25, 21, 22}
@@ -166,7 +166,7 @@ def analyze_capture(
     result_meta = {"monitored_hosts": sorted(protected)}
 
     flow_rows: list[dict] = []
-    session_rows: list[dict] = []
+    session_rows: dict[tuple, dict] = {}
     ja3_table: dict[str, dict] = {}
     ja4_table: dict[str, dict] = {}
     ja3s_table: dict[str, dict] = {}
@@ -311,6 +311,7 @@ def analyze_capture(
             "benign": benign_evidence,
         })
         if f.proto == 6 and f.packets >= 10:
+            request = httpmod.parse_request(f.client_payload) if f.client_payload else None
             sess = session.score_session(
                 port=f.sport_srv, proto=f.proto, payload=f.client_payload,
                 server_payload=f.server_payload, tls_hello_seen=bool(f.client_payload[:1] == b"\x16"),
@@ -323,15 +324,25 @@ def analyze_capture(
                 destination_ports=len(dest_ports[(f.client, f.server)]),
                 common_ports=COMMON_SERVER_PORTS,
                 benign_evidence=benign_evidence,
+                http=request,
             )
             if sess.score >= 40:
-                session_rows.append({
-                    "client": f.client, "server": f.server, "server_port": f.sport_srv,
-                    "proto": "TCP", "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
-                    "duration_s": round(f.duration, 1), "packets": f.packets, "bytes": f.bytes,
-                    "client_bytes": f.client_bytes, "server_bytes": f.server_bytes,
-                    "ja3": ja3, "ja4": ja4, "ja3s": ja3s, "sni": sni, **sess.to_dict(),
-                })
+                # One row per endpoint, the strongest session: a host that
+                # opens a dozen short connections to the same address is one
+                # finding, not twelve.
+                key = (f.client, f.server, f.sport_srv)
+                if sess.score > session_rows.get(key, {}).get("score", -1):
+                    session_rows[key] = {
+                        "client": f.client, "server": f.server, "server_port": f.sport_srv,
+                        "proto": "TCP", "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
+                        "duration_s": round(f.duration, 1), "packets": f.packets, "bytes": f.bytes,
+                        "client_bytes": f.client_bytes, "server_bytes": f.server_bytes,
+                        "ja3": ja3, "ja4": ja4, "ja3s": ja3s, "sni": sni,
+                        "http_method": request.method if request else None,
+                        "http_target": request.target if request else None,
+                        "http_host": request.host if request else None,
+                        **sess.to_dict(),
+                    }
         groups[(f.client, f.server, f.sport_srv, f.proto)].append(f)
 
     # Reconnect beacons: one connection per check-in.
@@ -404,7 +415,7 @@ def analyze_capture(
         if len(beacons) >= keep:
             break
 
-    session_rows.sort(key=lambda r: r["score"], reverse=True)
+    session_rows = sorted(session_rows.values(), key=lambda r: r["score"], reverse=True)
     tunnels = dnstunnel.analyse(dns_queries, dns_responses)
 
     hosts: dict[str, dict] = {}

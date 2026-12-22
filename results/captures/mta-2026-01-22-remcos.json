@@ -1,6 +1,6 @@
 {
  "file": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
- "path": "/tmp/cap/out/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+ "path": "captures/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
  "sha256": "2bf9b92fc6399249943cd4669d5a187fceecb27c3fc9371443d286c32c2d1441",
  "size_bytes": 44942644,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.4,
  "monitored_hosts": [
   "10.1.22.101"
  ],
@@ -1284,8 +1284,36 @@
    ]
   }
  ],
- "sessions": [],
- "flagged_sessions": 0,
+ "sessions": [
+  {
+   "client": "10.1.22.101",
+   "server": "109.172.91.23",
+   "server_port": 443,
+   "proto": "TCP",
+   "first_seen": 1769098075.778,
+   "last_seen": 1769098096.625,
+   "duration_s": 20.8,
+   "packets": 22,
+   "bytes": 3745,
+   "client_bytes": 2525,
+   "server_bytes": 1220,
+   "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "ja4": "t13i010400_0f2cb44170f4_5c4c70b73fa0",
+   "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
+   "score": 55.0,
+   "tier": "low",
+   "reasons": [
+    "TLS ClientHello without SNI",
+    "client addressed this server by IP literal and sent at least half of the session's bytes",
+    "host almost never talks to this destination"
+   ]
+  }
+ ],
+ "flagged_sessions": 1,
  "dns_tunnels": [
   {
    "client": "10.1.22.101",
@@ -1837,6 +1865,106 @@
    ],
    "blocklisted": false,
    "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "ja3": "585f958d8c79349398d33ad2714547b0",
+   "count": 59,
+   "snis": [
+    "cloudflare-ech.com",
+    "www.googletagmanager.com",
+    "ajax.googleapis.com",
+    "fonts.googleapis.com",
+    "code.jquery.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 7,
+   "snis": [
+    "login.live.com",
+    "officeclient.microsoft.com",
+    "ecs.office.com",
+    "mrodevicemgr.officeapps.live.com",
+    "v10.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "ja3": "e9b8153c906db7e10adea532162c2203",
+   "count": 6,
+   "snis": [
+    "assets.msn.com",
+    "th.bing.com",
+    "img-s-msn-com.akamaized.net",
+    "prod-streaming-video-msn-com.akamaized.net",
+    "c.bing.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 1,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d2014h2_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "d7268fba5c8ebdc86121861931c04402",
+   "count": 1,
+   "snis": [
+    "browser.events.data.msn.cn"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "count": 1,
+   "snis": [
+    "oilporter.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "count": 1,
+   "snis": [
+    "oilporter.com"
+   ],
+   "clients": [
+    "10.1.22.101"
+   ]
+  },
+  {
+   "ja4": "t13i010400_0f2cb44170f4_5c4c70b73fa0",
+   "ja3": "a85be79f7b569f1df5e6087b69deb493",
+   "count": 1,
+   "snis": [],
+   "clients": [
+    "10.1.22.101"
+   ]
   }
  ],
  "ja3s": [

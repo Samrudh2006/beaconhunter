@@ -8,8 +8,8 @@
 <text x="756" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">GhostWeaver RAT / Mi…  02-02</text>
 <rect x="233.0" y="92" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
-<rect x="468.0" y="92" width="232.0" height="13" rx="2" fill="#1f2b38"/>
-<text x="756" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/2</text>
+<rect x="468.0" y="92" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
+<text x="756" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">NetSupport RAT + uni…  05-22</text>
 <rect x="233.0" y="114" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
 <rect x="468.0" y="114" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
@@ -20,11 +20,11 @@
 <text x="756" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">unidentified RAT + f…  08-12</text>
 <rect x="233.0" y="158" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
-<rect x="468.0" y="158" width="232.0" height="13" rx="2" fill="#1f2b38"/>
-<text x="756" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/2</text>
+<rect x="468.0" y="158" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
+<text x="756" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
 <text x="0" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  01-22</text>
-<rect x="233.0" y="180" width="467.0" height="13" rx="2" fill="#1f2b38"/>
-<text x="756" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">0/1</text>
+<rect x="233.0" y="180" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
+<text x="756" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
 <text x="0" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  03-12</text>
 <rect x="233.0" y="202" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
@@ -47,6 +47,6 @@
 <rect x="233.0" y="334" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
 <text x="0" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">DowntheDRAIN infoste…  12-01</text>
-<rect x="233.0" y="356" width="467.0" height="13" rx="2" fill="#1f2b38"/>
-<text x="756" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">0/1</text>
+<rect x="233.0" y="356" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
+<text x="756" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
 </svg>

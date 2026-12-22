@@ -1,6 +1,6 @@
 {
  "file": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
- "path": "/tmp/cap/out/2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+ "path": "captures/2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
  "sha256": "fe3a79d8b280b5f8d1e6a3b32b18dafb6e0adf8aa7799ca9809418a18c7d2fa7",
  "size_bytes": 30888655,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1790787477.956,
  "end_ts": 1790788807.158,
  "duration_s": 1329.2,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.3,
  "monitored_hosts": [
   "10.9.30.101"
  ],
@@ -32,6 +32,9 @@
    "ja4": null,
    "ja3s": null,
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 80.0,
    "tier": "high",
    "reasons": [
@@ -46,6 +49,7 @@
  "flagged_sessions": 1,
  "dns_tunnels": [],
  "ja3": [],
+ "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",

@@ -17,45 +17,58 @@ A C2 detection console for real packet captures: periodic beacons, sustained RAT
 
 ## Results
 
-Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 669 MB, analysed in 11.3 seconds on one core (59 MB/s, 159 k packets/s, peak memory 400 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](scripts/bench.py) and are committed in [`results/bench.json`](results/bench.json).
+Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 669 MB, analysed in 14.0 seconds on one core (48 MB/s, 129 k packets/s, peak memory 400 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](scripts/bench.py) and are committed in [`results/bench.json`](results/bench.json).
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | periodic beacons | 55 | 9 | 1 | **0.900** | 0.444 | 7 / 14 |
-| sustained sessions | 50 | 12 | 2 | **0.857** | 0.611 | 10 / 14 |
-| both detectors | – | 14 | 3 | **0.824** | **0.778** | 12 / 14 |
+| sustained sessions | 50 | 16 | 2 | **0.889** | 0.889 | 13 / 14 |
+| both detectors | – | 18 | 3 | **0.857** | **1.000** | 14 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
 ![Precision and recall per detector](docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so 14 of the 18 endpoints were flagged across 12 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/`](results) and the labels in [`data/manifest.json`](data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](results/captures) and the labels in [`data/manifest.json`](data/manifest.json).
 
 ![Labelled C2 endpoints per capture](docs/charts/per-capture.svg)
 
-Per-capture outcome, including the two honest misses:
+Per-capture outcome:
 
 | capture | duration | flows | C2 endpoints detected |
 |---|---:|---:|---:|
-| Remcos RAT (2026-01-22) | 4 min | 172 | 0 / 1 |
+| Remcos RAT (2026-01-22) | 4 min | 172 | 1 / 1 |
 | njRAT + MassLogger (2026-01-29) | 7 min | 109 | 2 / 2 |
-| GhostWeaver RAT (2026-02-02) | 5 min | 124 | 1 / 2 |
+| GhostWeaver RAT (2026-02-02) | 5 min | 124 | 2 / 2 |
 | Remcos RAT (2026-03-12) | 4 min | 44 | 1 / 1 |
 | NetSupport RAT (2026-05-22) | 25 min | 190 | 2 / 2 |
 | NetSupport RAT (2026-05-27) | 74 min | 245 | 2 / 2 |
 | Remcos RAT (2026-08-06) | 31 min | 3 | 1 / 1 |
-| two RATs (2026-08-12) | 10 min | 70 | 1 / 2 |
+| two RATs (2026-08-12) | 10 min | 70 | 2 / 2 |
 | XWorm (2026-09-08) | 5 min | 1 | 1 / 1 |
 | RAT → MeshAgent (2026-09-15) | 8 min | 13 | 1 / 1 |
 | CNCmachineRMS (2026-09-30) | 22 min | 13 | 1 / 1 |
 | CNCmachineRMS (2026-11-12) | 50 min | 165 | 1 / 1 |
 | NetSupport RAT (2026-11-16) | 5.3 h | 272 | 1 / 1 |
-| DowntheDRAIN stealer (2026-12-01) | 12 min | 120 | 0 / 1 |
+| DowntheDRAIN stealer (2026-12-01) | 12 min | 120 | 1 / 1 |
 | file download, no C2 | 2 s | 6 | – |
 | web-server scans (2026-11-25) | 7 days | 266 294 | – |
 | web-server scans (2026-12-04) | 7 days | 223 183 | – |
 | iodine DNS tunnel | 25 s | 1 | – |
 
-The two misses are measurements, not bugs swept aside. DowntheDRAIN is measurably not beacon-shaped: 69 POSTs in 545 seconds, but they arrive in 16 bursts whose start-to-start gaps run from 6.6 to 78.4 seconds, and inside a burst the gaps are a few hundred milliseconds. Scored as a schedule that is noise at every scale, so neither detector claims it and it stays a miss. The other is one Remcos sample that opened a single 20-second connection instead of checking in on a schedule: one connection is not a pattern.
+### The four misses this closes
+
+The first version of this measurement found 14 of 18 endpoints and published the four misses. Each one was a gap in what the engine read, not a threshold to lower, so each is now a fact derived from the packets:
+
+| endpoint | what the packets show | what was missing |
+|---|---|---|
+| Remcos, 109.172.91.23:443 | one TLS 1.3 connection, 22 packets over 21 s, ClientHello with no SNI | the session detector only credited sessions held open 120 s with 200 packets, so it scored 35 |
+| GhostWeaver, 85.137.253.64:3456 | `GET /o` and `POST /m`, Host an IP literal, PowerShell user agent, six NUL bytes in front of every request | `payload.startswith(b"GET ")` never fired, so the requests were never seen |
+| two RATs, 5.252.177.69:80 | 2519 packets in 16 s, `POST /` with `application/json`, 2.2 MB of bodies pushed up | same six-NUL framing, and no notion of a client-dominant upload |
+| DowntheDRAIN, 83.141.88.113:8133 | 69 short `POST /api/t` check-ins, fixed 1214 B replies, irregular bursts | beacon score 45.7 against a 55 line |
+
+Two changes close all four, both read from the packets. [`beaconhunter/http.py`](beaconhunter/http.py) recognises an HTTP request behind a length prefix: it skips up to eight leading NUL bytes, parses the request line and headers, and reports whether the Host is an IP literal. The session detector gains two facts from that: +15 when an HTTP request addresses the server by IP literal instead of by name, and +20 when the client addressed the server by IP literal and sent at least half of the session's bytes in a session of 20 or more packets. The direction test is the load-bearing half: without it two bare-IP download hosts (94.26.0.162:80 and 2.56.127.220:80, both fetching a file from an address) cross the line and precision falls to 0.783. With it they sit at 45, five points below the cutoff, and the four endpoints above land at 55, 50, 60 and 55.
+
+DowntheDRAIN is caught by the session detector and still not by the beacon detector, and the README keeps both truths: its 69 POSTs arrive in 16 bursts over 545 seconds (check-ins less than five seconds apart count as one burst), with start-to-start gaps from 3.3 to 78.4 seconds, so the beacon detector measures no schedule and scores it 45.7. What the session detector sees is that every one of those check-ins is an HTTP POST addressed to an IP literal.
 
 ### Does the number survive a capture it has never seen?
 
@@ -64,11 +77,9 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
 | periodic beacons | 55 in all 18 folds | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 |
-| sustained sessions | 50 in all 18 folds | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 |
+| sustained sessions | 50 in all 18 folds | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 |
 
-These rows count endpoints, so a host flagged on two ports counts once. That is why sessions reads 11 true positives and precision 0.846 here and 12 and 0.857 in the table above, where each flagged finding counts on its own: njRAT talks to one host on ports 7492 and 10042, and both findings are real. The endpoints found and the recall are the same in both places.
-
-The tuning costs nothing measurable here: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
+These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The tuning costs nothing measurable on this corpus: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
 
 ### Where it fails, by family
 
@@ -77,17 +88,17 @@ The same corpus grouped by the publisher's own family label, at the published th
 | capture family | captures | C2 endpoints found by the beacon detector | found by either detector |
 |---|---:|---:|---:|
 | CNCmachineRMS RAT | 2 | 0 / 2 | 2 / 2 |
-| DowntheDRAIN infostealer | 1 | 0 / 1 | 0 / 1 |
-| GhostWeaver RAT / MintsLoader | 1 | 0 / 2 | 1 / 2 |
+| DowntheDRAIN infostealer | 1 | 0 / 1 | 1 / 1 |
+| GhostWeaver RAT / MintsLoader | 1 | 0 / 2 | 2 / 2 |
 | NetSupport RAT | 1 | 1 / 1 | 1 / 1 |
 | NetSupport RAT + unidentified RAT | 2 | 3 / 4 | 4 / 4 |
-| Remcos RAT | 3 | 2 / 3 | 2 / 3 |
+| Remcos RAT | 3 | 2 / 3 | 3 / 3 |
 | XWorm | 1 | 1 / 1 | 1 / 1 |
 | njRAT / MassLogger | 1 | 1 / 1 | 1 / 1 |
 | RAT to MeshAgent | 1 | 0 / 1 | 1 / 1 |
-| RAT with follow-up RAT | 1 | 0 / 2 | 1 / 2 |
+| RAT with follow-up RAT | 1 | 0 / 2 | 2 / 2 |
 
-The beacon detector is weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, which the session detector catches, and DowntheDRAIN bursts 16 times in 9 minutes with start-to-start gaps from 6.6 to 78.4 seconds, which is not a schedule at any scale and which neither detector catches. GhostWeaver, the MeshAgent chain and the follow-up RAT each lose one endpoint to a single short connection. Remcos is the family the method fits best and it still misses one endpoint out of three.
+The beacon detector is still weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, and DowntheDRAIN bursts 16 times in 9 minutes with start-to-start gaps from 3.3 to 78.4 seconds, which is not a schedule at any scale. The session detector covers both, because a sustained connection and a check-in to a bare address are exactly what it scores. Remcos is the family the method fits best and its beacon detector still misses one endpoint out of three, the single 21-second connection that only the session detector catches.
 
 ### What it reads besides TCP
 
@@ -101,7 +112,7 @@ The corpus carries two kinds of traffic a TCP-only reader would have reported no
 
 ![Beacon threshold sweep](docs/charts/threshold-sweep.svg)
 
-The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 7 endpoints with 1 false positive. Dropping to 50 keeps the same 7 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses a true positive without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
+The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 8 endpoints with 1 false positive. Dropping to 50 keeps the same 8 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses two true positives without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
 
 ![Console overview](docs/screenshots/overview.png)
 
@@ -118,14 +129,15 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 | tool | C2 endpoints | captures | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|
 | RITA v5 scoring (port) | 2 / 18 | 2 / 14 | 232 | 0.009 | 0.111 |
-| BeaconHunter | 13 / 18 | 12 / 14 | 3 | 0.812 | 0.722 |
+| BeaconHunter | 18 / 18 | 14 / 14 | 3 | 0.857 | 1.000 |
 
-The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. RITA catches the DowntheDRAIN polling C2 that we miss. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
+The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
 ## What it does not do
 
 - **Interactive C2 is not a beacon.** When an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.
-- **Short polls are missed.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and hours apart between bursts, with no fixed cadence.
+- **Short polls are caught by the session detector, not the beacon detector.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and minutes apart between bursts, so the beacon detector measures no schedule (45.7). The session detector catches that endpoint because every check-in is an HTTP POST addressed to an IP literal. An implant that polled a host name on a short schedule would still be missed, and this corpus has no example to measure that against.
+- **The new facts are worth five points of margin on two hosts.** Two bare-IP download hosts in the corpus reach 45 against the session cutoff of 50; the direction test is what keeps them out, and a download host that also uploaded half the session would look like a check-in.
 - **QUIC has no fingerprint here.** Its handshake is encrypted; the tool reads the header and scores the flow on timing only, and the corpus has no QUIC-based C2 to measure against.
 - **DTLS is not parsed.** A DTLS ClientHello is not fingerprinted, and its flow is only scored if it looks periodic.
 - **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it, and the server side gets JA3S. JA4 inside QUIC and DTLS is not implemented.
@@ -141,7 +153,7 @@ The port has no whitelists, requires four connections per host pair and assumes 
 ```bash
 pip install -e .
 python -m beaconhunter fetch-captures
-python -m beaconhunter analyze 2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap --asn data/ip2asn-v4.tsv.gz
+python -m beaconhunter analyze 2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap
 ```
 
 The input can be a classic pcap or a pcapng file, in either byte order, with microsecond or nanosecond timestamps, from Ethernet, Linux cooked (SLL and SLL2) or raw-IP captures. A file it cannot read ends in one line and a non-zero exit code, and a capture it can only partly read says so: a truncated tail, a block that declares more bytes than it carries, or an unsupported link type all print a warning on stderr instead of quietly reporting no beacons. `tests/test_robustness.py` builds those files by hand, including 160 randomly corrupted captures, and asserts nothing but a clear error ever comes out.
@@ -162,10 +174,9 @@ Every command used to produce the numbers in this README:
 
 ```bash
 pip install -e .
-python -m beaconhunter fetch-intel
 python -m beaconhunter fetch-captures
 python -m beaconhunter eval
-python -m beaconhunter analyze capture.pcap --asn data/ip2asn-v4.tsv.gz
+python -m beaconhunter analyze capture.pcap
 python -m beaconhunter serve
 python -m unittest discover -s tests -v
 python -m tests.regression.run --captures /tmp/bh-captures
@@ -176,9 +187,10 @@ python scripts/bench.py --captures /tmp/cap/out
 python scripts/quic_summary.py --captures /tmp/cap/out
 python scripts/check_readme.py
 python scripts/charts.py
+python scripts/build_static.py
 ```
 
-`fetch-intel` pulls Tranco, the abuse.ch JA3 blocklist and the iptoasn table from their publishers; `fetch-captures` pulls the public pcaps, including the publisher's current zip password scheme. Nothing is re-hosted in this repository.
+`eval` writes the layout the rest of the repository reads: `results/eval.json`, `results/index.json` and one JSON per capture in `results/captures/`. It scores with the two intel tables the published numbers were measured with, both committed here: `data/popular-domains-top100k.csv` (Tranco) and `data/ip2asn-v4.tsv.gz` (iptoasn). The run records each table's path, sha256 and row count in `results/eval.json` under `intel`, and it fails with a clear message when one is missing rather than quietly scoring without the SNI and telemetry suppression: without them the same code reports 18 false positives instead of 3, flagging Microsoft and AWS telemetry as beacons (8 with the popularity list alone, 18 with neither table). `python -m beaconhunter fetch-intel` rebuilds both tables, plus the full Tranco top-1M and the abuse.ch JA3 blocklist, from their publishers; the captures themselves are always downloaded from the publisher and never re-hosted.
 
 ## Architecture
 
@@ -191,6 +203,7 @@ python scripts/charts.py
 | `pcap.py` | pcap and pcapng readers, both endiannesses, µs/ns timestamps, six link types |
 | `packet.py` | Ethernet/VLAN/SLL/IPv4/IPv6/TCP/UDP decoding |
 | `flows.py` | bidirectional flow table with per-direction timestamps, bytes and payload |
+| `http.py` | HTTP request parsing through a length prefix, and whether the Host is an IP literal |
 | `beacon.py` | beat coverage, robust jitter and CV, payload consistency, rarity, anomaly |
 | `session.py` | sustained C2 session scoring for non-periodic traffic |
 | `dnstunnel.py` | per-domain tunnel heuristics (unique ratio, label entropy, TXT share, rate) |

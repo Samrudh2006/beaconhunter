@@ -1,6 +1,6 @@
 {
  "file": "2026-05-22-SmartApeSG-activity.pcap",
- "path": "/tmp/cap/out/2026-05-22-SmartApeSG-activity.pcap",
+ "path": "captures/2026-05-22-SmartApeSG-activity.pcap",
  "sha256": "ecfd1c75d3e1688052f4260b89af5ac627aa3aacd8d72008a788eee1c286d75d",
  "size_bytes": 63855660,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.6,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -761,6 +761,9 @@
    "ja4": null,
    "ja3s": null,
    "sni": null,
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 60.0,
    "tier": "medium",
    "reasons": [
@@ -785,6 +788,9 @@
    "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
    "ja3s": "15af977ce25de452b96affa2addb1036",
    "sni": "thunderplanethub.top",
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 45.0,
    "tier": "none",
    "reasons": [
@@ -809,6 +815,9 @@
    "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
    "ja3s": "15af977ce25de452b96affa2addb1036",
    "sni": "northernbridgeworks.com",
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
    "score": 45.0,
    "tier": "none",
    "reasons": [
@@ -1303,6 +1312,128 @@
    ],
    "blocklisted": false,
    "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "count": 23,
+   "snis": [
+    "thunderplanethub.top",
+    "fonts.gstatic.com",
+    "northernbridgeworks.com",
+    "tas02.sls.update.microsoft.com",
+    "clientservices.googleapis.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "ja3": "8f068d84c26ffa86a8b292e7faf3f033",
+   "count": 17,
+   "snis": [
+    "fp.msedge.net",
+    "edge.microsoft.com",
+    "www.msn.com",
+    "assets.msn.com",
+    "windows.msn.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
+   "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "count": 16,
+   "snis": [
+    "www.google.com",
+    "www.gstatic.com",
+    "ogads-pa.clients6.google.com",
+    "play.google.com",
+    "android.clients.google.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 14,
+   "snis": [
+    "login.live.com",
+    "settings-win.data.microsoft.com",
+    "tas02.sls.update.microsoft.com",
+    "fe2cr.update.microsoft.com",
+    "tas01.cwsapp.update.microsoft.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 6,
+   "snis": [
+    "go.microsoft.com",
+    "definitionupdates.microsoft.com",
+    "media.keyshot.com",
+    "dns.google",
+    "login.live.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "ja3": "ca836749c2ec816eae767e0ac334cf19",
+   "count": 6,
+   "snis": [
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d2014h2_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "d7268fba5c8ebdc86121861931c04402",
+   "count": 2,
+   "snis": [
+    "windows.msn.com",
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 1,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
+  },
+  {
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "count": 1,
+   "snis": [
+    "api.getfiddler.com"
+   ],
+   "clients": [
+    "10.5.22.101"
+   ]
   }
  ],
  "ja3s": [

@@ -1,6 +1,6 @@
 {
  "file": "2026-09-08-XWorm-post-infection-traffic.pcap",
- "path": "/tmp/cap/out/2026-09-08-XWorm-post-infection-traffic.pcap",
+ "path": "captures/2026-09-08-XWorm-post-infection-traffic.pcap",
  "sha256": "b3980aba704350696af90410ca597189a959d2772570721c39866e970cbb45fb",
  "size_bytes": 13279,
  "linktype": 1,
@@ -145,6 +145,7 @@
  "flagged_sessions": 0,
  "dns_tunnels": [],
  "ja3": [],
+ "ja4": [],
  "ja3s": [],
  "quic": {
   "flows": 0,

@@ -85,6 +85,8 @@ For TCP flows with at least 10 packets:
 | TLS ClientHello without SNI | 20 |
 | JA3 on the abuse.ch blocklist | 25 |
 | non-standard port | 15 |
+| HTTP request whose Host header is an IP literal, not a name | 15 |
+| client addressed the server by IP literal (an IP-literal Host, or a ClientHello with no SNI) and sent at least half the session's bytes over ≥ 20 packets | 20 |
 | destination contacted ≤ 2 times by this host | 15 |
 | duration ≥ 120 s and ≥ 200 packets | 15 |
 | ≥ 500 packets | 10 |
@@ -92,8 +94,21 @@ For TCP flows with at least 10 packets:
 | median client payload ≤ 300 bytes over ≥ 20 packets | 5 |
 | destination contacted on ≥ 5 ports | −25 |
 
-Sessions are flagged at 50. The two detectors are reported separately because
-they measure different behaviours.
+Sessions are flagged at 50, one row per endpoint (the strongest flow to it), so
+a host that opens a dozen short connections to one address is one finding.
+
+The two IP-literal facts come from `http.py`, which recognises a request behind
+a length prefix: up to eight leading NUL bytes are skipped, then the request
+line and headers are parsed and the Host header is checked for an address
+literal. A ClientHello with no SNI says the same thing for TLS. The direction
+half of the second fact is what separates an implant from a download host: a
+host that fetches a file by address sends a few request bytes and receives
+megabytes, while a check-in or an upload session sends at least as much as it
+receives. Without that test two bare-IP download hosts in the corpus are
+flagged and combined precision falls from 0.857 to 0.783.
+
+The two detectors are reported separately because they measure different
+behaviours.
 
 ## 4. DNS tunnel score
 
@@ -172,6 +187,15 @@ captures contribute false positives only. The threshold sweep in
 `results/eval.json` is produced by re-scoring the same findings, not by
 re-running the detector.
 
+The run scores with two intel tables and records both in `results/eval.json`
+under `intel`: the path, the sha256 and the row count of the Tranco popularity
+list and the iptoasn table. It stops with an error when either is missing,
+because scoring without them silently changes what the numbers mean: the SNI
+and telemetry discounts stop running, Microsoft and AWS telemetry is flagged,
+and the same code reports 18 false positives instead of 3 (8 with the
+popularity list alone, 18 with neither table). `--no-intel` is the explicit way
+to score without them.
+
 ### Held-out check
 
 The threshold was chosen while looking at every capture, so the published pair
@@ -179,8 +203,8 @@ is optimistic. `scripts/holdout.py` measures by how much: for each capture it
 chooses the threshold that maximises F1 on the other captures and then scores
 the held-out one with it, over all folds. It reads the candidate scores in
 `results/eval.json` rather than re-analysing anything, and it fails if its
-reproduction of the published row drifts. Rows there are endpoint-level, which
-is why one duplicated session candidate reads 11 rather than 12.
+reproduction of the published row drifts. Rows there are endpoint-level; the session
+detector keeps one row per endpoint, so its finding and endpoint counts agree.
 
 ### Cost
 

@@ -6,6 +6,7 @@ the detector's score when deciding what is true.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from collections import defaultdict
@@ -20,14 +21,72 @@ def find_capture(root: str, filename: str) -> str | None:
     return None
 
 
+def digest(path: str | None) -> str | None:
+    """sha256 of an intel file, so a result names the exact table it used."""
+    if not path or not os.path.exists(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _name(path: str | None) -> str | None:
+    """Repository-relative path, so a committed result stays readable."""
+    if not path:
+        return None
+    try:
+        rel = os.path.relpath(path, ROOT)
+    except ValueError:
+        return path
+    return path if rel.startswith("..") else rel
+
+
+def intel_block(popular_path, popular, ja3_path, blocklist, asn_path, asn_lookup) -> dict:
+    return {
+        "popular": ({"path": _name(popular_path), "sha256": digest(popular_path),
+                     "domains": len(popular)} if popular_path else None),
+        "asn": ({"path": _name(asn_path), "sha256": digest(asn_path),
+                 "ranges": getattr(asn_lookup, "ranges", None)} if asn_path else None),
+        "ja3": ({"path": _name(ja3_path), "sha256": digest(ja3_path),
+                 "fingerprints": len(blocklist)} if ja3_path else None),
+    }
+
+
 def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str | None = None,
-        ja3_path: str | None = None, asn_path: str | None = None) -> dict:
+        ja3_path: str | None = None, asn_path: str | None = None,
+        require_intel: bool = True) -> dict:
     with open(manifest_path) as fh:
         manifest = json.load(fh)
     popular = analyze.load_popular_domains(popular_path) if popular_path else {}
     blocklist = analyze.load_ja3_blocklist(ja3_path)
     asn_lookup = asn.load(asn_path)
-    os.makedirs(out_dir, exist_ok=True)
+    # Scoring without the intel silently changes what the numbers mean: the
+    # SNI and telemetry discounts stop running and a beacon on a hyperscaler
+    # endpoint is flagged.  Say so instead of quietly publishing a worse run.
+    missing = []
+    if require_intel:
+        if not popular:
+            missing.append("popular domains (%s)" % (popular_path or "none configured"))
+        if asn_lookup is None:
+            missing.append("iptoasn table (%s)" % (asn_path or "none configured"))
+    if missing:
+        raise SystemExit(
+            "beaconhunter eval: missing intel: %s\n"
+            "Run `python -m beaconhunter fetch-intel` (the committed defaults are\n"
+            "data/popular-domains-top100k.csv and data/ip2asn-v4.tsv.gz), or pass\n"
+            "--no-intel to score without it; those numbers are not comparable with\n"
+            "the published ones." % "; ".join(missing))
+    intel = intel_block(popular_path, popular, ja3_path, blocklist, asn_path, asn_lookup)
+    # The results directory is the layout the README, the gate and the console
+    # read: per-capture JSON in captures/, the corpus index and eval.json
+    # beside it.  One command reproduces all three in place.
+    cap_dir = os.path.join(out_dir, "captures")
+    os.makedirs(cap_dir, exist_ok=True)
 
     per_capture = []
     for entry in manifest["captures"]:
@@ -44,7 +103,7 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         result["label_source"] = entry.get("label_source", "")
         result["c2"] = entry.get("c2", [])
         result["tunnel_domain"] = entry.get("tunnel_domain")
-        with open(os.path.join(out_dir, entry["id"] + ".json"), "w") as fh:
+        with open(os.path.join(cap_dir, entry["id"] + ".json"), "w") as fh:
             json.dump(result, fh, indent=1)
         per_capture.append({"id": entry["id"], "status": "ok", "kind": entry["kind"],
                             "family": entry.get("family", ""), "result": result, "c2": entry.get("c2", []),
@@ -194,13 +253,14 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
             "flagged_dns": r["flagged_dns"], "top_score": (r["beacons"][0]["score"] if r["beacons"] else 0),
             "monitored_hosts": r["monitored_hosts"],
         })
-    with open(os.path.join(os.path.dirname(out_dir.rstrip("/")) or ".", "index.json"), "w") as fh:
+    with open(os.path.join(out_dir, "index.json"), "w") as fh:
         json.dump({"captures": index}, fh, indent=1)
 
     return {
         "combined": combined,
         "dns": dns,
         "sessions": session_metrics,
+        "intel": intel,
         "manifest": manifest_path,
         "thresholds": sweep,
         "captures": [

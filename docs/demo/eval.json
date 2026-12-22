@@ -1,17 +1,19 @@
 {
  "combined": {
-  "tp": 14,
+  "tp": 18,
   "fp": 3,
-  "fn": 4,
-  "captures_detected": 12,
+  "fn": 0,
+  "captures_detected": 14,
   "malware_captures": 14,
   "endpoints": [
    {
     "capture": "mta-2026-01-22-remcos",
     "ip": "109.172.91.23",
     "port": 443,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
    },
    {
     "capture": "mta-2026-01-29-njrat",
@@ -45,8 +47,10 @@
     "capture": "mta-2026-02-02-ghostweaver",
     "ip": "85.137.253.64",
     "port": 3456,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
    },
    {
     "capture": "mta-2026-03-12-remcos",
@@ -54,7 +58,8 @@
     "port": 443,
     "detected": true,
     "detectors": [
-     "beacon"
+     "beacon",
+     "session"
     ]
    },
    {
@@ -118,8 +123,10 @@
     "capture": "mta-2026-08-12-two-rats",
     "ip": "5.252.177.69",
     "port": 80,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
    },
    {
     "capture": "mta-2026-09-08-xworm",
@@ -171,14 +178,16 @@
     "capture": "mta-2026-12-01-downthedrain",
     "ip": "83.141.88.113",
     "port": 8133,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
    }
   ],
-  "endpoints_matched": 14,
+  "endpoints_matched": 18,
   "endpoints_total": 18,
-  "precision": 0.824,
-  "recall": 0.778
+  "precision": 0.857,
+  "recall": 1.0
  },
  "dns": {
   "captures": 1,
@@ -187,15 +196,28 @@
   "benign_false_positives": 0
  },
  "sessions": {
-  "tp": 12,
+  "tp": 16,
   "fp": 2,
-  "fn": 7,
-  "endpoints_matched": 11,
+  "fn": 2,
+  "endpoints_matched": 16,
   "endpoints_total": 18,
-  "captures_detected": 10,
+  "captures_detected": 13,
   "malware_captures": 14,
-  "precision": 0.857,
-  "recall": 0.611
+  "precision": 0.889,
+  "recall": 0.889
+ },
+ "intel": {
+  "popular": {
+   "path": "data/popular-domains-top100k.csv",
+   "sha256": "1968570be8a5c984fd7351b828733c490232ad1ba282301f1210854d453b51fa",
+   "domains": 97928
+  },
+  "asn": {
+   "path": "data/ip2asn-v4.tsv.gz",
+   "sha256": "792035e6d9780e603128d41d7b0bfde31c7a9646b64f9ac2dd96d717e8813297",
+   "ranges": 540291
+  },
+  "ja3": null
  },
  "manifest": "data/manifest.json",
  "thresholds": [
@@ -474,7 +496,16 @@
      "is_c2": false
     }
    ],
-   "sessions": [],
+   "sessions": [
+    {
+     "server": "109.172.91.23",
+     "port": 443,
+     "score": 55.0,
+     "packets": 22,
+     "duration_s": 20.8,
+     "is_c2": true
+    }
+   ],
    "dns_top": [
     {
      "client": "10.1.22.101",
@@ -691,19 +722,19 @@
    ],
    "sessions": [
     {
-     "server": "173.232.146.62",
-     "port": 25658,
+     "server": "85.137.253.64",
+     "port": 3456,
      "score": 50.0,
-     "packets": 1239,
-     "duration_s": 208.7,
+     "packets": 26,
+     "duration_s": 0.8,
      "is_c2": true
     },
     {
      "server": "173.232.146.62",
      "port": 25658,
-     "score": 40.0,
-     "packets": 350,
-     "duration_s": 187.4,
+     "score": 50.0,
+     "packets": 1239,
+     "duration_s": 208.7,
      "is_c2": true
     }
    ],
@@ -817,7 +848,16 @@
      "is_c2": false
     }
    ],
-   "sessions": [],
+   "sessions": [
+    {
+     "server": "193.178.170.155",
+     "port": 443,
+     "score": 55.0,
+     "packets": 28,
+     "duration_s": 74.2,
+     "is_c2": true
+    }
+   ],
    "dns_top": [],
    "tunnel_domain": null
   },
@@ -1256,14 +1296,6 @@
      "packets": 199,
      "duration_s": 1849.2,
      "is_c2": true
-    },
-    {
-     "server": "185.14.92.102",
-     "port": 443,
-     "score": 50.0,
-     "packets": 418,
-     "duration_s": 2.3,
-     "is_c2": true
     }
    ],
    "dns_top": [],
@@ -1307,6 +1339,14 @@
      "score": 65.0,
      "packets": 16751,
      "duration_s": 54.4,
+     "is_c2": true
+    },
+    {
+     "server": "5.252.177.69",
+     "port": 80,
+     "score": 60.0,
+     "packets": 2519,
+     "duration_s": 15.9,
      "is_c2": true
     },
     {
@@ -1789,6 +1829,14 @@
      "packets": 646,
      "duration_s": 19003.1,
      "is_c2": true
+    },
+    {
+     "server": "94.26.0.162",
+     "port": 80,
+     "score": 45.0,
+     "packets": 4812,
+     "duration_s": 2.2,
+     "is_c2": false
     }
    ],
    "dns_top": [
@@ -1901,7 +1949,24 @@
      "is_c2": true
     }
    ],
-   "sessions": [],
+   "sessions": [
+    {
+     "server": "83.141.88.113",
+     "port": 8133,
+     "score": 55.0,
+     "packets": 97,
+     "duration_s": 286.1,
+     "is_c2": true
+    },
+    {
+     "server": "2.56.127.220",
+     "port": 80,
+     "score": 45.0,
+     "packets": 34868,
+     "duration_s": 6.8,
+     "is_c2": false
+    }
+   ],
    "dns_top": [],
    "tunnel_domain": null
   },

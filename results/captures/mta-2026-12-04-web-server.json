@@ -1,6 +1,6 @@
 {
  "file": "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
- "path": "/tmp/cap/out/2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+ "path": "captures/2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
  "sha256": "4c35ef6294118683ff0a08d8ae199a777a72c662dd76546d00e6ce52ea7a40f7",
  "size_bytes": 59589792,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1795814800.831,
  "end_ts": 1796428794.472,
  "duration_s": 613993.6,
- "elapsed_s": 4.1,
+ "elapsed_s": 4.6,
  "monitored_hosts": [
   "195.3.223.177",
   "203.161.44.208",
@@ -151,6 +151,7 @@
   }
  ],
  "ja3": [],
+ "ja4": [],
  "ja3s": [],
  "quic": {
   "flows": 0,

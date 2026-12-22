@@ -14,7 +14,7 @@ import json
 import os
 import sys
 
-from beaconhunter import analyze, fetch
+from beaconhunter import analyze, asn, fetch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -36,7 +36,10 @@ def run(captures_dir: str, expected_path: str, manifest_path: str, verbose: bool
         return 2
 
     fetch.captures(manifest_path, captures_dir, only=[c["id"] for c in expected["checks"]])
+    # The same intel the published numbers were measured with, so a check
+    # threshold means the same thing here as in results/eval.json.
     popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    asn_lookup = asn.load(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
 
     failures = 0
     for check in expected["checks"]:
@@ -46,7 +49,8 @@ def run(captures_dir: str, expected_path: str, manifest_path: str, verbose: bool
             print("MISSING %s (%s)" % (check["id"], path), file=sys.stderr)
             failures += 1
             continue
-        result = analyze.analyze_capture(path, popular_domains=popular, min_score=45.0)
+        result = analyze.analyze_capture(path, popular_domains=popular, asn_lookup=asn_lookup,
+                                         min_score=45.0)
         must = check["must"]
         detector = check["detector"]
         if detector == "beacon":
