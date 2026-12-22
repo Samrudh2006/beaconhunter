@@ -1,0 +1,32 @@
+{
+ "note": "Captures that are not part of the 18-capture corpus, measured by scripts/external_check.py and reported in docs/EXTERNAL.md. Labels are exactly what the publisher published: a name where the write-up names a host, an address where it lists an IP. Zip passwords follow the site's documented scheme (infected_YYYYMMDD).",
+ "captures": [
+  {
+   "id": "clearfake-windows-2026-11-13",
+   "publisher": "Malware Traffic Analysis",
+   "url": "https://www.malware-traffic-analysis.net/2026/11/13/index.html",
+   "zip": "https://www.malware-traffic-analysis.net/2026/11/13/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap.zip",
+   "pcap": "2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap",
+   "password": "infected_20261113",
+   "labels": ["socket.hollowick.cc", "edge.wickenfell.cc", "we.datanode.in.net", "reg.datanode.in.net", "brunchusher.global"]
+  },
+  {
+   "id": "clearfake-macos-2026-11-12",
+   "publisher": "Malware Traffic Analysis",
+   "url": "https://www.malware-traffic-analysis.net/2026/11/12/index2.html",
+   "zip": "https://www.malware-traffic-analysis.net/2026/11/12/2026-11-12-Clearfake-ClickFix-for-Essential-macOS-stealer.pcap.zip",
+   "pcap": "2026-11-12-Clearfake-ClickFix-for-Essential-macOS-stealer.pcap",
+   "password": "infected_20261112",
+   "labels": ["zhxnmxcm.lol"]
+  },
+  {
+   "id": "amos-macos-2026-10-02",
+   "publisher": "Malware Traffic Analysis",
+   "url": "https://www.malware-traffic-analysis.net/2026/10/02/index.html",
+   "zip": "https://www.malware-traffic-analysis.net/2026/10/02/2026-10-02-AMOS-Stealer-traffic.pcap.zip",
+   "pcap": "2026-10-02-AMOS-Stealer-traffic.pcap",
+   "password": "infected_20261002",
+   "labels": ["152.42.143.45", "199.91.221.4", "193.233.210.226", "delta-canvas.com", "lake-90.com", "loop-88.com"]
+  }
+ ]
+}
