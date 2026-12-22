@@ -1,0 +1,35 @@
+{
+  "note": "Detection regression checks. Each entry names a real public capture and the finding that must still fire (or must not). Thresholds are deliberately below the measured scores so normal drift does not break CI, while a detector regression does.",
+  "checks": [
+    {
+      "id": "mta-2026-09-08-xworm",
+      "detector": "beacon",
+      "must": {"server": "43.228.157.141", "port": 7007, "min_score": 60}
+    },
+    {
+      "id": "mta-2026-08-06-remcos",
+      "detector": "beacon",
+      "must": {"server": "185.14.92.102", "port": 443, "min_score": 75}
+    },
+    {
+      "id": "mta-2026-03-12-remcos",
+      "detector": "beacon",
+      "must": {"server": "193.178.170.155", "port": 443, "min_score": 50}
+    },
+    {
+      "id": "mta-2026-09-30-cncmachinerms",
+      "detector": "session",
+      "must": {"server": "195.63.128.106", "port": 443, "min_score": 70}
+    },
+    {
+      "id": "elastic-dns-tunnel-iodine",
+      "detector": "dns",
+      "must": {"domain": "pirate.sea", "min_score": 70}
+    },
+    {
+      "id": "mta-2026-08-06-initial-download",
+      "detector": "benign",
+      "must": {"max_findings": 0}
+    }
+  ]
+}

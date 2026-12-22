@@ -71,6 +71,16 @@ def captures(manifest_path: str = "data/manifest.json", dest: str = "captures", 
             print("have  %s" % entry["file"])
             continue
         url, password = _download_url(entry)
+        if entry.get("download"):
+            url = entry["download"]
+        if not url.endswith(".zip"):
+            print("fetch %s" % url)
+            try:
+                _get(url, target)
+                print("  -> %s" % entry["file"])
+            except Exception as exc:  # noqa: BLE001
+                print("  failed: %s" % exc, file=sys.stderr)
+            continue
         archive = os.path.join(dest, entry["file"] + ".zip")
         print("fetch %s" % url)
         try:

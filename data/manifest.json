@@ -15,7 +15,12 @@
       "family": "Remcos RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/01/22/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "109.172.91.23", "port": 443}]
+      "c2": [
+        {
+          "ip": "109.172.91.23",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-01-29-njrat",
@@ -24,7 +29,16 @@
       "family": "njRAT / MassLogger",
       "source": "https://www.malware-traffic-analysis.net/2026/01/29/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "104.248.130.195", "port": 7492}, {"ip": "104.248.130.195", "port": 10042}]
+      "c2": [
+        {
+          "ip": "104.248.130.195",
+          "port": 7492
+        },
+        {
+          "ip": "104.248.130.195",
+          "port": 10042
+        }
+      ]
     },
     {
       "id": "mta-2026-02-02-ghostweaver",
@@ -33,7 +47,16 @@
       "family": "GhostWeaver RAT / MintsLoader",
       "source": "https://www.malware-traffic-analysis.net/2026/02/02/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "173.232.146.62", "port": 25658}, {"ip": "85.137.253.64", "port": 3456}]
+      "c2": [
+        {
+          "ip": "173.232.146.62",
+          "port": 25658
+        },
+        {
+          "ip": "85.137.253.64",
+          "port": 3456
+        }
+      ]
     },
     {
       "id": "mta-2026-03-12-remcos",
@@ -42,7 +65,12 @@
       "family": "Remcos RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/03/12/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "193.178.170.155", "port": 443}]
+      "c2": [
+        {
+          "ip": "193.178.170.155",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-05-22-netsupport",
@@ -51,7 +79,16 @@
       "family": "NetSupport RAT + unidentified RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/05/22/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "89.110.110.119", "port": 443}, {"ip": "194.180.191.223", "port": 443}]
+      "c2": [
+        {
+          "ip": "89.110.110.119",
+          "port": 443
+        },
+        {
+          "ip": "194.180.191.223",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-05-27-netsupport",
@@ -60,7 +97,16 @@
       "family": "NetSupport RAT + unidentified RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/05/27/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "89.110.110.119", "port": 443}, {"ip": "185.163.47.217", "port": 443}]
+      "c2": [
+        {
+          "ip": "89.110.110.119",
+          "port": 443
+        },
+        {
+          "ip": "185.163.47.217",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-08-06-remcos",
@@ -69,7 +115,13 @@
       "family": "Remcos RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/08/06/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "185.14.92.102", "port": 443}]
+      "c2": [
+        {
+          "ip": "185.14.92.102",
+          "port": 443
+        }
+      ],
+      "download": "https://www.malware-traffic-analysis.net/2026/08/06/2026-08-06-Remcos-RAT-traffic-2-pcaps.zip"
     },
     {
       "id": "mta-2026-08-12-two-rats",
@@ -78,7 +130,16 @@
       "family": "unidentified RAT + follow-up RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/08/12/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "144.124.242.171", "port": 443}, {"ip": "5.252.177.69", "port": 80}]
+      "c2": [
+        {
+          "ip": "144.124.242.171",
+          "port": 443
+        },
+        {
+          "ip": "5.252.177.69",
+          "port": 80
+        }
+      ]
     },
     {
       "id": "mta-2026-09-08-xworm",
@@ -87,7 +148,12 @@
       "family": "XWorm",
       "source": "https://www.malware-traffic-analysis.net/2026/09/08/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "43.228.157.141", "port": 7007}]
+      "c2": [
+        {
+          "ip": "43.228.157.141",
+          "port": 7007
+        }
+      ]
     },
     {
       "id": "mta-2026-09-15-meshagent",
@@ -96,7 +162,12 @@
       "family": "unidentified RAT + MeshAgent",
       "source": "https://www.malware-traffic-analysis.net/2026/09/15/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "144.124.242.171", "port": 443}]
+      "c2": [
+        {
+          "ip": "144.124.242.171",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-09-30-cncmachinerms",
@@ -105,7 +176,12 @@
       "family": "CNCmachineRMS RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/09/30/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "195.63.128.106", "port": 443}]
+      "c2": [
+        {
+          "ip": "195.63.128.106",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-11-12-cncmachinerms",
@@ -114,7 +190,12 @@
       "family": "CNCmachineRMS RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/11/12/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "87.199.205.61", "port": 443}]
+      "c2": [
+        {
+          "ip": "87.199.205.61",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-11-16-netsupport",
@@ -123,7 +204,12 @@
       "family": "NetSupport RAT",
       "source": "https://www.malware-traffic-analysis.net/2026/11/16/index.html",
       "label_source": "post notes",
-      "c2": [{"ip": "93.152.209.36", "port": 443}]
+      "c2": [
+        {
+          "ip": "93.152.209.36",
+          "port": 443
+        }
+      ]
     },
     {
       "id": "mta-2026-12-01-downthedrain",
@@ -132,7 +218,12 @@
       "family": "DowntheDRAIN infostealer",
       "source": "https://www.malware-traffic-analysis.net/2026/12/01/index.html",
       "label_source": "post IOC list",
-      "c2": [{"ip": "83.141.88.113", "port": 8133}]
+      "c2": [
+        {
+          "ip": "83.141.88.113",
+          "port": 8133
+        }
+      ]
     },
     {
       "id": "mta-2026-08-06-initial-download",
@@ -141,7 +232,8 @@
       "family": "file download (no C2)",
       "source": "https://www.malware-traffic-analysis.net/2026/08/06/index.html",
       "label_source": "post notes (download only, no post-infection traffic)",
-      "c2": []
+      "c2": [],
+      "download": "https://www.malware-traffic-analysis.net/2026/08/06/2026-08-06-Remcos-RAT-traffic-2-pcaps.zip"
     },
     {
       "id": "mta-2026-11-25-web-server",

@@ -53,7 +53,9 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     thresholds = [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90]
     sweep = []
     for t in thresholds:
-        tp = fp = fn = 0
+        tp = fp = 0
+        matched_endpoints = 0
+        total_endpoints = 0
         captures_hit = 0
         malware_captures = 0
         for cap in per_capture:
@@ -73,8 +75,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                     matched.add(hit)
                 else:
                     fp += 1
-            c2_total = len({c["ip"] for c in cap["c2"]})
-            fn += max(0, c2_total - len(matched))
+            matched_endpoints += len(matched)
+            total_endpoints += len({c["ip"] for c in cap["c2"]})
             if matched:
                 captures_hit += 1
         for cap in per_capture:
@@ -82,10 +84,12 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                 continue
             fp += sum(1 for b in cap["result"]["beacons"] if b["score"] >= t)
         precision = tp / (tp + fp) if (tp + fp) else 0.0
-        recall = tp / (tp + fn) if (tp + fn) else 0.0
+        recall = matched_endpoints / total_endpoints if total_endpoints else 0.0
         sweep.append({
             "threshold": t,
-            "tp": tp, "fp": fp, "fn": fn,
+            "tp": tp, "fp": fp,
+            "fn": total_endpoints - matched_endpoints,
+            "endpoints_matched": matched_endpoints, "endpoints_total": total_endpoints,
             "precision": round(precision, 3),
             "recall": round(recall, 3),
             "captures_detected": captures_hit,
@@ -93,7 +97,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         })
 
     # Session detector, measured separately from the beacon ranking.
-    session_metrics = {"tp": 0, "fp": 0, "fn": 0, "captures_detected": 0, "malware_captures": 0}
+    session_metrics = {"tp": 0, "fp": 0, "fn": 0, "endpoints_matched": 0, "endpoints_total": 0,
+                       "captures_detected": 0, "malware_captures": 0}
     for cap in per_capture:
         if cap["status"] != "ok":
             continue
@@ -109,16 +114,17 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                     matched.add(hit)
                 else:
                     session_metrics["fp"] += 1
-            c2_total = len({c["ip"] for c in cap["c2"]})
-            session_metrics["fn"] += max(0, c2_total - len(matched))
+            session_metrics["endpoints_matched"] += len(matched)
+            session_metrics["endpoints_total"] += len({c["ip"] for c in cap["c2"]})
             if matched:
                 session_metrics["captures_detected"] += 1
         elif cap["kind"] == "benign":
             session_metrics["fp"] += len(sessions)
     denom = session_metrics["tp"] + session_metrics["fp"]
     session_metrics["precision"] = round(session_metrics["tp"] / denom, 3) if denom else 0.0
-    denom = session_metrics["tp"] + session_metrics["fn"]
-    session_metrics["recall"] = round(session_metrics["tp"] / denom, 3) if denom else 0.0
+    session_metrics["fn"] = session_metrics["endpoints_total"] - session_metrics["endpoints_matched"]
+    denom = session_metrics["endpoints_total"]
+    session_metrics["recall"] = round(session_metrics["endpoints_matched"] / denom, 3) if denom else 0.0
 
     # Combined view: an endpoint is covered if either detector flags it.
     combined = {"tp": 0, "fp": 0, "fn": 0, "captures_detected": 0, "malware_captures": 0, "endpoints": []}
@@ -143,7 +149,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                 else:
                     combined["fp"] += 1
             combined["tp"] += len(matched)
-            combined["fn"] += max(0, len({c["ip"] for c in cap["c2"]}) - len(matched))
+            combined["endpoints_matched"] = combined.get("endpoints_matched", 0) + len(matched)
+            combined["endpoints_total"] = combined.get("endpoints_total", 0) + len({c["ip"] for c in cap["c2"]})
             if matched:
                 combined["captures_detected"] += 1
             for c in cap["c2"]:
@@ -158,8 +165,9 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
             combined["fp"] += len(found)
     denom = combined["tp"] + combined["fp"]
     combined["precision"] = round(combined["tp"] / denom, 3) if denom else 0.0
-    denom = combined["tp"] + combined["fn"]
-    combined["recall"] = round(combined["tp"] / denom, 3) if denom else 0.0
+    combined["fn"] = combined["endpoints_total"] - combined["endpoints_matched"]
+    denom = combined["endpoints_total"]
+    combined["recall"] = round(combined["endpoints_matched"] / denom, 3) if denom else 0.0
 
     dns = {"captures": 0, "detected": 0, "top_score": 0.0, "benign_false_positives": 0}
     for cap in per_capture:
