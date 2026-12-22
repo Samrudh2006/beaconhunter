@@ -9,6 +9,15 @@ The corpus itself is a fixed set of 18 public captures with published IOCs. An
 external check exists to find out where the method stops working, and to keep
 that answer honest when a capture arrives that the corpus does not represent.
 
+Every figure below is produced by `scripts/external_check.py`, which reads
+`data/external.json` (publisher URL, zip password, published labels), downloads
+each capture from its publisher, analyses it with the committed intel and prints
+which labels a finding matched and what the closest miss scored:
+
+```bash
+python scripts/external_check.py --dir /tmp/beaconhunter-external
+```
+
 ## 2026-11-13 ClearFake ClickFix pushes ACR/Amatera Stealer (Windows)
 
 Measured 2026-12-23.
@@ -117,24 +126,62 @@ of being discounted, and could cross the beacon cutoff if its timing is regular.
 The reason field says the discount was withheld and why, so the analyst sees it
 rather than being handed a silent score.
 
+## 2026-10-02 Atomic macOS (AMOS) Stealer from an ad impersonating Claude Code
+
+Measured 2026-12-23. A different family, kept for the same reason: it is a
+macOS stealer whose C2 is mostly plain HTTP to bare addresses, which exercises
+the other half of the detector.
+
+| | |
+|---|---|
+| Publisher | Malware Traffic Analysis, post 2026-10-02 |
+| Capture | `2026-10-02-AMOS-Stealer-traffic.pcap` (24.5 MB) |
+| Size | 27,893 packets, 759 flows, 20 minutes, one host `10.10.2.178` |
+| Labels | the post's own post-infection table: `152.42.143.45:80`, `199.91.221.4:80`, `193.233.210.226:80`, plus the staging and payload domains `lake-90.com`, `loop-88.com`, `delta-canvas.com` |
+
+**Result.** 1 of 6 labels found, precision 1.000 (it is the only finding at the
+cutoffs): `199.91.221.4:80`, beacon 71.3 - 79 client events over 15 minutes at a
+25 s median gap with 0% jitter, a `/ws/sync` poll. The other five are missed:
+
+- `152.42.143.45:80` is nine short `POST /api/metrics/run` and `POST /contact`
+  check-ins of 10-16 packets each, plus one 4,373-packet upload of 3.9 MB. The
+  upload is the closest miss in the file at **45.0** - both IP-literal facts
+  fire on it (+15 for the Host being an address, +20 for a client-dominant
+  session of 20+ packets), and it still lands five points under the line
+  because port 80 is ordinary, the host contacted that address nine times so
+  rarity gives nothing, and there is no session-length evidence in a 7-second
+  flow.
+- `193.233.210.226:80` is two requests in half a second, `delta-canvas.com` is
+  two 500 KB payload downloads, and `lake-90.com` / `loop-88.com` are one-shot
+  fetches of the ClickFix script.
+
+**What this capture adds to the picture.** It is the first external capture
+where the new HTTP and IP-literal facts do the work rather than the ASN fix, and
+it shows their ceiling: they take a bare-IP upload from 10 to 45, which is a
+real move and not a detection. Reaching 50 there would mean lowering the
+session cutoff, which costs false positives on the corpus, so the number stays
+45 and the miss stays a miss.
+
 ## The family so far
 
-Two ClearFake captures, six published C2 names, both captures measured
-2026-12-23:
+Three captures, twelve published labels (names where the publisher named a
+host, addresses where it did not), all measured 2026-12-23:
 
-| capture | C2 names | found by name at the published cutoffs | what the found ones have |
+| capture | labels | found at the published cutoffs | what the found ones have |
 |---|---:|---:|---|
-| 2026-11-13 Windows (ACR/Amatera) | 5 | 1 | a poll: 27 events over 131 s at a 4.5 s median gap |
-| 2026-11-12 macOS (Essential) | 1 | 1 | reconnects: 19 connections to one address |
-| **total** | **6** | **2** | |
+| 2026-11-13 ClearFake Windows (ACR/Amatera) | 5 | 1 | a poll: 27 events over 131 s at a 4.5 s median gap |
+| 2026-11-12 ClearFake macOS (Essential) | 1 | 1 | reconnects: 19 connections to one address |
+| 2026-10-02 AMOS macOS | 6 | 1 | a poll: 79 events over 15 min at 25 s, 0% jitter |
+| **total** | **12** | **3** | |
 
-The split is structural, not a threshold problem: the two that are found repeat
-in time, and the four that are missed are one-shot payload downloads over clean
-TLS (1.0-4.0 MB down against 12-84 KB up) with no timing or session shape. A
-detector built on timing and session structure cannot see them, and lowering a
-cutoff would not change that - it would only add false positives. Catching them
-needs a reputation or payload signal this tool does not have, and the honest
-statement is that this family is half-covered.
+The split is structural, not a threshold problem: all three that are found
+repeat in time, and the nine that are missed are one-shot fetches, short
+POST check-ins and payload uploads or downloads with no timing shape. The
+closest miss is 45.0, five points under the line. A detector built on timing
+and session structure cannot reach these, and lowering a cutoff would not
+change that - it would only add false positives. Catching them needs a
+reputation or payload signal this tool does not have, and the honest statement
+is that these three captures are a quarter covered.
 
 **Reproduce.**
 
