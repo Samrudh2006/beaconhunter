@@ -2,8 +2,6 @@
 
 > C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.
 
-Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
-
 ## What it does
 
 - Parses pcap and pcapng itself, builds a bidirectional flow table, and infers the initiating side from TCP handshake evidence first, then port and arrival heuristics.
@@ -47,8 +45,6 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - Console: https://samrudh2006.github.io/beaconhunter/
 - Source: https://github.com/Samrudh2006/beaconhunter
 - Measured facts page: https://samrudh2006.github.io/beaconhunter/facts.html
-- Technical report (PDF): https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf
 - Write-up: https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg
-- Suite hub: https://samrudh2006.github.io/soc-suite/
 
-Facts last checked 2026-12-23 against commit 8a35916.
+Facts last checked 2026-12-23 against commit 7d74c67.
