@@ -12,7 +12,46 @@ from . import asn as asnmod
 from . import beacon, dnsq, dnstunnel, flows, http as httpmod, packet as pkt, pcap, quic as quicmod, session, tls
 
 FLAG_THRESHOLD = 55.0
+SESSION_FLAG_THRESHOLD = 50.0
+DNS_FLAG_THRESHOLD = FLAG_THRESHOLD
 COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25, 21, 22}
+
+ENGINE_VERSION = "1.0.0"
+
+
+def engine_identity() -> dict:
+    """Which engine and which cut-offs produced a capture result.
+
+    A flagged count means nothing without the threshold that produced it: a
+    threshold change and an engine change look identical in a result file
+    otherwise. Fields that cannot be filled truthfully are reported as unknown
+    with a reason - this module also runs under Pyodide in the browser, where
+    there is no git.
+    """
+    identity = {
+        "version": ENGINE_VERSION,
+        "thresholds": {
+            "beacon": FLAG_THRESHOLD,
+            "session": SESSION_FLAG_THRESHOLD,
+            "dns": DNS_FLAG_THRESHOLD,
+        },
+    }
+    try:
+        import subprocess
+
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10
+        )
+    except (ImportError, OSError, subprocess.SubprocessError) as exc:
+        identity["commit"] = "unknown"
+        identity["commit_note"] = "git is not available here: %s" % type(exc).__name__
+        return identity
+    if head.returncode != 0:
+        identity["commit"] = "unknown"
+        identity["commit_note"] = "not a git checkout"
+        return identity
+    identity["commit"] = head.stdout.strip()
+    return identity
 
 
 def sha256_file(path: str) -> str:
@@ -494,7 +533,7 @@ def analyze_capture(
         "monitored_hosts": sorted(protected),
         "beacons": beacons,
         "sessions": session_rows[:keep],
-        "flagged_sessions": sum(1 for r in session_rows if r["score"] >= 50),
+        "flagged_sessions": sum(1 for r in session_rows if r["score"] >= SESSION_FLAG_THRESHOLD),
         "dns_tunnels": [t.to_dict() for t in tunnels[:keep]],
         "ja3": sorted(ja3_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "ja4": sorted(ja4_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
@@ -512,7 +551,8 @@ def analyze_capture(
         "hosts": sorted(hosts.values(), key=lambda h: (h["beacons"], h["max_score"]), reverse=True)[:keep],
         "dns_queries": len(dns_queries),
         "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),
-        "flagged_dns": sum(1 for t in tunnels if t.score >= FLAG_THRESHOLD),
+        "flagged_dns": sum(1 for t in tunnels if t.score >= DNS_FLAG_THRESHOLD),
+        "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
         "capture_warnings": warnings,
     }
