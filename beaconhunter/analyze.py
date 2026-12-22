@@ -387,12 +387,22 @@ def analyze_capture(
         if score.score <= 0:
             continue
         rep = members[0]
+        # The name the client asked for is the only part of a shared address
+        # that identifies the peer, so a reconnect row carries it too: without
+        # it a C2 behind a CDN is flagged but cannot be attributed to a domain.
+        hello = None
+        for m in members:
+            if m.client_payload:
+                hello = tls.parse_client_hello(m.client_payload)
+                if hello:
+                    rep = m
+                    break
         flow_rows.append({
             "flow": rep,
-            "ja3": None,
-            "ja4": None,
-            "sni": None,
-            "alpn": [],
+            "ja3": hello.ja3 if hello else None,
+            "ja4": hello.ja4 if hello else None,
+            "sni": hello.sni if hello else None,
+            "alpn": hello.alpn if hello else [],
             "score": score,
             "method": "reconnect",
             "sessions": len(members),

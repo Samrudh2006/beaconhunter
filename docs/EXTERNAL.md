@@ -57,6 +57,53 @@ On the 18-capture corpus the change is free: 18 TP / 3 FP / 0 FN, precision
 0.857, recall 1.000 before and after, and the three false positives are the
 same three findings.
 
+## 2026-11-12 ClearFake ClickFix pushes Essential macOS Stealer
+
+Measured 2026-12-23, same campaign as the capture above.
+
+| | |
+|---|---|
+| Publisher | Malware Traffic Analysis, post 2026-11-12 (second post of the day) |
+| Capture | `2026-11-12-Clearfake-ClickFix-for-Essential-macOS-stealer.pcap` (18.7 MB) |
+| Size | 17,831 packets, 155 flows, 27 minutes, one host `10.11.11.51` |
+| Labels | the publisher's C2 for the stealer, `zhxnmxcm.lol`, plus the two ClickFix delivery hosts in the notes (`8hk76a2q.evine.store`, `pnuu7oc3.evine.store`) |
+
+**Result.** 1 of 1 C2 name found: `zhxnmxcm.lol`, score 62.1, 19 connections
+to `172.67.144.114:443` in the capture. It is the only finding at 55, so
+precision on this capture is 1.000. The delivery host that appears
+(`8hk76a2q.evine.store`, 46 packets, 25 KB down) is a one-shot fetch and is not
+flagged, which is the same shape as the four misses in the Windows capture.
+
+**This capture found a defect in attribution, now fixed.** The C2 is a
+*reconnect* beacon: 19 separate connections to the same address, scored from
+their start times. Reconnect rows were built from a representative flow but
+carried `sni: None`, so the finding was flagged and could not be attributed to
+a name at all - the one thing a shared CDN address needs. Reconnect rows now
+carry the name, JA3 and ALPN of the first flow in the group that has a
+ClientHello. The score does not change (62.1 before and after); what changes is
+that the finding says `zhxnmxcm.lol` instead of nothing, so it can be matched
+against a name label. On the 18-capture corpus the change moves no number:
+18 TP / 3 FP / 0 FN, same thresholds in all 18 folds.
+
+## The family so far
+
+Two ClearFake captures, six published C2 names, both captures measured
+2026-12-23:
+
+| capture | C2 names | found by name at the published cutoffs | what the found ones have |
+|---|---:|---:|---|
+| 2026-11-13 Windows (ACR/Amatera) | 5 | 1 | a poll: 27 events over 131 s at a 4.5 s median gap |
+| 2026-11-12 macOS (Essential) | 1 | 1 | reconnects: 19 connections to one address |
+| **total** | **6** | **2** | |
+
+The split is structural, not a threshold problem: the two that are found repeat
+in time, and the four that are missed are one-shot payload downloads over clean
+TLS (1.0-4.0 MB down against 12-84 KB up) with no timing or session shape. A
+detector built on timing and session structure cannot see them, and lowering a
+cutoff would not change that - it would only add false positives. Catching them
+needs a reputation or payload signal this tool does not have, and the honest
+statement is that this family is half-covered.
+
 **Reproduce.**
 
 ```bash

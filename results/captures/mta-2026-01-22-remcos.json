@@ -26,11 +26,14 @@
    "last_seen": 1769097861.193,
    "packets": 14,
    "bytes": 6387,
-   "ja3": null,
+   "ja3": "0cf04b6ff0a6472d904c2394a7a2aab9",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "fonts.gstatic.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 15169,
@@ -386,11 +389,14 @@
    "last_seen": 1769097866.254,
    "packets": 69,
    "bytes": 43780,
-   "ja3": null,
+   "ja3": "dff23d7e5e3cd0b4c91174f812b203e3",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "z.clarity.ms",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 8075,
@@ -1231,11 +1237,14 @@
    "last_seen": 1769097864.687,
    "packets": 25,
    "bytes": 11648,
-   "ja3": null,
+   "ja3": "1cfbd1cbcd26dcc1c376024d264cab10",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "c.msn.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 8075,

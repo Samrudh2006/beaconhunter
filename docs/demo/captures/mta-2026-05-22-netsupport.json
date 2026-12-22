@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.6,
+ "elapsed_s": 0.5,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -568,14 +568,14 @@
    "proto": "TCP",
    "method": "reconnect",
    "sessions": 5,
-   "first_seen": 1779480188.443,
-   "last_seen": 1779480188.491,
-   "packets": 7,
-   "bytes": 296,
-   "ja3": null,
+   "first_seen": 1779480188.454,
+   "last_seen": 1779480323.474,
+   "packets": 20,
+   "bytes": 6043,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
    "ja3s": null,
    "quic": false,
-   "sni": null,
+   "sni": "www.gstatic.com",
    "alpn": [],
    "benign_evidence": 0.0,
    "asn": {
@@ -584,9 +584,14 @@
    },
    "timeline": [
     0.0,
-    0.02,
-    0.02,
-    0.05
+    0.03,
+    0.05,
+    0.08,
+    0.08,
+    0.1,
+    0.14,
+    134.95,
+    135.02
    ],
    "score": 18.3,
    "tier": "none",
