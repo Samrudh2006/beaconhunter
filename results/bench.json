@@ -1,0 +1,185 @@
+{
+ "machine": {
+  "python": "3.10.12",
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "cpu_count": 1
+ },
+ "threads": 1,
+ "captures": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "bytes": 44942644,
+   "packets": 35152,
+   "flows": 172,
+   "seconds": 0.185,
+   "packets_per_second": 190264,
+   "megabytes_per_second": 243.3
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "bytes": 1764315,
+   "packets": 2621,
+   "flows": 109,
+   "seconds": 0.015,
+   "packets_per_second": 176411,
+   "megabytes_per_second": 118.8
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "bytes": 19955333,
+   "packets": 25841,
+   "flows": 124,
+   "seconds": 0.122,
+   "packets_per_second": 211326,
+   "megabytes_per_second": 163.2
+  },
+  {
+   "id": "mta-2026-03-12-remcos",
+   "bytes": 99008261,
+   "packets": 70237,
+   "flows": 44,
+   "seconds": 0.341,
+   "packets_per_second": 206139,
+   "megabytes_per_second": 290.6
+  },
+  {
+   "id": "mta-2026-05-22-netsupport",
+   "bytes": 63855660,
+   "packets": 51200,
+   "flows": 190,
+   "seconds": 0.294,
+   "packets_per_second": 174117,
+   "megabytes_per_second": 217.2
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "bytes": 38649169,
+   "packets": 45281,
+   "flows": 245,
+   "seconds": 0.235,
+   "packets_per_second": 192677,
+   "megabytes_per_second": 164.5
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "bytes": 534586,
+   "packets": 619,
+   "flows": 3,
+   "seconds": 0.005,
+   "packets_per_second": 128171,
+   "megabytes_per_second": 110.7
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "bytes": 37679936,
+   "packets": 41041,
+   "flows": 70,
+   "seconds": 0.216,
+   "packets_per_second": 190366,
+   "megabytes_per_second": 174.8
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "bytes": 13279,
+   "packets": 146,
+   "flows": 1,
+   "seconds": 0.001,
+   "packets_per_second": 100861,
+   "megabytes_per_second": 9.2
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "bytes": 20403444,
+   "packets": 22998,
+   "flows": 13,
+   "seconds": 0.119,
+   "packets_per_second": 193506,
+   "megabytes_per_second": 171.7
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "bytes": 30888655,
+   "packets": 32140,
+   "flows": 13,
+   "seconds": 0.166,
+   "packets_per_second": 194024,
+   "megabytes_per_second": 186.5
+  },
+  {
+   "id": "mta-2026-11-12-cncmachinerms",
+   "bytes": 111248511,
+   "packets": 116982,
+   "flows": 165,
+   "seconds": 0.598,
+   "packets_per_second": 195550,
+   "megabytes_per_second": 186.0
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "bytes": 30017024,
+   "packets": 30269,
+   "flows": 272,
+   "seconds": 0.16,
+   "packets_per_second": 189485,
+   "megabytes_per_second": 187.9
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "bytes": 47616358,
+   "packets": 39565,
+   "flows": 120,
+   "seconds": 0.199,
+   "packets_per_second": 198377,
+   "megabytes_per_second": 238.7
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "bytes": 1216167,
+   "packets": 1022,
+   "flows": 6,
+   "seconds": 0.007,
+   "packets_per_second": 149270,
+   "megabytes_per_second": 177.6
+  },
+  {
+   "id": "mta-2026-11-25-web-server",
+   "bytes": 61205102,
+   "packets": 659276,
+   "flows": 266294,
+   "seconds": 4.605,
+   "packets_per_second": 143155,
+   "megabytes_per_second": 13.3
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "bytes": 59589792,
+   "packets": 628761,
+   "flows": 223183,
+   "seconds": 4.053,
+   "packets_per_second": 155152,
+   "megabytes_per_second": 14.7
+  },
+  {
+   "id": "elastic-dns-tunnel-iodine",
+   "bytes": 77524,
+   "packets": 438,
+   "flows": 1,
+   "seconds": 0.006,
+   "packets_per_second": 72636,
+   "megabytes_per_second": 12.9
+  }
+ ],
+ "totals": {
+  "captures": 18,
+  "bytes": 668665760,
+  "megabytes": 668.7,
+  "packets": 1803589,
+  "flows": 491025,
+  "seconds": 11.33,
+  "megabytes_per_second": 59.0,
+  "packets_per_second": 159229,
+  "flows_per_second": 43350,
+  "median_capture_seconds": 0.175,
+  "peak_memory_mb": 400.2
+ }
+}
