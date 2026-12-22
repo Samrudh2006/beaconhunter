@@ -118,6 +118,8 @@ Example output for the NetSupport capture:
 
 The 91.6 hit is the NetSupport C2 named in the publisher's IOC list (`93.152.209.36:443`); it checks in every 60.1 seconds with 0.1 % jitter.
 
+![CLI](docs/screenshots/cli.png)
+
 ![Beacon detail](docs/screenshots/beacon-detail.png)
 
 ---
