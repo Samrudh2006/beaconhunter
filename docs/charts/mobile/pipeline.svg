@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="544" viewBox="0 0 360 544" role="img">
+<rect width="360" height="544" fill="#111821"/>
+<text x="0" y="18" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" fill="#e2e9f2" text-anchor="start" font-weight="600">How a capture becomes a finding</text>
+<text x="0" y="34" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="start" font-weight="400">module names are the files in beaconhunter/</text>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a6178"/></marker></defs>
+<rect x="0" y="40" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="57" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">pcap / pcapng</text>
+<text x="10" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">fetch.py pulls the corpus, manifest pins sha256</text>
+<line x1="20" y1="82" x2="20" y2="94" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="96" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">pcap.py</text>
+<text x="10" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">record reader, both magic numbers, no libpcap</text>
+<line x1="20" y1="138" x2="20" y2="150" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="152" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">packet.py</text>
+<text x="10" y="184" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">ethernet, IPv4/IPv6, TCP, UDP, DNS, TLS hello</text>
+<line x1="20" y1="194" x2="20" y2="206" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="208" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="225" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">flows.py</text>
+<text x="10" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">5-tuple flows with per-direction bytes</text>
+<line x1="20" y1="250" x2="20" y2="262" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="264" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="281" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">beacon.py  session.py</text>
+<text x="10" y="296" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">periodicity, sustained sessions</text>
+<line x1="20" y1="306" x2="20" y2="318" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="320" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="337" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#2dd4bf" text-anchor="start" font-weight="600">dnstunnel.py  tls.py</text>
+<text x="10" y="352" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">tunnel heuristics, JA3, ASN</text>
+<line x1="20" y1="362" x2="20" y2="374" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="376" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="393" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#fbbf24" text-anchor="start" font-weight="600">analyze.py</text>
+<text x="10" y="408" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">weighted 0-100 score, tier, reasons</text>
+<line x1="20" y1="418" x2="20" y2="430" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="432" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="449" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">cli.py  web/ console</text>
+<text x="10" y="464" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">one capture, or the browser engine</text>
+<line x1="20" y1="474" x2="20" y2="486" stroke="#4a6178" marker-end="url(#a)"/>
+<rect x="0" y="488" width="360" height="42" rx="5" fill="#0d141c" stroke="#1f2b38"/>
+<text x="10" y="505" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="start" font-weight="600">evaluate.py  tests/</text>
+<text x="10" y="520" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" fill="#93a4b8" text-anchor="start" font-weight="400">labelled corpus, precision gate in CI</text>
+</svg>

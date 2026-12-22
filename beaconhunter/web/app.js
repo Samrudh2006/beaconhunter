@@ -151,7 +151,7 @@ function renderSidebar() {
 async function openCapture(id) {
   const meta = state.captures.find((c) => c.id === id) || { id, family: id, file: id };
   $("#detail").innerHTML = `<div class="state"><h3>${esc(meta.family || meta.file)}</h3>
-    <div style="width:min(420px,100%)"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:55%"></div></div>
+    <div style="width:min(420px,100%)"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:55%"></div></picture>
     <p><span class="spinner"></span> loading the measured result</p></div>`;
   let data;
   try {
@@ -212,7 +212,7 @@ function renderCapture() {
   const flagged = all.length;
   $("#detail").innerHTML = `
     <div class="detail-head">
-      <div><h2>${esc(meta.family || d.file)}</h2><div class="file">${esc(d.file)}</div></div>
+      <div><h2>${esc(meta.family || d.file)}</h2><div class="file">${esc(d.file)}</div></picture>
       <span class="badge ${esc(meta.kind || "malware")}">${esc(meta.kind || "")}</span>
     </div>
     <div class="chips">
@@ -749,14 +749,14 @@ function renderOverview(wrap) {
     wrap.innerHTML = `<div class="state">${icon("alert", 26)}<h3>No evaluation data</h3><p>This build has no results/eval.json next to it.</p></div>`;
     return;
   }
-  wrap.innerHTML = `<div class="panel"><div class="scrollx"><img class="chart" src="charts/precision-recall.svg" alt="Precision and recall for the beacon, session and DNS detectors on the 18-capture corpus"></div></div>
-    <div class="panel"><div class="scrollx"><img class="chart" src="charts/threshold-sweep.svg" alt="Precision and recall as the beacon threshold moves from 40 to 90"></div></div>
-    <div class="panel"><div class="scrollx"><img class="chart" src="charts/per-capture.svg" alt="Labelled C2 endpoints per capture and whether either detector flagged them"></div></div>
+  wrap.innerHTML = `<div class="panel"><picture><source media="(max-width:760px)" srcset="charts/mobile/precision-recall.svg"><img class="chart" src="charts/precision-recall.svg" alt="Precision and recall for the beacon, session and DNS detectors on the 18-capture corpus"></div></picture>
+    <div class="panel"><picture><source media="(max-width:760px)" srcset="charts/mobile/threshold-sweep.svg"><img class="chart" src="charts/threshold-sweep.svg" alt="Precision and recall as the beacon threshold moves from 40 to 90"></div></picture>
+    <div class="panel"><picture><source media="(max-width:760px)" srcset="charts/mobile/per-capture.svg"><img class="chart" src="charts/per-capture.svg" alt="Labelled C2 endpoints per capture and whether either detector flagged them"></div></picture>
     <div class="panel"><h3>${icon("overview", 15)} Corpus in this build</h3>
       <div class="stats" id="ov-stats"></div>
-      <p class="note">Capture counts from results/index.json, scores from results/captures/, precision and recall from results/eval.json. The charts above are drawn from those same files by scripts/charts.py, so the pictures and the tables cannot drift.</p></div>
+      <p class="note">Capture counts from results/index.json, scores from results/captures/, precision and recall from results/eval.json. The figures are drawn from those same files by scripts/charts.py, so the pictures and the tables cannot drift. Narrow screens get a compact variant of each figure with shorter labels, not a sideways scroll.</p></div>
     <div class="panel"><h3>${icon("case", 15)} How a capture becomes a finding</h3>
-      <div class="scrollx"><img class="chart" src="charts/pipeline.svg" alt="Pipeline: pcap reader, packet parser, flow builder, four detectors, scoring, then CLI, console, evaluation and CI gate"></div>
+      <picture><source media="(max-width:760px)" srcset="charts/mobile/pipeline.svg"><img class="chart" src="charts/pipeline.svg" alt="Pipeline: pcap reader, packet parser, flow builder, four detectors, scoring, then CLI, console, evaluation and CI gate"></picture>
       <p class="note">Same engine in the CLI and in this page: the browser runs beaconhunter/ through Pyodide, no server involved.</p></div>`;
   const caps = state.captures || [];
   const sum = (k) => caps.reduce((a, c) => a + (c[k] || 0), 0);

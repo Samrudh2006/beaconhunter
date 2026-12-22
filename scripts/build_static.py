@@ -20,9 +20,13 @@ def main() -> None:
     chart_dir = os.path.join(ROOT, "docs", "charts")
     if os.path.isdir(chart_dir):
         os.makedirs(os.path.join(OUT, "charts"), exist_ok=True)
-        for name in os.listdir(chart_dir):
-            if name.endswith(".svg"):
-                shutil.copy(os.path.join(chart_dir, name), os.path.join(OUT, "charts", name))
+        for root, _dirs, files in os.walk(chart_dir):
+            rel = os.path.relpath(root, chart_dir)
+            dest = os.path.join(OUT, "charts") if rel == "." else os.path.join(OUT, "charts", rel)
+            os.makedirs(dest, exist_ok=True)
+            for name in files:
+                if name.endswith(".svg"):
+                    shutil.copy(os.path.join(root, name), os.path.join(dest, name))
     cap_dir = os.path.join(ROOT, "results", "captures")
     for name in os.listdir(cap_dir):
         if name.endswith(".json"):
