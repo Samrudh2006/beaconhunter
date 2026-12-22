@@ -6,7 +6,6 @@ A C2 beacon detector for real packet captures. It scores periodic check-ins, sus
 
 **Live console:** https://samrudh2006.github.io/beaconhunter/ — drop a pcap on it and the real Python engine runs in your browser through Pyodide, in a Web Worker. The file never leaves the page.
 
-Part of the Instinct SOC analyst suite with [LogHawk](https://samrudh2006.github.io/loghawk/) and PhishScope.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
