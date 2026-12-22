@@ -1,0 +1,351 @@
+{
+ "captures": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "family": "Remcos RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 11,
+   "ja3_distinct": 40,
+   "client_hellos": 46
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "family": "njRAT / MassLogger",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 2,
+   "ja3_distinct": 2,
+   "client_hellos": 2
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "family": "GhostWeaver RAT / MintsLoader",
+   "quic_flows": 1,
+   "quic_initial": 1,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 8,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-03-12-remcos",
+   "family": "Remcos RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 10,
+   "ja3_distinct": 4,
+   "client_hellos": 29
+  },
+  {
+   "id": "mta-2026-05-22-netsupport",
+   "family": "NetSupport RAT + unidentified RAT",
+   "quic_flows": 9,
+   "quic_initial": 9,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 12,
+   "ja3_distinct": 30,
+   "client_hellos": 86
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "family": "NetSupport RAT + unidentified RAT",
+   "quic_flows": 8,
+   "quic_initial": 8,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 12,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "family": "Remcos RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 0,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "family": "unidentified RAT + follow-up RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 13,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "family": "XWorm",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 0,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "family": "unidentified RAT + MeshAgent",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 2,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "family": "CNCmachineRMS RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 4,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-11-12-cncmachinerms",
+   "family": "CNCmachineRMS RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 9,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "family": "NetSupport RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 12,
+   "ja3_distinct": 20,
+   "client_hellos": 161
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "family": "DowntheDRAIN infostealer",
+   "quic_flows": 4,
+   "quic_initial": 4,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 4,
+   "ja3_distinct": 2,
+   "client_hellos": 11
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "family": "file download (no C2)",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 3,
+   "ja3_distinct": 1,
+   "client_hellos": 3
+  },
+  {
+   "id": "mta-2026-11-25-web-server",
+   "family": "web server scans and probes",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 0,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "family": "web server scans and probes",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 0,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  },
+  {
+   "id": "elastic-dns-tunnel-iodine",
+   "family": "iodine DNS tunnel",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 0,
+   "ja3_distinct": 0,
+   "client_hellos": 0
+  }
+ ],
+ "totals": {
+  "captures_in_corpus": 18,
+  "captures": 4,
+  "flows": 22,
+  "initial": 22,
+  "versions": {
+   "v1": 4
+  },
+  "ja3s_distinct_summed": 102
+ },
+ "servers": [
+  {
+   "capture": "mta-2026-02-02-ghostweaver",
+   "server": "23.220.103.72",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.33",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.9",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.25",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.25",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.194.131.79",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.15",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.34",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.194.131.55",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "23.219.89.34",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.55.178.196",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.201.96.200",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.201.96.206",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.55.178.228",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.201.96.170",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.55.178.204",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.201.96.193",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "23.201.96.194",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "server": "17.248.195.73",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "server": "17.248.195.56",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "server": "17.248.195.64",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "server": "17.248.195.70",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  }
+ ],
+ "note": "QUIC handshakes inside Initial packets are encrypted, so these flows carry no TLS fingerprint; they are identified by their headers and scored on timing. No labelled C2 endpoint in this corpus used QUIC."
+}

@@ -11,6 +11,12 @@ nanosecond timestamps) and pcapng (interface blocks with `if_tsresol`).
 IP, IPv4 (options honoured, non-first fragments skipped) and IPv6 (hop-by-hop,
 routing and destination option headers walked; non-first fragments skipped).
 
+Damaged input is reported rather than guessed at: a file that is not a capture
+raises `PcapError` and the CLI exits 2; a truncated tail, a pcapng block that
+declares more bytes than it carries, or a link type nothing can parse produces
+a warning in `capture_warnings` and exit 3 when nothing at all was readable.
+`tests/test_robustness.py` builds those files by hand.
+
 `flows.FlowTable` keys flows on the unordered five-tuple. The client side is
 the SYN sender, else the SYN-ACK receiver, else the endpoint with the
 well-known port, else the first packet's source. For each flow we keep:
@@ -117,7 +123,47 @@ cipher suites, extension types, supported groups and EC point formats,
 dropping GREASE values. JA3 is the MD5 of the comma-joined decimal lists, the
 same construction as salesforce/ja3.
 
-## 6. Evaluation
+**JA4** is computed from the same hello and follows the FoxIO specification:
+
+```
+prefix = transport(1) + version(2) + sni("d"/"i") + cipher_count(2)
+         + extension_count(2) + alpn(first+last character, or "00")
+ja4    = prefix + "_" + sha256(sorted cipher hex, 12 chars)
+         + "_" + sha256(sorted extension hex minus SNI and ALPN,
+                        then "_", then signature algorithms in order, 12 chars)
+```
+
+The version is the highest value in `supported_versions` when that extension is
+present, otherwise the record version. ALPN uses the first and last
+alphanumeric characters of the first value, falling back to the first and last
+characters of its hex form when either end is not alphanumeric, exactly as the
+specification's table requires. GREASE values are dropped everywhere. The
+worked examples in the specification are the test vectors in
+`tests/test_ja4.py`, so the definition is checked against an outside source.
+
+**JA3S** is the server's half: the MD5 of `version,cipher,extension-list` from
+`tls.parse_server_hello`, with GREASE dropped. One server configuration gives
+one value, whatever the client sent.
+
+## 6. QUIC
+
+`quic.parse_header` reads the QUIC long header from a UDP payload: header form
+and fixed bit, version, the type bits (which mean different packet types in
+version 2 than in version 1), destination and source connection IDs, and for an
+Initial packet the token length and the length field. A flow is called QUIC
+only when the version is one this reader knows (negotiation, v1, v2 or a
+`0xff0000xx` draft) and the connection ID lengths are plausible; an unknown
+version is not guessed at, because a random UDP payload can start with a byte
+that looks like a long header and calling NTP traffic QUIC would be worse than
+saying nothing.
+
+The handshake inside an Initial packet is encrypted with keys derived from the
+connection ID and a version-specific salt, so no ClientHello is read out of it
+and no TLS fingerprint is claimed. The flow is still scored for periodicity,
+and `quic.unparsed_udp` counts UDP flows to a QUIC port that did not parse, so a
+capture where QUIC support fell short says so.
+
+## 7. Evaluation
 
 `evaluate.py` reads `data/manifest.json`, analyses every capture, and compares
 flagged findings against the publisher's labels. An endpoint counts as
@@ -125,3 +171,27 @@ detected when a flagged finding's server IP and port match the label. Benign
 captures contribute false positives only. The threshold sweep in
 `results/eval.json` is produced by re-scoring the same findings, not by
 re-running the detector.
+
+### Held-out check
+
+The threshold was chosen while looking at every capture, so the published pair
+is optimistic. `scripts/holdout.py` measures by how much: for each capture it
+chooses the threshold that maximises F1 on the other captures and then scores
+the held-out one with it, over all folds. It reads the candidate scores in
+`results/eval.json` rather than re-analysing anything, and it fails if its
+reproduction of the published row drifts. Rows there are endpoint-level, which
+is why one duplicated session candidate reads 11 rather than 12.
+
+### Cost
+
+`scripts/bench.py` times every capture with the same call the CLI makes, single
+threaded, and records the totals and peak RSS in `results/bench.json`. The
+numbers in the README come from that file.
+
+### README check
+
+`scripts/check_readme.py` reads the README as text and compares each claimed
+number against `results/eval.json`, `results/holdout.json`,
+`results/bench.json` and `results/quic.json`, failing CI on any drift. It is a
+deliberate pair of eyes, not a Markdown parser: a rewritten paragraph fails
+loudly and gets a check added.

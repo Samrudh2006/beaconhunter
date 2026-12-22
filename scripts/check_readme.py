@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Check that the numbers printed in the README still match the results files.
+
+Every figure in the README is supposed to come from something committed in
+this repository.  This script reads the README as text, pulls the numbers out
+of the tables and sentences that make claims, and compares them with
+results/eval.json, results/holdout.json, results/bench.json and
+results/index.json.  It exits non-zero on the first drift, so CI fails rather
+than letting a stale number sit in the front page.
+
+It deliberately does not try to be a general Markdown parser: it looks for the
+exact rows and phrases the README uses, so a rewritten paragraph fails loudly
+and gets a line added here instead of silently going unchecked.
+
+Usage:
+    python scripts/check_readme.py
+    python scripts/check_readme.py --readme README.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load(*parts: str) -> dict:
+    with open(os.path.join(ROOT, *parts)) as fh:
+        return json.load(fh)
+
+
+class Checker:
+    def __init__(self, readme: str) -> None:
+        self.readme = readme
+        self.failures: list[str] = []
+        self.checked = 0
+
+    def find(self, pattern: str, name: str) -> str:
+        match = re.search(pattern, self.readme, re.S)
+        if not match:
+            self.failures.append("%s: pattern not found in the README" % name)
+            return ""
+        self.checked += 1
+        return match
+
+    def equal(self, name: str, found: str, expected: str) -> None:
+        if found != expected:
+            self.failures.append("%s: README says %r, results say %r" % (name, found, expected))
+
+
+def results_table(readme: str, detector: str) -> list[str]:
+    """Cells of the results-table row that starts with this detector name."""
+    match = re.search(r"^\|\s*%s\s*\|(.+)$" % re.escape(detector), readme, re.M)
+    if not match:
+        return []
+    return [cell.strip() for cell in match.group(1).strip().strip("|").split("|")]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--readme", default=os.path.join(ROOT, "README.md"))
+    args = ap.parse_args()
+
+    with open(args.readme) as fh:
+        readme = fh.read()
+
+    ev = load("results", "eval.json")
+    hold = load("results", "holdout.json")
+    bench = load("results", "bench.json")
+    index = load("results", "index.json")
+
+    c = Checker(readme)
+
+    # --- the results table -------------------------------------------------
+    by_threshold = {row["threshold"]: row for row in ev["thresholds"]}
+    beacon = by_threshold[55]
+    row = results_table(readme, "periodic beacons")
+    if not row:
+        c.failures.append("periodic beacons row missing from the results table")
+    else:
+        c.equal("beacons tp", row[1], str(beacon["tp"]))
+        c.equal("beacons fp", row[2], str(beacon["fp"]))
+        c.equal("beacons precision", row[3].strip("*"), "%.3f" % beacon["precision"])
+        c.equal("beacons recall", row[4], "%.3f" % beacon["recall"])
+        c.equal("beacons captures", row[5].replace(" ", ""),
+                "%d/%d" % (beacon["captures_detected"], beacon["malware_captures"]))
+
+    sessions = ev["sessions"]
+    row = results_table(readme, "sustained sessions")
+    if not row:
+        c.failures.append("sustained sessions row missing from the results table")
+    else:
+        c.equal("sessions tp", row[1], str(sessions["tp"]))
+        c.equal("sessions fp", row[2], str(sessions["fp"]))
+        c.equal("sessions precision", row[3].strip("*"), "%.3f" % sessions["precision"])
+        c.equal("sessions recall", row[4], "%.3f" % sessions["recall"])
+        c.equal("sessions captures", row[5].replace(" ", ""),
+                "%d/%d" % (sessions["captures_detected"], sessions["malware_captures"]))
+
+    combined = ev["combined"]
+    row = results_table(readme, "both detectors")
+    if not row:
+        c.failures.append("both detectors row missing from the results table")
+    else:
+        c.equal("combined tp", row[1], str(combined["tp"]))
+        c.equal("combined fp", row[2], str(combined["fp"]))
+        c.equal("combined precision", row[3].strip("*"), "%.3f" % combined["precision"])
+        c.equal("combined recall", row[4].strip("*"), "%.3f" % combined["recall"])
+        c.equal("combined captures", row[5].replace(" ", ""),
+                "%d/%d" % (combined["captures_detected"], combined["malware_captures"]))
+
+    dns = ev["dns"]
+    row = results_table(readme, "DNS tunnelling")
+    if not row:
+        c.failures.append("DNS tunnelling row missing from the results table")
+    else:
+        c.equal("dns tp", row[1], str(dns["detected"]))
+        c.equal("dns fp", row[2], str(dns["benign_false_positives"]))
+        c.equal("dns precision", row[3].strip("*"), "%.3f" % (1.0 if dns["detected"] else 0.0))
+
+    # --- corpus size and cost ---------------------------------------------
+    totals = bench["totals"]
+    packets_m = totals["packets"] / 1e6
+    flows_k = totals["flows"] / 1e3
+    m = c.find(r"([\d.]+) M packets, ([\d.]+) k flows, ([\d.]+) MB", "corpus size")
+    if m:
+        c.equal("packets", m.group(1), "%.2f" % packets_m)
+        c.equal("flows", m.group(2), "%.0f" % flows_k)
+        c.equal("megabytes", m.group(3), "%.0f" % totals["megabytes"])
+
+    m = c.find(r"analysed in ([\d.]+) seconds on one core \(([\d.]+) MB/s, ([\d.]+) k packets/s, "
+               r"peak memory (\d+) MB\)", "cost sentence")
+    if m:
+        c.equal("seconds", m.group(1), "%.1f" % totals["seconds"])
+        c.equal("megabytes per second", m.group(2), "%.0f" % totals["megabytes_per_second"])
+        c.equal("thousand packets per second", m.group(3),
+                "%.0f" % (totals["packets_per_second"] / 1000))
+        c.equal("peak memory", m.group(4), "%.0f" % totals["peak_memory_mb"])
+
+    # --- held-out table ----------------------------------------------------
+    held = hold["held_out"]["beacons"]
+    m = c.find(r"\| periodic beacons \| (\d+) in (\d+) folds, (\d+) in (\d+) \| "
+               r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \| "
+               r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \|",
+               "held-out beacon row")
+    if m:
+        counts = held["threshold_counts"]
+        top = max(counts, key=lambda k: counts[k])
+        c.equal("beacon threshold mode", m.group(1), top)
+        c.equal("folds at the mode threshold", m.group(2), str(counts[top]))
+        other = [k for k in counts if k != top]
+        c.equal("folds at the other threshold", m.group(4), str(counts[other[0]]) if other else "0")
+        c.equal("beacon folds", str(int(m.group(2)) + int(m.group(4))),
+                str(sum(counts.values())))
+        pub = hold["published"]["beacons"]
+        c.equal("tuned tp", m.group(5), str(pub["tp"]))
+        c.equal("tuned fp", m.group(6), str(pub["fp"]))
+        c.equal("tuned fn", m.group(7), str(pub["fn"]))
+        c.equal("tuned precision", m.group(8), "%.3f" % pub["precision"])
+        c.equal("tuned recall", m.group(9), "%.3f" % pub["recall"])
+        c.equal("held-out tp", m.group(10), str(held["tp"]))
+        c.equal("held-out fp", m.group(11), str(held["fp"]))
+        c.equal("held-out fn", m.group(12), str(held["fn"]))
+        c.equal("held-out precision", m.group(13), "%.3f" % held["precision"])
+        c.equal("held-out recall", m.group(14), "%.3f" % held["recall"])
+
+    # --- per-capture table -------------------------------------------------
+    caps = {cap["id"]: cap for cap in ev["captures"]}
+    rows = re.findall(r"^\| ([^|]+?) \| (\d+ min|[\d.]+ h|\d+ s|7 days) \| ([\d ]+) \| ([^|]+?) \|$",
+                      readme, re.M)
+    if len(rows) < 14:
+        c.failures.append("per-capture table: found %d rows, expected at least 14" % len(rows))
+    for _label, _duration, flows, endpoints in rows:
+        if "/" not in endpoints:
+            continue
+        c.checked += 1
+        found = int(flows.replace(" ", ""))
+        if not any(cap["flows"] == found for cap in caps.values()):
+            c.failures.append("per-capture table: no capture has %d flows" % found)
+
+    # --- QUIC and JA3S claims ---------------------------------------------
+    m = c.find(r"(\d+) QUIC version 1 flows appear across (\d+) of the (\d+) captures", "QUIC claim")
+    if m:
+        path = os.path.join(ROOT, "results", "quic.json")
+        if not os.path.exists(path):
+            c.failures.append("QUIC claim in the README but results/quic.json is missing")
+        else:
+            with open(path) as fh:
+                summary = json.load(fh)
+            c.equal("quic flows", m.group(1), str(summary["totals"]["flows"]))
+            c.equal("quic captures", m.group(2), str(summary["totals"]["captures"]))
+            c.equal("corpus captures", m.group(3), str(summary["totals"]["captures_in_corpus"]))
+
+    if c.failures:
+        for failure in c.failures:
+            print("drift: %s" % failure, file=sys.stderr)
+        return 1
+    print("README numbers match the committed results (%d checks)" % c.checked)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
