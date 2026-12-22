@@ -1,0 +1,203 @@
+{
+ "file": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+ "path": "/tmp/cap/out/2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+ "sha256": "d6d892b8901d1148a023256bc86ad52be02deb5ad59296dadada3b5a80ab55fe",
+ "size_bytes": 47616358,
+ "linktype": 1,
+ "packets_total": 39565,
+ "packets_parsed": 39545,
+ "flows": 120,
+ "start_ts": 1796144040.653,
+ "end_ts": 1796144781.779,
+ "duration_s": 741.1,
+ "elapsed_s": 0.2,
+ "monitored_hosts": [
+  "10.12.1.234"
+ ],
+ "beacons": [
+  {
+   "client": "10.12.1.234",
+   "server": "208.95.112.1",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796144194.1,
+   "last_seen": 1796144284.208,
+   "packets": 13,
+   "bytes": 1185,
+   "ja3": null,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 53334,
+    "org": "TUT-AS - Total Uptime Technologies, LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.07,
+    30.07,
+    60.12,
+    90.07,
+    90.11
+   ],
+   "score": 54.4,
+   "tier": "low",
+   "interval_median": 15.0,
+   "jitter_pct": 0.0,
+   "events": 8,
+   "span_seconds": 90.1,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.857,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.601,
+    "payload": 0.857,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 2 min, median gap 15.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    },
+    {
+     "beats": 2,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.12.1.234",
+   "server": "83.141.88.113",
+   "server_port": 8133,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796144197.597,
+   "last_seen": 1796144206.0,
+   "packets": 25,
+   "bytes": 10867,
+   "ja3": null,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.17,
+    2.02,
+    2.02,
+    2.02,
+    2.02,
+    2.02,
+    2.02,
+    2.02,
+    2.02,
+    2.23,
+    8.23,
+    8.23
+   ],
+   "score": 45.7,
+   "tier": "low",
+   "interval_median": 1.03,
+   "jitter_pct": 0.0,
+   "events": 13,
+   "span_seconds": 8.2,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.75,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.137,
+    "payload": 0.75,
+    "rarity": 0.191,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "13 events over 8s, median gap 1.0s",
+    "jitter 0.0% of the interval",
+    "non-standard destination port 8133"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "sessions": [],
+ "flagged_sessions": 0,
+ "dns_tunnels": [],
+ "ja3": [
+  {
+   "ja3": "ecdf4f49dd59effc439639da29186671",
+   "count": 10,
+   "snis": [
+    "sable-thistle-plaixvio.pro",
+    "www.gstatic.com",
+    "itunes.apple.com",
+    "ocsp2.apple.com",
+    "gsra.apple.com"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "375c6162a492dfbf2795909110ce8424",
+   "count": 1,
+   "snis": [
+    "sable-thistle-plaixvio.pro"
+   ],
+   "clients": [
+    "10.12.1.234"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "hosts": [
+  {
+   "host": "10.12.1.234",
+   "flows": 120,
+   "beacons": 2,
+   "max_score": 54.4,
+   "dns_tunnels": 0
+  }
+ ],
+ "dns_queries": 24,
+ "flagged_beacons": 0,
+ "flagged_dns": 0,
+ "id": "mta-2026-12-01-downthedrain",
+ "kind": "malware",
+ "family": "DowntheDRAIN infostealer",
+ "source": "https://www.malware-traffic-analysis.net/2026/12/01/index.html",
+ "label_source": "post IOC list",
+ "c2": [
+  {
+   "ip": "83.141.88.113",
+   "port": 8133
+  }
+ ],
+ "tunnel_domain": null
+}
