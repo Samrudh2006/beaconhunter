@@ -51,6 +51,21 @@ def _non_routable(ip: str) -> bool:
     return ip.endswith(".255")
 
 
+def telemetry_discount_applies(sni: Optional[str], popular: dict[str, int]) -> bool:
+    """Is a hyperscaler address evidence that this destination is telemetry?
+
+    A hyperscaler address is shared by thousands of names, so on its own it
+    says nothing about the peer.  The discount is only honest when the client
+    named the destination and that name is the platform's own (it is in the
+    popularity list), or when there is no name to judge.  A named destination
+    nobody uses keeps its score, which is how a C2 behind a shared CDN address
+    stops being discounted as if it were Microsoft's telemetry.
+    """
+    if not sni or not popular:
+        return True
+    return dnsq.registered_domain(sni) in popular
+
+
 def load_ja3_blocklist(path: Optional[str]) -> dict[str, str]:
     """Return {ja3_md5: label} from an abuse.ch-style CSV (or plain list)."""
     if not path or not os.path.exists(path):
@@ -272,9 +287,15 @@ def analyze_capture(
         if asn_lookup is not None:
             asn_num, org = asn_lookup(f.server)
             if asn_num in asnmod.TELEMETRY_ASNS:
-                benign_evidence = max(benign_evidence, 0.85)
-                benign_reasons.append(
-                    "destination is %s (AS%d), a large telemetry network" % (asnmod.TELEMETRY_ASNS[asn_num], asn_num))
+                if telemetry_discount_applies(sni, popular):
+                    benign_evidence = max(benign_evidence, 0.85)
+                    benign_reasons.append(
+                        "destination is %s (AS%d), a large telemetry network" % (asnmod.TELEMETRY_ASNS[asn_num], asn_num))
+                else:
+                    benign_reasons.append(
+                        "destination address is %s (AS%d) but the name %s is not in the popularity "
+                        "list, so the shared address is not treated as telemetry"
+                        % (asnmod.TELEMETRY_ASNS[asn_num], asn_num, sni))
         if ja3 and ja3 in blocklist:
             anomaly = 1.0
             reasons.append("JA3 matches the abuse.ch blocklist")

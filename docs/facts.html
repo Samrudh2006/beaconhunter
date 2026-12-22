@@ -128,6 +128,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <tr><th scope="row">DNS tunnelling</th><td>The one labelled domain in the corpus, cutoff 50</td><td>1 of 1 found, top score 76.7; no DNS flags on the three control captures</td></tr>
       <tr><th scope="row">Leave-one-capture-out</th><td>18 folds; the threshold is chosen on the other 17 captures and applied once</td><td>beacon: 8 TP, 1 FP, 10 FN, precision 0.889, recall 0.444 (cutoff 55 chosen in all 18 folds); session: 16 TP, 2 FP, 2 FN, precision 0.889, recall 0.889 (cutoff 50 in all 18 folds)</td></tr>
       <tr><th scope="row">RITA v5 scoring port on the same corpus</th><td>Same labelled endpoints, different units and filtering</td><td>2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111</td></tr>
+      <tr><th scope="row">External check (not in the corpus)</th><td>Malware Traffic Analysis 2026-11-13 ClearFake ClickFix to ACR/Amatera, measured 2026-12-23: five published C2 domains, all Cloudflare-hosted, so scored by name</td><td>1 of 5 names found at the published cutoffs (0 of 5 before the shared-CDN fix); the corpus numbers above are unchanged</td></tr>
       <tr><th scope="row">Throughput</th><td>668.7 MB, 1,803,589 packets, one CPU, Python 3.10</td><td>14.02 s total, 47.7 MB/s, median capture 0.317 s, peak RSS 400.3 MiB</td></tr>
   </tbody>
 </table>
