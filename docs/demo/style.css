@@ -108,12 +108,12 @@ tbody tr.sel{background:#132029}
 .panel h3{margin:0 0 var(--s2);font-size:var(--fs-13);letter-spacing:.2px;display:flex;align-items:center;gap:6px}
 .panel h3 .ico{color:var(--accent)}
 .chart{display:block;width:100%;height:auto;border-radius:6px}
-.scrollx{overflow-x:auto}
+picture{display:block}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:var(--s3)}
 .stats div{background:#0d141c;border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3)}
 .stats b{display:block;font:600 var(--fs-15) var(--mono);color:var(--text)}
 .stats span{font-size:var(--fs-10);color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-@media (max-width:760px){.scrollx img.chart{width:700px;max-width:none}}
+
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
 .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s1) var(--s3);font-size:var(--fs-12);margin:var(--s2) 0 0}
 .kv dt{color:var(--muted)}

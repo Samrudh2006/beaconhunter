@@ -185,6 +185,122 @@ def pipeline():
     return svg(w, h, "\n".join(b))
 
 
+
+# ---------------------------------------------------------------- mobile
+# Narrow variants for the console at 390 px: same numbers, shorter labels,
+# stacked layout, drawn at the width they are shown at so nothing is scaled
+# down to an illegible size.
+
+def precision_recall_m(ev):
+    rows = [
+        ("beacons", ev["thresholds_beacon"]["precision"], ev["thresholds_beacon"]["recall"], "threshold 55"),
+        ("sessions", ev["sessions"]["precision"], ev["sessions"]["recall"], "threshold 50"),
+        ("dns tunnels", ev["dns_precision"], ev["dns_recall"], "threshold 50"),
+    ]
+    w = 360
+    h = 52 + 58 * len(rows) + 24
+    b = [text(0, 18, "Detector precision and recall", 12.5, TEXT, SANS, weight="600")]
+    b.append(text(0, 34, "18-capture corpus, per finding and per endpoint", 9.5, MUTED))
+    for i, (name, p, r, sub) in enumerate(rows):
+        y = 52 + i * 58
+        b.append(text(0, y, name, 11, TEXT))
+        b.append(text(w, y, sub, 9, MUTED, anchor="end"))
+        bar_w = w - 44
+        for v, color, dy in ((p, TEAL, 8), (r, AMBER, 24)):
+            b.append('<rect x="0" y="%d" width="%d" height="10" rx="2" fill="%s"/>' % (y + dy, bar_w, LINE))
+            b.append('<rect x="0" y="%d" width="%.1f" height="10" rx="2" fill="%s"/>' % (y + dy, max(1.0, bar_w * v), color))
+            b.append(text(w, y + dy + 9, "%.3f" % v, 10, TEXT, anchor="end"))
+    b.append('<rect x="0" y="%d" width="8" height="8" fill="%s"/>' % (h - 16, TEAL))
+    b.append(text(12, h - 9, "precision", 9.5, MUTED))
+    b.append('<rect x="82" y="%d" width="8" height="8" fill="%s"/>' % (h - 16, AMBER))
+    b.append(text(94, h - 9, "recall", 9.5, MUTED))
+    return svg(w, h, "\n".join(b))
+
+
+def threshold_sweep_m(ev):
+    pts = ev["thresholds"]
+    w, h = 360, 210
+    pad_l, pad_r, pad_t, pad_b = 30, 8, 48, 28
+    x = lambda i: pad_l + (w - pad_l - pad_r) * (i / max(1, len(pts) - 1))
+    y = lambda v: pad_t + (h - pad_t - pad_b) * (1 - v)
+    b = [text(0, 18, "Beacon threshold sweep", 12.5, TEXT, SANS, weight="600")]
+    b.append(text(0, 34, "precision and recall as the cut-off moves", 9.5, MUTED))
+    for v in (0, 0.5, 1.0):
+        b.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s"/>' % (pad_l, y(v), w - pad_r, y(v), LINE))
+        b.append(text(pad_l - 5, y(v) + 3, "%.1f" % v, 9, MUTED, anchor="end"))
+    for i, p in enumerate(pts):
+        if p["threshold"] in (40, 60, 80, 90):
+            b.append(text(x(i), h - 10, str(p["threshold"]), 9, MUTED, anchor="middle"))
+    for key, color in (("precision", TEAL), ("recall", AMBER)):
+        d = " ".join("%s%.1f,%.1f" % ("M" if i == 0 else "L", x(i), y(p[key])) for i, p in enumerate(pts))
+        b.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.8"/>' % (d, color))
+    b.append(text(w - 56, pad_t - 4, "precision", 9, TEAL, anchor="end"))
+    b.append(text(w - 8, pad_t - 4, "recall", 9, AMBER, anchor="end"))
+    return svg(w, h, "\n".join(b))
+
+
+def per_capture_m(ev, caps):
+    groups = {}
+    for e in ev["combined"]["endpoints"]:
+        g = groups.setdefault(e["capture"], {"hit": 0, "total": 0})
+        g["total"] += 1
+        if e["detected"]:
+            g["hit"] += 1
+    order = sorted(groups.items(), key=lambda kv: (-kv[1]["total"], kv[0]))
+    meta = {c["id"]: c for c in caps}
+    w, row_h = 360, 20
+    h = 52 + row_h * len(order) + 14
+    b = [text(0, 18, "Labelled C2 endpoints per capture", 12.5, TEXT, SANS, weight="600")]
+    b.append(text(0, 34, "filled = flagged by either detector, dark = missed", 9.5, MUTED))
+    for i, (cid, g) in enumerate(order):
+        y = 52 + i * row_h
+        fam = meta.get(cid, {}).get("family") or cid
+        parts = cid.split("-")
+        day = "%s-%s" % (parts[2], parts[3]) if len(parts) > 3 and parts[1].isdigit() else ""
+        short = fam if len(fam) <= 15 else fam[:14] + "\u2026"
+        b.append(text(0, y + 11, (short + " " + day).strip(), 9, MUTED))
+        left, right = 128, 40
+        bar_w = w - left - right
+        cell = bar_w / g["total"]
+        for k in range(g["total"]):
+            b.append('<rect x="%.1f" y="%d" width="%.1f" height="11" rx="2" fill="%s"/>'
+                     % (left + k * cell + 1, y + 2, max(3.0, cell - 3), TEAL if k < g["hit"] else LINE))
+        b.append(text(w, y + 11, "%d/%d" % (g["hit"], g["total"]), 9.5, TEXT, anchor="end"))
+    return svg(w, h, "\n".join(b))
+
+
+def pipeline_m():
+    w = 360
+    stages = [
+        ("pcap / pcapng", "fetch.py pulls the corpus, manifest pins sha256"),
+        ("pcap.py", "record reader, both magic numbers, no libpcap"),
+        ("packet.py", "ethernet, IPv4/IPv6, TCP, UDP, DNS, TLS hello"),
+        ("flows.py", "5-tuple flows with per-direction bytes"),
+        ("beacon.py  session.py", "periodicity, sustained sessions"),
+        ("dnstunnel.py  tls.py", "tunnel heuristics, JA3, ASN"),
+        ("analyze.py", "weighted 0-100 score, tier, reasons"),
+        ("cli.py  web/ console", "one capture, or the browser engine"),
+        ("evaluate.py  tests/", "labelled corpus, precision gate in CI"),
+    ]
+    box_h, gap = 42, 14
+    h = 40 + len(stages) * (box_h + gap)
+    b = [text(0, 18, "How a capture becomes a finding", 12.5, TEXT, SANS, weight="600")]
+    b.append(text(0, 34, "module names are the files in beaconhunter/", 9.5, MUTED))
+    b.append('<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" '
+             'orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a6178"/></marker></defs>')
+    for i, (title, sub) in enumerate(stages):
+        y = 40 + i * (box_h + gap)
+        color = AMBER if title.startswith("analyze") else (TEXT if i >= 7 else TEAL)
+        b.append('<rect x="0" y="%d" width="%d" height="%d" rx="5" fill="#0d141c" stroke="%s"/>'
+                 % (y, w, box_h, LINE))
+        b.append(text(10, y + 17, title, 10.5, color, MONO, weight="600"))
+        b.append(text(10, y + 32, sub, 8.8, MUTED))
+        if i < len(stages) - 1:
+            b.append('<line x1="20" y1="%d" x2="20" y2="%d" stroke="#4a6178" marker-end="url(#a)"/>'
+                     % (y + box_h, y + box_h + gap - 2))
+    return svg(w, h, "\n".join(b))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     ev = json.load(open(os.path.join(ROOT, "results", "eval.json")))
@@ -207,6 +323,18 @@ def main():
         with open(os.path.join(OUT, name), "w") as fh:
             fh.write(content)
         print("charts/%s %d KB" % (name, len(content) // 1024))
+    mob = os.path.join(OUT, "mobile")
+    os.makedirs(mob, exist_ok=True)
+    mobile_files = {
+        "precision-recall.svg": precision_recall_m(view),
+        "threshold-sweep.svg": threshold_sweep_m(view),
+        "per-capture.svg": per_capture_m(view, caps),
+        "pipeline.svg": pipeline_m(),
+    }
+    for name, content in mobile_files.items():
+        with open(os.path.join(mob, name), "w") as fh:
+            fh.write(content)
+        print("charts/mobile/%s %d KB" % (name, len(content) // 1024))
 
 
 if __name__ == "__main__":
