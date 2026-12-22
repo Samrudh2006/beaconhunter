@@ -12,6 +12,8 @@ from __future__ import annotations
 import hashlib
 from typing import NamedTuple, Optional
 
+from . import ja4 as ja4mod
+
 
 class ClientHello(NamedTuple):
     tls_version: int
@@ -21,6 +23,8 @@ class ClientHello(NamedTuple):
     ja3_raw: str
     cipher_count: int
     extension_count: int
+    ja4: str = ""
+    ja4_raw: str = ""
 
 
 def _is_grease(v: int) -> bool:
@@ -66,6 +70,9 @@ def parse_client_hello(data: bytes) -> Optional[ClientHello]:
         extensions = []
         curves: list[int] = []
         point_formats: list[int] = []
+        sigalgs: list[int] = []
+        supported_versions: list[int] = []
+        alpn_first = b""
         sni = None
         alpn: list[str] = []
         if off + 2 <= len(body):
@@ -91,8 +98,17 @@ def parse_client_hello(data: bytes) -> Optional[ClientHello]:
                     p = 2
                     while p + 1 <= len(ext_data):
                         l = ext_data[p]
-                        alpn.append(ext_data[p + 1:p + 1 + l].decode("ascii", "ignore"))
+                        value = ext_data[p + 1:p + 1 + l]
+                        if not alpn_first:
+                            alpn_first = bytes(value)
+                        alpn.append(value.decode("ascii", "ignore"))
                         p += 1 + l
+                elif ext_type == 13 and len(ext_data) >= 2:  # signature_algorithms
+                    slen = _u16(ext_data, 0)
+                    sigalgs = [_u16(ext_data, 2 + i) for i in range(0, slen - 1, 2)]
+                elif ext_type == 43 and len(ext_data) >= 1:  # supported_versions
+                    vlen = ext_data[0]
+                    supported_versions = [_u16(ext_data, 1 + i) for i in range(0, vlen - 1, 2)]
                 off += 4 + ext_len
     except (IndexError, ValueError):
         return None
@@ -108,4 +124,15 @@ def parse_client_hello(data: bytes) -> Optional[ClientHello]:
         "-".join(str(f) for f in point_formats),
     ])
     ja3 = hashlib.md5(raw.encode()).hexdigest()
-    return ClientHello(version, sni, alpn, ja3, raw, len(ciphers), len(extensions))
+    ja4, ja4_raw = ja4mod.build(
+        transport=ja4mod.TRANSPORT_TCP,
+        protocol_version=version,
+        has_sni=sni is not None,
+        ciphers=ciphers,
+        extensions=extensions,
+        alpn_first=alpn_first,
+        signature_algorithms=sigalgs,
+        supported_versions=supported_versions,
+    )
+    return ClientHello(version, sni, alpn, ja3, raw, len(ciphers), len(extensions),
+                       ja4, ja4_raw)
