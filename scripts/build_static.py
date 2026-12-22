@@ -11,12 +11,18 @@ OUT = os.path.join(ROOT, "docs", "demo")
 
 def main() -> None:
     os.makedirs(os.path.join(OUT, "captures"), exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "engine.worker.js"):
+    for name in ("index.html", "style.css", "app.js", "icons.js", "engine.worker.js"):
         shutil.copy(os.path.join(WEB, name), os.path.join(OUT, name))
     for name in ("index.json", "eval.json"):
         src = os.path.join(ROOT, "results", name)
         if os.path.exists(src):
             shutil.copy(src, os.path.join(OUT, name))
+    chart_dir = os.path.join(ROOT, "docs", "charts")
+    if os.path.isdir(chart_dir):
+        os.makedirs(os.path.join(OUT, "charts"), exist_ok=True)
+        for name in os.listdir(chart_dir):
+            if name.endswith(".svg"):
+                shutil.copy(os.path.join(chart_dir, name), os.path.join(OUT, "charts", name))
     cap_dir = os.path.join(ROOT, "results", "captures")
     for name in os.listdir(cap_dir):
         if name.endswith(".json"):
