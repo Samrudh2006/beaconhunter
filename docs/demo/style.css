@@ -76,14 +76,6 @@ canvas{width:100%;height:120px;display:block}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{border-right:none;border-bottom:1px solid var(--line);max-height:280px}}
 
 /* ---------------------------------------------------------------- console */
-.suite{display:flex;gap:2px;background:#0d141c;border:1px solid var(--line);border-radius:9px;padding:3px}
-.suite a,.suite span{font:11.5px var(--mono);color:var(--muted);text-decoration:none;padding:5px 9px;border-radius:6px;white-space:nowrap}
-.suite a:hover{color:var(--text);background:#131d27}
-.suite .active{color:#0b0f14;background:var(--accent);font-weight:600}
-.suite .soon{opacity:.45;cursor:default}
-.foot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #2b3b4a}
-.foot a:hover{color:var(--accent)}
-.foot b{color:#a9b8c8;font-weight:600}
 .top-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
 .primary{background:#0f766e;border:1px solid #14b8a6;color:#e6fffb;border-radius:9px;padding:8px 14px;font:600 12.5px var(--mono);cursor:pointer}
 .primary:hover{background:#0d9488}
