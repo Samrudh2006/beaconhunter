@@ -1,0 +1,194 @@
+"""Periodic-connection ("beacon") scoring.
+
+The score is a weighted blend of five measured properties, each of which is
+reported separately so an analyst can see why a flow ranked where it did:
+
+  regularity    how well the observed timestamps fit one fixed interval
+                (beat coverage + robust jitter + robust coefficient of variation)
+  volume        enough events, over enough time, to trust the pattern
+  payload       size consistency of the client payloads
+  rarity        how rarely this host talks to this destination
+  anomaly       TLS/JA3 intel, unusual port, missing SNI
+
+Nothing here assumes a particular malware family or a particular port.
+"""
+
+from __future__ import annotations
+
+import math
+import statistics
+from dataclasses import dataclass, field, asdict
+from typing import Optional
+
+
+@dataclass
+class BeaconScore:
+    score: float = 0.0
+    tier: str = "none"
+    interval_median: float = 0.0
+    jitter_pct: float = 0.0
+    events: int = 0
+    span_seconds: float = 0.0
+    beat_coverage: float = 0.0
+    payload_consistency: float = 0.0
+    components: dict = field(default_factory=dict)
+    reasons: list = field(default_factory=list)
+    histogram: list = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def _robust_cv(values: list[float], median: float) -> float:
+    if not values or median <= 0:
+        return 1.0
+    mad = statistics.median(abs(v - median) for v in values)
+    return min(2.0, 1.4826 * mad / median)
+
+
+def _payload_consistency(sizes: list[int]) -> float:
+    non_zero = [s for s in sizes if s > 0]
+    if len(non_zero) < 4:
+        return 0.0
+    med = statistics.median(non_zero)
+    if med <= 0:
+        return 0.0
+    close = sum(1 for s in non_zero if abs(s - med) <= 0.25 * med)
+    return close / len(non_zero)
+
+
+def _histogram(deltas: list[float], median: float) -> list[dict]:
+    if not deltas or median <= 0:
+        return []
+    buckets: dict[int, int] = {}
+    for d in deltas:
+        beat = int(round(d / median))
+        beat = max(1, min(beat, 6))
+        buckets[beat] = buckets.get(beat, 0) + 1
+    return [{"beats": k, "count": buckets[k]} for k in sorted(buckets)]
+
+
+def score_events(
+    timestamps: list[float],
+    sizes: Optional[list[int]] = None,
+    *,
+    destination_flow_count: int = 1,
+    anomaly: float = 0.0,
+    anomaly_reasons: Optional[list[str]] = None,
+    benign_evidence: float = 0.0,
+    benign_reasons: Optional[list[str]] = None,
+    min_interval: float = 1.0,
+) -> BeaconScore:
+    """Score one direction's event times (client -> server)."""
+    result = BeaconScore()
+    anomaly_reasons = anomaly_reasons or []
+    if len(timestamps) < 4:
+        result.reasons = ["insufficient samples (%d events)" % len(timestamps)]
+        return result
+    ts = sorted(timestamps)
+    deltas = [b - a for a, b in zip(ts, ts[1:]) if b - a >= 0.02]
+    if not deltas:
+        result.reasons = ["no measurable inter-arrival gaps"]
+        return result
+    median = statistics.median(deltas)
+    if median < min_interval:
+        result.interval_median = round(median, 3)
+        result.reasons = ["traffic is faster than the minimum beacon interval"]
+        return result
+
+    # Beat analysis: every gap should sit near an integer multiple of the
+    # base interval.  This tolerates a missed check-in without calling the
+    # pattern irregular.
+    on_beat = 0
+    normalised: list[float] = []
+    for d in deltas:
+        beats = round(d / median)
+        if beats < 1:
+            continue
+        if abs(d - beats * median) <= 0.2 * beats * median:
+            on_beat += 1
+            if beats == 1:
+                normalised.append(d)
+    beat_fraction = on_beat / len(deltas) if deltas else 0.0
+    jitter = 0.0
+    if len(normalised) >= 2:
+        jitter = statistics.median(abs(d - median) for d in normalised) / median
+    cv = _robust_cv(normalised or deltas, median)
+
+    regularity = (
+        0.40 * beat_fraction
+        + 0.35 * max(0.0, 1.0 - min(1.0, jitter / 0.35))
+        + 0.25 * max(0.0, 1.0 - min(1.0, cv))
+    )
+    span = ts[-1] - ts[0]
+    expected = max(1.0, span / median + 1.0)
+    coverage = min(1.0, len(ts) / expected)
+    volume = min(1.0, len(ts) / 10.0) * min(1.0, span / max(60.0, 8 * median))
+    payload = _payload_consistency(sizes or [])
+    rarity = 1.0 / (1.0 + math.log1p(max(0, destination_flow_count - 1)))
+
+    score = 100.0 * (
+        0.38 * regularity
+        + 0.17 * volume
+        + 0.12 * payload
+        + 0.13 * rarity
+        + 0.20 * min(1.0, anomaly)
+    )
+    # A periodic flow to a widely used web service is ordinary telemetry or
+    # polling.  The discount is reported so the ranking stays explainable.
+    benign_reasons = benign_reasons or []
+    if benign_evidence > 0:
+        score *= (1.0 - 0.45 * min(1.0, benign_evidence))
+    # A pattern that only fires a handful of times is not a beacon we can
+    # defend, whatever its regularity.
+    if len(ts) < 8:
+        score *= 0.35
+    if coverage < 0.3:
+        score *= 0.75
+
+    result.score = round(min(100.0, score), 1)
+    result.interval_median = round(median, 2)
+    result.jitter_pct = round(100.0 * jitter, 1)
+    result.events = len(ts)
+    result.span_seconds = round(span, 1)
+    result.beat_coverage = round(beat_fraction, 3)
+    result.payload_consistency = round(payload, 3)
+    result.components = {
+        "regularity": round(regularity, 3),
+        "volume": round(volume, 3),
+        "payload": round(payload, 3),
+        "rarity": round(rarity, 3),
+        "anomaly": round(min(1.0, anomaly), 3),
+    }
+    result.histogram = _histogram(deltas, median)
+    result.tier = "high" if result.score >= 75 else "medium" if result.score >= 60 else "low" if result.score >= 45 else "none"
+
+    reasons = []
+    reasons.append("%d events over %s, median gap %.1fs" % (len(ts), _human_span(span), median))
+    if beat_fraction >= 0.8:
+        reasons.append("%.0f%% of gaps land on a multiple of the median" % (100 * beat_fraction))
+    if jitter <= 0.1:
+        reasons.append("jitter %.1f%% of the interval" % (100 * jitter))
+    if payload >= 0.8:
+        reasons.append("client payload sizes are near-constant")
+    if rarity >= 0.9:
+        reasons.append("destination is rarely contacted by this host")
+    reasons.extend(anomaly_reasons)
+    reasons.extend(benign_reasons)
+    result.reasons = reasons
+    return result
+
+
+def _human_span(seconds: float) -> str:
+    if seconds < 90:
+        return "%.0fs" % seconds
+    if seconds < 5400:
+        return "%.0f min" % (seconds / 60)
+    return "%.1f h" % (seconds / 3600)
+
+
+def merge_series(series: list[list[float]]) -> list[float]:
+    merged: list[float] = []
+    for s in series:
+        merged.extend(s)
+    return sorted(merged)

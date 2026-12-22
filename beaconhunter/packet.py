@@ -1,0 +1,170 @@
+"""Link-layer, IP, TCP and UDP decoding for the fields BeaconHunter scores.
+
+Deliberately small: we need five-tuples, flags, payload sizes, the first
+bytes of the payload (for TLS/DNS) and nothing else.
+"""
+
+from __future__ import annotations
+
+import socket
+import struct
+from typing import NamedTuple, Optional
+
+from . import pcap
+
+
+class Packet(NamedTuple):
+    ts: float
+    src: str
+    dst: str
+    sport: int
+    dport: int
+    proto: int          # 6 = TCP, 17 = UDP
+    tcp_flags: int      # 0 for UDP
+    payload: bytes      # transport payload, truncated by the caller
+    ip_len: int         # total IP length as seen on the wire
+
+
+TCP_FIN = 0x01
+TCP_SYN = 0x02
+TCP_RST = 0x04
+TCP_PSH = 0x08
+TCP_ACK = 0x10
+
+
+def _mac_and_offset(linktype: int, data: bytes) -> Optional[tuple[int, int]]:
+    if linktype == pcap.LINKTYPE_ETHERNET:
+        if len(data) < 14:
+            return None
+        ethertype = struct.unpack("!H", data[12:14])[0]
+        offset = 14
+        # 802.1Q / QinQ VLAN tags
+        while ethertype in (0x8100, 0x88A8) and len(data) >= offset + 4:
+            ethertype = struct.unpack("!H", data[offset + 2:offset + 4])[0]
+            offset += 4
+        if ethertype == 0x0800:
+            return 0x0800, offset
+        if ethertype == 0x86DD:
+            return 0x86DD, offset
+        return None
+    if linktype == pcap.LINKTYPE_LINUX_SLL:
+        if len(data) < 16:
+            return None
+        proto = struct.unpack("!H", data[14:16])[0]
+        if proto in (0x0800, 0x86DD):
+            return proto, 16
+        return None
+    if linktype == pcap.LINKTYPE_LINUX_SLL2:
+        if len(data) < 20:
+            return None
+        proto = struct.unpack("!H", data[0:2])[0]
+        if proto in (0x0800, 0x86DD):
+            return proto, 20
+        return None
+    if linktype in (pcap.LINKTYPE_RAW, pcap.LINKTYPE_NULL, pcap.LINKTYPE_LOOP):
+        if not data:
+            return None
+        version = data[0] >> 4
+        if version == 4:
+            return 0x0800, 0
+        if version == 6:
+            return 0x86DD, 0
+        return None
+    return None
+
+
+def parse(ts: float, linktype: int, data: bytes, payload_cap: int = 1600) -> Optional[Packet]:
+    """Decode one frame.  Returns None for anything that is not IPv4/IPv6 TCP/UDP."""
+    layer = _mac_and_offset(linktype, data)
+    if layer is None:
+        return None
+    ethertype, offset = layer
+    if ethertype == 0x0800:
+        if len(data) < offset + 20:
+            return None
+        ver_ihl = data[offset]
+        if ver_ihl >> 4 != 4:
+            return None
+        ihl = (ver_ihl & 0x0F) * 4
+        if ihl < 20:
+            return None
+        total_len = struct.unpack("!H", data[offset + 2:offset + 4])[0]
+        proto = data[offset + 9]
+        src = socket.inet_ntoa(data[offset + 12:offset + 16])
+        dst = socket.inet_ntoa(data[offset + 16:offset + 20])
+        l4 = offset + ihl
+        # Fragments other than the first carry no transport header.
+        frag = struct.unpack("!H", data[offset + 6:offset + 8])[0]
+        if frag & 0x1FFF:
+            return None
+    elif ethertype == 0x86DD:
+        if len(data) < offset + 40:
+            return None
+        if data[offset] >> 4 != 6:
+            return None
+        payload_len = struct.unpack("!H", data[offset + 4:offset + 6])[0]
+        total_len = payload_len + 40
+        nxt = data[offset + 6]
+        src = socket.inet_ntop(socket.AF_INET6, data[offset + 8:offset + 24])
+        dst = socket.inet_ntop(socket.AF_INET6, data[offset + 24:offset + 40])
+        l4 = offset + 40
+        # Walk a couple of extension headers; anything else is skipped.
+        hops = 0
+        while nxt in (0, 43, 60) and hops < 4 and len(data) >= l4 + 8:
+            nxt_len = (data[l4 + 1] + 1) * 8
+            nxt = data[l4]
+            l4 += nxt_len
+            hops += 1
+        proto = nxt
+        if proto == 44:  # fragment header: skip non-first fragments
+            if len(data) < l4 + 8:
+                return None
+            frag_off = struct.unpack("!H", data[l4 + 2:l4 + 4])[0] & 0xFFF8
+            if frag_off:
+                return None
+            proto = data[l4]
+            l4 += 8
+    else:
+        return None
+
+    if proto == 6:
+        if len(data) < l4 + 20:
+            return None
+        sport, dport = struct.unpack("!HH", data[l4:l4 + 4])
+        doff = (data[l4 + 12] >> 4) * 4
+        flags = data[l4 + 13]
+        if doff < 20:
+            return None
+        payload = data[l4 + doff:]
+        # TLS handshakes (ClientHello with post-quantum key shares) routinely
+        # exceed 1.5 kB, so keep more of them; everything else stays small.
+        cap = 8192 if payload[:1] == b"\x16" else payload_cap
+        return Packet(ts, src, dst, sport, dport, 6, flags, payload[:cap], total_len)
+    if proto == 17:
+        if len(data) < l4 + 8:
+            return None
+        sport, dport, ulen = struct.unpack("!HHH", data[l4:l4 + 6])
+        payload = data[l4 + 8:l4 + 8 + payload_cap]
+        return Packet(ts, src, dst, sport, dport, 17, 0, payload, ulen)
+    return None
+
+
+def is_local(ip: str) -> bool:
+    """True for RFC1918 / loopback / link-local / CGNAT addresses."""
+    if ip.startswith(("10.", "127.", "192.168.", "169.254.")):
+        return True
+    if ip.startswith("172."):
+        try:
+            second = int(ip.split(".")[1])
+            return 16 <= second <= 31
+        except (IndexError, ValueError):
+            return False
+    if ip.startswith("100."):
+        try:
+            second = int(ip.split(".")[1])
+            return 64 <= second <= 127
+        except (IndexError, ValueError):
+            return False
+    if ip.startswith("fe80") or ip == "::1" or ip.startswith("fd"):
+        return True
+    return False
