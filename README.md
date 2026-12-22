@@ -1,8 +1,12 @@
+<p align="center"><img src="docs/logos/beaconhunter-mark.png" width="76" height="76" alt="BeaconHunter mark"></p>
+
 # BeaconHunter
 
 A C2 beacon detector for real packet captures. It scores periodic check-ins, sustained RAT sessions, DNS tunnelling and TLS fingerprints, and every number below is measured on public malware captures that ship with their own IOC write-ups.
 
-**Live demo:** https://samrudh2006.github.io/beaconhunter/ (static build of the measured corpus; the local `serve` command adds drag-and-drop analysis)
+**Live console:** https://samrudh2006.github.io/beaconhunter/ — drop a pcap on it and the real Python engine runs in your browser through Pyodide, in a Web Worker. The file never leaves the page.
+
+Part of the Instinct SOC analyst suite with [LogHawk](https://samrudh2006.github.io/loghawk/) and PhishScope.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
@@ -102,7 +106,7 @@ python3 -m beaconhunter analyze capture.pcap --json out.json --markdown out.md
 python3 -m beaconhunter serve                  # dashboard on http://127.0.0.1:8000
 ```
 
-`analyze` prints a ranked table; `serve` gives the dashboard above, including drag-and-drop analysis of your own pcap (the file is analysed in-process and deleted afterwards).
+`analyze` prints a ranked table. `serve` gives the console locally; the published console runs the same engine client-side, so uploads are analysed on your machine.
 
 Example output for the NetSupport capture:
 
@@ -151,6 +155,7 @@ The 2026 captures use the publisher's current zip password scheme, documented on
 - **Suppression is a trade-off.** A C2 hosted on a hyperscaler ASN or behind a popular CDN SNI gets discounted. The reasons field always shows the discount, so nothing is silently dropped.
 - **Server-side captures need care.** Beaconing is an outbound behaviour; the tool auto-detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it. Inbound scans are therefore not scored as beacons.
 - **The corpus is small.** 18 captures, 18 labelled endpoints. These numbers are a measurement, not a benchmark; a larger corpus would move them.
+- **The in-browser engine is the same code, not a port.** It runs under Pyodide (CPython compiled to WebAssembly) and is roughly an order of magnitude slower than the native CLI; an 8 KB capture takes a few seconds including engine start-up, and very large captures are limited by tab memory.
 
 ---
 

@@ -11,7 +11,7 @@ OUT = os.path.join(ROOT, "docs", "demo")
 
 def main() -> None:
     os.makedirs(os.path.join(OUT, "captures"), exist_ok=True)
-    for name in ("index.html", "style.css", "app.js"):
+    for name in ("index.html", "style.css", "app.js", "engine.worker.js"):
         shutil.copy(os.path.join(WEB, name), os.path.join(OUT, name))
     for name in ("index.json", "eval.json"):
         src = os.path.join(ROOT, "results", name)
@@ -21,7 +21,18 @@ def main() -> None:
     for name in os.listdir(cap_dir):
         if name.endswith(".json"):
             shutil.copy(os.path.join(cap_dir, name), os.path.join(OUT, "captures", name))
-    print("static demo -> docs/demo (%d captures)" % len(os.listdir(os.path.join(OUT, "captures"))))
+    # Engine bundle for the in-browser Pyodide run.
+    import zipfile
+    pkg = os.path.join(ROOT, "beaconhunter")
+    with zipfile.ZipFile(os.path.join(OUT, "beaconhunter.zip"), "w", zipfile.ZIP_DEFLATED) as zf:
+        for name in sorted(os.listdir(pkg)):
+            if name.endswith(".py"):
+                zf.write(os.path.join(pkg, name), "beaconhunter/" + name)
+        zf.write(os.path.join(ROOT, "data", "popular-domains-top100k.csv"),
+                 "data/popular-domains-top100k.csv")
+    print("static demo -> docs/demo (%d captures, engine %d KB)" % (
+        len(os.listdir(os.path.join(OUT, "captures"))),
+        os.path.getsize(os.path.join(OUT, "beaconhunter.zip")) // 1024))
 
 
 if __name__ == "__main__":

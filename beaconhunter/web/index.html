@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BeaconHunter — C2 beacon detector</title>
+<title>BeaconHunter — C2 detection console</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,37 +22,57 @@
     </svg>
     <div>
       <h1>BeaconHunter</h1>
-      <p>periodic C2 detection over real packet captures</p>
+      <p>C2 detection console · runs the engine on your capture, in this tab</p>
     </div>
   </div>
   <div class="corpus" id="corpus"></div>
+  <div class="top-actions">
+    <span class="pill" id="engine-pill">engine idle</span>
+    <nav class="suite" aria-label="SOC analyst suite">
+      <a href="https://samrudh2006.github.io/loghawk/">LogHawk</a>
+      <span class="soon" title="PhishScope demo not published yet">PhishScope</span>
+      <a class="active" href="https://samrudh2006.github.io/beaconhunter/">BeaconHunter</a>
+    </nav>
+    <button id="load-btn" class="primary">Load pcap</button>
+    <button id="help-btn" class="ghost" title="Keyboard shortcuts (?)">?</button>
+  </div>
 </header>
 
 <main class="layout">
   <aside class="side">
     <div class="side-head">
       <h2>Captures</h2>
-      <button id="upload-btn" class="ghost" title="Analyse your own pcap">+ pcap</button>
     </div>
+    <div id="your-captures"></div>
     <ul id="capture-list" class="captures"></ul>
-    <div class="side-foot">
-      <span id="source-note">Public malware-traffic captures, labelled by their publisher.</span>
-    </div>
+    <div class="side-foot" id="source-note">Public captures, labelled by their publisher. Your uploads are analysed in the browser and never leave it.</div>
   </aside>
-
   <section class="detail" id="detail">
     <div class="empty" id="empty">
-      <h2>Pick a capture</h2>
-      <p>Every number on this page comes from analysing the capture on the left with the detector in this repo. Nothing is hard-coded.</p>
+      <h2>Load a capture or pick one</h2>
+      <p>Drop a pcap anywhere on this page, or press <kbd>L</kbd>. The detector runs in the browser through Pyodide, so the file is never uploaded anywhere.</p>
+      <p class="note">The corpus on the left is pre-analysed so the measured numbers can be explored without loading the engine.</p>
     </div>
   </section>
 </main>
 
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Cases</h2>
+    <button class="ghost" id="drawer-close">close</button>
+  </div>
+  <div id="drawer-body"></div>
+</aside>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modal-card"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="help" id="help" aria-hidden="true"></div>
+
 <input type="file" id="file-input" accept=".pcap,.pcapng,.cap" hidden>
-<div class="drop" id="drop"><div>Drop a pcap to analyse locally</div></div>
+<div class="drop" id="drop"><div class="drop-card"><b>Drop a pcap</b><span>analysed locally with Pyodide</span></div></div>
 
 <footer class="foot">
-  <span>BeaconHunter v1.0</span>
+  <span>Instinct SOC analyst suite · <a href="https://samrudh2006.github.io/loghawk/">LogHawk</a> · PhishScope · <b>BeaconHunter</b> · built by Samrudh Dwivedula</span>
   <span id="foot-stats"></span>
 </footer>
 <script src="app.js"></script>

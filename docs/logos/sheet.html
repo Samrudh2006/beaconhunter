@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  body{margin:0;background:#0b0f14;color:#dbe4ee;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:28px}
+  h1{font-size:18px;margin:0 0 4px;letter-spacing:.2px}
+  .sub{color:#8494a7;font-size:12.5px;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#0f161e;border:1px solid #1f2b38;border-radius:14px;padding:18px}
+  .hero{display:grid;place-items:center;padding:16px 0 10px;background:#0b0f14;border-radius:10px;border:1px solid #16202b}
+  .sizes{display:flex;align-items:end;gap:18px;margin-top:14px;color:#8494a7;font:11px ui-monospace,monospace}
+  .sizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .name{font:600 13px ui-monospace,monospace;color:#2dd4bf;margin:0 0 2px}
+  .why{color:#a9b8c8;font-size:12px;line-height:1.5;margin:12px 0 0}
+  .rec{display:inline-block;font:10.5px ui-monospace,monospace;color:#0b0f14;background:#2dd4bf;border-radius:5px;padding:2px 6px;margin-bottom:6px}
+  .foot{color:#6b7c8f;font-size:11.5px;margin-top:22px}
+  svg{display:block}
+</style></head><body>
+<h1>BeaconHunter — mark directions</h1>
+<p class="sub">Near-black #0b0f14, cyan #2dd4bf, amber #fbbf24. Shown at 160 px, 32 px and 16 px on the project background.</p>
+<div class="grid">
+
+  <div class="card">
+    <p class="name">A · scope ping</p>
+    <div class="hero">
+      <svg width="160" height="160" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#2dd4bf" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="#2dd4bf"/><path d="M12 12 L17.6 6.4" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.4" cy="5.6" r="2.4" fill="#fbbf24"/></svg>
+    </div>
+    <div class="sizes">
+      <figure><svg width="32" height="32" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#2dd4bf" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="#2dd4bf"/><path d="M12 12 L17.6 6.4" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.4" cy="5.6" r="2.4" fill="#fbbf24"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#2dd4bf" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="#2dd4bf"/><path d="M12 12 L17.6 6.4" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.4" cy="5.6" r="2.4" fill="#fbbf24"/></svg><span>16</span></figure>
+    </div>
+    <p class="why">Reads as a radar sweep with one contact; the ring and the amber dot survive 16 px because both are solid shapes, not hairlines.</p>
+  </div>
+
+  <div class="card">
+    <p class="name">B · three-node beacon</p>
+    <div class="hero">
+      <svg width="160" height="160" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><path d="M12 5.6 L18.6 17.2 L5.4 17.2 Z" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="5.6" r="2.6" fill="#fbbf24"/><circle cx="5.4" cy="17.2" r="2.4" fill="#2dd4bf"/><circle cx="18.6" cy="17.2" r="2.4" fill="#2dd4bf"/></svg>
+    </div>
+    <div class="sizes">
+      <figure><svg width="32" height="32" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><path d="M12 5.6 L18.6 17.2 L5.4 17.2 Z" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="5.6" r="2.6" fill="#fbbf24"/><circle cx="5.4" cy="17.2" r="2.4" fill="#2dd4bf"/><circle cx="18.6" cy="17.2" r="2.4" fill="#2dd4bf"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><path d="M12 5.6 L18.6 17.2 L5.4 17.2 Z" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="5.6" r="2.6" fill="#fbbf24"/><circle cx="5.4" cy="17.2" r="2.4" fill="#2dd4bf"/><circle cx="18.6" cy="17.2" r="2.4" fill="#2dd4bf"/></svg><span>16</span></figure>
+    </div>
+    <p class="why">A network triangle with the C2 node in amber; most graph-like of the three, but at 16 px the three nodes start to merge.</p>
+  </div>
+
+  <div class="card">
+    <p class="name">C · signal arcs</p>
+    <div class="hero">
+      <svg width="160" height="160" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="7.4" cy="16.6" r="2.8" fill="#2dd4bf"/><path d="M9.6 13.2 A5.2 5.2 0 0 1 13.2 9.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><path d="M12.4 10.6 A8.6 8.6 0 0 1 18.4 4.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><circle cx="19.2" cy="4.4" r="2.4" fill="#fbbf24"/></svg>
+    </div>
+    <div class="sizes">
+      <figure><svg width="32" height="32" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="7.4" cy="16.6" r="2.8" fill="#2dd4bf"/><path d="M9.6 13.2 A5.2 5.2 0 0 1 13.2 9.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><path d="M12.4 10.6 A8.6 8.6 0 0 1 18.4 4.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><circle cx="19.2" cy="4.4" r="2.4" fill="#fbbf24"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0b0f14"/><circle cx="7.4" cy="16.6" r="2.8" fill="#2dd4bf"/><path d="M9.6 13.2 A5.2 5.2 0 0 1 13.2 9.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><path d="M12.4 10.6 A8.6 8.6 0 0 1 18.4 4.6" fill="none" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round"/><circle cx="19.2" cy="4.4" r="2.4" fill="#fbbf24"/></svg><span>16</span></figure>
+    </div>
+    <p class="why">Outbound check-ins as expanding arcs with a destination dot; distinctive against LogHawk's amber and PhishScope's ink, but the arcs thin out at 16 px.</p>
+  </div>
+</div>
+<p class="foot">Recommendation: A — it keeps the amber accent as the single "contact" point, and it is the only direction that stays legible at 16 px without redrawing.</p>
+</body></html>
