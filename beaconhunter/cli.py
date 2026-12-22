@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from . import analyze, asn, evaluate
+from . import analyze, asn, evaluate, pcap
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 
@@ -32,9 +32,10 @@ def _fmt_span(seconds: float) -> str:
 
 
 def _print_capture(result: dict, min_score: float) -> None:
-    print("%s  (%s, %s, %d packets, %d flows, %s)"
+    print("%s  (%s, %s, %d packet%s, %d flows, %s)"
           % (result["file"], _fmt_span(result["duration_s"]),
              "%.1f MB" % (result["size_bytes"] / 1e6), result["packets_total"],
+             "" if result["packets_total"] == 1 else "s",
              result["flows"], ", ".join(result["monitored_hosts"]) or "no host"))
     beacons = [b for b in result["beacons"] if b["score"] >= min_score]
     if beacons:
@@ -66,16 +67,28 @@ def _print_capture(result: dict, min_score: float) -> None:
 def cmd_analyze(args) -> int:
     popular, blocklist, asn_lookup = _load_intel(args)
     results = []
+    unreadable = 0
     for path in args.pcaps:
-        result = analyze.analyze_capture(
-            path,
-            ja3_blocklist=blocklist,
-            popular_domains=popular,
-            asn_lookup=asn_lookup,
-            min_score=args.min_score,
-            monitored_hosts=args.host or None,
-            include_internal=args.include_internal,
-        )
+        try:
+            result = analyze.analyze_capture(
+                path,
+                ja3_blocklist=blocklist,
+                popular_domains=popular,
+                asn_lookup=asn_lookup,
+                min_score=args.min_score,
+                monitored_hosts=args.host or None,
+                include_internal=args.include_internal,
+            )
+        except pcap.PcapError as exc:
+            print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
+            unreadable += 1
+            continue
+        except OSError as exc:
+            print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
+            unreadable += 1
+            continue
+        for warning in result.get("capture_warnings", []):
+            print("beaconhunter: %s: %s" % (result["file"], warning), file=sys.stderr)
         results.append(result)
         if not args.json:
             _print_capture(result, args.min_score)
@@ -96,6 +109,12 @@ def cmd_analyze(args) -> int:
         with open(args.markdown, "w") as fh:
             fh.write(render_markdown(results))
         print("wrote %s" % args.markdown, file=sys.stderr)
+    if unreadable and unreadable == len(args.pcaps):
+        return 2
+    if results and not any(r["packets_parsed"] for r in results):
+        print("beaconhunter: nothing could be analysed in %d capture(s)" % len(results),
+              file=sys.stderr)
+        return 3
     return 0
 
 

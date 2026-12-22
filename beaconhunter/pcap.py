@@ -35,7 +35,7 @@ LINKTYPE_LINUX_SLL = 113
 LINKTYPE_LINUX_SLL2 = 276
 
 
-def _iter_pcap(fh: BinaryIO, magic: int) -> Iterator[Record]:
+def _iter_pcap(fh: BinaryIO, magic: int, stats: dict | None = None) -> Iterator[Record]:
     if magic in (PCAP_MAGIC_LE, PCAP_MAGIC_NS_LE):
         endian = "<"
     else:
@@ -54,27 +54,46 @@ def _iter_pcap(fh: BinaryIO, magic: int) -> Iterator[Record]:
     while True:
         buf = fh.read(rec_size)
         if len(buf) < rec_size:
+            if buf and stats is not None:
+                stats["truncated_tail"] = True
             return
         sec, frac, caplen, _origlen = struct.unpack(rec_fmt, buf)
         if caplen > 0x4000000:  # 64 MiB safety valve against corrupt files
             raise PcapError("implausible capture length %d" % caplen)
         data = fh.read(caplen)
         if len(data) < caplen:
+            if stats is not None:
+                stats["truncated_tail"] = True
             return
         yield Record(sec + frac * scale, network, data)
 
 
-def _iter_pcapng(fh: BinaryIO) -> Iterator[Record]:
+MAX_BLOCK = 0x4000000  # 64 MiB: larger than any real pcapng block
+
+
+def _iter_pcapng(fh: BinaryIO, stats: dict | None = None) -> Iterator[Record]:
+    """Read a pcapng file from its first block.
+
+    Block layout: type (4), total length (4), body, total length again (4).
+    The total length counts both length fields, so a block carries
+    block_len - 12 bytes of body.  The section header block sets the byte
+    order for everything that follows it.
+    """
     interfaces: list[tuple[int, int, bool]] = []  # (linktype, snaplen, if_tsresol_nano)
     tsresol: list[int] = []
     endian = "<"
+    first = True
     while True:
         head = fh.read(8)
         if len(head) < 8:
+            if head and stats is not None:
+                stats["truncated_tail"] = True
             return
         block_type, block_len = struct.unpack(endian + "II", head)
+        if first and block_type != PCAPNG_SHB:
+            raise PcapError("pcapng file does not start with a section header block")
         if block_type == PCAPNG_SHB:
-            # Re-read the byte-order magic to work out the endianness.
+            # The byte-order magic inside the block decides how to read it.
             bom = fh.read(4)
             if bom == b"\x4d\x3c\x2b\x1a":
                 endian = "<"
@@ -82,20 +101,47 @@ def _iter_pcapng(fh: BinaryIO) -> Iterator[Record]:
                 endian = ">"
             else:
                 raise PcapError("bad pcapng byte-order magic")
-            rest = fh.read(block_len - 12)
-            if len(rest) < block_len - 12:
+            block_len = struct.unpack(endian + "I", head[4:8])[0]
+            interfaces = []
+            tsresol = []
+        first = False
+        if block_len < 12:
+            raise PcapError("pcapng block length %d is too small to be a block" % block_len)
+        if block_len > MAX_BLOCK:
+            raise PcapError("implausible pcapng block length %d" % block_len)
+        if block_len % 4:
+            raise PcapError("pcapng block length %d is not a multiple of four" % block_len)
+        body_len = block_len - 12
+        if block_type == PCAPNG_SHB:
+            rest = fh.read(body_len - 4)
+            trailer = fh.read(4)
+            if len(rest) < body_len - 4 or len(trailer) < 4:
+                if stats is not None:
+                    stats["truncated_tail"] = True
                 return
             continue
-        body = fh.read(block_len - 8)
-        if len(body) < block_len - 8:
+        body = fh.read(body_len)
+        if len(body) < body_len:
+            if stats is not None:
+                stats["truncated_tail"] = True
             return
+        trailer = fh.read(4)
+        if len(trailer) < 4:
+            if stats is not None:
+                stats["truncated_tail"] = True
+            return
+        if struct.unpack(endian + "I", trailer)[0] != block_len:
+            raise PcapError("pcapng block length mismatch (%d at the head, %d at the tail)"
+                            % (block_len, struct.unpack(endian + "I", trailer)[0]))
         if block_type == 0x00000001:  # Interface Description Block
+            if len(body) < 8:
+                continue
             linktype, _res, snaplen = struct.unpack(endian + "HHI", body[:8])
             interfaces.append((linktype, snaplen, False))
             tsresol.append(6)
             # Walk options looking for if_tsresol (code 9).
             pos = 8
-            while pos + 4 <= len(body) - 4:
+            while pos + 4 <= len(body):
                 code, length = struct.unpack(endian + "HH", body[pos:pos + 4])
                 if code == 0:
                     break
@@ -107,6 +153,8 @@ def _iter_pcapng(fh: BinaryIO) -> Iterator[Record]:
                 pos += 4 + length + ((4 - length % 4) % 4)
             continue
         if block_type == 0x00000006:  # Enhanced Packet Block
+            if len(body) < 20:
+                continue
             iface, ts_hi, ts_lo, caplen, _origlen = struct.unpack(endian + "IIIII", body[:20])
             if iface >= len(interfaces):
                 continue
@@ -115,11 +163,16 @@ def _iter_pcapng(fh: BinaryIO) -> Iterator[Record]:
             if not nano and tsresol[iface] != 6:
                 scale = 10.0 ** (-tsresol[iface])
             ts = ((ts_hi << 32) | ts_lo) * scale
+            if caplen > len(body) - 20:
+                # The block says more bytes than it carries; trust the block.
+                if stats is not None:
+                    stats["truncated_records"] = stats.get("truncated_records", 0) + 1
+                caplen = max(0, len(body) - 20)
             data = body[20:20 + caplen]
             yield Record(ts, linktype, data)
             continue
         if block_type == 0x00000003:  # Simple Packet Block
-            if not interfaces:
+            if not interfaces or len(body) < 4:
                 continue
             _origlen = struct.unpack(endian + "I", body[:4])[0]
             linktype = interfaces[0][0]
@@ -128,19 +181,38 @@ def _iter_pcapng(fh: BinaryIO) -> Iterator[Record]:
         # Other block types (NRB, ISB, custom) are skipped by length.
 
 
-def iter_records(path: str) -> Iterator[Record]:
-    """Yield every packet record in *path* (pcap or pcapng)."""
+def iter_records(path: str, stats: dict | None = None) -> Iterator[Record]:
+    """Yield every packet record in *path* (pcap or pcapng).
+
+    *stats*, when given, is filled in as the file is read: how many records
+    were seen, which link types appeared, and whether the file ended in the
+    middle of a record.  A damaged tail is reported rather than raised,
+    because a capture killed mid-write is still worth analysing.
+    """
+    if stats is not None:
+        stats.setdefault("records", 0)
+        stats.setdefault("linktypes", set())
+        stats.setdefault("truncated_tail", False)
+        stats.setdefault("truncated_records", 0)
     with open(path, "rb") as fh:
         magic_bytes = fh.read(4)
         if len(magic_bytes) < 4:
-            raise PcapError("empty capture file")
+            raise PcapError("file is too short to be a capture (%d bytes)" % len(magic_bytes))
         magic = struct.unpack("<I", magic_bytes)[0]
         if magic == PCAPNG_SHB:
-            yield from _iter_pcapng(fh)
-            return
-        if magic not in (PCAP_MAGIC_LE, PCAP_MAGIC_BE, PCAP_MAGIC_NS_LE, PCAP_MAGIC_NS_BE):
-            raise PcapError("not a pcap or pcapng file")
-        yield from _iter_pcap(fh, magic)
+            # The section header block starts with the magic we just read, so
+            # hand the parser the file from the beginning.
+            fh.seek(0)
+        source = _iter_pcapng(fh, stats) if magic == PCAPNG_SHB else None
+        if source is None:
+            if magic not in (PCAP_MAGIC_LE, PCAP_MAGIC_BE, PCAP_MAGIC_NS_LE, PCAP_MAGIC_NS_BE):
+                raise PcapError("not a pcap or pcapng file")
+            source = _iter_pcap(fh, magic, stats)
+        for rec in source:
+            if stats is not None:
+                stats["records"] += 1
+                stats["linktypes"].add(rec.linktype)
+            yield rec
 
 
 def sniff_linktype(path: str) -> int:
