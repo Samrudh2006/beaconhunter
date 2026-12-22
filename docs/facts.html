@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeaconHunter: what it measures, what it does not, and how to reproduce it</title>
+<meta name="description" content="C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control. Measured results, limits and reproduction steps.">
+<link rel="canonical" href="https://samrudh2006.github.io/beaconhunter/facts.html">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:#16181d;
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 40px 22px 72px; }
+h1 { font-size: 30px; line-height:1.2; margin: 0 0 6px; letter-spacing:-.01em; }
+h2 { font-size: 18px; margin: 38px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
+p, li { max-width: 74ch; }
+.lede { font-size: 17px; color:#3a3f47; margin: 0 0 4px; }
+.kicker { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px;
+  letter-spacing:.14em; text-transform:uppercase; color:#6b7280; margin:0 0 14px; }
+table { border-collapse: collapse; width:100%; margin: 14px 0 6px; font-size:14.5px; }
+th, td { text-align:left; vertical-align: top; padding:9px 10px; border-bottom:1px solid #ececec; }
+thead th { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#6b7280; border-bottom:1px solid #d9d9d9; }
+tbody th { font-weight:600; width: 26%; }
+ul { padding-left: 20px; }
+li { margin: 5px 0; }
+pre { background:#f6f7f9; border:1px solid #e6e6e6; border-radius:8px; padding:12px 14px;
+  max-width:100%; overflow-x:auto; font-size:13px; line-height:1.5; }
+pre code { display:block; white-space:pre; }
+a, code { overflow-wrap:anywhere; }
+code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.94em; }
+.note { color:#4b5158; font-size:14.5px; }
+.links li { margin: 6px 0; }
+a { color:#0b57d0; }
+footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; color:#6b7280; font-size:13px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "BeaconHunter",
+ "description": "C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.",
+ "url": "https://samrudh2006.github.io/beaconhunter/",
+ "codeRepository": "https://github.com/Samrudh2006/beaconhunter",
+ "license": "https://opensource.org/licenses/MIT",
+ "programmingLanguage": "Python",
+ "applicationCategory": "SecurityApplication",
+ "applicationSubCategory": "SOC analyst tool",
+ "operatingSystem": "Linux, macOS, Windows",
+ "isAccessibleForFree": true,
+ "author": {
+  "@type": "Person",
+  "name": "Samrudh Dwivedula",
+  "url": "https://github.com/Samrudh2006"
+ },
+ "sameAs": [
+  "https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg",
+  "https://samrudh2006.github.io/soc-suite/"
+ ],
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Captures evaluated",
+   "value": "18"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Packets parsed",
+   "value": "1803589"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Flows parsed",
+   "value": "491025"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Labelled C2 endpoints found",
+   "value": "13 of 18"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Combined precision",
+   "value": "0.812"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Combined recall",
+   "value": "0.722"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Malware captures detected",
+   "value": "12 of 14"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Throughput megabytes per second",
+   "value": "59.0"
+  }
+ ],
+ "subjectOf": {
+  "@type": "TechArticle",
+  "url": "https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf",
+  "name": "BeaconHunter technical report (PDF)"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="kicker">BeaconHunter &middot; measured facts</p>
+<h1>BeaconHunter</h1>
+<p class="lede">C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.</p>
+<p class="note">Part of the <a href="https://samrudh2006.github.io/soc-suite/">SOC analyst suite</a>. Every number on this page is a field in the repository's committed result files and is regenerated by the commands at the bottom. Facts last checked 2026-12-23 against commit <code>cfaba1e</code>.</p>
+
+<h2>What it does</h2>
+<ul>
+      <li>Parses pcap and pcapng itself, builds a bidirectional flow table, and infers the initiating side from TCP handshake evidence first, then port and arrival heuristics.</li>
+      <li>Three detectors on separate evidence: beacon timing, sustained sessions with protocol context, and DNS query structure; TLS ClientHello/ServerHello metadata supplies JA3, JA3S and JA4.</li>
+      <li>Every finding carries the reason fields and the packet evidence an analyst can check.</li>
+      <li>The console runs the same engine in the browser through Pyodide; a capture never leaves the tab.</li>
+</ul>
+
+<h2>What was measured, and on what data</h2>
+<table>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">Data</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+      <tr><th scope="row">Corpus</th><td>18 public captures from Malware Traffic Analysis and one Elastic iodine DNS tunnel capture: 14 malware, 3 controls, 1 DNS tunnel</td><td>1,803,589 packets, 491,025 flows</td></tr>
+      <tr><th scope="row">Combined detectors at cutoffs beacon 55 / session 50</th><td>18 labelled C2 endpoints across the 18 captures</td><td>13 of 18 endpoints found, 12 of 14 malware captures detected, precision 0.812, recall 0.722 (13 TP, 3 FP, 5 FN)</td></tr>
+      <tr><th scope="row">Each detector alone</th><td>Same corpus</td><td>beacon: 7 TP, 1 FP, 11 FN, precision 0.875, recall 0.389; session: 12 TP, 2 FP, 7 FN, precision 0.857, recall 0.611</td></tr>
+      <tr><th scope="row">Leave-one-capture-out</th><td>18 folds; the threshold is chosen on the other 17 captures and applied once</td><td>beacon 6 TP, 1 FP, 12 FN (precision 0.857, recall 0.333); session 11 TP, 2 FP, 7 FN (precision 0.846, recall 0.611)</td></tr>
+      <tr><th scope="row">RITA v5 scoring port on the same corpus</th><td>Same labelled endpoints, different units and filtering</td><td>2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111</td></tr>
+      <tr><th scope="row">DNS tunnel</th><td>The one labelled domain in the corpus</td><td>found at score cutoff 50, top score 76.7; no DNS flags on the three control captures</td></tr>
+      <tr><th scope="row">Throughput</th><td>668.7 MB, 1,803,589 packets, one CPU, Python 3.10</td><td>11.33 s total, 59.0 MB/s, median capture 0.175 s, peak RSS 400.2 MiB</td></tr>
+  </tbody>
+</table>
+
+<h2>What it does not do</h2>
+<ul>
+      <li>The three negative captures are publisher traces (an initial-download trace and two web-server traces), not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.</li>
+      <li>The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.</li>
+      <li>The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.</li>
+      <li>Interactive C2 is not a beacon, and short polls are missed: the DowntheDRAIN capture is not found by either detector.</li>
+      <li>JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos in the 5.3-hour NetSupport capture, where JA4 gives 9.</li>
+      <li>QUIC carries no fingerprint here and DTLS is not parsed; encrypted DNS defeats the tunnel heuristics.</li>
+</ul>
+
+<h2>How to reproduce</h2>
+<pre><code>git clone https://github.com/Samrudh2006/beaconhunter &amp;&amp; cd beaconhunter &amp;&amp; pip install -e .
+python -m beaconhunter fetch-intel &amp;&amp; python -m beaconhunter fetch-captures
+python -m beaconhunter eval
+python -m tests.regression.run --captures /tmp/bh-captures &amp;&amp; python -m tests.regression.gate
+python scripts/holdout.py
+python -m comparison.run --captures /tmp/cap/out
+python scripts/bench.py --captures /tmp/cap/out
+python -m unittest discover -s tests -v</code></pre>
+<p class="note">results/eval.json, results/holdout.json, comparison/results.json and results/bench.json hold every number above; CI reruns the tests, the regression gate, the holdout script and a README check that fails when a documented number drifts from the artifacts.</p>
+
+<h2>Links</h2>
+<ul class="links">
+  <li>Console: <a href="https://samrudh2006.github.io/beaconhunter/">https://samrudh2006.github.io/beaconhunter/</a></li>
+  <li>Source: <a href="https://github.com/Samrudh2006/beaconhunter">https://github.com/Samrudh2006/beaconhunter</a></li>
+  <li>Technical report (PDF): <a href="https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf">https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf</a></li>
+  <li>Write-up: <a href="https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg">https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg</a></li>
+  <li>Machine-readable summary: <a href="./llms.txt">llms.txt</a></li>
+  <li>Suite hub: <a href="https://samrudh2006.github.io/soc-suite/">https://samrudh2006.github.io/soc-suite/</a></li>
+</ul>
+
+<footer>
+  BeaconHunter is MIT licensed. Facts on this page describe commit <code>cfaba1e</code> of https://github.com/Samrudh2006/beaconhunter.
+</footer>
+</main>
+</body>
+</html>
