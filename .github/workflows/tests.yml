@@ -36,3 +36,5 @@ jobs:
         run: python -m tests.regression.run --captures /tmp/bh-captures
       - name: Precision gate on the committed measurement
         run: python -m tests.regression.gate
+      - name: Held-out check reproduces the published numbers
+        run: python scripts/holdout.py

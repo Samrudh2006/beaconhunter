@@ -54,6 +54,38 @@ Per-capture outcome, including the two honest misses:
 
 The two misses are the limits of the method, not bugs swept aside: DowntheDRAIN polls in short user-driven HTTP bursts with no fixed interval, and one Remcos sample opened a single 20-second connection instead of checking in on a schedule.
 
+### Does the number survive a capture it has never seen?
+
+The threshold was picked by looking at all 18 captures, which is tuning on the test set. [`scripts/holdout.py`](scripts/holdout.py) measures how much that flatters the result with leave-one-capture-out cross-validation: hold one capture out, choose the threshold that scores best on the other 17, then score the held-out capture with it, and repeat for every capture. Nothing is re-analysed, it reads the per-candidate scores already in [`results/eval.json`](results/eval.json), so the check is cheap enough to run in CI.
+
+| detector | threshold picked per fold | tuned on all 18 captures | held out |
+|---|---|---|---|
+| periodic beacons | 55 in 17 folds, 60 in 1 | 7 TP / 1 FP / 11 FN, precision 0.875, recall 0.389 | 6 TP / 1 FP / 12 FN, precision 0.857, recall 0.333 |
+| sustained sessions | 50 in all 18 folds | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 | 11 TP / 2 FP / 7 FN, precision 0.846, recall 0.611 |
+
+These rows count endpoints, so a host flagged on two ports counts once. That is why sessions reads 11 true positives and precision 0.846 here and 12 and 0.857 in the table above, where each flagged finding counts on its own: njRAT talks to one host on ports 7492 and 10042, and both findings are real. The endpoints found and the recall are the same in both places.
+
+The tuning costs one endpoint, not a slice of the headline. The session detector chooses the same threshold whether or not it can see the capture it is about to score, and its held-out row is identical to its published one. The beacon detector chooses 55 in 17 of 18 folds; the single fold that lands on 60 is a capture that was missed at 55 anyway, so the only thing that changes is one endpoint lost out of 18. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
+
+### Where it fails, by family
+
+The same corpus grouped by the publisher's own family label, at the published thresholds.
+
+| capture family | captures | C2 endpoints found by the beacon detector | found by either detector |
+|---|---:|---:|---:|
+| CNCmachineRMS RAT | 2 | 0 / 2 | 2 / 2 |
+| DowntheDRAIN infostealer | 1 | 0 / 1 | 0 / 1 |
+| GhostWeaver RAT / MintsLoader | 1 | 0 / 2 | 1 / 2 |
+| NetSupport RAT | 1 | 1 / 1 | 1 / 1 |
+| NetSupport RAT + unidentified RAT | 2 | 2 / 4 | 3 / 4 |
+| Remcos RAT | 3 | 2 / 3 | 2 / 3 |
+| XWorm | 1 | 1 / 1 | 1 / 1 |
+| njRAT / MassLogger | 1 | 1 / 1 | 1 / 1 |
+| RAT to MeshAgent | 1 | 0 / 1 | 1 / 1 |
+| RAT with follow-up RAT | 1 | 0 / 2 | 1 / 2 |
+
+The beacon detector is weak on families that do not hold a schedule: CNCmachineRMS keeps one long connection open instead of reconnecting, which the session detector catches, and DowntheDRAIN polls in user-driven HTTP bursts, which neither detector catches. GhostWeaver, the MeshAgent chain and the follow-up RAT each lose one endpoint to a single short connection. Remcos is the family the method fits best and it still misses one endpoint out of three.
+
 ![Beacon threshold sweep](docs/charts/threshold-sweep.svg)
 
 The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 7 endpoints with 1 false positive. Dropping to 50 keeps the same 7 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses a true positive without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
@@ -121,6 +153,7 @@ python -m unittest discover -s tests -v
 python -m tests.regression.run --captures /tmp/bh-captures
 python -m tests.regression.gate
 python -m comparison.run --captures /tmp/cap/out
+python scripts/holdout.py
 python scripts/charts.py
 ```
 
