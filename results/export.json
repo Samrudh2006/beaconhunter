@@ -1,0 +1,12 @@
+{
+ "generated": "2026-12-23",
+ "captures": 18,
+ "findings_exported": 28,
+ "findings_valid": 28,
+ "findings_failed": 0,
+ "failures": [],
+ "validators": {
+  "sigma": "rule re-read from the emitted text, matched against its own finding and a decoy",
+  "stix": "bundle and indicator required properties, RFC 3339 timestamps, pattern parsed and compared"
+ }
+}
