@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**180 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**187 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,42 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Triage and feedback: a decision that is remembered (24 December 2026)
+
+A list of findings is not a workflow. `beaconhunter/triage.py` keeps cases and
+suppressions in one JSON file, written atomically, with no server and no
+database: `beaconhunter case list|import|mark|suppressions`, wired into
+`analyze --suppress` and into the live engine, which counts a suppressed
+finding instead of emitting it.
+
+A case moves through `new`, `triaged`, `escalated`, `benign` and `closed`, and
+each record carries who decided, when and why - a suppression with no reason is
+a hole nobody can audit later. The suppression key is the endpoint on that
+host: (sensor, client, destination, port). The same destination from another
+host, or from another sensor, is a different decision, which is the point of
+doing this per host; a host known to be good can be suppressed host-wide
+instead, and the record says which scope was used.
+
+Measured by [`scripts/triage_check.py`](scripts/triage_check.py), which runs the
+loop on the 14 malware captures and reports the result in
+[`results/triage.json`](results/triage.json):
+
+| step | findings | labelled endpoints still flagged |
+|---|---:|---:|
+| first run, every finding opened as a case | 28 cases over 22 endpoints | 19 |
+| second run, fresh store loaded, decisions applied | 25 | 19 |
+
+Three findings were marked benign and the next run, loading the store from
+disk, held back exactly those three and nothing else. The decisions fed to the
+loop in that script come from the corpus labels rather than from an analyst, and
+the file says so: what is measured is the machinery, not the judgement.
+
+What a wrong decision costs is measured too, because a suppression list's
+failure mode is hiding something real: one labelled C2 endpoint was marked
+benign on purpose and the next pass hid it. One wrong decision, one hidden
+endpoint - which is why the reason and the analyst are stored beside the
+decision rather than in a separate log.
 
 ### A second detection family, measured and published as a negative (24 December 2026)
 
