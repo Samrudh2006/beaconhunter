@@ -648,7 +648,7 @@ directory owned by 10001 receives the same JSON; and a `--min-score` of 100
 leaves the finding in place, because a ranking floor ranks candidates and cannot
 unmake a finding that crossed a published line. The image is then pushed to
 GHCR and it pulls anonymously: `ghcr.io/samrudh2006/beaconhunter` resolves with
-tags `1.0.0` and `latest`.
+tags `1.0.1` and `latest`.
 
 Getting there took four failures, and only one was the image's fault. `docker run
 image id -u` runs the image's entrypoint, so it measured the CLI's argument
@@ -784,15 +784,15 @@ machine-readable, not that a vendor's dashboard ingested it.
 ```bash
 python -m build                                        # sdist and wheel into dist/
 python -m venv /tmp/venv
-/tmp/venv/bin/pip install dist/beaconhunter-1.0.0-py3-none-any.whl
-/tmp/venv/bin/beaconhunter --version                   # beaconhunter 1.0.0
+/tmp/venv/bin/pip install dist/beaconhunter-1.0.1-py3-none-any.whl
+/tmp/venv/bin/beaconhunter --version                   # beaconhunter 1.0.1
 cd /tmp && /tmp/venv/bin/beaconhunter analyze sample-beacon.pcap
 ```
 
 **Verified from the built artefacts, not from the repository.** Both the wheel
 and the sdist were built here and installed into a fresh virtualenv whose only
 packages are pip and setuptools, with `--no-index` so nothing could be fetched
-to fill a gap: `beaconhunter --version` prints `beaconhunter 1.0.0`, and a run
+to fill a gap: `beaconhunter --version` prints `beaconhunter 1.0.1`, and a run
 from a different working directory over the sample capture reports the beacon at
 70.1 on 203.0.113.9 and exits 0. The wheel holds 48 files: the console script,
 every module, and all thirteen console assets including the favicons.
@@ -832,11 +832,11 @@ nothing, because a version already on PyPI cannot be overwritten.
 The owner's part was two things outside this repository: register the pending
 publisher on PyPI (owner `Samrudh2006`, project `beaconhunter`, workflow
 `publish.yml`, no environment) and publish a release. Both happened, and
-[`beaconhunter 1.0.0` is on PyPI](https://pypi.org/project/beaconhunter/).
+[`beaconhunter 1.0.1` is on PyPI](https://pypi.org/project/beaconhunter/).
 
 **Checked against the published package, not the local wheel.** A fresh
 virtualenv with nothing in it, `pip install beaconhunter` from PyPI, and the
-installed command reports `beaconhunter 1.0.0`, lists no dependencies beyond pip
+installed command reports `beaconhunter 1.0.1`, lists no dependencies beyond pip
 and setuptools, and analyses the sample capture from another directory: one
 beacon at 70.1 on 203.0.113.9, exit 0. That is the path a reader takes.
 
