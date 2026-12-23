@@ -193,11 +193,44 @@ function findings() {
 }
 const keyOf = (f) => `${state.meta.id}|${f.det}|${f.id}`;
 function caseOf(f) { return state.cases[keyOf(f)] || { status: "new" }; }
+
+/* When this page is served by `beaconhunter serve`, a decision is written to
+   the case file through the server, so it survives a different browser and is
+   the same record the CLI reads. On the static site there is no server and the
+   decision stays in this browser's storage, which the drawer says out loud. */
+const CASE_API = "/api/cases";
+async function caseApiOpen(f, patch) {
+  try {
+    const openRes = await fetch(CASE_API + "/open", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: keyOf(f), sensor: state.meta.id, client: f.raw.client,
+        server: f.raw.server, server_port: f.port, score: f.raw.score || 0,
+        by: "console", reason: patch.reason || "",
+      }),
+    });
+    if (!openRes.ok) return null;
+    const opened = await openRes.json();
+    const markRes = await fetch(CASE_API + "/mark", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: opened.case.id, state: patch.status === "false-positive" ? "benign" : patch.status,
+        reason: patch.reason || "set in the console", by: "console", scope: "endpoint",
+      }),
+    });
+    return markRes.ok ? (await markRes.json()).stats : null;
+  } catch (err) {
+    return null;
+  }
+}
 function setCase(f, patch) {
   const k = keyOf(f);
   const prev = state.cases[k] || { status: "new" };
   state.cases[k] = { ...prev, ...patch, at: new Date().toISOString() };
   saveCases();
+  if (patch.status && window.location.protocol.startsWith("http")) caseApiOpen(f, patch);
   renderTable(); renderDetail(); renderDrawer(); renderCaseCount();
 }
 

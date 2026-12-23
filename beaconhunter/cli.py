@@ -518,7 +518,8 @@ def cmd_case(args) -> int:
 
 def cmd_serve(args) -> int:
     from .web.server import serve
-    serve(args.results, port=args.port, host=args.bind, intel=args)
+    serve(args.results, port=args.port, host=args.bind, intel=args,
+          cases_path=getattr(args, "cases", "cases.json"))
     return 0
 
 
@@ -643,6 +644,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
     s.add_argument("--ja3")
     s.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None)
+    s.add_argument("--cases", default="cases.json",
+                   help="case and suppression store the console reads and writes")
     s.set_defaults(func=cmd_serve)
 
     fi = sub.add_parser("fetch-intel", help="download the public intel tables (Tranco, abuse.ch JA3, iptoasn)")
