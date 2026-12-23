@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**159 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**160 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -142,6 +142,65 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
+### Live ingest and per-host baselining (24 December 2026)
+
+Everything above is measured by reading a file. A sensor does not get a file:
+traffic never ends, and an alert that arrives after the incident is a report.
+Two changes make the engine work on a stream, and both were measured before
+they were written up.
+
+**Live ingest.** `beaconhunter live` takes one of three sources through the same
+normalised connection record: a live interface (`--iface`, AF_PACKET, root or
+CAP_NET_RAW), a Zeek `conn.log` (`--zeek`, TSV or JSON lines, `--follow` to tail
+it as it is written), or a pcap fed through the streaming path (`--replay`).
+Per-host state is held across the whole run and a finding is emitted as each
+connection closes, not at end of file. State is bounded at 256 hosts, 256
+destinations per host and 128 timestamps per destination, and `stats()` reports
+what is actually held rather than what the bound allows.
+
+**Per-host baselining.** `--baseline` (and every live run) scores each
+destination against its own host's history instead of one corpus-wide line:
+rarity becomes the host's own count for that destination, and interval, volume,
+port and JA4 novelty are measured against that host's own distribution. A host
+that has contributed 20 connections and 8 scored destinations is then judged by
+its own 99th percentile rather than by 55. The published ranking is untouched:
+the batch table above is still produced by the same code with the same line.
+
+| ranking | TP | FP | precision | recall | captures hit |
+|---|---:|---:|---:|---:|---:|
+| corpus-wide line (published) | 9 | 1 | 0.900 | 0.444 | 7 / 14 |
+| per-host line | 10 | 0 | 1.000 | 0.389 | 7 / 14 |
+
+Both rows come from one pass over all 18 captures, in
+[`results/baseline.json`](results/baseline.json) via
+[`scripts/baseline_eval.py`](scripts/baseline_eval.py). The per-host line trades
+one endpoint of recall for the false positive: it removes the one the corpus
+line produces and adds one endpoint the corpus line misses, so precision rises
+to 1.000 and recall falls from 0.444 to 0.389. That is the whole measured
+effect on this corpus, and it is small because the corpus is small.
+
+**Where the streaming path is not the batch path.** [`scripts/live_check.py`](scripts/live_check.py)
+replays each capture through the streaming engine and compares the flagged
+endpoint set with the batch result ([`results/live.json`](results/live.json)).
+On the 16 captures it could finish (two are skipped by `--limit` and named in
+that file) the two agree on 8. The differences are real and both ways:
+
+- The batch rarity term counts every flow to a destination in the whole
+  capture, which is a fact about the future a stream cannot have. A stream can
+  only count what it has already seen, so a destination looks rarer to it and
+  scores higher: that is where the extra streaming findings come from, 24 of
+  them across the 16 captures, mostly on the two week-long server captures
+  where the batch ranking is quiet.
+- Four endpoints the batch ranking flags are not flagged by the stream: on the
+  njRAT and 5.3-hour NetSupport captures the connection is torn down before the
+  flow holds enough of an answer to pass the candidate filters.
+
+So "live equals batch" is not claimed and is not true yet. What is measured is
+that the stream finds the same endpoint set on half the corpus, that its
+throughput is 30k to 140k packets per second on one core, and that the first
+finding lands 10 to 85k seconds into a capture depending on the file - both
+figures per capture in `results/live.json`.
+
 ## What it does not do
 
 - **It carries no ATT&CK mapping, on purpose.** BeaconHunter detects behaviour - periodicity, session shape, DNS tunnel structure, TLS fingerprints - and each detector is measured as a family. Putting a technique id on a detector would attach a T-number to a claim the code cannot support: a beacon score says nothing about which technique the implant implements. The families and their numbers are in `results/eval.json`; the ATT&CK mapping, including what is deliberately not covered, is LogHawk's.
@@ -229,9 +288,8 @@ The scoring maths, every weight and every penalty are written out in [`docs/METH
 ## Roadmap
 
 - JA4 for QUIC and DTLS hellos, which needs the Initial packet decryption the header reader stops short of.
-- Zeek `conn.log` and Suricata `eve.json` input, so the detector can run on sensor output instead of pcaps.
+- Suricata `eve.json` input, so the detector can also run on IDS output rather than packets or Zeek flows.
 - A larger corpus with per-family breakdowns, and a held-out set that is not used for tuning.
-- Live capture mode with a rolling window, for use on a span port.
 - Ticket export to a case system (TheHive or a plain webhook) instead of a Markdown file.
 
 ## Licence

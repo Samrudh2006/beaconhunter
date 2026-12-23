@@ -401,3 +401,52 @@ would let one capture move the headline.
 **Cost.** A headline that is really three detectors, and a reader who has to
 hold three numbers. The README states the DNS result next to the others rather
 than burying it.
+
+---
+
+## BH-22 - A host's own line may raise the bar, never lower it
+
+**Decision.** Per-host baselining replaces the corpus-wide threshold with the
+host's own 99th percentile, but only upward: the host's line is
+`max(55, host quantile)`, capped at 95. A host with no evidence either way keeps
+the published line.
+
+**Alternatives.** Let the host's line go below 55 (first attempt: floor 45),
+which is the literal reading of "judge it against that host's normal".
+
+**Why this one.** The floor-45 version was built, measured and reversed. On a
+host whose destinations mostly score zero - every host on the two week-long
+server captures - the 99th percentile is zero, so the floor became the line and
+the streaming path emitted 40 and 45 findings on two captures the batch ranking
+calls benign. A line below the published one is not a per-host judgement, it is
+a lower threshold with extra steps. Raising it for a noisy host is the part
+that carries information.
+
+**Cost.** A quiet host cannot earn a lower line, so a host whose normal traffic
+is genuinely benign gets no relief from the published threshold. On this corpus
+the per-host line removes one false positive and costs one endpoint of recall
+(0.444 to 0.389) - a small effect, and the README states it as small.
+
+## BH-23 - The streaming path is measured against batch, not declared equal to it
+
+**Decision.** `scripts/live_check.py` replays every capture through the live
+engine and publishes the endpoint-set comparison, including the captures where
+the two disagree, rather than asserting that one implementation of the scoring
+serves both.
+
+**Alternatives.** Claim parity because both paths call the same
+`beacon.score_events`; or make the stream reproduce batch exactly by delaying
+every decision to end of run, which would defeat the point of a stream.
+
+**Why this one.** The batch rarity term is a whole-capture fact: how many flows
+went to this destination in the entire file. A stream cannot know it. Feeding
+the stream the whole-capture count would mean waiting for the capture to end.
+So the two rankings differ by construction, in a direction that is explainable
+(a destination looks rarer to the stream, so it scores higher) and in a second
+direction that is not (a connection torn down early never accumulates enough of
+an answer to pass the candidate filters).
+
+**Cost.** The honest claim is narrower than "live equals batch": the two agree
+on the flagged endpoint set in 8 of the 16 captures measured, and the gap is
+published per capture in `results/live.json`. Closing the second direction is
+outstanding work, not a solved problem.
