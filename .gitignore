@@ -8,3 +8,4 @@ data/ja3-blocklist.csv
 package.json
 build/
 *.egg-info/
+dist/

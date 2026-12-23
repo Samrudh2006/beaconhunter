@@ -12,10 +12,25 @@ import time
 
 from . import aggregate as aggregatemod
 from . import detector as detectormod
+from . import __version__
 from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage, watch as watchmod
 
-DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
-DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
+def data_dir() -> str:
+    """Where the intel tables live: this repository's data/, or a user cache.
+
+    An installed wheel has no data/ beside the package - the tables are 11 MB
+    and are not shipped - so they have to live somewhere writable and findable
+    after `pip install`. The repository path wins when it exists, so the
+    published numbers keep being measured with the committed tables.
+    """
+    repository = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    if os.path.isdir(repository):
+        return repository
+    return os.path.join(os.path.expanduser("~"), ".cache", "beaconhunter", "data")
+
+
+DEFAULT_POPULAR = os.path.join(data_dir(), "popular-domains-top100k.csv")
+DEFAULT_ASN = os.path.join(data_dir(), "ip2asn-v4.tsv.gz")
 
 
 def _check_inputs(args) -> list[str]:
@@ -115,6 +130,13 @@ def cmd_analyze(args) -> int:
             print("beaconhunter: %s" % problem, file=sys.stderr)
         return 2
     popular, blocklist, asn_lookup = _load_intel(args)
+    if not popular and not getattr(args, "popular", None):
+        # An installed wheel has no intel tables, and a score computed without
+        # the popularity discount is not the score the README publishes. Say so
+        # rather than letting a quieter number pass for the measured one.
+        print("beaconhunter: no popularity table at %s, so these scores are computed without "
+              "the SNI and telemetry discount; `beaconhunter fetch-intel` downloads it"
+              % DEFAULT_POPULAR, file=sys.stderr)
     results = []
     unreadable = 0
     for path in args.pcaps:
@@ -619,6 +641,7 @@ def cmd_fetch_captures(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="beaconhunter", description="C2 beacon, session, DNS tunnel and TLS fingerprint detector for real pcaps")
+    p.add_argument("--version", action="version", version="beaconhunter %s" % __version__)
     sub = p.add_subparsers(dest="command", required=True)
 
     a = sub.add_parser("analyze", help="score one or more capture files")
@@ -749,7 +772,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_serve)
 
     fi = sub.add_parser("fetch-intel", help="download the public intel tables (Tranco, abuse.ch JA3, iptoasn)")
-    fi.add_argument("--dest", default="data")
+    fi.add_argument("--dest", default=data_dir())
     fi.set_defaults(func=cmd_fetch_intel)
 
     fc = sub.add_parser("fetch-captures", help="download and unpack the labelled captures")

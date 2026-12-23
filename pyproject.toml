@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beaconhunter"
-version = "1.0.0"
+dynamic = ["version"]
 description = "C2 beacon, session, DNS tunnel and TLS fingerprint detector for real packet captures"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -24,5 +24,8 @@ beaconhunter = "beaconhunter.cli:main"
 [tool.setuptools]
 packages = ["beaconhunter", "beaconhunter.web"]
 
+[tool.setuptools.dynamic]
+version = { attr = "beaconhunter.__version__" }
+
 [tool.setuptools.package-data]
-"beaconhunter.web" = ["*.html", "*.css", "*.js"]
+"beaconhunter.web" = ["*.html", "*.css", "*.js", "*.svg", "*.png"]

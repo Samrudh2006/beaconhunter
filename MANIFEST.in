@@ -1,0 +1,4 @@
+include README.md
+include LICENSE
+include DECISIONS.md
+recursive-include beaconhunter/web *.html *.css *.js *.svg *.png
