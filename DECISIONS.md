@@ -754,3 +754,78 @@ store's own words.
 a headless browser against a local server and then reading the file on disk -
 which is the only check that would have caught it, and the reason the console is
 now verified that way rather than by a syntax check.
+
+---
+
+## BH-36 - A queue holds what crossed a line, and one selection serves the queue, the exporter and the ticket
+
+**Decision.** `analyze.flagged_rows()` is the one place that decides what
+counted as a finding: each family's rows at or above that family's own published
+line (beacon 55, session 50, DNS 55), strongest first, annotated with the
+detector and the line it crossed. `case import`, `export`, `ticket` and
+`scripts/count_findings.py` all call it.
+
+**Alternatives.** Let each command pick its own rows from the result file, which
+is what shipped first: `case import` read `beacons` only and `ticket` hard-coded
+55 for both families.
+
+**Why this one.** A real capture exposed both. On the Remcos capture,
+`case import` opened nineteen cases for candidate beacons scoring 27 to 40 and
+none for the session at 55 that the report had just printed as a finding - the
+one finding that mattered was not in the queue. `ticket` on a session said
+"detector: beacon" and "score 55.0 (line 55.0)" for a finding judged against 50.
+And `export` wrote a Sigma rule per candidate: twenty rules for a capture with
+one finding, so the rule a reader opens first is probably a false positive.
+
+**Cost.** `export` now writes only what crossed by default, with `--all` for the
+old sweep, so a script that expected one rule per candidate gets fewer files.
+Every command that acts on findings depends on the same function, so a change to
+what counts as a finding changes all of them at once - which is the point, and
+also the risk.
+
+---
+
+## BH-37 - A decision is recorded against the directory, not the file
+
+**Decision.** `beaconhunter watch` records its findings against a sensor label
+that defaults to the name of the directory it follows, not the capture's file
+name.
+
+**Alternatives.** Use the file name like `analyze` does; or change suppression
+matching to ignore the sensor entirely.
+
+**Why this one.** In a followed directory every capture is a new file, so a
+file-scoped decision is a decision that never carries: an endpoint marked benign
+on Monday's capture comes back on Tuesday's, forever. Dropping the sensor from
+matching would fix that and lose the distinction between two sensors feeding one
+store. A label that names the collection point keeps both: the decision covers
+every capture that point produces, and a second directory gets its own label.
+The run that proved it is in the README: two captures in one directory, the
+endpoint cleared between them, and the second reporting its findings held back.
+
+**Cost.** `analyze --suppress` on a single file still matches against the file
+name, so a store fed by both a watcher and a hand-run `analyze` needs `--sensor`
+on the hand-run side. That is documented rather than fixed, because guessing
+which of the two an analyst meant would be worse than asking.
+
+---
+
+## BH-38 - The container is written and its steps are proved, but it was not built here
+
+**Decision.** Ship a `Dockerfile` and say in the README, in the same paragraph,
+that the image has not been built in this environment and why.
+
+**Alternatives.** Skip the file until a machine with a runtime exists; or build
+it and claim a build that did not happen.
+
+**Why this one.** A container is how this gets run in a SOC, and the file is
+small because the engine has no dependencies. But this machine has no `docker`,
+no `podman`, no `buildah` and no socket, so an image build is not available, and
+a claimed build nobody saw is the worst kind of claim. What can be checked was
+checked: the base tag exists, the exact file set the Dockerfile copies installs
+into a clean virtualenv with `pip install .`, and the installed CLI runs from
+another directory over a capture. The untested part is named as the container
+layer.
+
+**Cost.** The image is unproven on the one axis a reader cares about - that it
+starts - until someone with a runtime builds it.

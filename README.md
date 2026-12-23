@@ -2,23 +2,77 @@
 
 # BeaconHunter
 
-A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
+A detector that runs on a packet capture. It scores the connections in a file,
+prints the ones that look like command-and-control with the score and the
+reasons behind it, and writes a finding out as a Sigma rule, a STIX indicator
+and a one-page case ticket.
 
-**253 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+```bash
+pip install -e .                                   # from this repository
+beaconhunter analyze remcos-2026-01-22.pcap
+```
+
+```text
+remcos-2026-01-22.pcap  (4m, 44.9 MB, 35152 packets, 172 flows, 10.1.22.101)
+  sustained sessions
+   55.0  10.1.22.101     109.172.91.23     443      22 pkts       21s  TLS ClientHello without SNI; client addressed this server by
+   50.0  10.1.22.101     104.21.2.21       443    2122 pkts        3m  host almost never talks to this destination; session held op
+  server fingerprints (JA3S): 11 distinct
+```
+
+The same run, out to the tools an analyst already has:
+
+```bash
+beaconhunter analyze remcos-2026-01-22.pcap --json analysis.json
+beaconhunter export --json-path analysis.json --format both --out out
+beaconhunter ticket --json-path analysis.json --state triaged --analyst sam --out ticket
+```
+
+```text
+exported 2 finding(s) that crossed a published line, 0 with validation problems
+  22 candidate(s) below the line were not exported; --all exports them
+wrote ticket.json, ticket.pdf
+```
+
+**What it is not.** Not a SIEM. Not a live network sensor: it does not tap an
+interface, and it does not ingest telemetry at scale. It reads capture files -
+one, a directory, or a directory it follows - scores them, and writes findings
+and tickets. There is no database, no server and no dependency outside the
+Python standard library, so it runs where the captures are: a laptop, a
+container, or a CI job. What follows is a measurement of how well it does that
+on 18 public captures, not a feature list.
+
+![A recorded session: analyse a capture, export the rule, write the ticket, decide the case, and the next run honouring that decision](docs/demo/beaconhunter-session.gif)
+
+One recorded terminal session, seven seconds, nothing edited:
+[the cast file](docs/demo/session.cast) is beside the recording. It runs
+`analyze` on a capture, `export` the Sigma rule for the finding that crossed the
+line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
+the next `analyze --suppress` holding that finding back.
+
+**275 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.9%2B-2dd4bf)](pyproject.toml)
 
-**Live console:** https://samrudh2006.github.io/beaconhunter/ — drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere.
-
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
-**Decisions:** [`DECISIONS.md`](DECISIONS.md) - 21 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+**Decisions:** [`DECISIONS.md`](DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+
+## The console is a view over the same engine
+
+**Live console:** https://samrudh2006.github.io/beaconhunter/ - drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere. The console reads the same engine and the same result files the command line writes; it is a view over the detector, not the detector.
 
 **Walkthrough film (1:47):** <https://samrudh2006.github.io/beaconhunter/video/beaconhunter-walkthrough.mp4> - the console running over the corpus, with the measured numbers on screen.
 
-![BeaconHunter console with a real DNS-tunnel capture loaded: 18/18 endpoints, 14/14 captures, 0.86 precision, and the iodine tunnel scored 76.7 with its query evidence](docs/screenshots/console.png)
+![Console overview](docs/screenshots/overview.png)
+
+![Case actions and ticket export](docs/screenshots/cases.png)
+
+The case panel is real state, not a mockup: a false positive with its reason, a closed case, and per-finding ticket export (Markdown with the capture hash, the evidence lines and the analyst's decision).
+
+**Which mode you are in, because it decides whether a decision survives.** On this static site there is no server, so the panel's decisions live in that browser's storage: they survive a reload of this tab and nothing else. Run `beaconhunter serve --cases <path>` and the panel writes to `/api/cases`, the same JSON store `beaconhunter case` reads - so a decision made in the console is on disk, visible to the CLI, and independent of which browser made it. The panel shows which store it is talking to rather than leaving a reader to guess.
 
 ## Results
 
@@ -123,14 +177,6 @@ The corpus carries two kinds of traffic a TCP-only reader would have reported no
 
 The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 8 endpoints with 1 false positive. Dropping to 50 keeps the same 8 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses two true positives without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
 
-![Console overview](docs/screenshots/overview.png)
-
-![Case actions and ticket export](docs/screenshots/cases.png)
-
-The case panel is real state, not a mockup: a false positive with its reason, a closed case, and per-finding ticket export (Markdown with the capture hash, the evidence lines and the analyst's decision).
-
-**Which mode you are in, because it decides whether a decision survives.** On this static site there is no server, so the panel's decisions live in that browser's storage: they survive a reload of this tab and nothing else. Run `beaconhunter serve --cases <path>` and the panel writes to `/api/cases`, the same JSON store `beaconhunter case` reads - so a decision made in the console is on disk, visible to the CLI, and independent of which browser made it. The panel shows which store it is talking to rather than leaving a reader to guess.
-
 ## Comparison with RITA
 
 RITA v5 is the established open-source beacon detector. Its Go binary ingests captures into MongoDB, which this build environment cannot run, so [`docs/COMPARISON.md`](docs/COMPARISON.md) uses a line-by-line port of `analysis/beacons.go` (commit `bf1a126`) validated against RITA's own timestamp-score test vectors.
@@ -144,7 +190,7 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
-### Live ingest and per-host baselining (24 December 2026)
+### Live ingest and per-host baselining (23 December 2026)
 
 Everything above is measured by reading a file. A sensor does not get a file:
 traffic never ends, and an alert that arrives after the incident is a report.
@@ -217,7 +263,7 @@ the numbers above are from the code that ships. The njRAT cause - a host whose
 own line is above what its C2 reaches - is a design tension rather than a bug,
 and is stated as one.
 
-### Detectors an analyst can write (24 December 2026)
+### Detectors an analyst can write (23 December 2026)
 
 The three detectors are code because their scoring is arithmetic. A rule like
 "flag a flow to 445 from a host that repeats it" is not arithmetic, it is a
@@ -256,7 +302,7 @@ cannot commit from the browser and it will not be given a write credential to do
 so - a token in a tab is a worse idea than the feature is good. The analyst's own
 git makes the commit, and the change lands with a name and a review on it.
 
-Driven end to end against the deployed page (24 December 2026, in a browser,
+Driven end to end against the deployed page (23 December 2026, in a browser,
 on the live console): a rule naming a field the engine does not have was
 refused with the known fields listed, a rule selecting `method = dns_tunnel` was
 accepted and returned one match at 76.7 on the loaded iodine capture - the same
@@ -265,7 +311,7 @@ the command `git add detectors/tunnel-candidates.json && git commit -m
 'feat(detectors): add tunnel-candidates'`. The page holds no write credential
 and makes no API call, so the commit is the analyst's.
 
-### Several sensors, one console (24 December 2026)
+### Several sensors, one console (23 December 2026)
 
 A single sensor sees one span port. `beaconhunter aggregate --results a.json
 b.json --out merged.json` merges findings from several into one ranked view:
@@ -296,7 +342,7 @@ destination in this corpus is seen from two segments, so the corroboration count
 is zero by construction and the split is a mechanical test of the merge, not
 evidence that two sensors detect more than one.
 
-### A nightly corpus regression (24 December 2026)
+### A nightly corpus regression (23 December 2026)
 
 The unit tests build their traffic by hand and the gate reads committed result
 files. Neither would notice a detector that got worse on the real corpus. The
@@ -322,7 +368,7 @@ shape matches the tests workflow and the script it calls is exercised locally,
 but a workflow is only proven by its first green run, and this page will say so
 until one exists.
 
-### A case ticket, as JSON and as a PDF (24 December 2026)
+### A case ticket, as JSON and as a PDF (23 December 2026)
 
 The Markdown export is for a chat window. A ticket is what goes into a queue:
 `beaconhunter ticket --json-path result.json --enriched enriched.json --state
@@ -344,7 +390,7 @@ so on the ticket rather than being presented as a hit; and a parenthesised
 reason could break the PDF text stream, so parentheses and backslashes are
 escaped.
 
-### Enrichment: what the sensor can say about an address, from free sources (24 December 2026)
+### Enrichment: what the sensor can say about an address, from free sources (23 December 2026)
 
 A finding that says one host talked to one address is a lead. The analyst's next
 questions are who that address is, when it was first seen, and what name it
@@ -380,7 +426,7 @@ itself that no reputation was checked. A snapshot can be supplied with
 `# date:` header, and the source and date travel into every hit so a stale list
 cannot be read as today's.
 
-### Taking a finding out: Sigma and STIX, read back and checked (24 December 2026)
+### Taking a finding out: Sigma and STIX, read back and checked (23 December 2026)
 
 An alert that cannot leave the tool is not an alert. `beaconhunter/export.py`
 writes a finding as a Sigma rule for Splunk or Elastic and as a STIX 2.1
@@ -418,7 +464,7 @@ both, because it only ever looked at the selection block. Reading the output
 back is not the same as reading all of it, and the test that now parses the
 emitted YAML with a real parser is the one that would have caught it.
 
-### Triage and feedback: a decision that is remembered (24 December 2026)
+### Triage and feedback: a decision that is remembered (23 December 2026)
 
 A list of findings is not a workflow. `beaconhunter/triage.py` keeps cases and
 suppressions in one JSON file, written atomically, with no server and no
@@ -454,7 +500,7 @@ benign on purpose and the next pass hid it. One wrong decision, one hidden
 endpoint - which is why the reason and the analyst are stored beside the
 decision rather than in a separate log.
 
-### A second detection family, measured and published as a negative (24 December 2026)
+### A second detection family, measured and published as a negative (23 December 2026)
 
 Periodicity and session shape both answer "is this a check-in?". A second
 family scores evidence that is not timing: JA4 rarity across the capture,
@@ -486,7 +532,7 @@ deleted, because "there is no ML in it" now has a number behind it and the
 question "would a second family help" can be re-asked on a stream long enough
 to answer it.
 
-### Scale on a flow-record stream (24 December 2026)
+### Scale on a flow-record stream (23 December 2026)
 
 The corpus above is 18 packet captures, 491 k flows. A sensor does not see
 packets for weeks; it sees flow records, and the streaming engine now reads
@@ -547,6 +593,122 @@ host's robust statistics on every connection capped the engine at 6 671
 records/s; caching them and refreshing every 64 connections took the same file
 to about 12 000/s.
 
+### Running it as a container (23 December 2026)
+
+A SOC does not install Python; it runs a container.
+
+```bash
+docker build -t beaconhunter .
+docker run --rm -v "$PWD/pcaps:/data:ro" beaconhunter analyze capture.pcap
+docker run --rm -v "$PWD/pcaps:/data:ro" -v "$PWD/cases:/cases" \
+  beaconhunter watch /data --cases /cases/cases.json
+docker run --rm -v "$PWD/pcaps:/data:ro" -v "$PWD/out:/out" \
+  beaconhunter analyze capture.pcap --json /out/analysis.json
+```
+
+The image is `python:3.12-slim` plus this source tree. There is no compiler, no
+libpcap, no database and no wheel to build here, because the engine imports
+nothing outside the standard library: `pip install .` inside the image installs
+one package and no dependencies. It runs as uid 10001 with the captures mounted
+read-only, and the working directory is `/data`, so a capture is named by its
+path inside the mount. The 11 MB of intel tables under `data/` are left out;
+`beaconhunter fetch-intel` downloads them into a volume when an analyst wants
+the popularity discount and the ASN table.
+
+**What was verified, and what was not.** This machine has no container runtime -
+no `docker`, no `podman`, no `buildah`, and no `/var/run/docker.sock` - so the
+image has not been built here and no build is claimed. What was verified is
+everything the Dockerfile does apart from the container layer: `python:3.12-slim`
+exists as a tag (Docker Hub registry API, HTTP 200); the exact files the
+Dockerfile copies (`pyproject.toml`, `README.md`, `LICENSE`, `beaconhunter/`)
+install into a fresh virtualenv with `pip install .` and nothing else; and the
+installed `beaconhunter` runs from a different working directory over a capture
+and reports the same finding. The untested part is the container layer itself,
+and it is the one part that has not run.
+
+### A directory it follows (23 December 2026)
+
+`watch` is continuous operation without a live capture handle:
+
+```text
+$ beaconhunter watch pcaps/ --cases cases.json
+following pcaps/, every 2s -> cases.json
+capture-0900.pcap  (4m, 99.0 MB, 70237 packets, 44 flows, 10.3.12.101)
+  sustained sessions
+   55.0  10.3.12.101     193.178.170.155   443      28 pkts       74s  TLS ClientHello without SNI; client addressed this server by
+  2 finding(s) queued as case(s), 0 held back by a decision on record
+capture-0901.pcap  (4m, 99.0 MB, 70237 packets, 44 flows, 10.3.12.101)
+  0 finding(s) queued as case(s), 2 held back by a decision on record
+```
+
+**What it follows.** One directory, for `*.pcap`, `*.pcapng` and `*.cap`. A file
+is taken once its size and mtime have been unchanged for `--settle` seconds
+(two by default), so a capture still being copied in is not scored half-read:
+half a capture reports a clean capture.
+
+**What it does not see.** It does not tap an interface - reading a NIC needs
+libpcap, and this engine has no dependency outside the standard library - and it
+does not follow a file that is still being appended to by a live tool. It sees
+files that appear on disk, whether a scheduled `tcpdump` wrote them, a sensor
+exported them, or a Zeek job rotated them. A stream, rather than a file, is
+`beaconhunter live` (a live interface, a Zeek `conn.log`, or a pcap replay).
+
+**A restart does not re-queue.** The size and mtime of every analysed file are
+kept in `<store>.watch.json` beside the case store, so starting the watcher again
+picks up where it stopped instead of duplicating the queue. A file that could
+not be read is reported once and remembered as failed, rather than retried on
+every pass.
+
+**A decision holds across captures.** The sensor label defaults to the directory
+name, not the file name. A decision recorded against `pcaps/` covers the endpoint
+in tomorrow's file; one recorded against `capture-0900.pcap` would not, which is
+the difference between a queue that learns and a queue that repeats itself. The
+run above is the proof: the same directory, one case opened, the endpoint marked
+benign with `case mark`, and the next capture reporting both findings held back
+and none queued.
+
+### A Sigma rule in a real SIEM (23 December 2026)
+
+Not done, and not claimed here. Importing a generated rule into Splunk or
+Elastic means running one of them, and this machine has no container runtime, one
+CPU and 1 GB of RAM, below either product's own minimum; neither was installed,
+so there is no screenshot and no import claim. What the exporter does verify is
+the rule itself: the emitted YAML is parsed by a real parser and the selection is
+matched against the finding it came from and against decoys
+([`results/export.json`](results/export.json)). That is a check of the rule, not
+of a SIEM's import, and the roadmap carries the import as open.
+
+### Three lines in someone else's CI (23 December 2026)
+
+[`action.yml`](action.yml) at the repository root is a composite action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: Samrudh2006/beaconhunter@main
+  with:
+    paths: pcaps                 # a file, a directory or a glob
+    cases: cases.json            # optional: queue what crossed a line
+    fail-on-findings: "true"     # optional: fail the job when it finds one
+```
+
+It installs the package, analyses the captures, posts the Markdown report to the
+job summary, queues the findings that crossed a published line into the case
+store, writes a ticket when asked, and fails the job when `fail-on-findings` is
+set and something crossed.
+
+**What was verified.** The action's own `run` script was extracted from
+`action.yml` and executed here against `examples/sample-beacon.pcap`: 1 finding
+at 70.1, the case queued, `ticket.json` and `ticket.pdf` written, the job summary
+written, and exit status 1 with `fail-on-findings` set. That capture is
+synthetic, written by [`scripts/make_sample.py`](scripts/make_sample.py) - one
+check-in every 60 seconds to a documentation address in 203.0.113.0/24, 13 KB, no
+malware sample and no third party's traffic - so the self-test proves the
+plumbing, not detection quality.
+[`.github/workflows/action-selftest.yml`](.github/workflows/action-selftest.yml)
+runs the same action through GitHub's own machinery on every push and asserts
+the count, the ticket and the failing mode; its first green run is what proves
+the GitHub side, and this page will say that until one exists.
+
 ## What it does not do
 
 - **It carries no ATT&CK mapping, on purpose.** BeaconHunter detects behaviour - periodicity, session shape, DNS tunnel structure, TLS fingerprints - and each detector is measured as a family. Putting a technique id on a detector would attach a T-number to a claim the code cannot support: a beacon score says nothing about which technique the implant implements. The families and their numbers are in `results/eval.json`; the ATT&CK mapping, including what is deliberately not covered, is LogHawk's.
@@ -594,6 +756,7 @@ pip install -e .
 python -m beaconhunter fetch-captures
 python -m beaconhunter eval
 python -m beaconhunter analyze capture.pcap
+python -m beaconhunter watch captures/ --cases cases.json
 python -m beaconhunter serve
 python -m unittest discover -s tests -v
 python -m tests.regression.run --captures /tmp/bh-captures
@@ -638,6 +801,7 @@ The scoring maths, every weight and every penalty are written out in [`docs/METH
 - Suricata `eve.json` input, so the detector can also run on IDS output rather than packets or Zeek flows.
 - A larger corpus with per-family breakdowns, and a held-out set that is not used for tuning.
 - Ticket export to a case system (TheHive or a plain webhook) instead of a Markdown file.
+- Importing the generated Sigma rule into a running SIEM, which needs one running: see above for why that is not claimed yet.
 
 ## Licence
 
