@@ -25,6 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install the package on the runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The assertions count findings with scripts/count_findings.py, which
+          # imports the package's own selection - the point is that the count
+          # cannot drift from what a ticket or a case import would pick up. The
+          # runner has no package until this runs, which is what the second
+          # failure of this job was: "No module named 'beaconhunter'" after the
+          # container had already produced the JSON correctly.
+          python -m pip install --disable-pip-version-check --no-input .
+
       - name: Build
         shell: bash
         run: docker build -t beaconhunter:ci .
