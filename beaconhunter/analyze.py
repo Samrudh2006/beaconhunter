@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 from . import asn as asnmod
+from . import baseline as basemod
 from . import beacon, dnsq, dnstunnel, flows, http as httpmod, packet as pkt, pcap, quic as quicmod, session, tls
 
 FLAG_THRESHOLD = 55.0
@@ -144,6 +145,82 @@ def load_popular_domains(path: Optional[str], limit: int = 200000) -> dict[str, 
     return out
 
 
+
+def _baseline_pass(scored_flows, flow_meta, dest_flows, dest_ports, asn_lookup, *, keep: int = 40) -> dict:
+    """Score every accepted flow against its own host's history, in time order.
+
+    The batch ranking above compares each host with one corpus-wide line.  This
+    pass replays the same flows chronologically through a HostTracker, so each
+    destination is judged against what that host had done before it: a
+    destination the host has never used keeps the full rarity term, one it
+    polls all day loses it, and the line it has to cross is the host's own
+    quantile once the host has enough history for one.  The published ranking
+    is untouched; this is a second ranking reported beside it.
+    """
+    tracker = basemod.HostTracker()
+    best: dict[tuple, dict] = {}
+    for f in sorted(scored_flows, key=lambda x: (x.start, x.client, x.server)):
+        meta = flow_meta.get(id(f)) or {}
+        asn_num = None
+        if asn_lookup is not None:
+            asn_num, _org = asn_lookup(f.server)
+        verdict = tracker.observe(
+            host=f.client, server=f.server, port=f.sport_srv, proto=f.proto,
+            start=f.start, timestamps=list(f.client_ts),
+            client_bytes=f.client_bytes, server_bytes=f.server_bytes,
+            ja4=meta.get("ja4"), sni=meta.get("sni"), asn=asn_num)
+        score = beacon.score_events(
+            list(f.client_ts), list(f.client_sizes),
+            destination_flow_count=dest_flows[(f.client, f.server)],
+            anomaly=max(meta.get("anomaly", 0.0), verdict.anomaly),
+            anomaly_reasons=list(meta.get("reasons") or []) + verdict.reasons,
+            benign_evidence=meta.get("benign", 0.0),
+            benign_reasons=list(meta.get("benign_reasons") or []),
+            rarity=verdict.novelty,
+            rarity_reason=("host has contacted this destination %d time(s) before"
+                           % verdict.prior_connections),
+        )
+        _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
+        tracker.record_score(verdict, score.score)
+        key = (f.client, f.server, f.sport_srv)
+        if score.score < verdict.threshold:
+            continue
+        if score.score <= best.get(key, {}).get("score", -1):
+            continue
+        best[key] = {
+            "client": f.client,
+            "server": f.server,
+            "server_port": f.sport_srv,
+            "proto": "TCP" if f.proto == 6 else "UDP",
+            "method": "per-host",
+            "first_seen": round(f.start, 3),
+            "last_seen": round(f.end, 3),
+            "packets": f.packets,
+            "bytes": f.bytes,
+            "ja4": meta.get("ja4"),
+            "sni": meta.get("sni"),
+            "benign_evidence": meta.get("benign", 0.0),
+            "asn": _asn_fields(asn_lookup, f.server),
+            "threshold": verdict.threshold,
+            "baseline": verdict.to_dict(),
+            **score.to_dict(),
+        }
+    findings = sorted(best.values(), key=lambda r: r["score"], reverse=True)[:keep]
+    return {
+        "findings": findings,
+        "flagged": sum(1 for r in findings if r["score"] >= r["threshold"]),
+        "tracker": tracker.stats(),
+        "threshold": {
+            "global": basemod.GLOBAL_THRESHOLD,
+            "warmup_connections": basemod.WARMUP_CONNECTIONS,
+            "min_scored_destinations": basemod.MIN_SCORED_DESTINATIONS,
+            "host_quantile": basemod.HOST_QUANTILE,
+            "floor": basemod.HOST_THRESHOLD_FLOOR,
+            "ceiling": basemod.HOST_THRESHOLD_CEILING,
+        },
+    }
+
+
 def analyze_capture(
     path: str,
     *,
@@ -154,6 +231,7 @@ def analyze_capture(
     include_internal: bool = False,
     monitored_hosts: Optional[list[str]] = None,
     asn_lookup=None,
+    baseline: bool = False,
 ) -> dict:
     started = time.time()
     table = flows.FlowTable()
@@ -220,6 +298,8 @@ def analyze_capture(
     result_meta = {"monitored_hosts": sorted(protected)}
 
     flow_rows: list[dict] = []
+    scored_flows: list[flows.Flow] = []
+    flow_meta: dict[int, dict] = {}
     session_rows: dict[tuple, dict] = {}
     ja3_table: dict[str, dict] = {}
     ja4_table: dict[str, dict] = {}
@@ -359,6 +439,10 @@ def analyze_capture(
             benign_reasons=benign_reasons,
         )
         _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
+        scored_flows.append(f)
+        flow_meta[id(f)] = {"ja4": ja4, "sni": sni, "anomaly": anomaly,
+                            "reasons": list(reasons), "benign": benign_evidence,
+                            "benign_reasons": list(benign_reasons)}
         flow_rows.append({
             "flow": f,
             "ja3": ja3,
@@ -488,6 +572,11 @@ def analyze_capture(
     session_rows = sorted(session_rows.values(), key=lambda r: r["score"], reverse=True)
     tunnels = dnstunnel.analyse(dns_queries, dns_responses)
 
+    baseline_block = None
+    if baseline:
+        baseline_block = _baseline_pass(
+            scored_flows, flow_meta, dest_flows, dest_ports, asn_lookup, keep=keep)
+
     hosts: dict[str, dict] = {}
     for f in table.flows():
         h = hosts.setdefault(f.client, {"host": f.client, "flows": 0, "beacons": 0, "max_score": 0.0, "dns_tunnels": 0})
@@ -551,6 +640,8 @@ def analyze_capture(
         "hosts": sorted(hosts.values(), key=lambda h: (h["beacons"], h["max_score"]), reverse=True)[:keep],
         "dns_queries": len(dns_queries),
         "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),
+        "baseline": baseline_block,
+        "flagged_baseline": (baseline_block or {}).get("flagged", 0),
         "flagged_dns": sum(1 for t in tunnels if t.score >= DNS_FLAG_THRESHOLD),
         "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
