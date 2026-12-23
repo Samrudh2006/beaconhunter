@@ -814,3 +814,100 @@ function renderOverview(wrap) {
 }
 
 boot();
+
+
+/* ------------------------------------------------------------ detector lab */
+const LAB_EXAMPLE = {
+  name: "smb-from-a-new-host",
+  description: "A host contacting SMB on 445 with a repeatable interval is worth a look.",
+  severity: "medium",
+  match: "all",
+  conditions: [
+    { field: "server_port", op: "eq", value: 445 },
+    { field: "events", op: "gte", value: 4 },
+  ],
+};
+
+function labSpec() {
+  const box = document.querySelector("#lab-spec");
+  if (!box) return null;
+  try {
+    return JSON.parse(box.value);
+  } catch (err) {
+    labSay("That is not valid JSON: " + err.message);
+    return null;
+  }
+}
+
+function labSay(text) {
+  const out = document.querySelector("#lab-out");
+  if (out) out.textContent = text;
+}
+
+function labAsk(action, spec) {
+  return new Promise((resolve) => {
+    if (!engine.worker || !engine.ready) {
+      labSay("The engine is still starting. Load a capture first: the rule runs on the capture in this tab.");
+      resolve(null);
+      return;
+    }
+    const handler = (e) => {
+      const m = e.data || {};
+      if (m.type !== "detector") return;
+      engine.worker.removeEventListener("message", handler);
+      resolve(m.result);
+    };
+    engine.worker.addEventListener("message", handler);
+    engine.worker.postMessage({ type: "detector", action, spec });
+  });
+}
+
+function labRender(result) {
+  if (!result) return;
+  if (result.problems && result.problems.length) {
+    labSay("Refused by the validator:\n" + result.problems.map((p) => "  - " + p).join("\n"));
+    return;
+  }
+  if (typeof result.matches === "number" && result.hits) {
+    const lines = result.hits.slice(0, 8).map((h) =>
+      `  ${(h.score ?? 0).toFixed(1)}  ${h.client || ""} -> ${h.server || ""}:${h.server_port || ""}  ${h.method || ""}`);
+    labSay(`Valid. ${result.matches} match(es) in this capture.\n` + lines.join("\n"));
+    return;
+  }
+  labSay("Valid: the engine knows every field and operator in this rule.");
+}
+
+function labBoot() {
+  const box = document.querySelector("#lab-spec");
+  if (!box) return;
+  box.value = JSON.stringify(LAB_EXAMPLE, null, 1);
+  const validate = document.querySelector("#lab-validate");
+  const run = document.querySelector("#lab-run");
+  const download = document.querySelector("#lab-download");
+  if (validate) validate.addEventListener("click", async () => {
+    const spec = labSpec();
+    if (spec) labRender(await labAsk("validate", spec));
+  });
+  if (run) run.addEventListener("click", async () => {
+    const spec = labSpec();
+    if (spec) labRender(await labAsk("run", spec));
+  });
+  if (download) download.addEventListener("click", () => {
+    const spec = labSpec();
+    if (!spec) return;
+    const name = (spec.name || "detector") + ".json";
+    const blob = new Blob([JSON.stringify(spec, null, 1) + "\n"], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    labSay(`Downloaded ${name}.\n\nCommit it with:\n  git add detectors/${name} && git commit -m 'feat(detectors): add ${spec.name || "detector"}'`);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", labBoot);
+} else {
+  labBoot();
+}

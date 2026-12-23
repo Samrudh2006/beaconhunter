@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**244 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**247 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -231,12 +231,19 @@ Small numbers, and they are what the rules say: this corpus has no SMB traffic,
 one jittered HTTPS pattern and two upload-dominant sessions. A rule that found
 nothing is a fact about the traffic, not a failure of the rule.
 
-What the console does and does not do with this: it can author, validate and run
-a spec in the tab, and it hands the analyst the file plus the one-line command
-to commit it. It cannot commit from the browser, and it will not be given a
-write credential to do so - a token in a tab is a worse idea than the feature is
-good. The command is printed, the analyst's own git makes the commit, and the
-change lands with a name and a review on it.
+The console carries the same thing as a **Detector lab** panel under the
+capture view: a rule in a text box, a Validate button that asks the engine's own
+`detector.validate` (through the worker, so it is the same code the CLI runs), a
+Run button that evaluates it against the capture loaded in the tab, and a
+Download button that saves the rule and prints the command to commit it. It
+cannot commit from the browser and it will not be given a write credential to do
+so - a token in a tab is a worse idea than the feature is good. The analyst's own
+git makes the commit, and the change lands with a name and a review on it.
+
+The panel is checked by the built page and by a JavaScript syntax check, and it
+is not yet exercised in a real browser: the site serves the previous build until
+this one is deployed. That will be verified by driving the deployed page, and
+this page will say so once it has been.
 
 ### Several sensors, one console (24 December 2026)
 
