@@ -4,8 +4,15 @@
 #   docker run --rm -v "$PWD/pcaps:/data:ro" beaconhunter analyze capture.pcap
 #   docker run --rm -v "$PWD/pcaps:/data:ro" -v "$PWD/cases:/cases" \
 #     beaconhunter watch /data --cases /cases/cases.json
-#   docker run --rm -v "$PWD/pcaps:/data:ro" -v "$PWD/out:/out" \
-#     beaconhunter analyze capture.pcap --json /out/analysis.json
+#   docker run --rm -v "$PWD/pcaps:/data:ro" \
+#     beaconhunter analyze capture.pcap --json - > analysis.json
+#
+# Writing the JSON into a mounted directory needs that directory to be writable
+# by the container's user, which is uid 10001 and not yours. Either redirect the
+# JSON from stdout as above, or make the mount writable - `chown 10001 out/` on
+# the host, or `--user "$(id -u):$(id -g)"` on the run. The first container run
+# in CI failed with "Permission denied: '/out/analysis.json'" because the
+# documented example mounted a directory the container could not write to.
 #
 # The image is a Python base plus this source tree. The engine has no
 # dependency outside the standard library, so there is no compiler, no
