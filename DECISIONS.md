@@ -829,3 +829,31 @@ layer.
 
 **Cost.** The image is unproven on the one axis a reader cares about - that it
 starts - until someone with a runtime builds it.
+
+---
+
+## BH-39 - The version is declared once, and the wheel is proved by installing it
+
+**Decision.** `beaconhunter/__init__.py` holds `__version__`; `pyproject.toml`
+reads it through `[tool.setuptools.dynamic]`, `analyze.ENGINE_VERSION` is that
+value, and `--version` prints it. The publish workflow builds the artefacts,
+installs the wheel into a clean environment and analyses the sample capture with
+it before anything is uploaded.
+
+**Alternatives.** Keep the version in `pyproject.toml` and in
+`analyze.ENGINE_VERSION`, which is what shipped: two places to forget.
+
+**Why this one.** Two declarations drift, and a result file that stamps a
+version the wheel does not carry is worse than no version at all. Building the
+wheel also found two defects a repository run cannot see: the package data
+declared `.html`, `.css` and `.js` while the page loads two SVG marks and four
+PNG favicons, so an installed console would have loaded without them; and the
+default intel paths pointed at `data/` beside the package, which does not exist
+after `pip install`. The paths now fall back to `~/.cache/beaconhunter/data` and
+a run without the tables says so on stderr, because a score computed without
+the popularity discount is not the score the README publishes.
+
+**Cost.** The intel tables are not in the wheel, so an installed CLI is a
+`fetch-intel` away from the published numbers rather than equal to them on
+install; and `serve` still needs a results directory, which the wheel does not
+carry. Both are stated in the README rather than papered over.
