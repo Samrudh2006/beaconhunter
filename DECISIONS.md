@@ -704,3 +704,30 @@ reviewable.
 authoring environment: the console can produce the spec, but the commit happens
 in a terminal. The honest claim is "authoring in the console, commit by the
 analyst", not "detectors from the UI".
+
+---
+
+## BH-34 - A thin connection is not counted, and the attempt to count it was reverted
+
+**Decision.** The streaming engine scores a destination from the connections
+that pass the batch candidate filters. A connection too short to score on its
+own is dropped rather than recorded as an event in its destination's series.
+
+**Alternatives.** Count every connection as an event, so that a destination
+opening four short connections still forms a series the reconnect rule can
+score. That was built and measured: it recovered one endpoint (the 5.3-hour
+NetSupport capture's missing pair shrank to one) and added 87 findings across
+the two week-long scan captures, where every scanned address accumulates a
+series and is then judged against a line that says it is unusual. Endpoint
+parity fell from 7 of 16 captures to 6.
+
+**Why this one.** A detector that finds one more endpoint and 87 more false
+positives on benign traffic is worse than one that finds fewer, and the
+measurement said so before the change reached a page. Reverted, with both
+numbers recorded here rather than quietly dropped.
+
+**Cost.** Four endpoints the batch ranking finds are missed by the stream, and
+two of them are missed for a different reason that no filter change fixes: on
+njRAT the host's own traffic is uniformly periodic, so its per-host line sits
+above the score its C2 reaches. That is the per-host baseline working as
+designed and costing recall, which is the trade BH-22 already records.
