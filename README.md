@@ -18,7 +18,7 @@ A C2 detection console for real packet captures: periodic beacons, sustained RAT
 
 **Walkthrough film (1:47):** <https://samrudh2006.github.io/beaconhunter/video/beaconhunter-walkthrough.mp4> - the console running over the corpus, with the measured numbers on screen.
 
-![Console](docs/screenshots/console.png)
+![BeaconHunter console with a real DNS-tunnel capture loaded: 18/18 endpoints, 14/14 captures, 0.86 precision, and the iodine tunnel scored 76.7 with its query evidence](docs/screenshots/console.png)
 
 ## Results
 
