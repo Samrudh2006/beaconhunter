@@ -13,6 +13,24 @@ from dataclasses import dataclass, field, asdict
 
 from . import dnsq
 
+# The DNS detector's weights, in one place so the score and the explanation of the
+# score cannot drift apart. explain._contributions() reads this dict; if it were
+# inlined in the arithmetic below, a weight change would leave `explain` printing
+# the old story next to the new number.
+DNS_WEIGHTS = {
+    "unique_ratio": 0.22,
+    "name_length": 0.22,
+    "entropy": 0.20,
+    "rate": 0.14,
+    "record_types": 0.10,
+    "qname_length": 0.12,
+}
+
+# Under this many queries the score is damped: a handful of lookups can look like
+# a tunnel on ratios alone.
+DNS_MIN_QUERIES = 15
+DNS_DAMPING = 0.6
+
 
 @dataclass
 class DomainStats:
@@ -33,6 +51,10 @@ class DomainStats:
     tier: str = "none"
     reasons: list = field(default_factory=list)
     sample_names: list = field(default_factory=list)
+    # Each component's normalized value, kept so the explanation is read off the
+    # finding rather than recomputed from a weight table that may have moved.
+    components: dict = field(default_factory=dict)
+    damping: float = 1.0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -85,16 +107,11 @@ def analyse(queries: list[dict], responses: list[dict]) -> list[DomainStats]:
             "record_types": min(1.0, st.txt_share / 0.5),
             "qname_length": min(1.0, max(0.0, (st.max_qname_len - 40) / 60)),
         }
-        score = 100.0 * (
-            0.22 * components["unique_ratio"]
-            + 0.22 * components["name_length"]
-            + 0.20 * components["entropy"]
-            + 0.14 * components["rate"]
-            + 0.10 * components["record_types"]
-            + 0.12 * components["qname_length"]
-        )
-        if st.queries < 15:
-            score *= 0.6
+        score = 100.0 * sum(weight * components[name] for name, weight in DNS_WEIGHTS.items())
+        st.components = components
+        if st.queries < DNS_MIN_QUERIES:
+            score *= DNS_DAMPING
+            st.damping = DNS_DAMPING
         st.score = round(min(100.0, score), 1)
         st.tier = "high" if st.score >= 75 else "medium" if st.score >= 60 else "low" if st.score >= 45 else "none"
 

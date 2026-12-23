@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-from . import analyze, beacon
+from . import analyze, beacon, dnstunnel
 
 THRESHOLDS = {
     "beacons": analyze.FLAG_THRESHOLD,
@@ -45,10 +45,11 @@ FALSE_POSITIVE_HINTS = {
 }
 
 
-def _contributions(row: dict) -> List[str]:
+def _weighted(row: dict, weights: dict) -> List[str]:
+    """Components scored as 100 x weight x value, the way the beacon and DNS do."""
     parts = []
     components = row.get("components") or {}
-    for name, weight in beacon.SCORE_WEIGHTS.items():
+    for name, weight in weights.items():
         value = float(components.get(name, 0.0) or 0.0)
         if name == "anomaly":
             value = min(1.0, value)
@@ -56,14 +57,62 @@ def _contributions(row: dict) -> List[str]:
     return parts
 
 
+def _additive(row: dict) -> List[str]:
+    """Components scored as points added, the way the session scorer does."""
+    parts = []
+    for label, points in (row.get("components") or {}).items():
+        parts.append("%s %+.1f" % (label, float(points)))
+    return parts
+
+
+def contributions(row: dict, kind: str) -> List[str]:
+    """The terms behind this finding, in the arithmetic its own scorer uses.
+
+    Each detector scores differently - beacons and DNS tunnels multiply weights,
+    sessions add points - and an explanation that used one shape for all three
+    printed five zeros beside a real score. The weights come from the module that
+    scores, so a weight change moves both the score and this paragraph.
+    """
+    if kind == "dns_tunnels":
+        return _weighted(row, dnstunnel.DNS_WEIGHTS)
+    if kind == "sessions":
+        return _additive(row)
+    return _weighted(row, beacon.SCORE_WEIGHTS)
+
+
+def contribution_total(row: dict, kind: str) -> float:
+    """What the terms above sum to, before any damping or discount.
+
+    Used by the tests to prove the paragraph reconciles with the score instead of
+    just looking plausible.
+    """
+    components = row.get("components") or {}
+    if kind == "dns_tunnels":
+        return 100.0 * sum(weight * float(components.get(name, 0.0) or 0.0)
+                           for name, weight in dnstunnel.DNS_WEIGHTS.items())
+    if kind == "sessions":
+        return sum(float(points) for points in components.values())
+    return 100.0 * sum(weight * min(1.0, float(components.get(name, 0.0) or 0.0))
+                       if name == "anomaly" else weight * float(components.get(name, 0.0) or 0.0)
+                       for name, weight in beacon.SCORE_WEIGHTS.items())
+
+
 def explain_row(row: dict, kind: str) -> str:
     """One finding, in a paragraph an analyst can act on."""
     threshold = THRESHOLDS.get(kind, analyze.FLAG_THRESHOLD)
     score = float(row.get("score", 0.0))
     lines: List[str] = []
-    lines.append("%s %.1f: %s -> %s:%s" % (
-        kind.rstrip("s"), score, row.get("client") or "unknown host",
-        row.get("server") or "unknown destination", row.get("server_port") or "?"))
+    if kind == "dns_tunnels":
+        # A DNS finding has no server address: the destination is the name being
+        # tunnelled through. Printing "unknown destination" here was the console's
+        # empty SERVER column in a different place.
+        lines.append("%s %.1f: %s -> %s (tunnelled name)" % (
+            kind.rstrip("s"), score, row.get("client") or "unknown host",
+            row.get("domain") or "unknown domain"))
+    else:
+        lines.append("%s %.1f: %s -> %s:%s" % (
+            kind.rstrip("s"), score, row.get("client") or "unknown host",
+            row.get("server") or "unknown destination", row.get("server_port") or "?"))
     events = row.get("events")
     span = row.get("span_seconds")
     median = row.get("interval_median")
@@ -79,16 +128,48 @@ def explain_row(row: dict, kind: str) -> str:
         lines.append("What was seen: " + seen + ".")
     for reason in row.get("reasons") or []:
         lines.append("  - " + reason)
-    contributions = _contributions(row)
-    if contributions:
-        lines.append("Why it scored %.1f: the engine weights five components, and this is what "
-                     "each one gave (100 x weight x value):" % score)
-        lines.append("  " + "; ".join(contributions))
+    terms = contributions(row, kind) if (row.get("components") or kind == "sessions") else []
+    if not row.get("components") and kind != "sessions":
+        # An analysis written before the components were recorded, or by an older
+        # version. Printing zeros here is what produced the contradiction this
+        # branch replaces: the score would be real and every term would be 0.0.
+        terms = []
+        lines.append("This analysis carries no component values, so the arithmetic behind the "
+                     "score cannot be shown; re-run `beaconhunter analyze` on the capture to "
+                     "get an analysis that explains itself.")
+    if terms:
+        if kind == "sessions":
+            lines.append("Why it scored %.1f: the session scorer adds points, and this is what "
+                         "each term gave:" % score)
+            lines.append("  " + "; ".join(terms))
+            total = contribution_total(row, kind)
+            lines.append("  that sums to %.1f before any discount." % total)
+        elif kind == "dns_tunnels":
+            lines.append("Why it scored %.1f: the engine weights %d components, and this is what "
+                         "each one gave (100 x weight x value):" % (score, len(dnstunnel.DNS_WEIGHTS)))
+            lines.append("  " + "; ".join(terms))
+            lines.append("  that sums to %.1f." % contribution_total(row, kind))
+        else:
+            lines.append("Why it scored %.1f: the engine weights %d components, and this is what "
+                         "each one gave (100 x weight x value):"
+                         % (score, len(beacon.SCORE_WEIGHTS)))
+            lines.append("  " + "; ".join(terms))
+            lines.append("  that sums to %.1f." % contribution_total(row, kind))
+    damping = float(row.get("damping", 1.0) or 1.0)
+    if damping != 1.0:
+        lines.append("The score is then damped by x%.2f, because %d queries is too few to call "
+                     "a tunnel on ratios alone: %.1f x %.2f = %.1f."
+                     % (damping, int(row.get("queries") or 0),
+                        contribution_total(row, kind), damping, score))
     benign = float(row.get("benign_evidence", 0.0) or 0.0)
     if benign > 0:
         lines.append("A benign-evidence discount of %.2f then removed %.1f%% of that, because "
                      "the destination looks like a widely used service."
                      % (benign, 100.0 * beacon.BENIGN_DISCOUNT * min(1.0, benign)))
+    factor = float(row.get("benign_factor", 1.0) or 1.0)
+    if kind == "sessions" and factor != 1.0:
+        lines.append("A benign-evidence discount of x%.2f then took it to %.1f."
+                     % (factor, score))
     gap = score - threshold
     if gap >= 0:
         lines.append("%.1f is %.1f above the %.1f line, so it is reported as a finding."
