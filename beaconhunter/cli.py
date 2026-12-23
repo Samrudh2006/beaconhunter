@@ -10,7 +10,7 @@ import re
 import sys
 import time
 
-from . import analyze, asn, evaluate, export as exportmod, pcap, triage
+from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
@@ -121,6 +121,7 @@ def cmd_analyze(args) -> int:
                 monitored_hosts=args.host or None,
                 include_internal=args.include_internal,
                 baseline=args.baseline,
+                enrich=args.enrich,
             )
         except pcap.PcapError as exc:
             print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
@@ -310,6 +311,26 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_enrich(args) -> int:
+    with open(args.json_path) as fh:
+        payload = json.load(fh)
+    rows = payload.get("findings") or payload.get("beacons") or []
+    context = payload.get("address_context") or {}
+    blocklist = enrichmod.load_blocklist(args.blocklist)
+    out = enrichmod.enrich_findings(rows, asn_lookup=asn.load(args.asn) if args.asn else None,
+                                    names=context.get("names"),
+                                    first_seen=context.get("first_seen"),
+                                    blocklist=blocklist)
+    with open(args.out, "w") as fh:
+        json.dump(out, fh, indent=1)
+    print("%d finding(s) enriched: %d with an ASN, %d with a name, %d with a first sighting, "
+          "%d with a reputation hit"
+          % (out["count"], out["filled"]["asn"], out["filled"]["names"],
+             out["filled"]["first_seen"], out["filled"]["reputation"]))
+    print("wrote %s" % args.out)
+    return 0
+
+
 def cmd_export(args) -> int:
     with open(args.json_path) as fh:
         payload = json.load(fh)
@@ -423,6 +444,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
                    help="ip2asn TSV table (optionally .gz)")
     a.add_argument("--suppress", help="cases.json from `beaconhunter case`; suppressed findings are held back")
+    a.add_argument("--enrich", action="store_true",
+                   help="also collect the SNI and DNS names observed for each address")
     a.add_argument("--baseline", action="store_true",
                    help="also rank each destination against its own host's history")
     a.add_argument("--verbose", action="store_true")
@@ -460,6 +483,13 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    en = sub.add_parser("enrich", help="attach ASN, first-seen and observed names to every finding")
+    en.add_argument("--json-path", required=True, help="analysis JSON written with --enrich")
+    en.add_argument("--out", default="enriched.json")
+    en.add_argument("--blocklist", help="optional address blocklist snapshot (address,threat,first_seen)")
+    en.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None)
+    en.set_defaults(func=cmd_enrich)
 
     ex = sub.add_parser("export", help="write a finding as a Sigma rule and a STIX 2.1 indicator, validated")
     ex.add_argument("--json-path", required=True, help="analysis JSON holding the findings")

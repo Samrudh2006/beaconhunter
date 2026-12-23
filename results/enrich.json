@@ -1,0 +1,168 @@
+{
+ "generated": "2026-12-23",
+ "captures": 18,
+ "totals": {
+  "findings": 28,
+  "asn": 27,
+  "names": 8,
+  "first_seen": 28,
+  "reputation": 0
+ },
+ "per_capture": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "findings": 1,
+   "asn": 1,
+   "names": 0,
+   "first_seen": 1,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "findings": 3,
+   "asn": 3,
+   "names": 0,
+   "first_seen": 3,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "findings": 2,
+   "asn": 2,
+   "names": 1,
+   "first_seen": 2,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-03-12-remcos",
+   "findings": 2,
+   "asn": 2,
+   "names": 0,
+   "first_seen": 2,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-05-22-netsupport",
+   "findings": 3,
+   "asn": 3,
+   "names": 0,
+   "first_seen": 3,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "findings": 3,
+   "asn": 3,
+   "names": 0,
+   "first_seen": 3,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "findings": 2,
+   "asn": 2,
+   "names": 2,
+   "first_seen": 2,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "findings": 3,
+   "asn": 3,
+   "names": 1,
+   "first_seen": 3,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "findings": 1,
+   "asn": 1,
+   "names": 0,
+   "first_seen": 1,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "findings": 2,
+   "asn": 2,
+   "names": 1,
+   "first_seen": 2,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "findings": 1,
+   "asn": 1,
+   "names": 0,
+   "first_seen": 1,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-11-12-cncmachinerms",
+   "findings": 1,
+   "asn": 1,
+   "names": 0,
+   "first_seen": 1,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "findings": 3,
+   "asn": 3,
+   "names": 3,
+   "first_seen": 3,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "findings": 1,
+   "asn": 0,
+   "names": 0,
+   "first_seen": 1,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "findings": 0,
+   "asn": 0,
+   "names": 0,
+   "first_seen": 0,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-11-25-web-server",
+   "findings": 0,
+   "asn": 0,
+   "names": 0,
+   "first_seen": 0,
+   "reputation": 0
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "findings": 0,
+   "asn": 0,
+   "names": 0,
+   "first_seen": 0,
+   "reputation": 0
+  },
+  {
+   "id": "elastic-dns-tunnel-iodine",
+   "findings": 0,
+   "asn": 0,
+   "names": 0,
+   "first_seen": 0,
+   "reputation": 0
+  }
+ ],
+ "blocklist": {
+  "supplied": false,
+  "source": null,
+  "date": null
+ },
+ "sources": {
+  "asn": "committed iptoasn table (data/ip2asn-v4.tsv.gz)",
+  "first_seen": "earliest sighting of the address in that capture",
+  "names": "SNI and DNS answers observed in that capture (passive DNS from own traffic)",
+  "reputation": "none: abuse.ch needs a free account key and no keyless passive-DNS API is used"
+ }
+}
