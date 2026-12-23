@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**219 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**225 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,37 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Several sensors, one console (24 December 2026)
+
+A single sensor sees one span port. `beaconhunter aggregate --results a.json
+b.json --out merged.json` merges findings from several into one ranked view:
+one row per (sensor, host, destination, port), the strongest score kept, the
+sensors that produced it carried on the row, and the rows ordered by how many
+sensors agree before how high the score is. A destination three sensors flagged
+is corroborated, not three times as malicious, and the ordering says so without
+inventing a combined score.
+
+Measured by [`scripts/multisensor_check.py`](scripts/multisensor_check.py)
+([`results/multisensor.json`](results/multisensor.json)): each capture is split
+between two sensors by a hash of the address pair, each half is analysed on its
+own, and the findings are merged. Across the 14 captures that fits the split,
+one sensor finds 18 endpoints and two sensors plus the merge find the same 18 -
+nothing lost, nothing gained, and nothing corroborated, because by construction
+each destination lives entirely on one side of this split.
+
+The first attempt at that measurement is worth recording, because it was
+meaningless and looked like a result: hashing the raw addresses put the two
+directions of each conversation on different sensors, so every session was cut
+in half and the merge recovered 6 of 18 endpoints. Twelve "lost" endpoints was
+a bug in the split, not a property of distributed sensing. Hashing the address
+pair in a fixed order keeps a conversation whole, and then the merge loses
+nothing.
+
+What this does not measure: how a real multi-sensor deployment scores. No
+destination in this corpus is seen from two segments, so the corroboration count
+is zero by construction and the split is a mechanical test of the merge, not
+evidence that two sensors detect more than one.
 
 ### A nightly corpus regression (24 December 2026)
 

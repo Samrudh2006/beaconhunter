@@ -1,0 +1,185 @@
+{
+ "generated": "2026-12-23",
+ "method": "each capture split between two sensors by a CRC32 of the address pair, each half analysed separately, findings merged",
+ "totals": {
+  "captures": 14,
+  "endpoints_single": 18,
+  "endpoints_merged": 18,
+  "lost": 0,
+  "gained": 0,
+  "corroborated": 0
+ },
+ "captures": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "single": [
+    "109.172.91.23:443"
+   ],
+   "merged": [
+    "109.172.91.23:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "single": [
+    "104.248.130.195:10042",
+    "104.248.130.195:7492"
+   ],
+   "merged": [
+    "104.248.130.195:10042",
+    "104.248.130.195:7492"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "single": [
+    "173.232.146.62:25658",
+    "85.137.253.64:3456"
+   ],
+   "merged": [
+    "173.232.146.62:25658",
+    "85.137.253.64:3456"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "single": [
+    "185.163.47.217:443",
+    "89.110.110.119:443"
+   ],
+   "merged": [
+    "185.163.47.217:443",
+    "89.110.110.119:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "single": [
+    "185.14.92.102:443"
+   ],
+   "merged": [
+    "185.14.92.102:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "single": [
+    "144.124.242.171:443",
+    "5.161.67.220:443",
+    "5.252.177.69:80"
+   ],
+   "merged": [
+    "144.124.242.171:443",
+    "5.161.67.220:443",
+    "5.252.177.69:80"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "single": [
+    "43.228.157.141:7007"
+   ],
+   "merged": [
+    "43.228.157.141:7007"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "single": [
+    "144.124.242.171:443",
+    "37.120.237.197:443"
+   ],
+   "merged": [
+    "144.124.242.171:443",
+    "37.120.237.197:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "single": [
+    "195.63.128.106:443"
+   ],
+   "merged": [
+    "195.63.128.106:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "single": [
+    "52.123.128.14:443",
+    "93.152.209.36:443"
+   ],
+   "merged": [
+    "52.123.128.14:443",
+    "93.152.209.36:443"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "single": [
+    "83.141.88.113:8133"
+   ],
+   "merged": [
+    "83.141.88.113:8133"
+   ],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "single": [],
+   "merged": [],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "single": [],
+   "merged": [],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  },
+  {
+   "id": "elastic-dns-tunnel-iodine",
+   "single": [],
+   "merged": [],
+   "lost": [],
+   "gained": [],
+   "corroborated": 0
+  }
+ ],
+ "note": "The split divides each destination's check-ins between the two sensors, so a timing detector sees a shorter series on each. What this measures is whether merging recovers the endpoint set the single sensor found - not how a real multi-sensor deployment would score."
+}
