@@ -1,0 +1,30 @@
+{
+ "generated": "2026-12-23",
+ "captures": 14,
+ "before": {
+  "findings": 28,
+  "cases": 28,
+  "labelled_endpoints": 18,
+  "distinct_endpoints": 22
+ },
+ "after": {
+  "findings": 25,
+  "suppressed": 3,
+  "distinct_endpoints": 19,
+  "labelled_endpoints_still_flagged": 19
+ },
+ "wrong_suppression": {
+  "endpoints_hidden": 1,
+  "note": "one real C2 endpoint was marked benign on purpose and the next run hid it: that is what a wrong suppression costs"
+ },
+ "store": {
+  "cases": 22,
+  "by_state": {
+   "escalated": 19,
+   "benign": 3
+  },
+  "suppressions": 3,
+  "host_scoped": 0
+ },
+ "note": "Suppression decisions here come from the corpus labels, not from an analyst: anything without a label was marked benign. The point measured is that the decision is remembered across a fresh store and that a wrong decision costs exactly the endpoints it hides."
+}
