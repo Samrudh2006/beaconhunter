@@ -1,0 +1,12 @@
+.git
+.github
+docs
+results
+tests
+scripts
+comparison
+data
+captures
+**/__pycache__
+**/*.pyc
+cases.json*

@@ -1,0 +1,60 @@
+name: action self-test
+
+# Proves the composite action at the repository root on a capture committed to
+# the repository, so the "add three lines to your own repo" claim is tested by
+# the same machinery a user gets. examples/sample-beacon.pcap is synthetic
+# (scripts/make_sample.py writes it): one check-in every 60 seconds to a
+# documentation address, 13 KB, no malware sample and no third party's traffic.
+#
+# The three steps under "Run the action" are also the usage example.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the action
+        id: beaconhunter
+        uses: ./
+        with:
+          paths: examples/sample-beacon.pcap
+          cases: ${{ runner.temp }}/cases.json
+          ticket: ${{ runner.temp }}/ticket
+
+      - name: It must find the beacon, queue the case and write the ticket
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "findings: ${{ steps.beaconhunter.outputs.findings }}"
+          test "${{ steps.beaconhunter.outputs.findings }}" = "1"
+          test -f "${{ runner.temp }}/ticket/ticket.pdf"
+          python -c "import json; d=json.load(open('${{ runner.temp }}/cases.json')); assert len(d['cases'])==1, d"
+
+      - name: A directory of captures works as well as a file
+        uses: ./
+        with:
+          paths: examples
+
+      - name: fail-on-findings must fail the step when a capture has a finding
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: examples/sample-beacon.pcap
+          fail-on-findings: "true"
+
+      - name: And the failure must be the one that was asked for
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "strict outcome: ${{ steps.strict.outcome }}"
+          test "${{ steps.strict.outcome }}" = "failure"
