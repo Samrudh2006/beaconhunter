@@ -1,49 +1,44 @@
 {
  "generated": "2026-12-23",
  "captures_dir": "/tmp/bh-captures",
- "captures_measured": 14,
- "captures_missing": [
-  "mta-2026-12-01-downthedrain",
-  "mta-2026-11-25-web-server",
-  "mta-2026-12-04-web-server",
-  "elastic-dns-tunnel-iodine"
- ],
+ "captures_measured": 18,
+ "captures_missing": [],
  "global_line": 55.0,
  "thresholds": {
   "warmup_connections": 20,
   "min_scored_destinations": 8,
   "host_quantile": 0.99,
-  "floor": 45.0,
+  "floor": 55.0,
   "ceiling": 95.0
  },
  "global": {
   "tp": 9,
   "fp": 1,
   "endpoints_matched": 8,
-  "endpoints_total": 17,
+  "endpoints_total": 18,
   "captures_detected": 7,
-  "malware_captures": 13,
+  "malware_captures": 14,
   "precision": 0.9,
-  "fn": 9,
-  "recall": 0.471
+  "fn": 10,
+  "recall": 0.444
  },
  "baseline": {
-  "tp": 14,
+  "tp": 10,
   "fp": 0,
   "endpoints_matched": 7,
-  "endpoints_total": 17,
+  "endpoints_total": 18,
   "captures_detected": 7,
-  "malware_captures": 13,
+  "malware_captures": 14,
   "precision": 1.0,
-  "fn": 10,
-  "recall": 0.412
+  "fn": 11,
+  "recall": 0.389
  },
  "per_capture": [
   {
    "id": "mta-2026-01-22-remcos",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 106,
    "global": {
     "tp": 0,
@@ -77,7 +72,7 @@
    "id": "mta-2026-02-02-ghostweaver",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 53,
    "global": {
     "tp": 0,
@@ -111,7 +106,7 @@
    "id": "mta-2026-05-22-netsupport",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 125,
    "global": {
     "tp": 2,
@@ -119,7 +114,7 @@
     "endpoints": 2
    },
    "baseline": {
-    "tp": 4,
+    "tp": 1,
     "fp": 0,
     "endpoints": 1
    }
@@ -162,7 +157,7 @@
    "id": "mta-2026-08-12-two-rats",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 49,
    "global": {
     "tp": 0,
@@ -230,7 +225,7 @@
    "id": "mta-2026-11-12-cncmachinerms",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 80,
    "global": {
     "tp": 0,
@@ -247,7 +242,7 @@
    "id": "mta-2026-11-16-netsupport",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 180,
    "global": {
     "tp": 1,
@@ -255,9 +250,26 @@
     "endpoints": 1
    },
    "baseline": {
-    "tp": 3,
+    "tp": 1,
     "fp": 0,
     "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-12-01-downthedrain",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 93,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 0
    }
   },
   {
@@ -272,9 +284,42 @@
    "baseline": {
     "fp": 0
    }
+  },
+  {
+   "id": "mta-2026-11-25-web-server",
+   "kind": "benign",
+   "hosts": 2,
+   "warm_hosts": 0,
+   "connections": 81,
+   "global": {
+    "fp": 0
+   },
+   "baseline": {
+    "fp": 0
+   }
+  },
+  {
+   "id": "mta-2026-12-04-web-server",
+   "kind": "benign",
+   "hosts": 0,
+   "warm_hosts": 0,
+   "connections": 0,
+   "global": {
+    "fp": 0
+   },
+   "baseline": {
+    "fp": 0
+   }
+  },
+  {
+   "id": "elastic-dns-tunnel-iodine",
+   "kind": "dnstunnel",
+   "hosts": 0,
+   "warm_hosts": 0,
+   "connections": 0
   }
  ],
- "elapsed_s": 3.9,
+ "elapsed_s": 17.4,
  "engine": {
   "version": "1.0.0",
   "thresholds": {
@@ -282,6 +327,6 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "fa74cc76eb82b625ece65031a394fd59bf383834"
+  "commit": "f62fbf399fbb8dc73a0870f066c3d81ddd222ad0"
  }
 }

@@ -42,7 +42,14 @@ WARMUP_CONNECTIONS = 20
 MIN_SCORED_DESTINATIONS = 8
 # What the quantile is taken over, and the range the result is allowed into.
 HOST_QUANTILE = 0.99
-HOST_THRESHOLD_FLOOR = 45.0
+# The host's own line may raise the bar, never lower it.  A floor below the
+# published line was tried first (45) and measured: on the two week-long
+# server captures, where most destinations score zero, a host's 99th
+# percentile is zero, so the floor became the line and the streaming path
+# emitted 40 and 45 findings on two captures the batch ranking calls benign.
+# A host whose normal traffic is noisy earns a higher line; a host with no
+# evidence either way keeps the published one.
+HOST_THRESHOLD_FLOOR = GLOBAL_THRESHOLD
 HOST_THRESHOLD_CEILING = 95.0
 
 # Bounded state.  These are the numbers the README quotes as the memory bound.
