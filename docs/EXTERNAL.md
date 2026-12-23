@@ -222,6 +222,21 @@ real move and not a detection. Reaching 50 there would mean lowering the
 session cutoff, which costs false positives on the corpus, so the number stays
 45 and the miss stays a miss.
 
+## What the session detector's 50.0 means
+
+The 2026-12-09 capture produced a session score of exactly 50.0 twice: on the
+labelled C2 and on a benign 54 MB download, on the same five terms. That is a
+precision result worth stating plainly. **A 50.0 session is evidence of a large
+transfer to a rarely-contacted host, not of a C2 on its own.** Both flows sent
+about 2% of their bytes from the client, which is what a download looks like.
+
+The obvious fix - stop rewarding "server pushes much more data than the client
+sends" - was measured against the corpus this detector was written against and
+rejected: six of its fifteen true-positive sessions are downloads too, so the
+term removes five or six of eighteen labelled endpoints along with the false
+positives. `docs/SESSION-SHAPE.md` has the table, the four candidate fixes and
+what each costs. Nothing in the scorer changed as a result.
+
 ## The family so far
 
 Three captures, twelve published labels (names where the publisher named a
