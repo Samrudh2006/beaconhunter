@@ -1,0 +1,119 @@
+name: BeaconHunter scan
+description: >-
+  Score packet captures for C2 beacons, sustained sessions, DNS tunnels and JA3
+  fingerprints, and post the report to the job summary. No dependency outside
+  the Python standard library, no service, no account.
+author: Samrudh2006
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: >-
+      Capture file, directory or glob to analyse, relative to the workspace.
+      A directory is searched for *.pcap, *.pcapng and *.cap.
+    required: true
+  min-score:
+    description: Ranking floor for candidates below the published lines.
+    required: false
+    default: "50"
+  cases:
+    description: >-
+      Case store to queue the findings that crossed a published line into. A
+      committed store makes a benign decision carry across runs. Empty means no
+      store is written.
+    required: false
+    default: ""
+  ticket:
+    description: >-
+      Directory to write a JSON and PDF ticket for the strongest finding into.
+      Empty means no ticket is written.
+    required: false
+    default: ""
+  fail-on-findings:
+    description: Fail the job when at least one finding crossed a published line.
+    required: false
+    default: "false"
+
+outputs:
+  findings:
+    description: Number of findings that crossed a published line.
+    value: ${{ steps.scan.outputs.findings }}
+  report:
+    description: Path to the analysis JSON the scan wrote.
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install BeaconHunter
+      shell: bash
+      run: python -m pip install --disable-pip-version-check --no-input "$GITHUB_ACTION_PATH"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        BH_PATHS: ${{ inputs.paths }}
+        BH_MIN_SCORE: ${{ inputs.min-score }}
+        BH_CASES: ${{ inputs.cases }}
+        BH_TICKET: ${{ inputs.ticket }}
+        BH_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: |
+        set -euo pipefail
+        out="${RUNNER_TEMP:-/tmp}/beaconhunter"
+        mkdir -p "$out"
+
+        shopt -s nullglob
+        files=()
+        for entry in $BH_PATHS; do
+          if [ -d "$entry" ]; then
+            while IFS= read -r found; do
+              files+=("$found")
+            done < <(find "$entry" -type f \( -name '*.pcap' -o -name '*.pcapng' -o -name '*.cap' \) | sort)
+          else
+            files+=("$entry")
+          fi
+        done
+        if [ "${#files[@]}" -eq 0 ]; then
+          echo "::error::no captures matched '$BH_PATHS'"
+          exit 1
+        fi
+
+        beaconhunter analyze "${files[@]}" --min-score "$BH_MIN_SCORE" \
+          --json "$out/analysis.json" --markdown "$out/report.md"
+
+        findings="$(python "$GITHUB_ACTION_PATH/scripts/count_findings.py" "$out/analysis.json")"
+        echo "findings=$findings" >> "$GITHUB_OUTPUT"
+        echo "report=$out/analysis.json" >> "$GITHUB_OUTPUT"
+
+        if [ -n "$BH_CASES" ]; then
+          beaconhunter case import --json-path "$out/analysis.json" --store "$BH_CASES"
+        fi
+        if [ -n "$BH_TICKET" ]; then
+          mkdir -p "$BH_TICKET"
+          beaconhunter ticket --json-path "$out/analysis.json" --state new \
+            --out "$BH_TICKET/ticket" --format both
+        fi
+
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -f "$out/report.md" ]; then
+          {
+            echo "## BeaconHunter: $findings finding(s) crossed a published line"
+            echo
+            echo "Captures analysed: ${#files[@]}"
+            echo
+            cat "$out/report.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        if [ "$BH_FAIL_ON_FINDINGS" = "true" ] && [ "$findings" != "0" ]; then
+          echo "::error::$findings finding(s) crossed a published line"
+          exit 1
+        fi
