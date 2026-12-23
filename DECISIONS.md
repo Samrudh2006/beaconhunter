@@ -680,3 +680,27 @@ with the stronger score, so the disagreement itself is invisible; the losing row
 is still in the per-sensor files. And the measurement on this corpus is
 mechanical: no destination appears on two segments, so corroboration is zero by
 construction and the number says nothing about a real deployment.
+
+---
+
+## BH-33 - Detector authoring produces a file and a command, not a commit from the browser
+
+**Decision.** An analyst can write a detector as JSON, have it validated against
+the fields the engine actually produces, run it over a capture, and install it
+into `detectors/`. Installation writes the file and prints the `git add` and
+`git commit` to run.
+
+**Alternatives.** Let the console commit through the GitHub API, which needs a
+write token in the page; or keep detector authoring in Python, which means an
+analyst waits for whoever writes the engine.
+
+**Why this one.** A write credential in a browser tab is a larger risk than the
+convenience is worth, and a commit made by a tab is a commit nobody reviewed.
+Writing the file and handing over the command keeps the analyst in the loop and
+the change in their own git history, which is also what makes the detector
+reviewable.
+
+**Cost.** It is one manual step, and the UI is therefore not a complete
+authoring environment: the console can produce the spec, but the commit happens
+in a terminal. The honest claim is "authoring in the console, commit by the
+analyst", not "detectors from the UI".
