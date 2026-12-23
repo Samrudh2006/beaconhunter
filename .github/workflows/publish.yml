@@ -1,14 +1,22 @@
 name: publish to PyPI
 
-# The last step is a person's: a release here builds the sdist and the wheel,
-# proves the wheel installs into a clean virtualenv and runs, and uploads only
-# when a PYPI_API_TOKEN secret exists. Without the secret the job still builds
-# and still goes green, with a notice saying the upload was skipped - a
-# workflow that turns red because a secret is missing teaches everyone to
-# ignore red.
+# Trusted publishing: GitHub mints a short-lived OIDC token, PyPI checks it
+# against the pending publisher registered for this repository, this workflow
+# file and no environment, and the upload goes through. There is no API token
+# in this repository and none is needed, which is the point - a secret cannot
+# leak if it does not exist.
 #
-# To publish: create the release, having added the token once under
-# Settings -> Secrets and variables -> Actions -> New repository secret.
+# The publisher is registered as owner Samrudh2006, repository beaconhunter,
+# workflow publish.yml, no environment. Renaming this file breaks the match and
+# PyPI answers 403 invalid-publisher, which looks like a credentials problem and
+# is not one.
+#
+# The build, the twine check and the clean-venv install are unchanged: the wheel
+# is proven to install and run before it is uploaded, so a broken artefact stops
+# here rather than becoming a permanent version number.
+#
+# To publish: create the release. A manual run builds and proves the wheel but
+# uploads nothing, because a version already on PyPI cannot be overwritten.
 
 on:
   release:
@@ -20,7 +28,7 @@ permissions:
 
 jobs:
   build:
-    name: build, prove, upload
+    name: build and prove
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,26 +63,20 @@ jobs:
           name: dist
           path: dist/
 
-      - name: Is a PyPI token configured?
-        id: token
-        shell: bash
-        env:
-          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -n "${PYPI_API_TOKEN:-}" ]; then
-            echo "have_token=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "have_token=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No PYPI_API_TOKEN secret is set. The sdist and the wheel are built and attached to this run; the upload is skipped."
-          fi
+  publish:
+    name: upload with trusted publishing
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
 
       - name: Upload to PyPI
-        if: steps.token.outputs.have_token == 'true'
-        shell: bash
-        env:
-          TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          python -m twine upload --non-interactive dist/*
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
