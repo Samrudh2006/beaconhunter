@@ -8,7 +8,7 @@ reasons behind it, and writes a finding out as a Sigma rule, a STIX indicator
 and a one-page case ticket.
 
 ```bash
-pip install -e .                                   # from this repository
+pip install beaconhunter
 beaconhunter analyze remcos-2026-01-22.pcap
 ```
 
@@ -50,7 +50,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**282 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**283 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -635,22 +635,20 @@ path inside the mount. The 11 MB of intel tables under `data/` are left out;
 `beaconhunter fetch-intel` downloads them into a volume when an analyst wants
 the popularity discount and the ASN table.
 
-**What was verified, and what was not.** This machine has no container runtime -
-no `docker`, no `podman`, no `buildah`, and no `/var/run/docker.sock` - so the
-image has not been built here and no build is claimed.
+**Where the image is built.** Not on this machine: it has no container runtime -
+no `docker`, no `podman`, no `buildah`, and no `/var/run/docker.sock`.
 [`.github/workflows/container.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/container.yml)
-is the proof, written and not yet run: it builds the image on a runner, asserts
-the process is uid 10001, runs it over the committed sample capture through a
-mounted volume and requires one finding and exit code 0, then runs it again with
-`--min-score 100` and requires none. Until its first green run, this section
-rests on the evidence below and on nothing else. What was verified is
-everything the Dockerfile does apart from the container layer: `python:3.12-slim`
-exists as a tag (Docker Hub registry API, HTTP 200); the exact files the
-Dockerfile copies (`pyproject.toml`, `README.md`, `LICENSE`, `beaconhunter/`)
-install into a fresh virtualenv with `pip install .` and nothing else; and the
-installed `beaconhunter` runs from a different working directory over a capture
-and reports the same finding. The untested part is the container layer itself,
-and it is the one part that has not run.
+does it on a GitHub runner and asserts what a person would check by hand: the
+process is uid 10001, the committed sample capture comes back with one finding
+and exit code 0 through a mounted volume, and `--min-score 100` returns none.
+The build step passed on its first run. That run also failed, and the defect was
+in the check rather than in the image: `docker run image id -u` runs the image's
+entrypoint, so it measured the CLI's argument parser instead of the user. The
+check now passes `--entrypoint id`. The other Dockerfile steps were verified
+here independently of any container: `python:3.12-slim` exists as a tag (Docker
+Hub registry API, HTTP 200), and the exact files the Dockerfile copies
+(`pyproject.toml`, `README.md`, `LICENSE`, `beaconhunter/`) install into a fresh
+virtualenv with `pip install .` and nothing else.
 
 ### A directory it follows (23 December 2026)
 
@@ -785,18 +783,23 @@ repository run never shows:
 **Publishing is one step, and it is the repository owner's.**
 [`.github/workflows/publish.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/publish.yml) runs on a
 published release: it builds, runs `twine check`, installs the wheel into a clean
-environment and analyses the sample capture with it, attaches `dist/` to the run,
-and uploads only when a `PYPI_API_TOKEN` secret exists. Without that secret the
-job is green with a notice saying the upload was skipped - a workflow that turns
-red because a secret is missing teaches everyone to ignore red. The one line the
-owner runs once:
+environment and analyses the sample capture with it, and only then uploads. It
+uses PyPI trusted publishing rather than a stored token: GitHub mints a
+short-lived OIDC token, PyPI checks it against the pending publisher registered
+for this repository and this workflow file, and there is no secret in the
+repository to leak. A manual run builds and proves the artefacts and uploads
+nothing, because a version already on PyPI cannot be overwritten.
 
-```bash
-gh secret set PYPI_API_TOKEN        # or Settings -> Secrets and variables -> Actions
-```
+The owner's part was two things outside this repository: register the pending
+publisher on PyPI (owner `Samrudh2006`, project `beaconhunter`, workflow
+`publish.yml`, no environment) and publish a release. Both happened, and
+[`beaconhunter 1.0.0` is on PyPI](https://pypi.org/project/beaconhunter/).
 
-then publish a release. Nothing was uploaded from here, no PyPI account was
-created and no token exists, so the upload path has not run.
+**Checked against the published package, not the local wheel.** A fresh
+virtualenv with nothing in it, `pip install beaconhunter` from PyPI, and the
+installed command reports `beaconhunter 1.0.0`, lists no dependencies beyond pip
+and setuptools, and analyses the sample capture from another directory: one
+beacon at 70.1 on 203.0.113.9, exit 0. That is the path a reader takes.
 
 ## What it does not do
 
