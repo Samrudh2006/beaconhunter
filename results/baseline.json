@@ -1,0 +1,287 @@
+{
+ "generated": "2026-12-23",
+ "captures_dir": "/tmp/bh-captures",
+ "captures_measured": 14,
+ "captures_missing": [
+  "mta-2026-12-01-downthedrain",
+  "mta-2026-11-25-web-server",
+  "mta-2026-12-04-web-server",
+  "elastic-dns-tunnel-iodine"
+ ],
+ "global_line": 55.0,
+ "thresholds": {
+  "warmup_connections": 20,
+  "min_scored_destinations": 8,
+  "host_quantile": 0.99,
+  "floor": 45.0,
+  "ceiling": 95.0
+ },
+ "global": {
+  "tp": 9,
+  "fp": 1,
+  "endpoints_matched": 8,
+  "endpoints_total": 17,
+  "captures_detected": 7,
+  "malware_captures": 13,
+  "precision": 0.9,
+  "fn": 9,
+  "recall": 0.471
+ },
+ "baseline": {
+  "tp": 14,
+  "fp": 0,
+  "endpoints_matched": 7,
+  "endpoints_total": 17,
+  "captures_detected": 7,
+  "malware_captures": 13,
+  "precision": 1.0,
+  "fn": 10,
+  "recall": 0.412
+ },
+ "per_capture": [
+  {
+   "id": "mta-2026-01-22-remcos",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 106,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 106,
+   "global": {
+    "tp": 2,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 53,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-03-12-remcos",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 32,
+   "global": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-05-22-netsupport",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 125,
+   "global": {
+    "tp": 2,
+    "fp": 0,
+    "endpoints": 2
+   },
+   "baseline": {
+    "tp": 4,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 125,
+   "global": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 2,
+   "global": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 49,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 1,
+   "global": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 9,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 9,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-11-12-cncmachinerms",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 80,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 1,
+   "connections": 180,
+   "global": {
+    "tp": 1,
+    "fp": 1,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 3,
+    "fp": 0,
+    "endpoints": 1
+   }
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "kind": "benign",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 3,
+   "global": {
+    "fp": 0
+   },
+   "baseline": {
+    "fp": 0
+   }
+  }
+ ],
+ "elapsed_s": 3.9,
+ "engine": {
+  "version": "1.0.0",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "fa74cc76eb82b625ece65031a394fd59bf383834"
+ }
+}
