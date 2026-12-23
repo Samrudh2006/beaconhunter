@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**166 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**169 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -215,8 +215,15 @@ hours of traffic (each file capped at 400 000 records, and the cap is recorded
 in [`results/scale.json`](results/scale.json)), at 8 864 records per second on
 one core, peak resident memory 99.1 MB, against a stated state bound of
 2 216 MB for the 4 096 hosts x 256 destinations x 128 timestamps the run was
-configured with. The bound is worst case and the measurement is what was held;
-both are in the file.
+configured with. That bound is a ceiling, not a forecast: it is reached only if
+all 4 096 host slots hold 256 destinations each with a full 128-entry history.
+This traffic is nowhere near it - the fullest scenario held **28.1 MB of state,
+1.3% of the ceiling**, because it averaged **3.1 destinations per host** rather
+than 256 while evicting **66 869 hosts**, and only 94 of the 4 096 tracked hosts
+ever earned a line of their own. The 99.1 MB peak is that state plus the
+interpreter, the parser and the record buffers. Bound, held figure and eviction
+counts are all in [`results/scale.json`](results/scale.json), and a test
+recomputes the sentence above from that file so it cannot drift.
 
 What it does not prove: this is not a detection measurement and nothing here is
 added to the precision and recall above. CTU-13 is 2011 IRC-botnet traffic as

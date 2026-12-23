@@ -74,6 +74,20 @@ def state_bound_bytes(hosts: int = MAX_HOSTS, dests: int = MAX_DESTINATIONS_PER_
     return hosts * (dests * per_dest + 256)
 
 
+def state_held_bytes(hosts: int, destinations: int,
+                     history: int = HISTORY_PER_DESTINATION) -> int:
+    """Bytes the state actually holds, for the same per-item costs.
+
+    The bound above multiplies the caps; this applies the same arithmetic to what
+    a tracker really has in it. Reporting both is what lets a reader see whether
+    a run came near its ceiling, and the eviction count says why it did or did
+    not. ``gaps`` is the third deque and is not counted here either, so both
+    figures under-count by that share - treat them as the same measurement at two
+    occupancies rather than as a strict ceiling.
+    """
+    return hosts * 256 + destinations * (history * (8 + 8) + 64)
+
+
 @dataclass
 class DestStat:
     starts: deque = field(default_factory=lambda: deque(maxlen=HISTORY_PER_DESTINATION))
@@ -370,4 +384,5 @@ class HostTracker:
             "evicted_hosts": self.evicted_hosts,
             "bound_bytes": state_bound_bytes(self.max_hosts, self.max_destinations,
                                              self.history),
+            "held_bytes": state_held_bytes(len(self.hosts), dests, self.history),
         }
