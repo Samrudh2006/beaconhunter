@@ -456,6 +456,26 @@ rule is a matching rule, not a detector, and shipping one that implied the
 behaviour would be a lie about what fires. The behaviour stays in the score and
 in the reasons, which are carried in the rule's description.
 
+**Checked by a third party's tool, not only by ours (23 December 2026).** Our
+own validator reads the rule back and matches its selection against the finding
+and against decoys - a check that reads the part it designed. `sigma check` from
+the official `sigma-cli` (3.1.0) reads the whole file against Sigma's own rules,
+and on its first run it reported `InvalidATTACKTagIssue`: the rule carried
+`attack.command_and_control`, and under `attack.` Sigma has technique, group and
+software identifiers; a tactic name is not one of them. The rule would have been
+rejected by any analyst's tooling while passing ours. The tag is gone, the
+validator now checks the tag grammar as well as the selection, and the export
+converts with the official backends: `pysigma-backend-splunk` 2.1.0 gives
+`dst_ip="203.0.113.9" dst_port=443` and `pysigma-backend-elasticsearch` 2.1.1
+gives `dst_ip:203.0.113.9 AND dst_port:443`, both run with `--without-pipeline`
+because no field-mapping pipeline is applied.
+`.github/workflows/sigma.yml` runs the same three steps on every push, with the
+versions pinned, so the claim cannot rot silently.
+
+That is the same lesson as the two bugs below, one level out: the validator
+looked at what it had been written to look at, and the part it had not been
+written to look at was wrong.
+
 Two bugs the validators caught while this was being written, both worth
 recording because both shipped past a passing test: the first version put a
 `note:` line inside the `tags:` list, which produced YAML that no parser
@@ -617,7 +637,13 @@ the popularity discount and the ASN table.
 
 **What was verified, and what was not.** This machine has no container runtime -
 no `docker`, no `podman`, no `buildah`, and no `/var/run/docker.sock` - so the
-image has not been built here and no build is claimed. What was verified is
+image has not been built here and no build is claimed.
+[`.github/workflows/container.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/container.yml)
+is the proof, written and not yet run: it builds the image on a runner, asserts
+the process is uid 10001, runs it over the committed sample capture through a
+mounted volume and requires one finding and exit code 0, then runs it again with
+`--min-score 100` and requires none. Until its first green run, this section
+rests on the evidence below and on nothing else. What was verified is
 everything the Dockerfile does apart from the container layer: `python:3.12-slim`
 exists as a tag (Docker Hub registry API, HTTP 200); the exact files the
 Dockerfile copies (`pyproject.toml`, `README.md`, `LICENSE`, `beaconhunter/`)
@@ -672,9 +698,16 @@ and none queued.
 Not done, and not claimed here. Importing a generated rule into Splunk or
 Elastic means running one of them, and this machine has no container runtime, one
 CPU and 1 GB of RAM, below either product's own minimum; neither was installed,
-so there is no screenshot and no import claim. What the exporter does verify is
-the rule itself: the emitted YAML is parsed by a real parser and the selection is
-matched against the finding it came from and against decoys
+so there is no screenshot and no import claim. What is verified is the rule, by the vendor's own
+toolchain rather than only by ours: `sigma check` (sigma-cli 3.1.0) reports 0
+errors, 0 condition errors and 0 issues on the rule exported from
+`examples/sample-beacon.pcap`, and it converts without error to a Splunk query
+with `pysigma-backend-splunk` 2.1.0 and to a Lucene query with
+`pysigma-backend-elasticsearch` 2.1.1. That is "validated with the official
+Sigma tooling", which is what this README says; it is not "imported into a
+SIEM". Our own validator reads the rule back too: the emitted YAML is parsed by
+a real parser and the selection is matched against the finding it came from and
+against decoys
 ([`results/export.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/export.json)). That is a check of the rule, not
 of a SIEM's import, and the roadmap carries the import as open.
 
