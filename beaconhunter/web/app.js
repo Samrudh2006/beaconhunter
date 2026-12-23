@@ -199,6 +199,10 @@ function caseOf(f) { return state.cases[keyOf(f)] || { status: "new" }; }
    the same record the CLI reads. On the static site there is no server and the
    decision stays in this browser's storage, which the drawer says out loud. */
 const CASE_API = "/api/cases";
+/* The panel's own statuses are not the store's states: a false positive is a
+   benign decision, an assignment is a triage, and the store refuses anything it
+   does not know rather than storing a word it cannot act on. */
+const CASE_STATES = { fp: "benign", assigned: "triaged", closed: "closed", new: "new" };
 async function caseApiOpen(f, patch) {
   try {
     const openRes = await fetch(CASE_API + "/open", {
@@ -216,7 +220,7 @@ async function caseApiOpen(f, patch) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        id: opened.case.id, state: patch.status === "false-positive" ? "benign" : patch.status,
+        id: opened.case.id, state: CASE_STATES[patch.status] || patch.status,
         reason: patch.reason || "set in the console", by: "console", scope: "endpoint",
       }),
     });
