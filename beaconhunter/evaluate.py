@@ -109,6 +109,24 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                             "family": entry.get("family", ""), "result": result, "c2": entry.get("c2", []),
                             "tunnel_domain": entry.get("tunnel_domain")})
 
+    # A corpus that is not there is a missing input, not a scoring problem. The
+    # arithmetic below divides by endpoints_total, so before this check a fresh
+    # clone without captures died with KeyError: 'endpoints_total' at the recall
+    # line - a traceback where a reader needed one sentence about fetch-captures.
+    present = [c for c in per_capture if c["status"] == "ok"]
+    if not present:
+        raise SystemExit(
+            "beaconhunter eval: no captures found under %s (%d in the manifest, none on "
+            "disk).\nRun `python -m beaconhunter fetch-captures --dest %s` to download "
+            "them; the corpus is public malware-traffic and Elastic captures, not "
+            "something this repository vendors." % (captures_dir, len(per_capture),
+                                                    captures_dir))
+    if not any(c["kind"] == "malware" for c in present):
+        raise SystemExit(
+            "beaconhunter eval: no malware capture was readable under %s, so precision and "
+            "recall cannot be computed.\nRe-run `python -m beaconhunter fetch-captures "
+            "--dest %s`." % (captures_dir, captures_dir))
+
     thresholds = [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90]
     sweep = []
     for t in thresholds:
@@ -224,8 +242,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
             combined["fp"] += len(found)
     denom = combined["tp"] + combined["fp"]
     combined["precision"] = round(combined["tp"] / denom, 3) if denom else 0.0
-    combined["fn"] = combined["endpoints_total"] - combined["endpoints_matched"]
-    denom = combined["endpoints_total"]
+    combined["fn"] = combined.get("endpoints_total", 0) - combined.get("endpoints_matched", 0)
+    denom = combined.get("endpoints_total", 0)
     combined["recall"] = round(combined["endpoints_matched"] / denom, 3) if denom else 0.0
 
     dns = {"captures": 0, "detected": 0, "top_score": 0.0, "benign_false_positives": 0}
