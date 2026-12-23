@@ -42,6 +42,23 @@ class SigmaTests(unittest.TestCase):
         self.assertIsInstance(parsed["tags"], list)
         self.assertRegex(parsed["date"], r"^\d{4}/\d{2}/\d{2}$")
 
+    def test_every_tag_is_a_tag_sigma_accepts(self):
+        # The official sigma-cli check reported `attack.command_and_control` as
+        # an invalid ATT&CK tag: under `attack.` Sigma has technique, group and
+        # software identifiers, and a tactic name is not one of them. The
+        # validator looked at the selection block and never at the tags, so a
+        # rule no analyst's tooling would accept passed it.
+        text = export.sigma_rule(FINDING)
+        self.assertEqual([p for p in export.validate_sigma(text, FINDING)
+                          if "tag" in p], [])
+        self.assertTrue(export._tags(text))
+        for tag in export._tags(text):
+            self.assertRegex(tag, export.SIGMA_ATTACK_TAG.pattern)
+        broken = text.replace("  - attack.t1071.001",
+                              "  - attack.command_and_control")
+        self.assertIn("tag attack.command_and_control is not a Sigma ATT&CK tag",
+                      export.validate_sigma(broken, FINDING))
+
     def test_the_date_is_a_date(self):
         text = export.sigma_rule(FINDING)
         line = next(l for l in text.splitlines() if l.startswith("date:"))
