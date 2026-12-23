@@ -21,6 +21,19 @@ from dataclasses import dataclass, field, asdict
 from typing import Optional
 
 
+# How the five components combine into the 0-100 score. They live here, not in
+# the explainer, so the sentence an analyst reads cannot drift from the
+# arithmetic that produced the number.
+SCORE_WEIGHTS = {
+    "regularity": 0.38,
+    "volume": 0.17,
+    "payload": 0.12,
+    "rarity": 0.13,
+    "anomaly": 0.20,
+}
+BENIGN_DISCOUNT = 0.45
+
+
 @dataclass
 class BeaconScore:
     score: float = 0.0
@@ -140,17 +153,17 @@ def score_events(
         rarity = max(0.0, min(1.0, rarity))
 
     score = 100.0 * (
-        0.38 * regularity
-        + 0.17 * volume
-        + 0.12 * payload
-        + 0.13 * rarity
-        + 0.20 * min(1.0, anomaly)
+        SCORE_WEIGHTS["regularity"] * regularity
+        + SCORE_WEIGHTS["volume"] * volume
+        + SCORE_WEIGHTS["payload"] * payload
+        + SCORE_WEIGHTS["rarity"] * rarity
+        + SCORE_WEIGHTS["anomaly"] * min(1.0, anomaly)
     )
     # A periodic flow to a widely used web service is ordinary telemetry or
     # polling.  The discount is reported so the ranking stays explainable.
     benign_reasons = benign_reasons or []
     if benign_evidence > 0:
-        score *= (1.0 - 0.45 * min(1.0, benign_evidence))
+        score *= (1.0 - BENIGN_DISCOUNT * min(1.0, benign_evidence))
     # A pattern that only fires a handful of times is not a beacon we can
     # defend, whatever its regularity.
     if len(ts) < 8:

@@ -13,7 +13,7 @@ import time
 from . import aggregate as aggregatemod
 from . import detector as detectormod
 from . import __version__
-from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage, watch as watchmod
+from . import analyze, explain, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage, watch as watchmod
 
 def data_dir() -> str:
     """Where the intel tables live: this repository's data/, or a user cache.
@@ -468,6 +468,21 @@ def cmd_enrich(args) -> int:
     return 0
 
 
+def cmd_explain(args: argparse.Namespace) -> int:
+    """Explain the findings in an analysis file, from the numbers behind them."""
+    with open(args.json_path) as fh:
+        payload = json.load(fh)
+    captures = payload.get("captures") or [payload]
+    printed = 0
+    for capture in captures:
+        text = explain.explain_analysis(capture, limit=args.limit or None)
+        if len(captures) > 1:
+            print("== %s" % (capture.get("file") or capture.get("path") or "capture"))
+        print(text)
+        printed += 1
+    return 0
+
+
 def cmd_export(args) -> int:
     with open(args.json_path) as fh:
         payload = json.load(fh)
@@ -724,6 +739,11 @@ def build_parser() -> argparse.ArgumentParser:
     en.add_argument("--blocklist", help="optional address blocklist snapshot (address,threat,first_seen)")
     en.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None)
     en.set_defaults(func=cmd_enrich)
+
+    ex = sub.add_parser("explain", help="say what a finding means, in plain language")
+    ex.add_argument("--json-path", required=True, help="analysis JSON holding the findings")
+    ex.add_argument("--limit", type=int, default=0, help="explain at most this many, strongest first")
+    ex.set_defaults(func=cmd_explain)
 
     ex = sub.add_parser("export", help="write a finding as a Sigma rule and a STIX 2.1 indicator, validated")
     ex.add_argument("--json-path", required=True, help="analysis JSON holding the findings")

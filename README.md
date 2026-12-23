@@ -54,7 +54,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**283 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**290 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -429,6 +429,34 @@ itself that no reputation was checked. A snapshot can be supplied with
 `--blocklist` in `address,threat,first_seen` form with a `# source:` and
 `# date:` header, and the source and date travel into every hit so a stale list
 cannot be read as today's.
+
+### `explain`: the finding, in a paragraph (24 December 2026)
+
+A JSON row says `70.1, beacons, 203.0.113.9:443`. Someone on their first shift
+needs the sentence after it, and almost no open-source security tool gives them
+one:
+
+```text
+$ beaconhunter explain --json-path analysis.json
+beacon 70.1: 10.0.0.5 -> 203.0.113.9:443
+What was seen: 24 event(s) over 1380 s, median gap 60.0s, jitter 0.0% of the interval.
+Why it scored 70.1: the engine weights five components, and this is what each one gave
+(100 x weight x value):
+  regularity 1.00 x 0.38 = 38.0; volume 1.00 x 0.17 = 17.0; payload 1.00 x 0.12 = 12.0;
+  rarity 0.24 x 0.13 = 3.1; anomaly 0.00 x 0.20 = 0.0
+70.1 is 15.1 above the 55.0 line, so it is reported as a finding.
+What would make this benign: a benign service the host legitimately polls on a fixed
+interval - a monitoring agent, a licence check, a package mirror...
+What to do next: Pull the process table from the host and find what owns these
+connections. Block the destination at the edge if nothing on the host explains it...
+```
+
+The weights are the engine's own: `beacon.SCORE_WEIGHTS` and `BENIGN_DISCOUNT`
+are defined once and read by both the scorer and the explainer, so the sentence
+cannot drift from the arithmetic. The threshold is the one the finding crossed,
+the reasons are the finding's, and the benign discount is reported only when it
+applied. A test asserts the text changes when the score does, and that a low
+score does not carry a high score's number.
 
 ### Taking a finding out: Sigma and STIX, read back and checked (23 December 2026)
 
