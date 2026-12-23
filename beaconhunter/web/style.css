@@ -39,6 +39,7 @@ button,input,select,textarea{font-family:inherit}
 .layout{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 140px)}
 .side{border-right:1px solid var(--line);display:flex;flex-direction:column;background:#0c1219;min-width:0}
 .side-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.stored-badge{font-size:9.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#08110f;background:#2dd4bf;border-radius:999px;padding:3px 7px}
 .side-head h2{font-size:var(--fs-11);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0}
 .captures{list-style:none;margin:0;padding:var(--s2);overflow:auto;flex:1}
 .captures li{padding:var(--s2) var(--s3);border:1px solid transparent;border-radius:var(--radius);cursor:pointer;margin-bottom:var(--s1)}
