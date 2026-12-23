@@ -72,6 +72,12 @@ jobs:
       id-token: write
       contents: write
     steps:
+      # The SBOM step regenerates the file from the repository, and the publish
+      # job starts with nothing checked out - it only downloads the built dist.
+      # Without this the step failed with "can't open file
+      # 'scripts/build_sbom.py'" on the first release that used it.
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           name: dist
