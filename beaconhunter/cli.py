@@ -10,7 +10,7 @@ import re
 import sys
 import time
 
-from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, triage
+from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
@@ -311,6 +311,49 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_ticket(args) -> int:
+    with open(args.json_path) as fh:
+        payload = json.load(fh)
+    rows = list(payload.get("findings") or [])
+    if not rows:
+        rows = list(payload.get("beacons") or []) + list(payload.get("sessions") or [])
+    if not rows:
+        print("beaconhunter ticket: no findings in %s" % args.json_path, file=sys.stderr)
+        return 2
+    # The ticket is for the strongest finding unless a specific one is asked
+    # for: a list sorted by score starts at the top, and a list of low-scoring
+    # candidates does not.
+    # A ticket is written for something that was actually flagged. Candidates
+    # below the published line are kept in the analysis file as ranking
+    # evidence, and are only used here when nothing crossed the line.
+    flagged = [r for r in rows if float(r.get("score", 0.0)) >= 55.0]
+    ordered = sorted(flagged or rows, key=lambda r: float(r.get("score", 0.0)), reverse=True)
+    finding = ordered[args.finding_index] if args.finding_index < len(ordered) else ordered[0]
+    below_line = float(finding.get("score", 0.0)) < 55.0
+    finding = {**finding, "threshold": finding.get("threshold", 55.0),
+               "below_line": below_line}
+    context = (payload.get("address_context") or {})
+    names = context.get("names") or {}
+    first_seen = context.get("first_seen") or {}
+    context = {"names": names.get(finding.get("server"), []),
+               "first_seen": first_seen.get(finding.get("server")),
+               "sources": {"names": "SNI and DNS answers observed on this sensor" if names else "",
+                           "first_seen": "earliest sighting in this capture" if first_seen else "",
+                           "asn": "", "reputation": ""}}
+    if args.enriched and os.path.exists(args.enriched):
+        with open(args.enriched) as fh:
+            enriched = json.load(fh)
+        for row in enriched.get("findings", []):
+            if row.get("server") == finding.get("server"):
+                context = row.get("context") or context
+                break
+    ticket = ticketmod.ticket_from_finding(finding, analyst=args.analyst,
+                                           state=args.state, context=context)
+    written = ticketmod.write_ticket(ticket, args.out, fmt=args.format)
+    print("wrote %s" % ", ".join(written))
+    return 0
+
+
 def cmd_enrich(args) -> int:
     with open(args.json_path) as fh:
         payload = json.load(fh)
@@ -483,6 +526,16 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    tk = sub.add_parser("ticket", help="write a case ticket as JSON and/or a one-page PDF")
+    tk.add_argument("--json-path", required=True, help="analysis JSON holding the findings")
+    tk.add_argument("--finding-index", type=int, default=0)
+    tk.add_argument("--enriched", help="enriched.json from `beaconhunter enrich`, for the context")
+    tk.add_argument("--state", default="new")
+    tk.add_argument("--analyst", default="")
+    tk.add_argument("--format", default="both", choices=["json", "pdf", "both"])
+    tk.add_argument("--out", default="ticket", help="path stem; .json and .pdf are added")
+    tk.set_defaults(func=cmd_ticket)
 
     en = sub.add_parser("enrich", help="attach ASN, first-seen and observed names to every finding")
     en.add_argument("--json-path", required=True, help="analysis JSON written with --enrich")
