@@ -70,6 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -80,3 +81,18 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
+
+      - name: Attach the SBOM to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # The SBOM a reviewer wants is the one that travels with the artefact,
+          # not the one in the repository at whatever commit they happened to
+          # read. It is generated from the same source that built the wheel and
+          # validated by its generator, so attaching it is a copy of the same
+          # bytes, not a second opinion.
+          python -m pip install --disable-pip-version-check "cyclonedx-python-lib>=11,<12"
+          python scripts/build_sbom.py
+          gh release upload "${GITHUB_REF_NAME}" sbom.cdx.json --clobber
