@@ -1,6 +1,6 @@
 {
  "file": "2026-01-29-njRAT-infection-with-MassLogger.pcap",
- "path": "captures/2026-01-29-njRAT-infection-with-MassLogger.pcap",
+ "path": "/tmp/bh-corpus/2026-01-29-njRAT-infection-with-MassLogger.pcap",
  "sha256": "947fc36ea24d0e753e31d871494db37ebacae7c6a61401cbc235b21df13d5f3b",
  "size_bytes": 1764315,
  "linktype": 1,
@@ -315,6 +315,8 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 60,
+   "client_payload_bytes_after_1s": 4119,
    "score": 50.0,
    "tier": "low",
    "reasons": [
@@ -322,7 +324,15 @@
     "session held open for 7 min with 1281 packets",
     "server pushes much more data than the client sends",
     "client packets are small (median 14 bytes)"
-   ]
+   ],
+   "components": {
+    "non-standard destination port 7492": 15,
+    "session held open for 7 min with 1281 packets": 15,
+    "1281 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client packets are small (median 14 bytes)": 5
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -424,7 +434,21 @@
  ],
  "dns_queries": 5,
  "flagged_beacons": 2,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

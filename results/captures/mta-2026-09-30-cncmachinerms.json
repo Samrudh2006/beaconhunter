@@ -1,6 +1,6 @@
 {
  "file": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
- "path": "captures/2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
  "sha256": "fe3a79d8b280b5f8d1e6a3b32b18dafb6e0adf8aa7799ca9809418a18c7d2fa7",
  "size_bytes": 30888655,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1790787477.956,
  "end_ts": 1790788807.158,
  "duration_s": 1329.2,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.1,
  "monitored_hosts": [
   "10.9.30.101"
  ],
@@ -35,21 +35,146 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 80.0,
+   "client_payload_packets_after_1s": 532,
+   "client_payload_bytes_after_1s": 640550,
+   "score": 85.0,
    "tier": "high",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
     "session held open for 20 min with 15838 packets",
     "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
-   ]
+    "client sent 640550 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "session held open for 20 min with 15838 packets": 15,
+    "15838 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
  "dns_tunnels": [],
- "ja3": [],
- "ja4": [],
+ "ja3": [
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "count": 2,
+   "snis": [
+    "copseandonyx.com",
+    "dns.google"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ec364e9bc9efe64d9e996b61519d4213",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "aamcodrivingschool.com"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "1493d006dc5f8fe9beaa78f4d9185051",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "divinenarratives.org"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "a5230612cdc64964552303d8c16d95b3",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "fennelcanticle.co"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "count": 1,
+   "snis": [
+    "copseandonyx.com"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "ja3": "ec364e9bc9efe64d9e996b61519d4213",
+   "count": 3,
+   "snis": [
+    "aamcodrivingschool.com",
+    "divinenarratives.org",
+    "fennelcanticle.co"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "copseandonyx.com"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "copseandonyx.com"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "dns.google"
+   ],
+   "clients": [
+    "10.9.30.101"
+   ]
+  }
+ ],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
@@ -120,7 +245,21 @@
  ],
  "dns_queries": 5,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

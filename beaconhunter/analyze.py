@@ -582,6 +582,9 @@ def analyze_capture(
                 duration=f.duration, packets=f.packets,
                 client_bytes=f.client_bytes, server_bytes=f.server_bytes,
                 client_sizes=list(f.client_sizes),
+                client_payload_bytes_after_1s=sum(
+                    size for ts, size in zip(f.client_ts, f.client_sizes)
+                    if size > 0 and ts >= f.start + 1.0),
                 destination_flow_count=dest_flows[(f.client, f.server)],
                 destination_ports=len(dest_ports[(f.client, f.server)]),
                 common_ports=COMMON_SERVER_PORTS,
@@ -603,6 +606,17 @@ def analyze_capture(
                         "http_method": request.method if request else None,
                         "http_target": request.target if request else None,
                         "http_host": request.host if request else None,
+                        # What the client did after the first second: an
+                        # interactive session keeps sending payload, a download
+                        # sends its request once and then only ACKs. Recorded on
+                        # the row so a measurement can score the shape without
+                        # re-parsing the capture.
+                        "client_payload_packets_after_1s": sum(
+                            1 for ts, size in zip(f.client_ts, f.client_sizes)
+                            if size > 0 and ts >= f.start + 1.0),
+                        "client_payload_bytes_after_1s": int(sum(
+                            size for ts, size in zip(f.client_ts, f.client_sizes)
+                            if size > 0 and ts >= f.start + 1.0)),
                         **sess.to_dict(),
                     }
         groups[(f.client, f.server, f.sport_srv, f.proto)].append(f)

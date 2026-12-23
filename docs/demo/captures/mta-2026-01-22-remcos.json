@@ -1,6 +1,6 @@
 {
  "file": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
- "path": "captures/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
  "sha256": "2bf9b92fc6399249943cd4669d5a187fceecb27c3fc9371443d286c32c2d1441",
  "size_bytes": 44942644,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.1.22.101"
  ],
@@ -1313,13 +1313,21 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 1,
+   "client_payload_bytes_after_1s": 310,
    "score": 55.0,
    "tier": "low",
    "reasons": [
     "TLS ClientHello without SNI",
     "client addressed this server by IP literal and sent at least half of the session's bytes",
     "host almost never talks to this destination"
-   ]
+   ],
+   "components": {
+    "TLS ClientHello without SNI": 20,
+    "addressed by IP and sent at least half the bytes": 20,
+    "host almost never talks to this destination": 15
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -1347,7 +1355,16 @@
     "wpad.localdomain",
     "wpad.localdomain",
     "wpad.localdomain"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.06666666666666667,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.22000000000000003,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   }
  ],
  "ja3": [
@@ -2149,7 +2166,21 @@
  ],
  "dns_queries": 65,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

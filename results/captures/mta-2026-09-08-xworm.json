@@ -1,6 +1,6 @@
 {
  "file": "2026-09-08-XWorm-post-infection-traffic.pcap",
- "path": "captures/2026-09-08-XWorm-post-infection-traffic.pcap",
+ "path": "/tmp/bh-corpus/2026-09-08-XWorm-post-infection-traffic.pcap",
  "sha256": "b3980aba704350696af90410ca597189a959d2772570721c39866e970cbb45fb",
  "size_bytes": 13279,
  "linktype": 1,
@@ -166,7 +166,21 @@
  ],
  "dns_queries": 0,
  "flagged_beacons": 1,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

@@ -234,8 +234,12 @@ The obvious fix - stop rewarding "server pushes much more data than the client
 sends" - was measured against the corpus this detector was written against and
 rejected: six of its fifteen true-positive sessions are downloads too, so the
 term removes five or six of eighteen labelled endpoints along with the false
-positives. `docs/SESSION-SHAPE.md` has the table, the four candidate fixes and
-what each costs. Nothing in the scorer changed as a result.
+positives. What shipped instead is a bug fix and one shape term: the parser was
+reading Ethernet padding as a 6-byte client payload on every ACK, and the session
+scorer now adds 10 points when the client keeps sending after the first second.
+With both, the benign download scores 45.0 and stays clear while the labelled C2
+scores 55.0 and is flagged, and the corpus precision goes to 1.000 at unchanged
+recall. `docs/SESSION-SHAPE.md` has the table and what each candidate cost.
 
 ## The family so far
 

@@ -54,7 +54,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**312 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**315 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -134,8 +134,8 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | periodic beacons | 55 | 9 | 1 | **0.900** | 0.444 | 7 / 14 |
-| sustained sessions | 50 | 16 | 2 | **0.889** | 0.889 | 13 / 14 |
-| both detectors | – | 18 | 3 | **0.857** | **1.000** | 14 / 14 |
+| sustained sessions | 50 | 16 | 0 | **1.000** | 0.889 | 13 / 14 |
+| both detectors | – | 18 | 1 | **0.947** | **1.000** | 14 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
@@ -188,10 +188,10 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| periodic beacons | 55 in all 18 folds | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 |
-| sustained sessions | 50 in all 18 folds | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 |
+| periodic beacons | 45 in 17 folds, 55 in 1 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 3 FP / 10 FN, precision 0.727, recall 0.444 |
+| sustained sessions | 50 in all 18 folds | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 |
 
-These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The tuning costs nothing measurable on this corpus: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
+These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 17 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 3 FP against 8 TP / 1 FP at the published 55 - precision 0.727 instead of 0.889 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
 
 ### External check: a capture that is not in the corpus
 
@@ -413,8 +413,8 @@ so in its output, since comparing a subset's numbers against the whole corpus's
 would be a false alarm or a false pass.
 
 Run by hand, a fresh evaluation of the corpus reproduces the committed numbers
-exactly: beacons 9 TP / 1 FP at 55, sessions 16 TP / 2 FP at 50, combined
-18 TP / 3 FP, 0.900 / 0.444, 0.889 / 0.889 and 0.857 / 1.000 before and after.
+exactly: beacons 9 TP / 1 FP at 55, sessions 16 TP / 0 FP at 50, combined
+18 TP / 1 FP, 0.900 / 0.444, 1.000 / 0.889 and 0.947 / 1.000 before and after.
 
 What is not claimed: the workflow has not been executed by GitHub from here. Its
 shape matches the tests workflow and the script it calls is exercised locally,

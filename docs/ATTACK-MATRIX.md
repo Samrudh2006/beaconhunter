@@ -27,18 +27,18 @@ technique that leaves no network trace is not a gap in it.
 
 | Technique | Name | Detector | What it measures | Fired on the labelled corpus | Held out |
 | --- | --- | --- | --- | --- | --- |
-| T1071.001 | Application Layer Protocol: Web Protocols | `beacon` | Periodic check-ins on 80/443 scored on interval regularity, gap multiples, jitter and payload consistency. | 9 of 18 labelled endpoint(s) | recall 0.444, precision 0.889 over 18 leave-one-capture-out fold(s) |
-| T1071.001 | Application Layer Protocol: Web Protocols | `session` | Sustained sessions scored on non-TLS payload on 443, TLS without SNI, IP-literal addressing, byte direction and destination rarity. | 16 of 18 labelled endpoint(s) | recall 0.889, precision 0.889 over 18 leave-one-capture-out fold(s) |
+| T1071.001 | Application Layer Protocol: Web Protocols | `beacon` | Periodic check-ins on 80/443 scored on interval regularity, gap multiples, jitter and payload consistency. | 9 of 18 labelled endpoint(s) | recall 0.444, precision 0.727 over 18 leave-one-capture-out fold(s) |
+| T1071.001 | Application Layer Protocol: Web Protocols | `session` | Sustained sessions scored on non-TLS payload on 443, TLS without SNI, IP-literal addressing, byte direction and destination rarity. | 16 of 18 labelled endpoint(s) | recall 0.889, precision 1.000 over 18 leave-one-capture-out fold(s) |
 | T1071.004 | Application Layer Protocol: DNS | `dnstunnel` | Per-domain query bursts scored on unique-name count, subdomain length, entropy, TXT share, response bytes and query rate. | 1 of 1 DNS-tunnel capture(s) | - |
-| T1571 | Non-Standard Port | `session` | A destination port outside the common set adds 15 points; it is one component of the session score, not a finding of its own. | component of `session`; not reported separately | recall 0.889, precision 0.889 over 18 leave-one-capture-out fold(s) |
+| T1571 | Non-Standard Port | `session` | A destination port outside the common set adds 15 points; it is one component of the session score, not a finding of its own. | component of `session`; not reported separately | recall 0.889, precision 1.000 over 18 leave-one-capture-out fold(s) |
 
 ## Partial: 4 row(s)
 
 | Technique | Name | Detector | What it measures | Fired on the labelled corpus | Held out |
 | --- | --- | --- | --- | --- | --- |
-| T1573.002 | Encrypted Channel: Asymmetric Cryptography | `session` | The JA3 and JA4 fingerprints are computed and a blocklist match scores; the payload is never decrypted, so what the channel carries is unknown to this tool. | component of `session`; not reported separately | recall 0.889, precision 0.889 over 18 leave-one-capture-out fold(s) |
-| T1095 | Non-Application Layer Protocol | `session` | Non-TLS payload on 443 and non-standard ports are scored, which is where a raw-socket implant usually appears, but no protocol identification is attempted: the tool cannot say which protocol it is. | component of `session`; not reported separately | recall 0.889, precision 0.889 over 18 leave-one-capture-out fold(s) |
-| T1041 | Exfiltration Over C2 Channel | `session` | The client/server byte ratio is scored in one direction only, as evidence of a check-in rather than a download. There is no per-host volume baseline, so a slow exfiltration under those thresholds is not visible. | component of `session`; not reported separately | recall 0.889, precision 0.889 over 18 leave-one-capture-out fold(s) |
+| T1573.002 | Encrypted Channel: Asymmetric Cryptography | `session` | The JA3 and JA4 fingerprints are computed and a blocklist match scores; the payload is never decrypted, so what the channel carries is unknown to this tool. | component of `session`; not reported separately | recall 0.889, precision 1.000 over 18 leave-one-capture-out fold(s) |
+| T1095 | Non-Application Layer Protocol | `session` | Non-TLS payload on 443 and non-standard ports are scored, which is where a raw-socket implant usually appears, but no protocol identification is attempted: the tool cannot say which protocol it is. | component of `session`; not reported separately | recall 0.889, precision 1.000 over 18 leave-one-capture-out fold(s) |
+| T1041 | Exfiltration Over C2 Channel | `session` | The client/server byte ratio is scored in one direction only, as evidence of a check-in rather than a download. There is no per-host volume baseline, so a slow exfiltration under those thresholds is not visible. | component of `session`; not reported separately | recall 0.889, precision 1.000 over 18 leave-one-capture-out fold(s) |
 | T1048.003 | Exfiltration Over Unencrypted Non-C2 Protocol | `dnstunnel` | Response bytes, TXT share and name entropy are the tunnelling signals that carry data out; the tool scores the channel, it does not reconstruct what left. | component of `dnstunnel`; not reported separately | - |
 
 ## Not covered: 7 technique(s)

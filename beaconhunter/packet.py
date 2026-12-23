@@ -174,7 +174,16 @@ def parse(ts: float, linktype: int, data: bytes, payload_cap: int = 1600) -> Opt
         flags = data[l4 + 13]
         if doff < 20:
             return None
-        payload = data[l4 + doff:]
+        # The frame can be longer than the IP datagram: Ethernet pads a short
+        # frame to 60 bytes, so a pure ACK arrives carrying a few bytes of
+        # padding after the TCP header. Reading to the end of the captured frame
+        # therefore turns every ACK into a 6-byte "payload", which is not data
+        # and made the session scorer's "client packets are small" term fire on
+        # downloads whose client only ever acknowledged. Clip to what the IP
+        # header says the datagram holds.
+        end = (min(len(data), offset + total_len)
+               if total_len >= (l4 - offset) + doff else len(data))
+        payload = data[l4 + doff:end]
         # TLS handshakes (ClientHello with post-quantum key shares) routinely
         # exceed 1.5 kB, so keep more of them; everything else stays small.
         cap = 8192 if payload[:1] == b"\x16" else payload_cap

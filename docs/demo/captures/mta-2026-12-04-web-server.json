@@ -1,6 +1,6 @@
 {
  "file": "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
- "path": "captures/2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+ "path": "/tmp/bh-corpus/2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
  "sha256": "4c35ef6294118683ff0a08d8ae199a777a72c662dd76546d00e6ce52ea7a40f7",
  "size_bytes": 59589792,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1795814800.831,
  "end_ts": 1796428794.472,
  "duration_s": 613993.6,
- "elapsed_s": 4.6,
+ "elapsed_s": 3.9,
  "monitored_hosts": [
   "195.3.223.177",
   "203.161.44.208",
@@ -44,7 +44,16 @@
     "version.bind",
     "version.bind",
     "version.bind"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.0625,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 1.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "216.180.246.209",
@@ -70,7 +79,16 @@
     "version.bind",
     "version.bind",
     "version.bind"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.0625,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.47000000000000003,
+    "record_types": 1.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "216.180.246.122",
@@ -96,7 +114,16 @@
     "version.bind",
     "version.bind",
     "version.bind"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.0625,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.425,
+    "record_types": 1.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "45.135.193.115",
@@ -122,7 +149,16 @@
     "dhitc.com",
     "dhitc.com",
     "dhitc.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.0,
+    "record_types": 1.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "141.76.94.44",
@@ -147,7 +183,16 @@
     "rr-mirror.research.nawrocki.berlin",
     "rr-mirror.research.nawrocki.berlin",
     "rr-mirror.research.nawrocki.berlin"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.21428571428571427,
+    "entropy": 0.0,
+    "rate": 0.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   }
  ],
  "ja3": [],
@@ -445,7 +490,21 @@
  ],
  "dns_queries": 200,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

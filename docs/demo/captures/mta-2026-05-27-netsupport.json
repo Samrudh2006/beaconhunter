@@ -1,6 +1,6 @@
 {
  "file": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
- "path": "captures/2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
  "sha256": "ff656ea531e14b11b3f845891a85072f0871c347cc81baa87834ed3024155a45",
  "size_bytes": 38649169,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1779914751.588,
  "end_ts": 1779919217.051,
  "duration_s": 4465.5,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.5.27.101"
  ],
@@ -62,25 +62,24 @@
     180.15,
     185.5
    ],
-   "score": 73.3,
+   "score": 72.4,
    "tier": "medium",
    "interval_median": 5.35,
    "jitter_pct": 0.0,
    "events": 24,
    "span_seconds": 185.5,
    "beat_coverage": 0.476,
-   "payload_consistency": 0.8,
+   "payload_consistency": 0.727,
    "components": {
     "regularity": 0.79,
     "volume": 1.0,
-    "payload": 0.8,
+    "payload": 0.727,
     "rarity": 0.358,
     "anomaly": 0.6
    },
    "reasons": [
     "24 events over 3 min, median gap 5.4s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS"
    ],
    "histogram": [
@@ -146,25 +145,24 @@
     4390.37,
     4390.5
    ],
-   "score": 49.3,
+   "score": 48.9,
    "tier": "low",
    "interval_median": 244.96,
    "jitter_pct": 0.1,
    "events": 25,
    "span_seconds": 4390.5,
    "beat_coverage": 0.708,
-   "payload_consistency": 0.8,
+   "payload_consistency": 0.75,
    "components": {
     "regularity": 0.883,
     "volume": 1.0,
-    "payload": 0.8,
+    "payload": 0.75,
     "rarity": 0.591,
     "anomaly": 0.6
    },
    "reasons": [
     "25 events over 73 min, median gap 245.0s",
     "jitter 0.1% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
     "destination is Microsoft (AS8075), a large telemetry network"
    ],
@@ -186,11 +184,14 @@
    "last_seen": 1779915220.331,
    "packets": 168,
    "bytes": 103138,
-   "ja3": null,
+   "ja3": "78c10f85f6e546eb2806bf675db8218c",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "assets.msn.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 20940,
@@ -283,18 +284,18 @@
     110.05,
     110.06
    ],
-   "score": 41.2,
+   "score": 40.6,
    "tier": "none",
    "interval_median": 2.52,
    "jitter_pct": 0.9,
    "events": 16,
    "span_seconds": 4106.7,
    "beat_coverage": 0.5,
-   "payload_consistency": 0.375,
+   "payload_consistency": 0.312,
    "components": {
     "regularity": 0.788,
     "volume": 1.0,
-    "payload": 0.375,
+    "payload": 0.312,
     "rarity": 0.265,
     "anomaly": 0.0
    },
@@ -804,18 +805,18 @@
     1.03,
     1.06
    ],
-   "score": 13.4,
+   "score": 11.9,
    "tier": "none",
    "interval_median": 3.52,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 1913.0,
    "beat_coverage": 0.667,
-   "payload_consistency": 0.5,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.4,
-    "payload": 0.5,
+    "payload": 0.0,
     "rarity": 0.419,
     "anomaly": 0.0
    },
@@ -845,11 +846,14 @@
    "last_seen": 1779915152.508,
    "packets": 56,
    "bytes": 24131,
-   "ja3": null,
+   "ja3": "26f423e43cf45527b4a065535ed75239",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "edge.microsoft.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 8075,
@@ -939,13 +943,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 70.0,
-   "tier": "medium",
+   "client_payload_packets_after_1s": 1382,
+   "client_payload_bytes_after_1s": 1043511,
+   "score": 80.0,
+   "tier": "high",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
-    "session held open for 72 min with 3207 packets"
-   ]
+    "session held open for 72 min with 3207 packets",
+    "client sent 1043511 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "session held open for 72 min with 3207 packets": 15,
+    "3207 packets": 10,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.5.27.101",
@@ -966,14 +981,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 65.0,
+   "client_payload_packets_after_1s": 98,
+   "client_payload_bytes_after_1s": 103648,
+   "score": 70.0,
    "tier": "medium",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "session held open for 7 min with 20970 packets",
     "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
-   ]
+    "client sent 103648 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "session held open for 7 min with 20970 packets": 15,
+    "20970 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 2,
@@ -1001,7 +1026,16 @@
     "edge.microsoft.com",
     "edge.microsoft.com",
     "edge.microsoft.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.24528301886792453,
+    "name_length": 0.05714285714285713,
+    "entropy": 0.0,
+    "rate": 0.04,
+    "record_types": 0.0,
+    "qname_length": 0.15
+   },
+   "damping": 1.0
   },
   {
    "client": "10.5.27.101",
@@ -1026,7 +1060,16 @@
     "www.msn.com",
     "www.msn.com",
     "assets.msn.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.21621621621621623,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.025,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "10.5.27.101",
@@ -1051,11 +1094,661 @@
     "th.bing.com",
     "th.bing.com",
     "www.bing.com"
+   ],
+   "components": {
+    "unique_ratio": 0.13043478260869565,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.015,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "count": 23,
+   "snis": [
+    "v20.events.data.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "fe2cr.update.microsoft.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "kv601.prod.do.dsp.mp.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "count": 10,
+   "snis": [
+    "dns.google",
+    "login.live.com",
+    "storecatalogrevocation.storequality.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "78c10f85f6e546eb2806bf675db8218c",
+   "ja4": "t13d2013h2_2b729b4bf6f3_89322cc15493",
+   "count": 6,
+   "snis": [
+    "assets.msn.com",
+    "windows.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "count": 2,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "51c688a0a86d7dc48acfd8141af86002",
+   "ja4": "t12d1808h2_4b22cbed5bed_2dae41c691ec",
+   "count": 1,
+   "snis": [
+    "fd.api.iris.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "26f423e43cf45527b4a065535ed75239",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "463d230b1be61acf054158c2fda396f2",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "3f4627e0461fe0600d85535c95d2e493",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "3737f31ab58b3761e35e3ac546153215",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "dfef4abf422b420b34e3b10bf1a4dabd",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "45a7f097c259df74cd36a37f6ec89f6d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "api.edgeoffer.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "a22d22c7f6a7178c3aacdfe898b7b950",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6ff83ba4454d97798049ebb12812bf76",
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "count": 1,
+   "snis": [
+    "www.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8835db8bfb6a383aa410de362e41cef0",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "api.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "110b4b472d3fc1453986c17954569fba",
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4ffa1531002214f5686418d81911e88a",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "windows.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "9603bd1edd9f2b5be87b81d0e07e0c2e",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "api.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "cc4fb3c488683761db9cf5e520e502d8",
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4fbe8c970f7c268cbb13c178c0f598ee",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "img-s-msn-com.akamaized.net"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2d9bf736b19511864f265e45483f7973",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "646591f891f09165ffd57dfce45a37c1",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2573847175183aed77a31f423a8b0047",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ead4fffcc5722d13e8081a1092c0de9a",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e06f590cb8f4ebed3a434e9845fad125",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "srtb.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "bc722f1f53f861386067d58e6c78a7c1",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "th.bing.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "54dcf13560d40dbfea4f73ebebae437c",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "ntp.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b2492ff63793d49d766901e1827307bc",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c59c908a311e1f4a2dbd7c3ee147588a",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "71f973394e15edb9683b8e1392e3c314",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d4452430e7dce040a38a101bd09f920a",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "19d250a61129f5fcaf594bdcfa1ca8fd",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "browser.events.data.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d6ea64397b579a3158a191f4bd862eb2",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "137034910d293b8b1d3126afb71f3248",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "c.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d4eb9fc08472994297fc91ac74a94658",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "c.bing.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b425af48e73911530fe6fb7f51254831",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "amazon.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "76e5f8b8f874892d83b81b1086fff2ff",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.amazon.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "1ad9f677d657471ab982d2eec67f7e98",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "m.media-amazon.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b54594c649dee9a4a31c97f171a1c58b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "images-na.ssl-images-amazon.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c1f896e83fa8f984e92a07f7397d7aeb",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "fls-na.amazon.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "ja3": "26f423e43cf45527b4a065535ed75239",
+   "count": 43,
+   "snis": [
+    "edge.microsoft.com",
+    "www.msn.com",
+    "assets.msn.com",
+    "api.edgeoffer.microsoft.com",
+    "api.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 23,
+   "snis": [
+    "v20.events.data.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "fe2cr.update.microsoft.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "kv601.prod.do.dsp.mp.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 10,
+   "snis": [
+    "dns.google",
+    "login.live.com",
+    "storecatalogrevocation.storequality.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_89322cc15493",
+   "ja3": "78c10f85f6e546eb2806bf675db8218c",
+   "count": 6,
+   "snis": [
+    "assets.msn.com",
+    "windows.msn.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d1517h2_8daaf6152771_b6f405a00624",
+   "ja3": "6ff83ba4454d97798049ebb12812bf76",
+   "count": 6,
+   "snis": [
+    "www.msn.com",
+    "assets.msn.com",
+    "th.bing.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 2,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t12d1808h2_4b22cbed5bed_2dae41c691ec",
+   "ja3": "51c688a0a86d7dc48acfd8141af86002",
+   "count": 1,
+   "snis": [
+    "fd.api.iris.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.5.27.101"
+   ]
+  },
+  {
+   "ja4": "t13d2012h2_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "fd.api.iris.microsoft.com"
+   ],
+   "clients": [
+    "10.5.27.101"
    ]
   }
  ],
- "ja3": [],
- "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
@@ -1310,13 +2003,27 @@
    "host": "10.5.27.101",
    "flows": 245,
    "beacons": 6,
-   "max_score": 73.3,
+   "max_score": 72.4,
    "dns_tunnels": 3
   }
  ],
  "dns_queries": 160,
  "flagged_beacons": 1,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

@@ -1,6 +1,6 @@
 {
  "file": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
- "path": "captures/2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
  "sha256": "fb71a205be193739d31271b71c034cb6825f4519356e6deacb1b3e574b3484c0",
  "size_bytes": 99008261,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1773347299.759,
  "end_ts": 1773347532.692,
  "duration_s": 232.9,
- "elapsed_s": 0.8,
+ "elapsed_s": 0.3,
  "monitored_hosts": [
   "10.3.12.101"
  ],
@@ -186,13 +186,21 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 4,
+   "client_payload_bytes_after_1s": 245,
    "score": 55.0,
    "tier": "low",
    "reasons": [
     "TLS ClientHello without SNI",
     "client addressed this server by IP literal and sent at least half of the session's bytes",
     "host almost never talks to this destination"
-   ]
+   ],
+   "components": {
+    "TLS ClientHello without SNI": 20,
+    "addressed by IP and sent at least half the bytes": 20,
+    "host almost never talks to this destination": 15
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -452,7 +460,21 @@
  ],
  "dns_queries": 23,
  "flagged_beacons": 1,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

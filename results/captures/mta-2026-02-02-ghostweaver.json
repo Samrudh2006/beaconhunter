@@ -1,6 +1,6 @@
 {
  "file": "2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
- "path": "captures/2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
  "sha256": "b7b770b626c7e0ed46284b11c066594f6f77a77a562b0514cf5921d339745a8b",
  "size_bytes": 19955333,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1770054562.348,
  "end_ts": 1770054876.303,
  "duration_s": 314.0,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.1,
  "monitored_hosts": [
   "10.2.2.37"
  ],
@@ -50,25 +50,24 @@
     114.54,
     128.88
    ],
-   "score": 45.2,
-   "tier": "low",
+   "score": 37.0,
+   "tier": "none",
    "interval_median": 2.7,
    "jitter_pct": 0.0,
    "events": 12,
    "span_seconds": 128.9,
    "beat_coverage": 0.4,
-   "payload_consistency": 0.909,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.51,
     "volume": 1.0,
-    "payload": 0.909,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.0
    },
    "reasons": [
     "12 events over 2 min, median gap 2.7s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host"
    ],
    "histogram": [
@@ -101,7 +100,7 @@
    "last_seen": 1770054661.721,
    "packets": 101,
    "bytes": 50299,
-   "ja3": null,
+   "ja3": "07af4aa9e4d215a5ee63f9a0a277fbe3",
    "ja3s": null,
    "quic": false,
    "sni": null,
@@ -148,18 +147,18 @@
     35.46,
     39.17
    ],
-   "score": 17.4,
+   "score": 16.6,
    "tier": "none",
    "interval_median": 8.21,
    "jitter_pct": 0.0,
    "events": 5,
    "span_seconds": 61.9,
    "beat_coverage": 0.5,
-   "payload_consistency": 0.4,
+   "payload_consistency": 0.2,
    "components": {
     "regularity": 0.55,
     "volume": 0.471,
-    "payload": 0.4,
+    "payload": 0.2,
     "rarity": 0.383,
     "anomaly": 0.55
    },
@@ -185,480 +184,6 @@
   },
   {
    "client": "10.2.2.37",
-   "server": "142.250.114.154",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054596.12,
-   "last_seen": 1770054657.266,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.03,
-    61.1,
-    61.15
-   ],
-   "score": 15.8,
-   "tier": "none",
-   "interval_median": 16.06,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 61.1,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.19,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 61s, median gap 16.1s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 3,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.113.95",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054596.276,
-   "last_seen": 1770054657.271,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    60.94,
-    60.99
-   ],
-   "score": 15.8,
-   "tier": "none",
-   "interval_median": 15.89,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 61.0,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.192,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 61s, median gap 15.9s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 3,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.138.132",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054596.633,
-   "last_seen": 1770054657.26,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.04,
-    60.58,
-    60.63
-   ],
-   "score": 15.8,
-   "tier": "none",
-   "interval_median": 15.54,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 60.6,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.195,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 61s, median gap 15.5s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 3,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.251.116.97",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054596.12,
-   "last_seen": 1770054657.271,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.03,
-    61.1,
-    61.15
-   ],
-   "score": 14.7,
-   "tier": "none",
-   "interval_median": 16.06,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 61.2,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.19,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 61s, median gap 16.1s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 3,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "192.178.220.139",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054597.265,
-   "last_seen": 1770054657.251,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.04,
-    59.95,
-    59.99
-   ],
-   "score": 14.7,
-   "tier": "none",
-   "interval_median": 14.91,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 60.0,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.201,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 60s, median gap 14.9s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 3,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.26.138",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054579.543,
-   "last_seen": 1770054657.266,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.04,
-    77.67,
-    77.72
-   ],
-   "score": 14.5,
-   "tier": "none",
-   "interval_median": 32.63,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 77.7,
-   "beat_coverage": 0.333,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.733,
-    "volume": 0.119,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 78s, median gap 32.6s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.115.101",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054577.335,
-   "last_seen": 1770054657.26,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    79.88,
-    79.92
-   ],
-   "score": 14.4,
-   "tier": "none",
-   "interval_median": 34.83,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 79.9,
-   "beat_coverage": 0.333,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.733,
-    "volume": 0.115,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 80s, median gap 34.8s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.114.102",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054577.382,
-   "last_seen": 1770054657.266,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    79.83,
-    79.88
-   ],
-   "score": 14.4,
-   "tier": "none",
-   "interval_median": 34.79,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 79.9,
-   "beat_coverage": 0.333,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.733,
-    "volume": 0.115,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 80s, median gap 34.8s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
    "server": "142.250.114.94",
    "server_port": 443,
    "proto": "TCP",
@@ -668,11 +193,14 @@
    "last_seen": 1770054657.28,
    "packets": 483,
    "bytes": 431658,
-   "ja3": null,
+   "ja3": "9e56d55263e7a66b0a6c501c7bacccb5",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "www.gstatic.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 15169,
@@ -883,6 +411,472 @@
   },
   {
    "client": "10.2.2.37",
+   "server": "142.250.114.154",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054596.12,
+   "last_seen": 1770054657.266,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.03,
+    61.1,
+    61.15
+   ],
+   "score": 13.2,
+   "tier": "none",
+   "interval_median": 16.06,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 61.1,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.19,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 61s, median gap 16.1s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.250.113.95",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054596.276,
+   "last_seen": 1770054657.271,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.05,
+    60.94,
+    60.99
+   ],
+   "score": 13.2,
+   "tier": "none",
+   "interval_median": 15.89,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 61.0,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.192,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 61s, median gap 15.9s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.250.138.132",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054596.633,
+   "last_seen": 1770054657.26,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.04,
+    60.58,
+    60.63
+   ],
+   "score": 13.2,
+   "tier": "none",
+   "interval_median": 15.54,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 60.6,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.195,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 61s, median gap 15.5s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.251.116.97",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054596.12,
+   "last_seen": 1770054657.271,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.03,
+    61.1,
+    61.15
+   ],
+   "score": 12.1,
+   "tier": "none",
+   "interval_median": 16.06,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 61.2,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.19,
+    "payload": 0.0,
+    "rarity": 0.591,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 61s, median gap 16.1s",
+    "jitter 0.0% of the interval",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "192.178.220.139",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054597.265,
+   "last_seen": 1770054657.251,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.04,
+    59.95,
+    59.99
+   ],
+   "score": 12.1,
+   "tier": "none",
+   "interval_median": 14.91,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 60.0,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.201,
+    "payload": 0.0,
+    "rarity": 0.591,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 60s, median gap 14.9s",
+    "jitter 0.0% of the interval",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.250.26.138",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054579.543,
+   "last_seen": 1770054657.266,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.04,
+    77.67,
+    77.72
+   ],
+   "score": 11.9,
+   "tier": "none",
+   "interval_median": 32.63,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 77.7,
+   "beat_coverage": 0.333,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.733,
+    "volume": 0.119,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 78s, median gap 32.6s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.250.115.101",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054577.335,
+   "last_seen": 1770054657.26,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.05,
+    79.88,
+    79.92
+   ],
+   "score": 11.8,
+   "tier": "none",
+   "interval_median": 34.83,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 79.9,
+   "beat_coverage": 0.333,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.733,
+    "volume": 0.115,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 80s, median gap 34.8s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
+   "server": "142.250.114.102",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1770054577.382,
+   "last_seen": 1770054657.266,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.05,
+    79.83,
+    79.88
+   ],
+   "score": 11.8,
+   "tier": "none",
+   "interval_median": 34.79,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 79.9,
+   "beat_coverage": 0.333,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.733,
+    "volume": 0.115,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 80s, median gap 34.8s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.2.2.37",
    "server": "142.251.186.94",
    "server_port": 443,
    "proto": "TCP",
@@ -908,25 +902,24 @@
     85.39,
     85.44
    ],
-   "score": 13.4,
+   "score": 10.8,
    "tier": "none",
    "interval_median": 40.35,
    "jitter_pct": 5.8,
    "events": 4,
    "span_seconds": 85.4,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.787,
     "volume": 0.106,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 0.477,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 85s, median gap 40.4s",
     "jitter 5.8% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
    ],
@@ -964,25 +957,24 @@
     82.04,
     82.09
    ],
-   "score": 12.8,
+   "score": 10.2,
    "tier": "none",
    "interval_median": 36.98,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 82.1,
    "beat_coverage": 0.333,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.733,
     "volume": 0.111,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 0.419,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 82s, median gap 37.0s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
    ],
@@ -1014,6 +1006,8 @@
    "http_method": "GET",
    "http_target": "/o",
    "http_host": "85.137.253.64:3456",
+   "client_payload_packets_after_1s": 0,
+   "client_payload_bytes_after_1s": 0,
    "score": 50.0,
    "tier": "low",
    "reasons": [
@@ -1021,7 +1015,14 @@
     "non-standard destination port 3456",
     "host almost never talks to this destination",
     "server pushes much more data than the client sends"
-   ]
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "non-standard destination port 3456": 15,
+    "host almost never talks to this destination": 15,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.2.2.37",
@@ -1035,21 +1036,31 @@
    "bytes": 952755,
    "client_bytes": 20149,
    "server_bytes": 932606,
-   "ja3": null,
-   "ja4": null,
+   "ja3": "07af4aa9e4d215a5ee63f9a0a277fbe3",
+   "ja4": "t10i060500_4dc025c38c38_950472255fe9",
    "ja3s": "b74704234e6128f33bff9865696e31b3",
    "sni": null,
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 37,
+   "client_payload_bytes_after_1s": 4076,
    "score": 50.0,
    "tier": "low",
    "reasons": [
     "non-standard destination port 25658",
     "session held open for 3 min with 1239 packets",
     "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
-   ]
+    "client packets are small (median 107 bytes)"
+   ],
+   "components": {
+    "non-standard destination port 25658": 15,
+    "session held open for 3 min with 1239 packets": 15,
+    "1239 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client packets are small (median 107 bytes)": 5
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 2,
@@ -1077,7 +1088,16 @@
     "www.msftconnecttest.com",
     "ipv6.msftconnecttest.com",
     "ipv6.msftconnecttest.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.1111111111111111,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.505,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "10.2.2.37",
@@ -1102,7 +1122,16 @@
     "dns.msftncsi.com",
     "dns.msftncsi.com",
     "dns.msftncsi.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.16666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.255,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.2.2.37",
@@ -1127,11 +1156,402 @@
     "www.google.com",
     "www.google.com",
     "www.google.com"
+   ],
+   "components": {
+    "unique_ratio": 0.1111111111111111,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.21000000000000002,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "07af4aa9e4d215a5ee63f9a0a277fbe3",
+   "ja4": "t10i060500_4dc025c38c38_950472255fe9",
+   "count": 5,
+   "snis": [],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "count": 2,
+   "snis": [
+    "api.ipify.org"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "eb77e472568335c6abff59bd6102ecd1",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "oceanbistrooumc.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "7e931f31ee67d8ecb709f2deec28c1c0",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "oceanbistrooumc.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "7ac5186a619f0753c93cb2ca9682825d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "nav-edge.smartscreen.microsoft.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "03597d01912dd561a390da4dffb5c499",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "soulversr.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "80d1b98e3ee02442543ce2639e26b560",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.google.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ea4234d66e45137c06e6ebf9e61ee643",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.googletagmanager.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e7f5e0399559ebb8c8f1d43bc46f0f53",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "84a1cba24b4befc11aafddbbe7f1bfca",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "9e56d55263e7a66b0a6c501c7bacccb5",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.gstatic.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "07f242db44dbb91e7cf555a38adda521",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.google-analytics.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "77328f35708cb134ec17ad05344f41ab",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "96a865523e8fda35bc4d30ee61160e2b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.google.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "1cbe283fb9cc0da913ac267b109e3888",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.cloudflare.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8ef7a01102fb56973b31684d24e9d94f",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "soulversr.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e689b5e2719e98dad3a8d41155a1478d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "www.gstatic.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "28ab78646d736dbf1606537f7cb68f86",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "cdnjs.cloudflare.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4a8ef34b1afbd6c86d0ad3138f75dbda",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "use.fontawesome.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d8b2d4c5b80357d69b5fa0aa2e5dc379",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "fonts.googleapis.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "count": 1,
+   "snis": [
+    "login.live.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "077845703f556bb22436f72d455c4c7d",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "store-images.s-microsoft.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b04fb6d3713d9cc3452d7086f16ac77b",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "store-images.s-microsoft.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "9f7934f42acb88c456b143d0a9c14d22",
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "count": 1,
+   "snis": [
+    "images-eds-ssl.xboxlive.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "ja3": "eb77e472568335c6abff59bd6102ecd1",
+   "count": 21,
+   "snis": [
+    "oceanbistrooumc.com",
+    "nav-edge.smartscreen.microsoft.com",
+    "soulversr.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ]
+  },
+  {
+   "ja4": "t10i060500_4dc025c38c38_950472255fe9",
+   "ja3": "07af4aa9e4d215a5ee63f9a0a277fbe3",
+   "count": 5,
+   "snis": [],
+   "clients": [
+    "10.2.2.37"
+   ]
+  },
+  {
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "count": 2,
+   "snis": [
+    "api.ipify.org"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 1,
+   "snis": [
+    "login.live.com"
+   ],
+   "clients": [
+    "10.2.2.37"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.2.2.37"
    ]
   }
  ],
- "ja3": [],
- "ja4": [],
  "ja3s": [
   {
    "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
@@ -1263,13 +1683,27 @@
    "host": "10.2.2.37",
    "flows": 124,
    "beacons": 13,
-   "max_score": 45.2,
+   "max_score": 37.0,
    "dns_tunnels": 3
   }
  ],
  "dns_queries": 112,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

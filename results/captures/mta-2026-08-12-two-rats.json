@@ -1,6 +1,6 @@
 {
  "file": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
- "path": "captures/2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
+ "path": "/tmp/bh-corpus/2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
  "sha256": "627134878f88a3942d15caedb28c89d017f6c6177018c756c442265cf6dda9ba",
  "size_bytes": 37679936,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1786496121.509,
  "end_ts": 1786496729.311,
  "duration_s": 607.8,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.8.12.152"
  ],
@@ -26,10 +26,10 @@
    "last_seen": 1786496382.731,
    "packets": 14,
    "bytes": 5537,
-   "ja3": null,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
    "ja3s": null,
    "quic": false,
-   "sni": null,
+   "sni": "v10.events.data.microsoft.com",
    "alpn": [],
    "benign_evidence": 0.0,
    "asn": {
@@ -88,11 +88,14 @@
    "last_seen": 1786496416.181,
    "packets": 35,
    "bytes": 23303,
-   "ja3": null,
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "login.live.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 8075,
@@ -168,14 +171,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 65.0,
+   "client_payload_packets_after_1s": 316,
+   "client_payload_bytes_after_1s": 430795,
+   "score": 70.0,
    "tier": "medium",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
     "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
-   ]
+    "client sent 430795 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "16751 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.8.12.152",
@@ -196,13 +209,24 @@
    "http_method": "POST",
    "http_target": "/",
    "http_host": "5.252.177.69",
-   "score": 60.0,
+   "client_payload_packets_after_1s": 1529,
+   "client_payload_bytes_after_1s": 2089351,
+   "score": 70.0,
    "tier": "medium",
    "reasons": [
     "HTTP request addressed to an IP literal (5.252.177.69), not a host name",
     "client addressed this server by IP literal and sent at least half of the session's bytes",
-    "host almost never talks to this destination"
-   ]
+    "host almost never talks to this destination",
+    "client sent 2089351 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "addressed by IP and sent at least half the bytes": 20,
+    "host almost never talks to this destination": 15,
+    "2519 packets": 10,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.8.12.152",
@@ -216,24 +240,32 @@
    "bytes": 1954290,
    "client_bytes": 55740,
    "server_bytes": 1898550,
-   "ja3": null,
-   "ja4": null,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
    "ja3s": "15af977ce25de452b96affa2addb1036",
-   "sni": null,
+   "sni": "spindlemere.top",
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 50.0,
-   "tier": "low",
+   "client_payload_packets_after_1s": 1,
+   "client_payload_bytes_after_1s": 621,
+   "score": 45.0,
+   "tier": "none",
    "reasons": [
     "host almost never talks to this destination",
     "session held open for 2 min with 2339 packets",
-    "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
-   ]
+    "server pushes much more data than the client sends"
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 2 min with 2339 packets": 15,
+    "2339 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   }
  ],
- "flagged_sessions": 3,
+ "flagged_sessions": 2,
  "dns_tunnels": [
   {
    "client": "10.8.12.152",
@@ -258,11 +290,226 @@
     "fe3cr.delivery.mp.microsoft.com",
     "v10.events.data.microsoft.com",
     "settings-win.data.microsoft.com"
+   ],
+   "components": {
+    "unique_ratio": 0.5833333333333334,
+    "name_length": 0.17857142857142858,
+    "entropy": 0.11333333333333329,
+    "rate": 0.09,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "count": 16,
+   "snis": [
+    "fe3cr.delivery.mp.microsoft.com",
+    "login.live.com",
+    "settings-win.data.microsoft.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "kv601.prod.do.dsp.mp.microsoft.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "count": 14,
+   "snis": [
+    "quinninsurance.com",
+    "fonts.googleapis.com",
+    "spindlemere.top",
+    "ushort.today",
+    "xpaywalletcdn-prod.azureedge.net"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
+   "count": 6,
+   "snis": [
+    "quinninsurance.com",
+    "ushort.today",
+    "www.google-analytics.com",
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "count": 5,
+   "snis": [
+    "login.live.com",
+    "tarnandvermilion.com",
+    "dns.google"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "count": 2,
+   "snis": [
+    "client.wns.windows.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "count": 1,
+   "snis": [
+    "tarnandvermilion.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "count": 1,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 16,
+   "snis": [
+    "fe3cr.delivery.mp.microsoft.com",
+    "login.live.com",
+    "settings-win.data.microsoft.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "kv601.prod.do.dsp.mp.microsoft.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "count": 14,
+   "snis": [
+    "quinninsurance.com",
+    "fonts.googleapis.com",
+    "spindlemere.top",
+    "ushort.today",
+    "xpaywalletcdn-prod.azureedge.net"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
+   "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "count": 6,
+   "snis": [
+    "quinninsurance.com",
+    "ushort.today",
+    "www.google-analytics.com",
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 4,
+   "snis": [
+    "login.live.com",
+    "dns.google"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "count": 2,
+   "snis": [
+    "client.wns.windows.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "tarnandvermilion.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "tarnandvermilion.com"
+   ],
+   "clients": [
+    "10.8.12.152"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "count": 1,
+   "snis": [
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.8.12.152"
    ]
   }
  ],
- "ja3": [],
- "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
@@ -451,7 +698,21 @@
  ],
  "dns_queries": 24,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

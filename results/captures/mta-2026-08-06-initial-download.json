@@ -1,6 +1,6 @@
 {
  "file": "2026-08-06-example-of-initial-file-download.pcap",
- "path": "captures/2026-08-06-example-of-initial-file-download.pcap",
+ "path": "/tmp/bh-corpus/2026-08-06-example-of-initial-file-download.pcap",
  "sha256": "c64c82c5de7dcfed2e57abc7530544efa3951036485f0b3be5dda965ae3deecc",
  "size_bytes": 1216167,
  "linktype": 1,
@@ -107,7 +107,21 @@
  ],
  "dns_queries": 3,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

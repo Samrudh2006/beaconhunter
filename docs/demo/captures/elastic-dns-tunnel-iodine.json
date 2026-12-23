@@ -1,6 +1,6 @@
 {
  "file": "dns-tunnel-iodine.pcap",
- "path": "captures/dns-tunnel-iodine.pcap",
+ "path": "/tmp/bh-corpus/dns-tunnel-iodine.pcap",
  "sha256": "91fd221e07107507c8327a9d9487cd7f7531a1fd87cf543b1a76160ff0609b7b",
  "size_bytes": 77524,
  "linktype": 1,
@@ -44,7 +44,16 @@
     "vaaaakardli.pirate.sea",
     "laegpumiplhhpz12ynd1efljwlkjcgwy.pirate.sea",
     "yrbi02.pirate.sea"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 1.0,
+    "name_length": 0.8499999999999999,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 1.0,
+    "qname_length": 1.0
+   },
+   "damping": 1.0
   }
  ],
  "ja3": [],
@@ -69,7 +78,21 @@
  ],
  "dns_queries": 222,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 1,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

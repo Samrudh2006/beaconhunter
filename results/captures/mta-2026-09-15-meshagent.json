@@ -1,6 +1,6 @@
 {
  "file": "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
- "path": "captures/2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
+ "path": "/tmp/bh-corpus/2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
  "sha256": "488b92e4cfa5b9d7a7942c4e875be38a7fac4dd7343be13178ce9d4e67149735",
  "size_bytes": 20403444,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1789491661.969,
  "end_ts": 1789492165.313,
  "duration_s": 503.3,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.1,
  "monitored_hosts": [
   "10.9.15.207"
  ],
@@ -35,13 +35,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 70.0,
-   "tier": "medium",
+   "client_payload_packets_after_1s": 914,
+   "client_payload_bytes_after_1s": 1199142,
+   "score": 80.0,
+   "tier": "high",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
-    "session held open for 6 min with 1557 packets"
-   ]
+    "session held open for 6 min with 1557 packets",
+    "client sent 1199142 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "session held open for 6 min with 1557 packets": 15,
+    "1557 packets": 10,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.9.15.207",
@@ -55,27 +66,147 @@
    "bytes": 918510,
    "client_bytes": 50739,
    "server_bytes": 867771,
-   "ja3": null,
-   "ja4": null,
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "ja4": "t13d311000_e8f1e7e78f70_5ac7197df9d2",
    "ja3s": "15af977ce25de452b96affa2addb1036",
-   "sni": null,
+   "sni": "maroonexpedition.tech",
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 50.0,
-   "tier": "low",
+   "client_payload_packets_after_1s": 29,
+   "client_payload_bytes_after_1s": 22624,
+   "score": 45.0,
+   "tier": "none",
    "reasons": [
     "host almost never talks to this destination",
     "session held open for 3 min with 1157 packets",
-    "server pushes much more data than the client sends",
-    "client packets are small (median 6 bytes)"
+    "server pushes much more data than the client sends"
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 3 min with 1157 packets": 15,
+    "1157 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
+  }
+ ],
+ "flagged_sessions": 1,
+ "dns_tunnels": [],
+ "ja3": [
+  {
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "count": 2,
+   "snis": [
+    "yewanthology.co",
+    "maroonexpedition.tech"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "count": 2,
+   "snis": [
+    "viaductandspinel.com",
+    "dns.google"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "count": 1,
+   "snis": [
+    "viaductandspinel.com"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "ja4": "t13d311000_e8f1e7e78f70_5ac7197df9d2",
+   "count": 1,
+   "snis": [
+    "maroonexpedition.tech"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "count": 2,
+   "snis": [
+    "yewanthology.co",
+    "maroonexpedition.tech"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "viaductandspinel.com"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "viaductandspinel.com"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "dns.google"
+   ],
+   "clients": [
+    "10.9.15.207"
+   ]
+  },
+  {
+   "ja4": "t13d311000_e8f1e7e78f70_5ac7197df9d2",
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "count": 1,
+   "snis": [
+    "maroonexpedition.tech"
+   ],
+   "clients": [
+    "10.9.15.207"
    ]
   }
  ],
- "flagged_sessions": 2,
- "dns_tunnels": [],
- "ja3": [],
- "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
@@ -123,7 +254,21 @@
  ],
  "dns_queries": 4,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

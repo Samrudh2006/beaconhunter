@@ -1,6 +1,6 @@
 {
  "file": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
- "path": "captures/2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
  "sha256": "30ab1b26b358314ad7e37f084765dd14aabcea85ef65dc716c41cb635ad90498",
  "size_bytes": 30017024,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1794866261.34,
  "end_ts": 1794885393.017,
  "duration_s": 19131.7,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.11.16.128"
  ],
@@ -2032,14 +2032,26 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 75.0,
+   "client_payload_packets_after_1s": 316,
+   "client_payload_bytes_after_1s": 73312,
+   "score": 85.0,
    "tier": "high",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
     "session held open for 5.3 h with 646 packets",
+    "client sent 73312 bytes after the first second, so this is a conversation and not a download",
     "client packets are small (median 232 bytes)"
-   ]
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "session held open for 5.3 h with 646 packets": 15,
+    "646 packets": 10,
+    "client keeps sending data after the first second": 10,
+    "client packets are small (median 232 bytes)": 5
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.11.16.128",
@@ -2060,13 +2072,22 @@
    "http_method": "GET",
    "http_target": "/0909.mp4",
    "http_host": "94.26.0.162",
+   "client_payload_packets_after_1s": 0,
+   "client_payload_bytes_after_1s": 0,
    "score": 45.0,
    "tier": "none",
    "reasons": [
     "HTTP request addressed to an IP literal (94.26.0.162), not a host name",
     "host almost never talks to this destination",
     "server pushes much more data than the client sends"
-   ]
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "host almost never talks to this destination": 15,
+    "4812 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -2094,7 +2115,16 @@
     "v10.events.data.microsoft.com",
     "fd.api.iris.microsoft.com",
     "pti.store.microsoft.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.15942028985507245,
+    "name_length": 0.17857142857142858,
+    "entropy": 0.10666666666666676,
+    "rate": 0.01,
+    "record_types": 0.0,
+    "qname_length": 0.5166666666666667
+   },
+   "damping": 1.0
   },
   {
    "client": "10.11.16.128",
@@ -2119,7 +2149,16 @@
     "fp.msedge.net",
     "l-ring.msedge.net",
     "ax-ring.msedge.net"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.6666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.11.16.128",
@@ -2144,7 +2183,16 @@
     "x1.c.lencr.org",
     "x1.c.lencr.org",
     "yr.c.lencr.org"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.10526315789473684,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.005,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "10.11.16.128",
@@ -2169,7 +2217,16 @@
     "ecs.office.com",
     "ecs.office.com",
     "ecs.office.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.1111111111111111,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.11.16.128",
@@ -2194,7 +2251,16 @@
     "www.google-analytics.com",
     "www.google-analytics.com",
     "www.google-analytics.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.05,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.005,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   },
   {
    "client": "10.11.16.128",
@@ -2219,7 +2285,16 @@
     "dns.msftncsi.com",
     "dns.msftncsi.com",
     "dns.msftncsi.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.04,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.005,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   }
  ],
  "ja3": [
@@ -2814,7 +2889,21 @@
  ],
  "dns_queries": 189,
  "flagged_beacons": 2,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

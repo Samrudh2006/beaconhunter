@@ -53,6 +53,7 @@ def score_session(
     common_ports: set[int],
     benign_evidence: float = 0.0,
     http: Optional[httpmod.HttpRequest] = None,
+    client_payload_bytes_after_1s: int = 0,
 ) -> SessionScore:
     score = 0.0
     reasons: list[str] = []
@@ -108,6 +109,20 @@ def score_session(
         score += 5
         terms["server pushes much more data than the client sends"] = 5
         reasons.append("server pushes much more data than the client sends")
+    # A session is a conversation, and a download is not: after the first
+    # second, an interactive implant keeps sending, while a host fetching a file
+    # has sent its request and only acknowledges. Measured on the corpus this
+    # detector was written against, a client that sends 32 kB or more after the
+    # first second is the shape both true positives and the largest benign
+    # interactive flows have; a download sends a few hundred bytes. The two
+    # terms below ("server pushes much more", "client packets are small") are
+    # download-shaped evidence and stay, but they no longer decide the score on
+    # their own.
+    if client_payload_bytes_after_1s >= 32768:
+        score += 10
+        terms["client keeps sending data after the first second"] = 10
+        reasons.append("client sent %d bytes after the first second, so this is a "
+                       "conversation and not a download" % client_payload_bytes_after_1s)
     sizes = [s for s in client_sizes if s > 0]
     if len(sizes) >= 20 and statistics.median(sizes) <= 300:
         score += 5

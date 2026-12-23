@@ -1,6 +1,6 @@
 {
  "file": "2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
- "path": "captures/2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+ "path": "/tmp/bh-corpus/2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
  "sha256": "30573c595bba33f309f5027f94cac7ae7e5ca15b49a6d94fedc72ad72b827ea0",
  "size_bytes": 111248511,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1794515286.079,
  "end_ts": 1794518288.483,
  "duration_s": 3002.4,
- "elapsed_s": 1.1,
+ "elapsed_s": 0.5,
  "monitored_hosts": [
   "10.11.12.57"
  ],
@@ -59,11 +59,11 @@
    "events": 14,
    "span_seconds": 2787.9,
    "beat_coverage": 0.846,
-   "payload_consistency": 0.929,
+   "payload_consistency": 0.923,
    "components": {
     "regularity": 0.938,
     "volume": 1.0,
-    "payload": 0.929,
+    "payload": 0.923,
     "rarity": 0.591,
     "anomaly": 0.6
    },
@@ -84,6 +84,75 @@
   },
   {
    "client": "10.11.12.57",
+   "server": "150.171.27.11",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1794515308.772,
+   "last_seen": 1794515371.861,
+   "packets": 19,
+   "bytes": 3297,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 8075,
+    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
+   },
+   "timeline": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.09,
+    0.09,
+    45.12,
+    63.05,
+    63.09
+   ],
+   "score": 40.3,
+   "tier": "none",
+   "interval_median": 9.01,
+   "jitter_pct": 0.0,
+   "events": 9,
+   "span_seconds": 63.1,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.788,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "9 events over 63s, median gap 9.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Microsoft (AS8075), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 5,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.11.12.57",
    "server": "54.171.217.6",
    "server_port": 443,
    "proto": "TCP",
@@ -93,12 +162,14 @@
    "last_seen": 1794515371.91,
    "packets": 84,
    "bytes": 22134,
-   "ja3": null,
+   "ja3": "57030f97471f55faaa0b0d3f58bccd55",
    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
    "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
+   "sni": "ws.hotjar.com",
+   "alpn": [
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -148,26 +219,26 @@
     83.57,
     83.61
    ],
-   "score": 46.7,
-   "tier": "low",
+   "score": 35.0,
+   "tier": "none",
    "interval_median": 1.01,
    "jitter_pct": 0.3,
    "events": 43,
    "span_seconds": 83.6,
    "beat_coverage": 0.607,
-   "payload_consistency": 0.143,
+   "payload_consistency": 0.147,
    "components": {
     "regularity": 0.839,
     "volume": 1.0,
-    "payload": 0.143,
+    "payload": 0.147,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.0
    },
    "reasons": [
     "43 events over 84s, median gap 1.0s",
     "jitter 0.3% of the interval",
     "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
+    "SNI ws.hotjar.com is popular web infrastructure (Tranco rank 649)",
     "destination is Amazon (AS16509), a large telemetry network"
    ],
    "histogram": [
@@ -195,136 +266,6 @@
   },
   {
    "client": "10.11.12.57",
-   "server": "150.171.27.11",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515308.772,
-   "last_seen": 1794515371.861,
-   "packets": 19,
-   "bytes": 3297,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.09,
-    0.09,
-    45.12,
-    63.05,
-    63.09
-   ],
-   "score": 39.1,
-   "tier": "none",
-   "interval_median": 9.01,
-   "jitter_pct": 0.0,
-   "events": 9,
-   "span_seconds": 63.1,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.333,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.788,
-    "payload": 0.333,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "9 events over 63s, median gap 9.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Microsoft (AS8075), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 5,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "172.253.156.102",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515319.961,
-   "last_seen": 1794515371.856,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    51.86,
-    51.9
-   ],
-   "score": 16.4,
-   "tier": "none",
-   "interval_median": 6.81,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 51.9,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.346,
-    "payload": 1.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 52s, median gap 6.8s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
    "server": "52.123.129.14",
    "server_port": 443,
    "proto": "TCP",
@@ -334,10 +275,10 @@
    "last_seen": 1794517516.074,
    "packets": 32,
    "bytes": 14423,
-   "ja3": null,
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
    "ja3s": null,
    "quic": false,
-   "sni": null,
+   "sni": "ecs.office.com",
    "alpn": [],
    "benign_evidence": 0.0,
    "asn": {
@@ -389,6 +330,66 @@
   },
   {
    "client": "10.11.12.57",
+   "server": "172.253.156.102",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1794515319.961,
+   "last_seen": 1794515371.856,
+   "packets": 7,
+   "bytes": 306,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    45.05,
+    51.86,
+    51.9
+   ],
+   "score": 13.8,
+   "tier": "none",
+   "interval_median": 6.81,
+   "jitter_pct": 0.0,
+   "events": 4,
+   "span_seconds": 51.9,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.867,
+    "volume": 0.346,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.6
+   },
+   "reasons": [
+    "4 events over 52s, median gap 6.8s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "payload on port 443 is not TLS",
+    "destination is Google (AS15169), a large telemetry network"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.11.12.57",
    "server": "150.171.28.11",
    "server_port": 443,
    "proto": "TCP",
@@ -398,11 +399,14 @@
    "last_seen": 1794515371.861,
    "packets": 42,
    "bytes": 13953,
-   "ja3": null,
+   "ja3": "b6d2e0cc2388a02cb83d0ad90e6dd9be",
    "ja3s": null,
    "quic": false,
-   "sni": null,
-   "alpn": [],
+   "sni": "edge.microsoft.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
    "benign_evidence": 0.0,
    "asn": {
     "asn": 8075,
@@ -541,25 +545,24 @@
     48.93,
     48.96
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 3.88,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 49.0,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.326,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 49s, median gap 3.9s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -602,25 +605,24 @@
     48.79,
     48.83
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 3.73,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 48.8,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.326,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 49s, median gap 3.7s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -663,25 +665,24 @@
     48.77,
     48.8
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 3.73,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 48.8,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.325,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 49s, median gap 3.7s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -724,25 +725,24 @@
     48.67,
     48.72
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 3.63,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 48.7,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.325,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 49s, median gap 3.6s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -785,25 +785,24 @@
     47.96,
     48.0
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 2.93,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 48.0,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.32,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 48s, median gap 2.9s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -846,25 +845,24 @@
     47.66,
     47.69
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 2.61,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 47.7,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.318,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 48s, median gap 2.6s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
@@ -907,266 +905,25 @@
     47.46,
     47.49
    ],
-   "score": 12.2,
+   "score": 10.3,
    "tier": "none",
    "interval_median": 2.41,
    "jitter_pct": 0.0,
    "events": 4,
    "span_seconds": 47.5,
    "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
+   "payload_consistency": 0.0,
    "components": {
     "regularity": 0.867,
     "volume": 0.317,
-    "payload": 1.0,
+    "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
     "4 events over 47s, median gap 2.4s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "172.253.135.97",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515323.147,
-   "last_seen": 1794515371.862,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.04,
-    48.67,
-    48.72
-   ],
-   "score": 11.4,
-   "tier": "none",
-   "interval_median": 3.63,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 48.7,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.325,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 49s, median gap 3.6s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "142.251.152.119",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515323.34,
-   "last_seen": 1794515371.866,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    48.48,
-    48.53
-   ],
-   "score": 11.4,
-   "tier": "none",
-   "interval_median": 3.43,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 48.5,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.324,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 49s, median gap 3.4s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "142.250.115.155",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515323.863,
-   "last_seen": 1794515371.861,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    47.96,
-    48.0
-   ],
-   "score": 11.4,
-   "tier": "none",
-   "interval_median": 2.91,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 48.0,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.32,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 48s, median gap 2.9s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "173.194.208.132",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1794515324.042,
-   "last_seen": 1794515371.855,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    47.78,
-    47.81
-   ],
-   "score": 11.4,
-   "tier": "none",
-   "interval_median": 2.73,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 47.8,
-   "beat_coverage": 0.667,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.319,
-    "payload": 1.0,
-    "rarity": 0.591,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 48s, median gap 2.7s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
     "destination is Google (AS15169), a large telemetry network"
    ],
@@ -1202,13 +959,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 70.0,
-   "tier": "medium",
+   "client_payload_packets_after_1s": 6032,
+   "client_payload_bytes_after_1s": 8048705,
+   "score": 80.0,
+   "tier": "high",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "host almost never talks to this destination",
-    "session held open for 48 min with 9824 packets"
-   ]
+    "session held open for 48 min with 9824 packets",
+    "client sent 8048705 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "host almost never talks to this destination": 15,
+    "session held open for 48 min with 9824 packets": 15,
+    "9824 packets": 10,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -1236,7 +1004,16 @@
     "ntp.msn.com",
     "ntp.msn.com",
     "assets.msn.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.5,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.11.12.57",
@@ -1261,7 +1038,16 @@
     "fonts.gstatic.com",
     "fonts.gstatic.com",
     "www.gstatic.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.25,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.11.12.57",
@@ -1286,7 +1072,16 @@
     "edge.microsoft.com",
     "edge.microsoft.com",
     "edge.microsoft.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.38095238095238093,
+    "name_length": 0.06785714285714287,
+    "entropy": 0.0,
+    "rate": 0.025,
+    "record_types": 0.0,
+    "qname_length": 0.016666666666666666
+   },
+   "damping": 1.0
   },
   {
    "client": "10.11.12.57",
@@ -1311,11 +1106,654 @@
     "wpad.mshome.net",
     "wpad.mshome.net",
     "wpad.mshome.net"
+   ],
+   "components": {
+    "unique_ratio": 0.06666666666666667,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.02,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "count": 5,
+   "snis": [
+    "cp601.prod.do.dsp.mp.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "v20.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "count": 5,
+   "snis": [
+    "mobile.events.data.microsoft.com",
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "count": 3,
+   "snis": [
+    "orchardandbarite.com",
+    "dns.google",
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2d40d152df9dde8607d5f6a0449c2a06",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "rexburgroost.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "52fc8336fac3469597b6a878dec336f6",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "fonts.googleapis.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "93b6c4dca117ddcdcdd8081f343f0812",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.google.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e50cda088aece909a352e0564f57f7ae",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.googletagmanager.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ee6d73bbd6fb4467a523fd8734c0364f",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "cashewminaret.org"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e8e4e39adc317078ce05a4d40a3fea7c",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "static.hotjar.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "63e720a4e8927e8dfc84e66ee2349ab6",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b4b0a1bea0f2c97b54c71455bc90282a",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8c86183064718d025a3cfe871f670a77",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.gstatic.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b6d2e0cc2388a02cb83d0ad90e6dd9be",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "dd5d2a466dc22c3642950ee3186cc451",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "da44ad18335f72753ea5e0f0cd323705",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "script.hotjar.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c8e9f48dc3d21efe3929cc0a05758306",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "ad.doubleclick.net"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c1535d767e1479573a1bd23e57bc6b3f",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.google-analytics.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "02a7fa1f3da352b411d4cf224336d8bc",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "vc.hotjar.io"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "57030f97471f55faaa0b0d3f58bccd55",
+   "ja4": "t13d1515h1_8daaf6152771_e4c2b8c727f2",
+   "count": 1,
+   "snis": [
+    "ws.hotjar.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "458f36f11f6eb79276d90ae7e2d6380d",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "content.hotjar.io"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "e1767a40c255dbd9cd36af09f918eeeb",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.google.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d05efedbef4d7c0a83cbd72315229fd7",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.gstatic.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "dda032534c77383c92ccc8f732aa3fee",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "count": 1,
+   "snis": [
+    "orchardandbarite.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c94cccd2dfc20f25fdc6717224e50040",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "487124d07b0004b33f1c83fb48e9e5bc",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "api.edgeoffer.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "810b8e9732dd936ca1d9d5456bd9491c",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "ntp.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4188f060540c8f8f5abceba35e6d9a34",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4eb7596d2cb336f544e30d52a335a845",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8c8a90ce66f6151019d291bbbe6d02e3",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "defa0c47af568879db2ba1c6cd585841",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ea3b065db6d01216c58464e291229196",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "browser.events.data.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "99bb65939c922c5f0f387c7258c12e17",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "1f78bf7727f3fe621e8215587a6e64be",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "c.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6cccfa4469b96927f27466c15b76c29e",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "c.bing.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "0ea1c7efec8a48c615f9cc816e1dd64b",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "cd60fedad381d17ea119a7c7e7a8e611",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "511a36a1e4f569694d6b8b8f5ba7a1b0",
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4317335750d896bf7ec4374796cd7e74",
+   "ja4": "t13d1517h2_8daaf6152771_a87ad97598a9",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "c72ea0bf2c1a29e3ad54b63f484ff669",
+   "ja4": "t13d1517h2_8daaf6152771_a87ad97598a9",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "ja3": "2d40d152df9dde8607d5f6a0449c2a06",
+   "count": 34,
+   "snis": [
+    "rexburgroost.com",
+    "fonts.googleapis.com",
+    "www.google.com",
+    "www.googletagmanager.com",
+    "cashewminaret.org"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 5,
+   "snis": [
+    "cp601.prod.do.dsp.mp.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "v20.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 5,
+   "snis": [
+    "mobile.events.data.microsoft.com",
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 2,
+   "snis": [
+    "dns.google",
+    "www.bing.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d1517h2_8daaf6152771_a87ad97598a9",
+   "ja3": "4317335750d896bf7ec4374796cd7e74",
+   "count": 2,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d1515h1_8daaf6152771_e4c2b8c727f2",
+   "ja3": "57030f97471f55faaa0b0d3f58bccd55",
+   "count": 1,
+   "snis": [
+    "ws.hotjar.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "orchardandbarite.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "orchardandbarite.com"
+   ],
+   "clients": [
+    "10.11.12.57"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_e24568c0d440",
+   "ja3": "2800f914a7a4ba98aa9df62d316a460c",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.11.12.57"
    ]
   }
  ],
- "ja3": [],
- "ja4": [],
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
@@ -1452,14 +1890,28 @@
   {
    "host": "10.11.12.57",
    "flows": 165,
-   "beacons": 18,
+   "beacons": 14,
    "max_score": 51.5,
    "dns_tunnels": 4
   }
  ],
  "dns_queries": 99,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

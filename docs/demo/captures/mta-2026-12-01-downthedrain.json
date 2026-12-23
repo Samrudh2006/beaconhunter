@@ -1,6 +1,6 @@
 {
  "file": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
- "path": "captures/2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+ "path": "/tmp/bh-corpus/2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
  "sha256": "d6d892b8901d1148a023256bc86ad52be02deb5ad59296dadada3b5a80ab55fe",
  "size_bytes": 47616358,
  "linktype": 1,
@@ -10,74 +10,11 @@
  "start_ts": 1796144040.653,
  "end_ts": 1796144781.779,
  "duration_s": 741.1,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.12.1.234"
  ],
  "beacons": [
-  {
-   "client": "10.12.1.234",
-   "server": "208.95.112.1",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1796144194.1,
-   "last_seen": 1796144284.208,
-   "packets": 13,
-   "bytes": 1185,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 53334,
-    "org": "TUT-AS - Total Uptime Technologies, LLC"
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.07,
-    30.07,
-    60.12,
-    90.07,
-    90.11
-   ],
-   "score": 54.4,
-   "tier": "low",
-   "interval_median": 15.0,
-   "jitter_pct": 0.0,
-   "events": 8,
-   "span_seconds": 90.1,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.857,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.601,
-    "payload": 0.857,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "8 events over 2 min, median gap 15.0s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
-    "destination is rarely contacted by this host"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 2,
-     "count": 3
-    }
-   ]
-  },
   {
    "client": "10.12.1.234",
    "server": "83.141.88.113",
@@ -145,6 +82,68 @@
      "count": 1
     }
    ]
+  },
+  {
+   "client": "10.12.1.234",
+   "server": "208.95.112.1",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796144194.1,
+   "last_seen": 1796144284.208,
+   "packets": 13,
+   "bytes": 1185,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 53334,
+    "org": "TUT-AS - Total Uptime Technologies, LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.07,
+    30.07,
+    60.12,
+    90.07,
+    90.11
+   ],
+   "score": 44.1,
+   "tier": "none",
+   "interval_median": 15.0,
+   "jitter_pct": 0.0,
+   "events": 8,
+   "span_seconds": 90.1,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.601,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 2 min, median gap 15.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    },
+    {
+     "beats": 2,
+     "count": 3
+    }
+   ]
   }
  ],
  "sessions": [
@@ -167,6 +166,8 @@
    "http_method": "GET",
    "http_target": "/api/remote-desktop/control",
    "http_host": "83.141.88.113:8133",
+   "client_payload_packets_after_1s": 28,
+   "client_payload_bytes_after_1s": 3648,
    "score": 55.0,
    "tier": "low",
    "reasons": [
@@ -174,7 +175,14 @@
     "client addressed this server by IP literal and sent at least half of the session's bytes",
     "non-standard destination port 8133",
     "client packets are small (median 62 bytes)"
-   ]
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "addressed by IP and sent at least half the bytes": 20,
+    "non-standard destination port 8133": 15,
+    "client packets are small (median 62 bytes)": 5
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.12.1.234",
@@ -195,13 +203,22 @@
    "http_method": "GET",
    "http_target": "/4de0614531e839",
    "http_host": "2.56.127.220",
+   "client_payload_packets_after_1s": 0,
+   "client_payload_bytes_after_1s": 0,
    "score": 45.0,
    "tier": "none",
    "reasons": [
     "HTTP request addressed to an IP literal (2.56.127.220), not a host name",
     "host almost never talks to this destination",
     "server pushes much more data than the client sends"
-   ]
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "host almost never talks to this destination": 15,
+    "34868 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -210,13 +227,13 @@
   {
    "ja3": "ecdf4f49dd59effc439639da29186671",
    "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
-   "count": 10,
+   "count": 13,
    "snis": [
+    "windycitysmokedmeats.com",
+    "i0.wp.com",
+    "c0.wp.com",
     "sable-thistle-plaixvio.pro",
-    "www.gstatic.com",
-    "itunes.apple.com",
-    "ocsp2.apple.com",
-    "gsra.apple.com"
+    "www.gstatic.com"
    ],
    "clients": [
     "10.12.1.234"
@@ -242,13 +259,13 @@
   {
    "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
    "ja3": "ecdf4f49dd59effc439639da29186671",
-   "count": 8,
+   "count": 11,
    "snis": [
+    "windycitysmokedmeats.com",
+    "i0.wp.com",
+    "c0.wp.com",
     "sable-thistle-plaixvio.pro",
-    "www.gstatic.com",
-    "itunes.apple.com",
-    "ocsp2.apple.com",
-    "gsra.apple.com"
+    "www.gstatic.com"
    ],
    "clients": [
     "10.12.1.234"
@@ -386,13 +403,27 @@
    "host": "10.12.1.234",
    "flows": 120,
    "beacons": 2,
-   "max_score": 54.4,
+   "max_score": 45.7,
    "dns_tunnels": 0
   }
  ],
  "dns_queries": 24,
  "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

@@ -1,6 +1,6 @@
 {
  "file": "2026-05-22-SmartApeSG-activity.pcap",
- "path": "captures/2026-05-22-SmartApeSG-activity.pcap",
+ "path": "/tmp/bh-corpus/2026-05-22-SmartApeSG-activity.pcap",
  "sha256": "ecfd1c75d3e1688052f4260b89af5ac627aa3aacd8d72008a788eee1c286d75d",
  "size_bytes": 63855660,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.5,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -769,13 +769,24 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
-   "score": 60.0,
+   "client_payload_packets_after_1s": 103,
+   "client_payload_bytes_after_1s": 102648,
+   "score": 70.0,
    "tier": "medium",
    "reasons": [
     "port 443 carries a non-TLS protocol",
     "session held open for 6 min with 13824 packets",
-    "server pushes much more data than the client sends"
-   ]
+    "server pushes much more data than the client sends",
+    "client sent 102648 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "port 443 carries a non-TLS protocol": 30,
+    "session held open for 6 min with 13824 packets": 15,
+    "13824 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.5.22.101",
@@ -796,13 +807,22 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 2,
+   "client_payload_bytes_after_1s": 1229,
    "score": 45.0,
    "tier": "none",
    "reasons": [
     "host almost never talks to this destination",
     "session held open for 2 min with 1470 packets",
     "server pushes much more data than the client sends"
-   ]
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 2 min with 1470 packets": 15,
+    "1470 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   },
   {
    "client": "10.5.22.101",
@@ -823,13 +843,22 @@
    "http_method": null,
    "http_target": null,
    "http_host": null,
+   "client_payload_packets_after_1s": 0,
+   "client_payload_bytes_after_1s": 0,
    "score": 45.0,
    "tier": "none",
    "reasons": [
     "host almost never talks to this destination",
     "session held open for 4 min with 26294 packets",
     "server pushes much more data than the client sends"
-   ]
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 4 min with 26294 packets": 15,
+    "26294 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
   }
  ],
  "flagged_sessions": 1,
@@ -857,7 +886,16 @@
     "settings-win.data.microsoft.com",
     "msedge.b.tlu.dl.delivery.mp.microsoft.com",
     "tas02.sls.update.microsoft.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.47619047619047616,
+    "name_length": 0.11785714285714288,
+    "entropy": 0.04666666666666656,
+    "rate": 0.075,
+    "record_types": 0.0,
+    "qname_length": 0.016666666666666666
+   },
+   "damping": 1.0
   },
   {
    "client": "10.5.22.101",
@@ -882,7 +920,16 @@
     "www.bing.com",
     "www.bing.com",
     "www.bing.com"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.2,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.034999999999999996,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
   },
   {
    "client": "10.5.22.101",
@@ -907,7 +954,16 @@
     "wpad.localdomain",
     "wpad.localdomain",
     "wpad.localdomain"
-   ]
+   ],
+   "components": {
+    "unique_ratio": 0.016666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.13999999999999999,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
   }
  ],
  "ja3": [
@@ -1714,7 +1770,21 @@
  ],
  "dns_queries": 156,
  "flagged_beacons": 2,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
  "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "linktypes": [
   1
  ],

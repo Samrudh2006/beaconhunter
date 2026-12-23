@@ -32,6 +32,34 @@ def ether(ethertype: int, payload: bytes) -> bytes:
     return b"\x02" * 6 + b"\x04" * 6 + struct.pack("!H", ethertype) + payload
 
 
+def ipv4_tcp_ack_with_padding(padding: int = 6) -> bytes:
+    """A pure TCP ACK in an Ethernet frame padded to the 60-byte minimum."""
+    tcp = struct.pack("!HHIIBBHHH", 443, 51000, 1, 0, 0x50, 0x10, 8192, 0, 0)
+    ip = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 20 + len(tcp), 1, 0, 64, 6, 0,
+                     bytes([10, 0, 0, 1]), bytes([10, 0, 0, 2]))
+    return ether(0x0800, ip + tcp + b"\x00" * padding)
+
+
+class PayloadBoundaryTests(unittest.TestCase):
+    """The payload ends where the IP datagram ends, not where the frame does."""
+
+    def test_ethernet_padding_is_not_payload(self):
+        # Before the fix this frame decoded to a 6-byte payload, because the
+        # parser read to the end of the captured frame. Every ACK in a capture
+        # then looked like a 6-byte data packet, which made the session scorer's
+        # "client packets are small" term fire on downloads.
+        pkt = packet.parse(1.0, pcap.LINKTYPE_ETHERNET, ipv4_tcp_ack_with_padding(6))
+        self.assertIsNotNone(pkt)
+        self.assertEqual(pkt.payload, b"")
+
+    def test_a_real_payload_survives_the_boundary(self):
+        tcp = struct.pack("!HHIIBBHHH", 51000, 443, 1, 0, 0x50, 0x18, 8192, 0, 0) + b"hello"
+        ip = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 20 + len(tcp), 1, 0, 64, 6, 0,
+                         bytes([10, 0, 0, 1]), bytes([10, 0, 0, 2]))
+        pkt = packet.parse(1.0, pcap.LINKTYPE_ETHERNET, ether(0x0800, ip + tcp + b"\x00" * 10))
+        self.assertEqual(pkt.payload, b"hello")
+
+
 class LinkTypeTests(unittest.TestCase):
     def test_ipv6_tcp_is_decoded(self):
         pkt = packet.parse(1.0, pcap.LINKTYPE_ETHERNET, ether(0x86DD, ipv6_tcp()))

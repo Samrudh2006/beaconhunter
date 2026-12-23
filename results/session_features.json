@@ -1,0 +1,431 @@
+{
+ "corpus": {
+  "as_shipped": {
+   "endpoints": 16,
+   "endpoints_matched": 13,
+   "fp": 2,
+   "precision": 0.882,
+   "recall": 0.812,
+   "tp": 15
+  },
+  "captures": 18,
+  "endpoints": 16,
+  "without_shape": {
+   "endpoints": 16,
+   "endpoints_matched": 13,
+   "fp": 2,
+   "precision": 0.882,
+   "recall": 0.812,
+   "tp": 15
+  }
+ },
+ "external": {
+  "as_shipped": {
+   "endpoints": 0,
+   "endpoints_matched": 2,
+   "fp": 3,
+   "precision": 0.4,
+   "recall": 0.0,
+   "tp": 2
+  },
+  "captures": 5,
+  "without_shape": {
+   "endpoints": 0,
+   "endpoints_matched": 0,
+   "fp": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0
+  }
+ },
+ "flag_threshold": 50.0,
+ "generated_by": "scripts/measure_session_features.py",
+ "rows": [
+  {
+   "capture": "mta-2026-01-22-remcos",
+   "client_payload_bytes_after_1s": 310,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 55.0,
+   "score_without_shape": 55.0,
+   "server": "109.172.91.23",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-01-22-remcos",
+   "client_payload_bytes_after_1s": 29537,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 50.0,
+   "score_without_shape": 50.0,
+   "server": "104.21.2.21",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-01-29-njrat",
+   "client_payload_bytes_after_1s": 4119,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 7492,
+   "score": 50.0,
+   "score_without_shape": 50.0,
+   "server": "104.248.130.195",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-02-02-ghostweaver",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 3456,
+   "score": 50.0,
+   "score_without_shape": 50.0,
+   "server": "85.137.253.64",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-02-02-ghostweaver",
+   "client_payload_bytes_after_1s": 4076,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 25658,
+   "score": 50.0,
+   "score_without_shape": 50.0,
+   "server": "173.232.146.62",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-03-12-remcos",
+   "client_payload_bytes_after_1s": 245,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 55.0,
+   "score_without_shape": 55.0,
+   "server": "193.178.170.155",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "client_payload_bytes_after_1s": 102648,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 70.0,
+   "score_without_shape": 60.0,
+   "server": "89.110.110.119",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "client_payload_bytes_after_1s": 1229,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "5.78.196.236",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "5.78.196.180",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "client_payload_bytes_after_1s": 1043511,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 80.0,
+   "score_without_shape": 70.0,
+   "server": "185.163.47.217",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "client_payload_bytes_after_1s": 103648,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 70.0,
+   "score_without_shape": 60.0,
+   "server": "89.110.110.119",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-08-06-remcos",
+   "client_payload_bytes_after_1s": 5437,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 50.0,
+   "score_without_shape": 50.0,
+   "server": "185.14.92.102",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-08-12-two-rats",
+   "client_payload_bytes_after_1s": 430795,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 70.0,
+   "score_without_shape": 60.0,
+   "server": "144.124.242.171",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-08-12-two-rats",
+   "client_payload_bytes_after_1s": 2089351,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 80,
+   "score": 70.0,
+   "score_without_shape": 60.0,
+   "server": "5.252.177.69",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-08-12-two-rats",
+   "client_payload_bytes_after_1s": 621,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "5.161.67.220",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-09-15-meshagent",
+   "client_payload_bytes_after_1s": 1199142,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 80.0,
+   "score_without_shape": 70.0,
+   "server": "144.124.242.171",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-09-15-meshagent",
+   "client_payload_bytes_after_1s": 22624,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "37.120.237.197",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-09-30-cncmachinerms",
+   "client_payload_bytes_after_1s": 640550,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 85.0,
+   "score_without_shape": 75.0,
+   "server": "195.63.128.106",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-11-12-cncmachinerms",
+   "client_payload_bytes_after_1s": 8048705,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 80.0,
+   "score_without_shape": 70.0,
+   "server": "87.199.205.61",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_payload_bytes_after_1s": 73312,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 443,
+   "score": 85.0,
+   "score_without_shape": 75.0,
+   "server": "93.152.209.36",
+   "shape_points": 10
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "167.82.48.223",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 80,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "94.26.0.162",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_payload_bytes_after_1s": 320,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "150.171.87.254",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_payload_bytes_after_1s": 1289,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "40.90.67.15",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "client_payload_bytes_after_1s": 3648,
+   "corpus": "corpus",
+   "labelled": true,
+   "port": 8133,
+   "score": 55.0,
+   "score_without_shape": 55.0,
+   "server": "83.141.88.113",
+   "shape_points": 0
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "corpus",
+   "labelled": false,
+   "port": 80,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "2.56.127.220",
+   "shape_points": 0
+  },
+  {
+   "capture": "clearfake-windows-2026-11-13",
+   "client_payload_bytes_after_1s": 17606725,
+   "corpus": "external",
+   "labelled": false,
+   "port": 443,
+   "score": 50.0,
+   "score_without_shape": 40.0,
+   "server": "104.21.59.78",
+   "shape_points": 10
+  },
+  {
+   "capture": "clearfake-windows-2026-11-13",
+   "client_payload_bytes_after_1s": 0,
+   "corpus": "external",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "172.67.190.65",
+   "shape_points": 0
+  },
+  {
+   "capture": "clearfake-windows-2026-11-13",
+   "client_payload_bytes_after_1s": 52581,
+   "corpus": "external",
+   "labelled": false,
+   "port": 8545,
+   "score": 40.0,
+   "score_without_shape": 30.0,
+   "server": "15.197.152.159",
+   "shape_points": 10
+  },
+  {
+   "capture": "clearfake-macos-2026-11-12",
+   "client_payload_bytes_after_1s": 51708,
+   "corpus": "external",
+   "labelled": false,
+   "port": 8545,
+   "score": 70.0,
+   "score_without_shape": 60.0,
+   "server": "15.197.152.159",
+   "shape_points": 10
+  },
+  {
+   "capture": "amos-macos-2026-10-02",
+   "client_payload_bytes_after_1s": 3416448,
+   "corpus": "external",
+   "labelled": true,
+   "port": 80,
+   "score": 55.0,
+   "score_without_shape": 45.0,
+   "server": "152.42.143.45",
+   "shape_points": 10
+  },
+  {
+   "capture": "amos-macos-2026-10-02",
+   "client_payload_bytes_after_1s": 216,
+   "corpus": "external",
+   "labelled": true,
+   "port": 80,
+   "score": 40.0,
+   "score_without_shape": 40.0,
+   "server": "199.91.221.4",
+   "shape_points": 0
+  },
+  {
+   "capture": "smartapesg-2026-12-09",
+   "client_payload_bytes_after_1s": 196177,
+   "corpus": "external",
+   "labelled": true,
+   "port": 443,
+   "score": 55.0,
+   "score_without_shape": 45.0,
+   "server": "92.118.234.152",
+   "shape_points": 10
+  },
+  {
+   "capture": "smartapesg-2026-12-09",
+   "client_payload_bytes_after_1s": 624,
+   "corpus": "external",
+   "labelled": false,
+   "port": 443,
+   "score": 45.0,
+   "score_without_shape": 45.0,
+   "server": "51.194.112.216",
+   "shape_points": 0
+  },
+  {
+   "capture": "smartapesg-2026-12-02",
+   "client_payload_bytes_after_1s": 88513,
+   "corpus": "external",
+   "labelled": false,
+   "port": 443,
+   "score": 60.0,
+   "score_without_shape": 50.0,
+   "server": "89.124.103.180",
+   "shape_points": 10
+  }
+ ],
+ "shape_term": "client keeps sending data after the first second"
+}

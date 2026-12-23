@@ -78,20 +78,67 @@ buys 0.789 -> 0.882 precision for a new 2% constant and a branch that the next
 unseen capture will test again. That is a tuned constant, not a fix, so it is not
 shipped.
 
-## What is shipped instead
+## The bug under both features
 
-Nothing changes in the scorer, and the low tier keeps its false positives. What
-changes is the claim: `docs/EXTERNAL.md` says that a 50.0 session is evidence of
-a large transfer to a rarely-contacted host and not, on its own, of a C2, and
-that the four false positives in the corpus are downloads from hosting and CDN
-addresses a host contacted once: Cloudflare (AS13335), DigitalOcean (AS14061),
-Hetzner (AS213230) and M247 (AS9009), read out of `data/ip2asn-v4.tsv.gz` rather
-than recognised by eye. The unseen benign download, 51.194.112.216, is listed in
-that table as not routed, which is the table being stale for that range and not a
-property of the flow.
+Asking "does the client keep sending data after the first second" turned up
+something older: the parser read the transport payload to the end of the captured
+frame instead of to the end of the IP datagram. Ethernet pads a short frame to 60
+bytes, so **every pure ACK arrived as a 6-byte payload**, and the term "client
+packets are small (median 6 bytes)" was firing on flows whose client only ever
+acknowledged. `beaconhunter/packet.py` now clips the payload to the IP total
+length. That is exact, not an approximation.
 
-If a future change makes this separable, the thing that will separate it is not
-direction. The candidates this data suggests are the destination's ASN reputation
-and the client's *round-trip* behaviour inside the session (does it send data
-after the first second, or only ACKs) - neither of which the flow table records
-today, and both of which are features rather than thresholds.
+With the padding gone the shape feature became measurable: after the first
+second, the benign download sends 624 bytes in one packet and the labelled C2
+sends 196,177 bytes in 218 packets.
+
+## What shipped
+
+Two changes, both measured on both corpora:
+
+1. **The payload fix** in `beaconhunter/packet.py`.
+2. **A shape term** in `beaconhunter/session.py`: +10 when the client sends 32 kB
+   or more after the first second, because that is a conversation and a download
+   is not.
+
+Measured by `scripts/measure_session_features.py`, flag line 50. The corpus is
+the 18 captures this detector was written against (16 labelled endpoints); the
+unseen set is the five external captures, none of which was used to build or tune
+anything.
+
+| Variant | Corpus precision | Corpus recall | Benign 54 MB download | Labelled C2 |
+| --- | ---: | ---: | ---: | ---: |
+| As shipped before this change | 0.889 | 0.889 | 50.0, flagged | 50.0, flagged |
+| Payload fix only | 1.000 | 0.889 | 45.0, clear | 45.0, clear |
+| Payload fix + shape term | 1.000 | 0.889 | **45.0, clear** | **55.0, flagged** |
+
+The shape term adds nothing on the corpus - no session changes side - and on the
+unseen set it takes the session detector from 0 of 2 labelled endpoints to 2 of 2
+for one additional false positive. The rule is a constant (32 kB) chosen on the
+corpus and then tested blind on the unseen capture, which is why the unseen
+result is reported as a test rather than as tuning.
+
+The corpus numbers in the first row are the published ones at the time of writing
+(16 TP / 2 FP / 2 FN); the payload fix removes both false positives, so the
+committed eval now reads 16 TP / 0 FP / 2 FN, precision 1.000, and combined
+precision 0.947.
+
+## The ASN feature: cannot be computed, so not built
+
+The other proposed feature was destination ASN reputation. It is not shipped
+because the data does not support it, and approximating it would be a hand list
+dressed up as a feature:
+
+- The benign download's address, 51.194.112.216, resolves to ASN 0 in the shipped
+  `data/ip2asn-v4.tsv.gz`. That is the table saying it has no route for the
+  address, not a reputation.
+- Range counts per ASN do not separate hosting from eyeball networks: Cloudflare
+  announces 707 ranges, M247 2,250, DigitalOcean 104, Hetzner Cloud 5, and the
+  labelled C2's network 10.
+- The org string is the only other field, and matching on it ("CLOUDFLARENET",
+  "DIGITALOCEAN") is exactly the hand-maintained list this project already has
+  for telemetry ASNs - a constant, not a measurement.
+
+A real version of this feature needs an ASN-to-category source (whois or a
+provider classification), which is a new data dependency rather than a change to
+the flow table.

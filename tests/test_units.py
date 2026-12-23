@@ -134,6 +134,21 @@ class SessionTests(unittest.TestCase):
                                   common_ports={80, 443})
         self.assertGreaterEqual(s.score, 75)
 
+    def test_a_download_scores_lower_than_a_conversation(self):
+        # Same flow either way: the only difference is whether the client kept
+        # sending after the first second. A benign 54 MB download and a labelled
+        # C2 in the 2026-12-09 capture otherwise scored the same 50.0.
+        base = dict(port=443, proto=6, payload=b"\x17\x03\x03", server_payload=b"\x17\x03\x03",
+                    tls_hello_seen=False, sni=None, ja3_blocklisted=False,
+                    duration=120, packets=1900, client_bytes=28000, server_bytes=1800000,
+                    client_sizes=[6] * 100, destination_flow_count=1, destination_ports=1,
+                    common_ports={80, 443})
+        download = session.score_session(**base, client_payload_bytes_after_1s=624)
+        conversation = session.score_session(**base, client_payload_bytes_after_1s=196177)
+        self.assertEqual(conversation.score - download.score, 10.0)
+        self.assertIn("client keeps sending data after the first second", conversation.components)
+        self.assertNotIn("client keeps sending data after the first second", download.components)
+
     def test_normal_tls_scores_zero(self):
         s = session.score_session(port=443, proto=6, payload=b"\x16\x03\x01\x02\x00", server_payload=b"\x16\x03\x03",
                                   tls_hello_seen=True, sni="example.com", ja3_blocklisted=False,

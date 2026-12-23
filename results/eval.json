@@ -1,7 +1,16 @@
 {
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+ },
  "combined": {
   "tp": 18,
-  "fp": 3,
+  "fp": 1,
   "fn": 0,
   "captures_detected": 14,
   "malware_captures": 14,
@@ -186,7 +195,7 @@
   ],
   "endpoints_matched": 18,
   "endpoints_total": 18,
-  "precision": 0.857,
+  "precision": 0.947,
   "recall": 1.0
  },
  "dns": {
@@ -197,13 +206,13 @@
  },
  "sessions": {
   "tp": 16,
-  "fp": 2,
+  "fp": 0,
   "fn": 2,
   "endpoints_matched": 16,
   "endpoints_total": 18,
   "captures_detected": 13,
   "malware_captures": 14,
-  "precision": 0.889,
+  "precision": 1.0,
   "recall": 0.889
  },
  "intel": {
@@ -224,11 +233,11 @@
   {
    "threshold": 40,
    "tp": 10,
-   "fp": 10,
+   "fp": 9,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.5,
+   "precision": 0.526,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
@@ -236,11 +245,11 @@
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 6,
+   "fp": 3,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.625,
+   "precision": 0.769,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
@@ -248,11 +257,11 @@
   {
    "threshold": 50,
    "tp": 9,
-   "fp": 3,
+   "fp": 2,
    "fn": 10,
    "endpoints_matched": 8,
    "endpoints_total": 18,
-   "precision": 0.75,
+   "precision": 0.818,
    "recall": 0.444,
    "captures_detected": 7,
    "malware_captures": 14
@@ -530,7 +539,16 @@
       "wpad.localdomain",
       "wpad.localdomain",
       "wpad.localdomain"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.06666666666666667,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.22000000000000003,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -590,18 +608,18 @@
     {
      "server": "132.226.8.169",
      "port": 80,
-     "score": 45.2,
+     "score": 37.0,
      "interval": 2.7,
      "events": 12,
      "method": "single-flow",
      "sni": null,
-     "tier": "low",
+     "tier": "none",
      "is_c2": false
     },
     {
      "server": "173.232.146.62",
      "port": 25658,
-     "score": 17.4,
+     "score": 16.6,
      "interval": 8.21,
      "events": 5,
      "method": "reconnect",
@@ -610,9 +628,20 @@
      "is_c2": true
     },
     {
+     "server": "142.250.114.94",
+     "port": 443,
+     "score": 14.0,
+     "interval": 2.02,
+     "events": 4,
+     "method": "reconnect",
+     "sni": "www.gstatic.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
      "server": "142.250.114.154",
      "port": 443,
-     "score": 15.8,
+     "score": 13.2,
      "interval": 16.06,
      "events": 4,
      "method": "single-flow",
@@ -623,7 +652,7 @@
     {
      "server": "142.250.113.95",
      "port": 443,
-     "score": 15.8,
+     "score": 13.2,
      "interval": 15.89,
      "events": 4,
      "method": "single-flow",
@@ -634,7 +663,7 @@
     {
      "server": "142.250.138.132",
      "port": 443,
-     "score": 15.8,
+     "score": 13.2,
      "interval": 15.54,
      "events": 4,
      "method": "single-flow",
@@ -645,7 +674,7 @@
     {
      "server": "142.251.116.97",
      "port": 443,
-     "score": 14.7,
+     "score": 12.1,
      "interval": 16.06,
      "events": 4,
      "method": "single-flow",
@@ -656,7 +685,7 @@
     {
      "server": "192.178.220.139",
      "port": 443,
-     "score": 14.7,
+     "score": 12.1,
      "interval": 14.91,
      "events": 4,
      "method": "single-flow",
@@ -667,7 +696,7 @@
     {
      "server": "142.250.26.138",
      "port": 443,
-     "score": 14.5,
+     "score": 11.9,
      "interval": 32.63,
      "events": 4,
      "method": "single-flow",
@@ -678,7 +707,7 @@
     {
      "server": "142.250.115.101",
      "port": 443,
-     "score": 14.4,
+     "score": 11.8,
      "interval": 34.83,
      "events": 4,
      "method": "single-flow",
@@ -689,7 +718,7 @@
     {
      "server": "142.250.114.102",
      "port": 443,
-     "score": 14.4,
+     "score": 11.8,
      "interval": 34.79,
      "events": 4,
      "method": "single-flow",
@@ -698,20 +727,9 @@
      "is_c2": false
     },
     {
-     "server": "142.250.114.94",
-     "port": 443,
-     "score": 14.0,
-     "interval": 2.02,
-     "events": 4,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "142.251.186.94",
      "port": 443,
-     "score": 13.4,
+     "score": 10.8,
      "interval": 40.35,
      "events": 4,
      "method": "single-flow",
@@ -762,7 +780,16 @@
       "www.msftconnecttest.com",
       "ipv6.msftconnecttest.com",
       "ipv6.msftconnecttest.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.1111111111111111,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.505,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "10.2.2.37",
@@ -787,7 +814,16 @@
       "dns.msftncsi.com",
       "dns.msftncsi.com",
       "dns.msftncsi.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.16666666666666666,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.255,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     },
     {
      "client": "10.2.2.37",
@@ -812,7 +848,16 @@
       "www.google.com",
       "www.google.com",
       "www.google.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.1111111111111111,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.21000000000000002,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     }
    ],
    "tunnel_domain": null
@@ -995,7 +1040,7 @@
     {
      "server": "89.110.110.119",
      "port": 443,
-     "score": 60.0,
+     "score": 70.0,
      "packets": 13824,
      "duration_s": 387.5,
      "is_c2": true
@@ -1041,7 +1086,16 @@
       "settings-win.data.microsoft.com",
       "msedge.b.tlu.dl.delivery.mp.microsoft.com",
       "tas02.sls.update.microsoft.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.47619047619047616,
+      "name_length": 0.11785714285714288,
+      "entropy": 0.04666666666666656,
+      "rate": 0.075,
+      "record_types": 0.0,
+      "qname_length": 0.016666666666666666
+     },
+     "damping": 1.0
     },
     {
      "client": "10.5.22.101",
@@ -1066,7 +1120,16 @@
       "www.bing.com",
       "www.bing.com",
       "www.bing.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.2,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.034999999999999996,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     },
     {
      "client": "10.5.22.101",
@@ -1091,7 +1154,16 @@
       "wpad.localdomain",
       "wpad.localdomain",
       "wpad.localdomain"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.016666666666666666,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.13999999999999999,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -1107,7 +1179,7 @@
     {
      "server": "89.110.110.119",
      "port": 443,
-     "score": 73.3,
+     "score": 72.4,
      "interval": 5.35,
      "events": 24,
      "method": "single-flow",
@@ -1118,7 +1190,7 @@
     {
      "server": "104.208.203.89",
      "port": 443,
-     "score": 49.3,
+     "score": 48.9,
      "interval": 244.96,
      "events": 25,
      "method": "single-flow",
@@ -1129,11 +1201,11 @@
     {
      "server": "2.20.178.238",
      "port": 443,
-     "score": 41.2,
+     "score": 40.6,
      "interval": 2.52,
      "events": 16,
      "method": "reconnect",
-     "sni": null,
+     "sni": "assets.msn.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1151,7 +1223,7 @@
     {
      "server": "199.232.214.172",
      "port": 80,
-     "score": 13.4,
+     "score": 11.9,
      "interval": 3.52,
      "events": 4,
      "method": "reconnect",
@@ -1166,7 +1238,7 @@
      "interval": 10.79,
      "events": 7,
      "method": "reconnect",
-     "sni": null,
+     "sni": "edge.microsoft.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1175,7 +1247,7 @@
     {
      "server": "185.163.47.217",
      "port": 443,
-     "score": 70.0,
+     "score": 80.0,
      "packets": 3207,
      "duration_s": 4316.7,
      "is_c2": true
@@ -1183,7 +1255,7 @@
     {
      "server": "89.110.110.119",
      "port": 443,
-     "score": 65.0,
+     "score": 70.0,
      "packets": 20970,
      "duration_s": 416.2,
      "is_c2": true
@@ -1213,7 +1285,16 @@
       "edge.microsoft.com",
       "edge.microsoft.com",
       "edge.microsoft.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.24528301886792453,
+      "name_length": 0.05714285714285713,
+      "entropy": 0.0,
+      "rate": 0.04,
+      "record_types": 0.0,
+      "qname_length": 0.15
+     },
+     "damping": 1.0
     },
     {
      "client": "10.5.27.101",
@@ -1238,7 +1319,16 @@
       "www.msn.com",
       "www.msn.com",
       "assets.msn.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.21621621621621623,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.025,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "10.5.27.101",
@@ -1263,7 +1353,16 @@
       "th.bing.com",
       "th.bing.com",
       "www.bing.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.13043478260869565,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.015,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -1316,7 +1415,7 @@
      "interval": 8.19,
      "events": 4,
      "method": "reconnect",
-     "sni": null,
+     "sni": "v10.events.data.microsoft.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1327,7 +1426,7 @@
      "interval": 53.4,
      "events": 4,
      "method": "reconnect",
-     "sni": null,
+     "sni": "login.live.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1336,7 +1435,7 @@
     {
      "server": "144.124.242.171",
      "port": 443,
-     "score": 65.0,
+     "score": 70.0,
      "packets": 16751,
      "duration_s": 54.4,
      "is_c2": true
@@ -1344,7 +1443,7 @@
     {
      "server": "5.252.177.69",
      "port": 80,
-     "score": 60.0,
+     "score": 70.0,
      "packets": 2519,
      "duration_s": 15.9,
      "is_c2": true
@@ -1352,7 +1451,7 @@
     {
      "server": "5.161.67.220",
      "port": 443,
-     "score": 50.0,
+     "score": 45.0,
      "packets": 2339,
      "duration_s": 146.9,
      "is_c2": false
@@ -1382,7 +1481,16 @@
       "fe3cr.delivery.mp.microsoft.com",
       "v10.events.data.microsoft.com",
       "settings-win.data.microsoft.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.5833333333333334,
+      "name_length": 0.17857142857142858,
+      "entropy": 0.11333333333333329,
+      "rate": 0.09,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     }
    ],
    "tunnel_domain": null
@@ -1423,7 +1531,7 @@
     {
      "server": "144.124.242.171",
      "port": 443,
-     "score": 70.0,
+     "score": 80.0,
      "packets": 1557,
      "duration_s": 373.0,
      "is_c2": true
@@ -1431,7 +1539,7 @@
     {
      "server": "37.120.237.197",
      "port": 443,
-     "score": 50.0,
+     "score": 45.0,
      "packets": 1157,
      "duration_s": 189.5,
      "is_c2": false
@@ -1452,7 +1560,7 @@
     {
      "server": "195.63.128.106",
      "port": 443,
-     "score": 80.0,
+     "score": 85.0,
      "packets": 15838,
      "duration_s": 1191.4,
      "is_c2": true
@@ -1481,20 +1589,9 @@
      "is_c2": false
     },
     {
-     "server": "54.171.217.6",
-     "port": 443,
-     "score": 46.7,
-     "interval": 1.01,
-     "events": 43,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "150.171.27.11",
      "port": 443,
-     "score": 39.1,
+     "score": 40.3,
      "interval": 9.01,
      "events": 9,
      "method": "single-flow",
@@ -1503,13 +1600,13 @@
      "is_c2": false
     },
     {
-     "server": "172.253.156.102",
+     "server": "54.171.217.6",
      "port": 443,
-     "score": 16.4,
-     "interval": 6.81,
-     "events": 4,
+     "score": 35.0,
+     "interval": 1.01,
+     "events": 43,
      "method": "single-flow",
-     "sni": null,
+     "sni": "ws.hotjar.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1520,6 +1617,17 @@
      "interval": 300.17,
      "events": 4,
      "method": "reconnect",
+     "sni": "ecs.office.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.253.156.102",
+     "port": 443,
+     "score": 13.8,
+     "interval": 6.81,
+     "events": 4,
+     "method": "single-flow",
      "sni": null,
      "tier": "none",
      "is_c2": false
@@ -1531,7 +1639,7 @@
      "interval": 6.3,
      "events": 5,
      "method": "reconnect",
-     "sni": null,
+     "sni": "edge.microsoft.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1549,7 +1657,7 @@
     {
      "server": "173.194.208.141",
      "port": 443,
-     "score": 12.2,
+     "score": 10.3,
      "interval": 3.88,
      "events": 4,
      "method": "single-flow",
@@ -1560,7 +1668,7 @@
     {
      "server": "142.251.150.120",
      "port": 443,
-     "score": 12.2,
+     "score": 10.3,
      "interval": 3.73,
      "events": 4,
      "method": "single-flow",
@@ -1571,7 +1679,7 @@
     {
      "server": "173.194.208.156",
      "port": 443,
-     "score": 12.2,
+     "score": 10.3,
      "interval": 3.73,
      "events": 4,
      "method": "single-flow",
@@ -1582,7 +1690,7 @@
     {
      "server": "172.253.135.95",
      "port": 443,
-     "score": 12.2,
+     "score": 10.3,
      "interval": 3.63,
      "events": 4,
      "method": "single-flow",
@@ -1593,7 +1701,7 @@
     {
      "server": "172.253.156.84",
      "port": 443,
-     "score": 12.2,
+     "score": 10.3,
      "interval": 2.93,
      "events": 4,
      "method": "single-flow",
@@ -1606,7 +1714,7 @@
     {
      "server": "87.199.205.61",
      "port": 443,
-     "score": 70.0,
+     "score": 80.0,
      "packets": 9824,
      "duration_s": 2893.1,
      "is_c2": true
@@ -1636,7 +1744,16 @@
       "ntp.msn.com",
       "ntp.msn.com",
       "assets.msn.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.5,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 1.0,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     },
     {
      "client": "10.11.12.57",
@@ -1661,7 +1778,16 @@
       "fonts.gstatic.com",
       "fonts.gstatic.com",
       "www.gstatic.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.25,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 1.0,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     },
     {
      "client": "10.11.12.57",
@@ -1686,7 +1812,16 @@
       "edge.microsoft.com",
       "edge.microsoft.com",
       "edge.microsoft.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.38095238095238093,
+      "name_length": 0.06785714285714287,
+      "entropy": 0.0,
+      "rate": 0.025,
+      "record_types": 0.0,
+      "qname_length": 0.016666666666666666
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -1825,7 +1960,7 @@
     {
      "server": "93.152.209.36",
      "port": 443,
-     "score": 75.0,
+     "score": 85.0,
      "packets": 646,
      "duration_s": 19003.1,
      "is_c2": true
@@ -1863,7 +1998,16 @@
       "v10.events.data.microsoft.com",
       "fd.api.iris.microsoft.com",
       "pti.store.microsoft.com"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.15942028985507245,
+      "name_length": 0.17857142857142858,
+      "entropy": 0.10666666666666676,
+      "rate": 0.01,
+      "record_types": 0.0,
+      "qname_length": 0.5166666666666667
+     },
+     "damping": 1.0
     },
     {
      "client": "10.11.16.128",
@@ -1888,7 +2032,16 @@
       "fp.msedge.net",
       "l-ring.msedge.net",
       "ax-ring.msedge.net"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.6666666666666666,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.0,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
     },
     {
      "client": "10.11.16.128",
@@ -1913,7 +2066,16 @@
       "x1.c.lencr.org",
       "x1.c.lencr.org",
       "yr.c.lencr.org"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.10526315789473684,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.005,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -1927,17 +2089,6 @@
    "flows": 120,
    "beacons": [
     {
-     "server": "208.95.112.1",
-     "port": 80,
-     "score": 54.4,
-     "interval": 15.0,
-     "events": 8,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "83.141.88.113",
      "port": 8133,
      "score": 45.7,
@@ -1947,6 +2098,17 @@
      "sni": null,
      "tier": "low",
      "is_c2": true
+    },
+    {
+     "server": "208.95.112.1",
+     "port": 80,
+     "score": 44.1,
+     "interval": 15.0,
+     "events": 8,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
     }
    ],
    "sessions": [
@@ -2061,7 +2223,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.76,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "216.180.246.20",
@@ -2087,7 +2258,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.48,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "216.180.246.95",
@@ -2113,7 +2293,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.06666666666666667,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.4,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -2152,7 +2341,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 1.0,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "216.180.246.209",
@@ -2178,7 +2376,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.47000000000000003,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     },
     {
      "client": "216.180.246.122",
@@ -2204,7 +2411,16 @@
       "version.bind",
       "version.bind",
       "version.bind"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.425,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": null
@@ -2245,7 +2461,16 @@
       "vaaaakardli.pirate.sea",
       "laegpumiplhhpz12ynd1efljwlkjcgwy.pirate.sea",
       "yrbi02.pirate.sea"
-     ]
+     ],
+     "components": {
+      "unique_ratio": 1.0,
+      "name_length": 0.8499999999999999,
+      "entropy": 0.0,
+      "rate": 1.0,
+      "record_types": 1.0,
+      "qname_length": 1.0
+     },
+     "damping": 1.0
     }
    ],
    "tunnel_domain": "pirate.sea"
