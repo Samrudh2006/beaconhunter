@@ -1,0 +1,78 @@
+name: sigma
+
+# The exporter writes Sigma rules, and until now the only thing that had read one
+# was our own validator - a check that reads the part it designed. This runs the
+# official toolchain over the emitted rule: sigma-cli's `check`, then a
+# conversion to a Splunk query and to a Lucene query with the official backends.
+#
+# It is described in the README as "validated with the official Sigma tooling",
+# never as "imported into a SIEM". Nothing here talks to a SIEM.
+#
+# The versions are pinned so the claim names what produced it, and a new release
+# of the toolchain is a deliberate bump with a new measurement, not a silent one.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sigma:
+    name: sigma-cli check and convert
+    runs-on: ubuntu-latest
+    env:
+      SIGMA_CLI: "3.1.0"
+      SIGMA_SPLUNK: "2.1.0"
+      SIGMA_ELASTIC: "2.1.1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install BeaconHunter and the official toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pip install "sigma-cli==${SIGMA_CLI}" \
+            "pysigma-backend-splunk==${SIGMA_SPLUNK}" \
+            "pysigma-backend-elasticsearch==${SIGMA_ELASTIC}"
+
+      - name: Export a rule from the sample capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rules"
+          beaconhunter analyze examples/sample-beacon.pcap \
+            --json "$RUNNER_TEMP/analysis.json" > /dev/null
+          beaconhunter export --json-path "$RUNNER_TEMP/analysis.json" \
+            --format sigma --out "$RUNNER_TEMP/rules"
+          ls -l "$RUNNER_TEMP/rules"
+          test -n "$(ls "$RUNNER_TEMP/rules"/*.yml)"
+
+      - name: sigma check must find no errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          sigma check "$RUNNER_TEMP"/rules/*.yml | tee "$RUNNER_TEMP/check.txt"
+          # sigma-cli exits zero on validation issues as well as on clean rules,
+          # so the summary line is asserted rather than the exit code alone.
+          grep -q "Found 0 errors, 0 condition errors" "$RUNNER_TEMP/check.txt"
+          if grep -q "Issues ===" "$RUNNER_TEMP/check.txt"; then
+            echo "::error::sigma check reported issues; see the step log"
+            exit 1
+          fi
+
+      - name: It converts to a Splunk query
+        shell: bash
+        run: sigma convert -t splunk --without-pipeline "$RUNNER_TEMP"/rules/*.yml
+
+      - name: It converts to a Lucene query
+        shell: bash
+        run: sigma convert -t lucene --without-pipeline "$RUNNER_TEMP"/rules/*.yml

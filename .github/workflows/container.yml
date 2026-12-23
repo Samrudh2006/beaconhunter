@@ -1,0 +1,72 @@
+name: container
+
+# The README says the tool runs as a container. This is the proof: build the
+# image on the runner and run it over the capture committed to the repository,
+# then assert what came back. No registry, no push, no token - a local build and
+# a local run is the whole claim.
+#
+# The assertions are the ones a person would make by hand: the sample beacon is
+# found, the exit code is the one for a clean run, the process is not root, a
+# floor above the finding finds nothing, and the analysis JSON comes out of a
+# mounted volume rather than a writable layer.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: build and run the image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: bash
+        run: docker build -t beaconhunter:ci .
+
+      - name: It is not root
+        shell: bash
+        run: |
+          set -euo pipefail
+          uid="$(docker run --rm beaconhunter:ci id -u)"
+          echo "uid inside the image: $uid"
+          test "$uid" = "10001"
+
+      - name: It finds the beacon, and exits zero
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/out"
+          mkdir -p "$out"
+          set +e
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/examples:/data:ro" \
+            -v "$out:/out" \
+            beaconhunter:ci analyze sample-beacon.pcap --json /out/analysis.json
+          code=$?
+          set -e
+          echo "exit code: $code"
+          test "$code" = "0"
+          test -s "$out/analysis.json"
+          findings="$(python scripts/count_findings.py "$out/analysis.json")"
+          echo "findings: $findings"
+          test "$findings" = "1"
+
+      - name: A floor above the finding finds nothing
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/out2"
+          mkdir -p "$out2"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/examples:/data:ro" \
+            -v "$out2:/out" \
+            beaconhunter:ci analyze sample-beacon.pcap --min-score 100 --json /out/analysis.json
+          findings="$(python scripts/count_findings.py "$out2/analysis.json")"
+          echo "findings above a floor of 100: $findings"
+          test "$findings" = "0"
