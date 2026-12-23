@@ -4,12 +4,12 @@
   "dependencies": [
     {
       "dependsOn": [],
-      "ref": "pkg:pypi/beaconhunter@1.0.0"
+      "ref": "pkg:pypi/beaconhunter@1.0.1"
     }
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:pypi/beaconhunter@1.0.0",
+      "bom-ref": "pkg:pypi/beaconhunter@1.0.1",
       "description": "C2 beacon, session, DNS tunnel and TLS fingerprint detector for real packet captures",
       "externalReferences": [
         {
@@ -43,9 +43,9 @@
           "value": "none"
         }
       ],
-      "purl": "pkg:pypi/beaconhunter@1.0.0",
+      "purl": "pkg:pypi/beaconhunter@1.0.1",
       "type": "application",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     "tools": {
       "components": [
