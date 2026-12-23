@@ -476,3 +476,29 @@ and a host cap that is binding at university cardinality (132 528 host
 evictions in one scenario). It is published because it is what was measured;
 the fix - baseline only the hosts an operator names - is outstanding work, not
 a caveat that makes the number look better.
+
+---
+
+## BH-25 - Track the hosts an operator names, not every address in the stream
+
+**Decision.** `live` and the scale benchmark take `--monitored <CIDR>`
+(repeatable). Only connections whose client is inside one of those networks are
+baselined; everything else is counted and passed over.
+
+**Alternatives.** Track every source address, which is what the first scale run
+did; or guess the defended network from the data, for example by treating
+private space as ours, which fails on exactly the network CTU-13 uses
+(147.32.0.0/16 is public space).
+
+**Why this one.** The first scale run measured the cost of tracking everything:
+463 976 host evictions across seven scenarios, only 576 of 4 096 tracked hosts
+ever earning a line, and 1 438 flagged destinations with no botnet label.
+Baselining a host means holding history for it; an address that appears once
+has no history worth holding, and keeping it evicts the hosts that do.
+
+**Cost.** The operator has to state what they defend, and a misconfigured
+`--monitored` silently tracks nothing - which is why the untracked count is in
+`stats()` and in the benchmark output rather than being invisible. On the same
+seven scenarios the change removes the churn and 118 unlabelled findings, and
+coverage barely moves (24 to 25 of 2 078 labelled destinations): the state
+problem is fixed, the detection gap on that corpus is not.
