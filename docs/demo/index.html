@@ -119,6 +119,7 @@
   <div class="corpus" id="corpus"></div>
   <div class="top-actions">
     <span class="pill" id="engine-pill">engine idle</span>
+    <button id="sample-btn" class="ghost">Load sample capture</button>
     <button id="load-btn" class="primary">Load pcap</button>
     <button id="help-btn" class="ghost" title="Keyboard shortcuts (?)">?</button>
   </div>
@@ -137,7 +138,7 @@
     <div class="empty" id="empty">
       <h2>Load a capture or pick one</h2>
       <p>Drop a pcap anywhere on this page, or press <kbd>L</kbd>. The detector runs in the browser through Pyodide, so the file is never uploaded anywhere.</p>
-      <p class="note">The corpus on the left is pre-analysed so the measured numbers can be explored without loading the engine.</p>
+      <p class="note">The corpus on the left is pre-analysed so the measured numbers can be explored without loading the engine. <b>Load sample capture</b> runs a real DNS-tunnel capture published by Elastic (Apache 2.0), 438 packets, through the engine in this tab.</p>
     </div>
   </section>
 </main>
