@@ -196,7 +196,7 @@ class LiveEngine:
                  idle_timeout: float = DEFAULT_IDLE_TIMEOUT, asn_lookup=None,
                  keep_findings: int = 5000, min_score: float = 0.0,
                  include_internal: bool = False,
-                 monitored: Optional[list[str]] = None) -> None:
+                 monitored: Optional[list[str]] = None, store=None) -> None:
         self.sensor = sensor
         self.tracker = tracker or basemod.HostTracker()
         self.idle_timeout = idle_timeout
@@ -210,6 +210,8 @@ class LiveEngine:
         # 4,096 it tracked ever earned a line.  An operator names the
         # networks being defended, and only hosts inside them are tracked.
         self.monitored = _networks(monitored)
+        self.store = store
+        self.suppressed = 0
         self.untracked = 0
         self.flows = _LiveFlows()
         self.findings: list[Finding] = []
@@ -344,6 +346,10 @@ class LiveEngine:
         previous = self._emitted.get(key)
         if previous is not None and score.score < previous + EMIT_STEP:
             return
+        if self.store is not None and self.store.is_suppressed(
+                self.sensor, conn.client, conn.server, conn.port):
+            self.suppressed += 1
+            return
         self._emitted[key] = score.score
         finding = Finding(
             sensor=self.sensor, client=conn.client, server=conn.server, port=conn.port,
@@ -369,6 +375,7 @@ class LiveEngine:
             "open_flows": len(self.flows),
             "dropped_flows": self.flows.dropped,
             "findings": len(self.findings),
+            "suppressed": self.suppressed,
             "hosts": tracker["hosts"],
             "destinations": tracker["destinations"],
             "warm_hosts": tracker["warm_hosts"],

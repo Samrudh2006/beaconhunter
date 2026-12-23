@@ -9,7 +9,7 @@ import os
 import sys
 import time
 
-from . import analyze, asn, evaluate, pcap
+from . import analyze, asn, evaluate, pcap, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
@@ -129,6 +129,27 @@ def cmd_analyze(args) -> int:
             print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
             unreadable += 1
             continue
+        if getattr(args, "suppress", None):
+            store = triage.Store(args.suppress)
+            held = 0
+            for key in ("beacons", "sessions", "dns_tunnels"):
+                rows = result.get(key) or []
+                kept, dropped = store.filter(rows, sensor=result.get("file", ""))
+                result[key] = kept
+                held += len(dropped)
+            block = result.get("baseline") or {}
+            if block.get("findings"):
+                kept, dropped = store.filter(block["findings"], sensor=result.get("file", ""))
+                block["findings"] = kept
+                block["flagged"] = sum(1 for f in kept if f["score"] >= f["threshold"])
+                held += len(dropped)
+            block = result.get("anomaly") or {}
+            if block.get("findings"):
+                kept, dropped = store.filter(block["findings"], sensor=result.get("file", ""))
+                block["findings"] = kept
+                block["flagged"] = sum(1 for f in kept if f["score"] >= f["threshold"])
+                held += len(dropped)
+            result["suppressed"] = held
         for warning in result.get("capture_warnings", []):
             print("beaconhunter: %s: %s" % (result["file"], warning), file=sys.stderr)
         results.append(result)
@@ -240,9 +261,10 @@ def cmd_live(args) -> int:
     from . import live
 
     popular, blocklist, asn_lookup = _load_intel(args)
+    store = triage.Store(args.suppress) if getattr(args, "suppress", None) else None
     engine = live.LiveEngine(sensor=args.sensor, asn_lookup=asn_lookup,
                              idle_timeout=args.idle_timeout, min_score=args.min_score,
-                             monitored=args.monitored)
+                             monitored=args.monitored, store=store)
     seen = [0]
     started = time.time()
     if args.iface:
@@ -287,6 +309,56 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_case(args) -> int:
+    store = triage.Store(args.store)
+    if args.action == "list":
+        cases = [c for c in store.cases.values() if not args.state or c.state == args.state]
+        if args.json:
+            print(json.dumps([c.to_dict() for c in cases], indent=1))
+        else:
+            print("%-28s %-9s %5s  %-15s %-15s %5s  %s"
+                  % ("case", "state", "score", "client", "server", "port", "reason"))
+            for case in sorted(cases, key=lambda c: c.created):
+                print("%-28s %-9s %5.1f  %-15s %-15s %5d  %s"
+                      % (case.id[:28], case.state, case.score, case.client, case.server,
+                         case.port, case.reason[:40]))
+        stats = store.stats()
+        print("%d cases, %d suppressions (%d host-scoped)"
+              % (stats["cases"], stats["suppressions"], stats["host_scoped"]), file=sys.stderr)
+        return 0
+    if args.action == "import":
+        with open(args.json_path) as fh:
+            payload = json.load(fh)
+        rows = payload.get("findings") or payload.get("beacons") or []
+        sensor = payload.get("sensor") or payload.get("file") or "local"
+        opened = 0
+        for finding in rows:
+            if "score" not in finding:
+                continue
+            store.open_case({**finding, "sensor": sensor}, by=args.by, reason=args.reason)
+            opened += 1
+        store.save()
+        print("opened %d case(s) in %s" % (opened, args.store))
+        return 0
+    if args.action == "mark":
+        case = store.set_state(args.id, args.state, by=args.by, reason=args.reason,
+                               scope=args.scope)
+        print("%s -> %s%s" % (case.id[:28], case.state,
+                              " (suppressed)" if case.state == "benign" else ""))
+        return 0
+    if args.action == "suppressions":
+        if args.json:
+            print(json.dumps(store.suppressions, indent=1))
+        else:
+            for record in store.suppressions:
+                print("%-9s %-15s %-15s %5d  %-8s %s"
+                      % (record["sensor"][:9], record["client"], record["server"],
+                         record["port"], record["scope"], record["reason"][:40]))
+        return 0
+    print("beaconhunter case: choose list, import, mark or suppressions", file=sys.stderr)
+    return 2
+
+
 def cmd_serve(args) -> int:
     from .web.server import serve
     serve(args.results, port=args.port, host=args.bind, intel=args)
@@ -320,6 +392,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--ja3", help="JA3 blocklist CSV (abuse.ch format)")
     a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
                    help="ip2asn TSV table (optionally .gz)")
+    a.add_argument("--suppress", help="cases.json from `beaconhunter case`; suppressed findings are held back")
     a.add_argument("--baseline", action="store_true",
                    help="also rank each destination against its own host's history")
     a.add_argument("--verbose", action="store_true")
@@ -335,6 +408,7 @@ def build_parser() -> argparse.ArgumentParser:
     lv.add_argument("--idle-timeout", type=float, default=120.0,
                     help="close a connection after this many seconds of silence (default 120)")
     lv.add_argument("--min-score", type=float, default=0.0)
+    lv.add_argument("--suppress", help="cases.json; suppressed findings are counted, not emitted")
     lv.add_argument("--monitored", action="append",
                     help="network being defended, CIDR (repeatable); only hosts inside are tracked")
     lv.add_argument("--json", nargs="?", const="-", help="write findings and stats to this path, or '-'")
@@ -356,6 +430,17 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    cs = sub.add_parser("case", help="cases and suppressions: take a finding, move it, remember the decision")
+    cs.add_argument("action", choices=["list", "import", "mark", "suppressions"])
+    cs.add_argument("--store", default="cases.json")
+    cs.add_argument("--id", help="case id for `mark`")
+    cs.add_argument("--state", help="new, triaged, escalated, benign or closed")
+    cs.add_argument("--reason", default="")
+    cs.add_argument("--by", default="")
+    cs.add_argument("--scope", default="endpoint", choices=list(triage.SCOPES))
+    cs.add_argument("--json-path", help="analysis JSON for `import`")
+    cs.set_defaults(func=cmd_case)
 
     s = sub.add_parser("serve", help="serve the local web demo")
     s.add_argument("--results", default="results")
