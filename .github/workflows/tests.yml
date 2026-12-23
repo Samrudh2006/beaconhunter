@@ -40,3 +40,5 @@ jobs:
         run: python scripts/holdout.py
       - name: README numbers still match the committed results
         run: python scripts/check_readme.py
+      - name: the facts page cites the commit its numbers came from
+        run: python scripts/stamp_facts.py --check
