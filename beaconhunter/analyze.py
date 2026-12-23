@@ -10,6 +10,7 @@ from typing import Optional
 
 from . import asn as asnmod
 from . import anomaly as anomalymod
+from . import enrich as enrichmod
 from . import baseline as basemod
 from . import beacon, dnsq, dnstunnel, flows, http as httpmod, packet as pkt, pcap, quic as quicmod, session, tls
 
@@ -303,6 +304,7 @@ def analyze_capture(
     asn_lookup=None,
     baseline: bool = False,
     anomaly: bool = False,
+    enrich: bool = False,
 ) -> dict:
     started = time.time()
     table = flows.FlowTable()
@@ -315,6 +317,8 @@ def analyze_capture(
     last_ts = None
 
     scan: dict = {}
+    ip_names: dict[str, list[str]] = {}
+    first_seen_by_ip: dict[str, float] = {}
     for rec in pcap.iter_records(path, scan):
         total += 1
         if linktype is None:
@@ -330,6 +334,11 @@ def analyze_capture(
             msg = dnsq.parse(p.payload)
             if msg is not None:
                 if msg.is_response:
+                    for answer in msg.answers:
+                        if answer and not answer.startswith("::"):
+                            seen = ip_names.setdefault(answer, [])
+                            if msg.qname not in seen and len(seen) < 5:
+                                seen.append(msg.qname)
                     dns_responses.append({
                         "ts": p.ts, "client": p.dst if p.dport == 53 else p.src,
                         "qname": msg.qname, "size": p.ip_len, "answers": msg.answers,
@@ -407,10 +416,15 @@ def analyze_capture(
         is_quic = False
         sni = None
         alpn: list[str] = []
+        first_seen_by_ip.setdefault(f.server, f.start)
         if f.proto == 6 and f.client_payload:
             hello = tls.parse_client_hello(f.client_payload)
             if hello:
                 ja3, ja4, sni, alpn = hello.ja3, hello.ja4, hello.sni, hello.alpn
+                if sni:
+                    seen = ip_names.setdefault(f.server, [])
+                    if sni not in seen and len(seen) < 5:
+                        seen.append(sni)
                 entry = ja3_table.setdefault(ja3, {
                     "ja3": ja3, "ja4": ja4, "count": 0, "snis": [], "clients": [],
                     "blocklisted": ja3 in blocklist, "label": blocklist.get(ja3),
@@ -719,6 +733,8 @@ def analyze_capture(
         "flagged_baseline": (baseline_block or {}).get("flagged", 0),
         "anomaly": anomaly_block,
         "flagged_anomaly": (anomaly_block or {}).get("flagged", 0),
+        "address_context": ({"names": ip_names, "first_seen": first_seen_by_ip}
+                            if enrich else None),
         "flagged_dns": sum(1 for t in tunnels if t.score >= DNS_FLAG_THRESHOLD),
         "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
