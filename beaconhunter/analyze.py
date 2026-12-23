@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from typing import Optional
 
 from . import asn as asnmod
+from . import anomaly as anomalymod
 from . import baseline as basemod
 from . import beacon, dnsq, dnstunnel, flows, http as httpmod, packet as pkt, pcap, quic as quicmod, session, tls
 
@@ -146,6 +147,75 @@ def load_popular_domains(path: Optional[str], limit: int = 200000) -> dict[str, 
 
 
 
+
+def _anomaly_pass(scored_flows, flow_meta, asn_lookup, *, keep: int = 40) -> dict:
+    """Score every accepted flow on evidence that is not timing.
+
+    Features are corpus-relative (how rare a fingerprint or an autonomous
+    system is in this capture) and host-relative (whether this host has used it
+    before, and how far the connection sits from the host's own median). The
+    scoring lives in anomaly.py; this pass only assembles the evidence.
+    """
+    model = anomalymod.AnomalyModel()
+    ja4_counts: dict = {}
+    asn_counts: dict = {}
+    for f in scored_flows:
+        meta = flow_meta.get(id(f)) or {}
+        ja4 = meta.get("ja4")
+        if ja4:
+            ja4_counts[ja4] = ja4_counts.get(ja4, 0) + 1
+        if asn_lookup is not None:
+            asn_num, _org = asn_lookup(f.server)
+            if asn_num is not None:
+                asn_counts[asn_num] = asn_counts.get(asn_num, 0) + 1
+    ja4_total = sum(ja4_counts.values())
+    asn_total = sum(asn_counts.values())
+    best: dict[tuple, dict] = {}
+    for f in sorted(scored_flows, key=lambda x: (x.start, x.client, x.server)):
+        meta = flow_meta.get(id(f)) or {}
+        ja4 = meta.get("ja4")
+        asn_num = None
+        if asn_lookup is not None:
+            asn_num, _org = asn_lookup(f.server)
+        bytes_total = f.client_bytes + f.server_bytes
+        upload_ratio = (f.client_bytes / bytes_total) if bytes_total else 0.5
+        fingerprint_rarity = (1.0 - (ja4_counts.get(ja4, 0) / ja4_total)
+                              if (ja4 and ja4_total) else 0.5)
+        asn_rarity = (1.0 - (asn_counts.get(asn_num, 0) / asn_total)
+                      if (asn_num is not None and asn_total) else 0.5)
+        scored = model.score(host=f.client, server=f.server, port=f.sport_srv, ja4=ja4,
+                             asn=asn_num, upload_ratio=upload_ratio,
+                             fingerprint_rarity=fingerprint_rarity, asn_rarity=asn_rarity)
+        key = (f.client, f.server, f.sport_srv)
+        if scored.score < scored.threshold:
+            continue
+        if scored.score <= best.get(key, {}).get("score", -1):
+            continue
+        best[key] = {
+            "client": f.client, "server": f.server, "server_port": f.sport_srv,
+            "proto": "TCP" if f.proto == 6 else "UDP", "method": "anomaly",
+            "first_seen": round(f.start, 3), "last_seen": round(f.end, 3),
+            "packets": f.packets, "bytes": f.bytes, "ja4": ja4, "sni": meta.get("sni"),
+            "asn": _asn_fields(asn_lookup, f.server),
+            **scored.to_dict(),
+        }
+    findings = sorted(best.values(), key=lambda r: r["score"], reverse=True)[:keep]
+    return {
+        "findings": findings,
+        "flagged": sum(1 for r in findings if r["score"] >= r["threshold"]),
+        "model": model.stats(),
+        "threshold": {
+            "default": anomalymod.DEFAULT_THRESHOLD,
+            "warmup_connections": anomalymod.WARMUP_CONNECTIONS,
+            "min_scored": anomalymod.MIN_SCORED,
+            "quantile": anomalymod.QUANTILE,
+            "floor": anomalymod.THRESHOLD_FLOOR,
+            "ceiling": anomalymod.THRESHOLD_CEILING,
+            "weights": anomalymod.WEIGHTS,
+        },
+    }
+
+
 def _baseline_pass(scored_flows, flow_meta, dest_flows, dest_ports, asn_lookup, *, keep: int = 40) -> dict:
     """Score every accepted flow against its own host's history, in time order.
 
@@ -232,6 +302,7 @@ def analyze_capture(
     monitored_hosts: Optional[list[str]] = None,
     asn_lookup=None,
     baseline: bool = False,
+    anomaly: bool = False,
 ) -> dict:
     started = time.time()
     table = flows.FlowTable()
@@ -388,7 +459,7 @@ def analyze_capture(
                 })
             elif f.sport_srv in (443, 80, 8443) and len(f.client_payload) >= 20:
                 quic_unparsed += 1
-        anomaly = 0.0
+        anomaly_evidence = 0.0
         reasons: list[str] = []
         benign_evidence = 0.0
         benign_reasons: list[str] = []
@@ -416,16 +487,16 @@ def analyze_capture(
                         "list, so the shared address is not treated as telemetry"
                         % (asnmod.TELEMETRY_ASNS[asn_num], asn_num, sni))
         if ja3 and ja3 in blocklist:
-            anomaly = 1.0
+            anomaly_evidence = 1.0
             reasons.append("JA3 matches the abuse.ch blocklist")
         if f.proto == 6 and f.sport_srv == 443 and f.client_payload.startswith(b"\x16") and not sni:
-            anomaly = max(anomaly, 0.5)
+            anomaly_evidence = max(anomaly_evidence, 0.5)
             reasons.append("TLS ClientHello without SNI")
         if f.proto == 6 and f.sport_srv == 443 and f.client_payload and not f.client_payload.startswith(b"\x16"):
-            anomaly = max(anomaly, 0.6)
+            anomaly_evidence = max(anomaly_evidence, 0.6)
             reasons.append("payload on port 443 is not TLS")
         if f.sport_srv not in COMMON_SERVER_PORTS:
-            anomaly = max(anomaly, 0.55)
+            anomaly_evidence = max(anomaly_evidence, 0.55)
             reasons.append("non-standard destination port %d" % f.sport_srv)
         if len(dest_ports[(f.client, f.server)]) >= 5:
             reasons.append("destination contacted on %d ports (scanner-like)" % len(dest_ports[(f.client, f.server)]))
@@ -433,14 +504,14 @@ def analyze_capture(
             list(f.client_ts),
             list(f.client_sizes),
             destination_flow_count=dest_flows[(f.client, f.server)],
-            anomaly=anomaly,
+            anomaly=anomaly_evidence,
             anomaly_reasons=reasons,
             benign_evidence=benign_evidence,
             benign_reasons=benign_reasons,
         )
         _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
         scored_flows.append(f)
-        flow_meta[id(f)] = {"ja4": ja4, "sni": sni, "anomaly": anomaly,
+        flow_meta[id(f)] = {"ja4": ja4, "sni": sni, "anomaly": anomaly_evidence,
                             "reasons": list(reasons), "benign": benign_evidence,
                             "benign_reasons": list(benign_reasons)}
         flow_rows.append({
@@ -495,15 +566,15 @@ def analyze_capture(
             continue
         starts = sorted(m.start for m in members)
         sizes = [int(sum(m.client_sizes)) for m in members]
-        anomaly = 0.0
+        anomaly_evidence = 0.0
         reasons = []
         if key[2] not in COMMON_SERVER_PORTS:
-            anomaly = 0.55
+            anomaly_evidence = 0.55
             reasons.append("non-standard destination port %d" % key[2])
         score = beacon.score_events(
             starts, sizes,
             destination_flow_count=dest_flows[(key[0], key[1])],
-            anomaly=anomaly,
+            anomaly=anomaly_evidence,
             anomaly_reasons=reasons,
         )
         _apply_penalties(score, len(dest_ports[(key[0], key[1])]))
@@ -571,6 +642,10 @@ def analyze_capture(
 
     session_rows = sorted(session_rows.values(), key=lambda r: r["score"], reverse=True)
     tunnels = dnstunnel.analyse(dns_queries, dns_responses)
+
+    anomaly_block = None
+    if anomaly:
+        anomaly_block = _anomaly_pass(scored_flows, flow_meta, asn_lookup, keep=keep)
 
     baseline_block = None
     if baseline:
@@ -642,6 +717,8 @@ def analyze_capture(
         "flagged_beacons": sum(1 for b in beacons if b["score"] >= FLAG_THRESHOLD),
         "baseline": baseline_block,
         "flagged_baseline": (baseline_block or {}).get("flagged", 0),
+        "anomaly": anomaly_block,
+        "flagged_anomaly": (anomaly_block or {}).get("flagged", 0),
         "flagged_dns": sum(1 for t in tunnels if t.score >= DNS_FLAG_THRESHOLD),
         "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
