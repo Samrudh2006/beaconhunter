@@ -256,10 +256,14 @@ cannot commit from the browser and it will not be given a write credential to do
 so - a token in a tab is a worse idea than the feature is good. The analyst's own
 git makes the commit, and the change lands with a name and a review on it.
 
-The panel is checked by the built page and by a JavaScript syntax check, and it
-is not yet exercised in a real browser: the site serves the previous build until
-this one is deployed. That will be verified by driving the deployed page, and
-this page will say so once it has been.
+Driven end to end against the deployed page (24 December 2026, in a browser,
+on the live console): a rule naming a field the engine does not have was
+refused with the known fields listed, a rule selecting `method = dns_tunnel` was
+accepted and returned one match at 76.7 on the loaded iodine capture - the same
+score the README publishes for that capture - and Download produced the rule and
+the command `git add detectors/tunnel-candidates.json && git commit -m
+'feat(detectors): add tunnel-candidates'`. The page holds no write credential
+and makes no API call, so the commit is the analyst's.
 
 ### Several sensors, one console (24 December 2026)
 
