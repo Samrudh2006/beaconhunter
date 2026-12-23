@@ -529,3 +529,29 @@ published corpus. It stays because deleting it would also delete the evidence
 that it was tried, and because the CTU-13 flow stream is the setting where it
 could warm up - though that corpus has no labelled C2 endpoints to score it
 against, so the question stays open rather than answered.
+
+---
+
+## BH-27 - Suppression is keyed to the host, and carries its reason
+
+**Decision.** Marking a finding benign writes a suppression keyed by
+(sensor, client, destination, port) into the same atomic JSON file that holds
+the cases, with the analyst, the timestamp and the reason. A host-wide scope
+exists for a host known to be good, and the record says which scope it used.
+
+**Alternatives.** One global ignore-list of addresses, which is what most small
+tools do; or suppression held only in the browser's local storage, which is
+what the console panel did before this.
+
+**Why this one.** An address is not benign in general. A vendor update endpoint
+that a workstation may talk to every hour is an intrusion if a database server
+starts talking to it, and a global list cannot tell the two apart. Keeping the
+reason beside the decision is what makes the list auditable when a detection
+goes quiet and somebody asks why.
+
+**Cost.** A suppression only covers the host it was made on, so the same benign
+destination seen from twenty hosts needs twenty decisions, or one host-scoped
+decision made deliberately. That is a real cost in analyst time and it is the
+trade this chooses: fewer silent holes, more keystrokes. Measured on the corpus:
+three decisions suppressed three findings on the next run and cost nothing, and
+one deliberately wrong decision hid exactly one labelled endpoint.
