@@ -85,7 +85,22 @@ def _mac_and_offset(linktype: int, data: bytes) -> Optional[tuple[int, int]]:
         if proto in (0x0800, 0x86DD):
             return proto, 20
         return None
-    if linktype in (pcap.LINKTYPE_RAW, pcap.LINKTYPE_NULL, pcap.LINKTYPE_LOOP):
+    if linktype in (pcap.LINKTYPE_NULL, pcap.LINKTYPE_LOOP):
+        # BSD loopback headers start with a four-byte address family, so the IP
+        # header is at offset 4. Reading them as raw IP made every frame from
+        # `tcpdump -i lo0` look like nothing at all: the family bytes were read
+        # as an IP version and the frame was dropped.
+        if len(data) < 4:
+            return None
+        # NULL writes the family in host byte order, LOOP in network order.
+        order = ">" if linktype == pcap.LINKTYPE_LOOP else "<"
+        family = struct.unpack(order + "I", data[:4])[0]
+        if family == 2:  # AF_INET
+            return 0x0800, 4
+        if family in (24, 28, 30):  # AF_INET6 as the BSDs and Linux spell it
+            return 0x86DD, 4
+        return None
+    if linktype == pcap.LINKTYPE_RAW:
         if not data:
             return None
         version = data[0] >> 4
