@@ -19,16 +19,19 @@
   "bound_bytes": 2215641088
  },
  "limit_flows": 400000,
+ "monitored": [
+  "147.32.0.0/16"
+ ],
  "totals": {
   "files": 7,
   "records": 2156659,
-  "seconds": 243.3,
-  "records_per_second": 8864.2,
-  "findings": 3338,
-  "flagged_labelled_botnet": 24,
+  "seconds": 234.0,
+  "records_per_second": 9216.5,
+  "findings": 2885,
+  "flagged_labelled_botnet": 25,
   "labelled_botnet_endpoints": 2078,
-  "flagged_without_botnet_label": 1438,
-  "peak_rss_mb": 99.1,
+  "flagged_without_botnet_label": 1320,
+  "peak_rss_mb": 84.0,
   "span_hours": 12.5
  },
  "files": [
@@ -38,28 +41,35 @@
    "records": 400000,
    "skipped": 4434,
    "span_hours": 1.63,
-   "seconds": 33.3,
-   "records_per_second": 11996.2,
-   "findings": 312,
+   "seconds": 29.8,
+   "records_per_second": 13420.6,
+   "findings": 324,
    "labelled_botnet_endpoints": 0,
    "flagged_labelled_botnet": 0,
-   "flagged_without_botnet_label": 144,
+   "flagged_without_botnet_label": 153,
    "state": {
     "sensor": "1",
     "packets": 0,
-    "connections": 400000,
+    "connections": 193133,
+    "untracked_connections": 206867,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 312,
-    "hosts": 4096,
-    "destinations": 6905,
-    "warm_hosts": 38,
-    "evicted_hosts": 132528,
+    "findings": 324,
+    "hosts": 281,
+    "destinations": 7557,
+    "warm_hosts": 92,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 33.35
+    "elapsed_s": 29.81
    },
-   "peak_rss_mb": 82.9,
-   "limit_flows": 400000
+   "peak_rss_mb": 70.0,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110818.binetflow",
@@ -67,28 +77,35 @@
    "records": 400000,
    "skipped": 8115,
    "span_hours": 3.04,
-   "seconds": 50.7,
-   "records_per_second": 7883.4,
-   "findings": 644,
+   "seconds": 49.0,
+   "records_per_second": 8167.1,
+   "findings": 536,
    "labelled_botnet_endpoints": 23,
-   "flagged_labelled_botnet": 4,
-   "flagged_without_botnet_label": 261,
+   "flagged_labelled_botnet": 5,
+   "flagged_without_botnet_label": 243,
    "state": {
     "sensor": "10",
     "packets": 0,
-    "connections": 400000,
+    "connections": 297564,
+    "untracked_connections": 102436,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 644,
-    "hosts": 4096,
-    "destinations": 12306,
-    "warm_hosts": 98,
-    "evicted_hosts": 80983,
+    "findings": 536,
+    "hosts": 327,
+    "destinations": 11749,
+    "warm_hosts": 136,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 50.75
+    "elapsed_s": 48.98
    },
-   "peak_rss_mb": 95.0,
-   "limit_flows": 400000
+   "peak_rss_mb": 80.7,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110819.binetflow",
@@ -96,28 +113,35 @@
    "records": 316465,
    "skipped": 9006,
    "span_hours": 1.72,
-   "seconds": 37.2,
-   "records_per_second": 8514.2,
-   "findings": 578,
+   "seconds": 35.7,
+   "records_per_second": 8872.2,
+   "findings": 456,
    "labelled_botnet_endpoints": 1492,
    "flagged_labelled_botnet": 6,
-   "flagged_without_botnet_label": 233,
+   "flagged_without_botnet_label": 208,
    "state": {
     "sensor": "12",
     "packets": 0,
-    "connections": 316465,
+    "connections": 235358,
+    "untracked_connections": 81107,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 578,
-    "hosts": 4096,
-    "destinations": 12093,
-    "warm_hosts": 100,
-    "evicted_hosts": 65021,
+    "findings": 456,
+    "hosts": 295,
+    "destinations": 10447,
+    "warm_hosts": 114,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 37.17
+    "elapsed_s": 35.67
    },
-   "peak_rss_mb": 91.8,
-   "limit_flows": 400000
+   "peak_rss_mb": 77.1,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110815.binetflow",
@@ -125,28 +149,35 @@
    "records": 400000,
    "skipped": 11998,
    "span_hours": 2.86,
-   "seconds": 50.5,
-   "records_per_second": 7923.0,
-   "findings": 590,
+   "seconds": 49.0,
+   "records_per_second": 8157.7,
+   "findings": 532,
    "labelled_botnet_endpoints": 12,
-   "flagged_labelled_botnet": 4,
-   "flagged_without_botnet_label": 262,
+   "flagged_labelled_botnet": 3,
+   "flagged_without_botnet_label": 249,
    "state": {
     "sensor": "4",
     "packets": 0,
-    "connections": 400000,
+    "connections": 307168,
+    "untracked_connections": 92832,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 590,
-    "hosts": 4096,
-    "destinations": 12319,
-    "warm_hosts": 95,
-    "evicted_hosts": 73375,
+    "findings": 532,
+    "hosts": 296,
+    "destinations": 10706,
+    "warm_hosts": 128,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 50.49
+    "elapsed_s": 49.03
    },
-   "peak_rss_mb": 98.8,
-   "limit_flows": 400000
+   "peak_rss_mb": 83.7,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110815-2.binetflow",
@@ -154,28 +185,35 @@
    "records": 127770,
    "skipped": 2062,
    "span_hours": 0.5,
-   "seconds": 14.3,
-   "records_per_second": 8961.4,
-   "findings": 285,
+   "seconds": 13.7,
+   "records_per_second": 9296.9,
+   "findings": 246,
    "labelled_botnet_endpoints": 192,
-   "flagged_labelled_botnet": 5,
-   "flagged_without_botnet_label": 129,
+   "flagged_labelled_botnet": 6,
+   "flagged_without_botnet_label": 104,
    "state": {
     "sensor": "5",
     "packets": 0,
-    "connections": 127770,
+    "connections": 93216,
+    "untracked_connections": 34554,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 285,
-    "hosts": 4096,
-    "destinations": 9341,
-    "warm_hosts": 67,
-    "evicted_hosts": 25605,
+    "findings": 246,
+    "hosts": 248,
+    "destinations": 6023,
+    "warm_hosts": 68,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 14.26
+    "elapsed_s": 13.74
    },
-   "peak_rss_mb": 99.1,
-   "limit_flows": 400000
+   "peak_rss_mb": 84.0,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110816-2.binetflow",
@@ -183,28 +221,35 @@
    "records": 112424,
    "skipped": 1653,
    "span_hours": 0.35,
-   "seconds": 11.2,
-   "records_per_second": 10047.3,
-   "findings": 268,
+   "seconds": 11.0,
+   "records_per_second": 10246.6,
+   "findings": 222,
    "labelled_botnet_endpoints": 17,
    "flagged_labelled_botnet": 1,
-   "flagged_without_botnet_label": 114,
+   "flagged_without_botnet_label": 95,
    "state": {
     "sensor": "7",
     "packets": 0,
-    "connections": 112424,
+    "connections": 85383,
+    "untracked_connections": 27041,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 268,
-    "hosts": 4096,
-    "destinations": 8932,
-    "warm_hosts": 84,
-    "evicted_hosts": 19595,
+    "findings": 222,
+    "hosts": 291,
+    "destinations": 5499,
+    "warm_hosts": 78,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 11.19
+    "elapsed_s": 10.97
    },
-   "peak_rss_mb": 63.4,
-   "limit_flows": 400000
+   "peak_rss_mb": 43.4,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   },
   {
    "file": "capture20110816-3.binetflow",
@@ -212,28 +257,36 @@
    "records": 400000,
    "skipped": 5465,
    "span_hours": 2.36,
-   "seconds": 46.1,
-   "records_per_second": 8677.9,
-   "findings": 661,
+   "seconds": 45.8,
+   "records_per_second": 8740.6,
+   "findings": 569,
    "labelled_botnet_endpoints": 342,
    "flagged_labelled_botnet": 4,
-   "flagged_without_botnet_label": 295,
+   "flagged_without_botnet_label": 268,
    "state": {
     "sensor": "8",
     "packets": 0,
-    "connections": 400000,
+    "connections": 316918,
+    "untracked_connections": 83082,
+    "monitored": [
+     "147.32.0.0/16"
+    ],
     "open_flows": 0,
     "dropped_flows": 0,
-    "findings": 661,
-    "hosts": 4096,
-    "destinations": 12823,
-    "warm_hosts": 94,
-    "evicted_hosts": 66869,
+    "findings": 569,
+    "hosts": 316,
+    "destinations": 10930,
+    "warm_hosts": 124,
+    "evicted_hosts": 0,
     "state_bound_bytes": 2215641088,
-    "elapsed_s": 46.1
+    "elapsed_s": 45.76
    },
-   "peak_rss_mb": 88.5,
-   "limit_flows": 400000
+   "peak_rss_mb": 74.1,
+   "limit_flows": 400000,
+   "monitored": [
+    "147.32.0.0/16"
+   ]
   }
- ]
+ ],
+ "run_note": "monitored 147.32.0.0/16: only hosts inside the defended network are tracked"
 }

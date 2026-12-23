@@ -45,11 +45,11 @@ def peak_rss_mb() -> float:
 
 
 def run_file(path: str, *, max_hosts: int, max_destinations: int, history: int,
-             limit: int | None = None) -> dict:
+             limit: int | None = None, monitored: list | None = None) -> dict:
     tracker = basemod.HostTracker(max_hosts=max_hosts, max_destinations=max_destinations,
                                   history=history)
     engine = live.LiveEngine(sensor=os.path.basename(os.path.dirname(path)),
-                             tracker=tracker)
+                             tracker=tracker, monitored=monitored)
     source = netflow.BinetflowSource(path)
     skipped = []
     records = 0
@@ -101,6 +101,7 @@ def run_file(path: str, *, max_hosts: int, max_destinations: int, history: int,
         "state": stats,
         "peak_rss_mb": peak_rss_mb(),
         "limit_flows": limit,
+        "monitored": monitored or [],
     }
 
 
@@ -112,6 +113,8 @@ def main() -> int:
                     help="stop each file after this many records (a partial run says so)")
     ap.add_argument("--resume", action="store_true",
                     help="keep the files already in --out and continue from the next one")
+    ap.add_argument("--monitored", action="append",
+                    help="network being defended, CIDR (repeatable)")
     ap.add_argument("--max-hosts", type=int, default=4096)
     ap.add_argument("--max-destinations", type=int, default=256)
     ap.add_argument("--history", type=int, default=basemod.HISTORY_PER_DESTINATION)
@@ -137,7 +140,7 @@ def main() -> int:
             continue
         row = run_file(path, max_hosts=args.max_hosts,
                        max_destinations=args.max_destinations, history=args.history,
-                       limit=args.limit_flows)
+                       limit=args.limit_flows, monitored=args.monitored)
         rows.append(row)
         print("%-40s %9d records %8.0f/s  %5d findings  %6.1f MB peak"
               % (row["file"], row["records"], row["records_per_second"],
@@ -184,6 +187,7 @@ def _write(args, rows, limit, max_hosts, max_destinations, history, *, partial: 
             "bound_bytes": basemod.state_bound_bytes(max_hosts, max_destinations, history),
         },
         "limit_flows": limit,
+        "monitored": args.monitored or [],
         "totals": {
             "files": len(rows),
             "records": sum(r["records"] for r in rows),

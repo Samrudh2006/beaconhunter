@@ -241,7 +241,8 @@ def cmd_live(args) -> int:
 
     popular, blocklist, asn_lookup = _load_intel(args)
     engine = live.LiveEngine(sensor=args.sensor, asn_lookup=asn_lookup,
-                             idle_timeout=args.idle_timeout, min_score=args.min_score)
+                             idle_timeout=args.idle_timeout, min_score=args.min_score,
+                             monitored=args.monitored)
     seen = [0]
     started = time.time()
     if args.iface:
@@ -334,6 +335,8 @@ def build_parser() -> argparse.ArgumentParser:
     lv.add_argument("--idle-timeout", type=float, default=120.0,
                     help="close a connection after this many seconds of silence (default 120)")
     lv.add_argument("--min-score", type=float, default=0.0)
+    lv.add_argument("--monitored", action="append",
+                    help="network being defended, CIDR (repeatable); only hosts inside are tracked")
     lv.add_argument("--json", nargs="?", const="-", help="write findings and stats to this path, or '-'")
     lv.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
     lv.add_argument("--ja3")
