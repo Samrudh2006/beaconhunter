@@ -18,6 +18,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://samrudh2006.github.io/beaconhunter/"
+Repository = "https://github.com/Samrudh2006/beaconhunter"
+Issues = "https://github.com/Samrudh2006/beaconhunter/issues"
+Changelog = "https://github.com/Samrudh2006/beaconhunter/releases"
+
 [project.scripts]
 beaconhunter = "beaconhunter.cli:main"
 
