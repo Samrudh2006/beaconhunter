@@ -93,6 +93,6 @@ jobs:
           # read. It is generated from the same source that built the wheel and
           # validated by its generator, so attaching it is a copy of the same
           # bytes, not a second opinion.
-          python -m pip install --disable-pip-version-check "cyclonedx-python-lib>=11,<12"
+          python -m pip install --disable-pip-version-check "cyclonedx-python-lib[json-validation]>=11,<12"
           python scripts/build_sbom.py
           gh release upload "${GITHUB_REF_NAME}" sbom.cdx.json --clobber
