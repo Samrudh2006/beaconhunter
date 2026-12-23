@@ -64,6 +64,12 @@ the next `analyze --suppress` holding that finding back.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
 **Decisions:** [`DECISIONS.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
 
+## Start here if you are new: [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md)
+
+One beacon, start to finish - score the capture, read which score component carries
+the claim and argue with that one, turn the finding into the single question that
+needs the host, and the trap that catches everyone (0.0% jitter is not proof).
+
 ## The console is a view over the same engine
 
 **Live console:** https://samrudh2006.github.io/beaconhunter/ - drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere. The console reads the same engine and the same result files the command line writes; it is a view over the detector, not the detector.
