@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it as below."
+title: "BeaconHunter: C2 beacon, session, DNS tunnel and TLS fingerprint detection over packet captures"
+type: software
+authors:
+  - family-names: Dwivedula
+    given-names: Samrudh
+    # Zenodo fills an ORCID in here once the account is linked; leave it out
+    # rather than inventing one.
+repository-code: "https://github.com/Samrudh2006/beaconhunter"
+url: "https://samrudh2006.github.io/beaconhunter/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-23"
+abstract: >-
+  A Python tool that scores packet captures for C2 beacons, sustained sessions, DNS tunnels and JA3 fingerprints, with the measurement behind every published number and the reasons behind every alert.
+keywords:
+  - network security
+  - c2 beacon detection
+  - pcap analysis
+  - dfir
+  - threat hunting
+  - dns tunnelling
+  - ja3
