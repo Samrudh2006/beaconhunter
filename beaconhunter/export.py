@@ -83,7 +83,6 @@ def sigma_rule(finding: dict, *, product: str = "beaconhunter") -> str:
         "  - a benign service at this address that the monitored host legitimately polls",
         "level: %s" % _level(score),
         "tags:",
-        "  - attack.command_and_control",
         "  - attack.t1071.001",
     ]
     return "\n".join(lines) + "\n"
@@ -98,6 +97,27 @@ def _unquote(value: str):
     return value
 
 
+# Sigma's tag grammar: a tag is a namespaced identifier, and under `attack.`
+# the only things that exist are technique (t), group (g) and software (s)
+# identifiers. A tactic name is not one of them, which is what the official
+# sigma-cli check reported for the tag this exporter used to write.
+SIGMA_ATTACK_TAG = re.compile(r"^attack\.(t\d{4}(\.\d{3})?|g\d{4}|s\d{4})$")
+
+
+def _tags(text: str) -> list:
+    tags, seen = [], False
+    for line in text.splitlines():
+        if line.startswith("tags:"):
+            seen = True
+            continue
+        if seen:
+            stripped = line.strip()
+            if not stripped.startswith("- "):
+                break
+            tags.append(stripped[2:].strip().strip("'\""))
+    return tags
+
+
 def validate_sigma(text: str, finding: dict, *, decoys: Optional[list] = None) -> list[str]:
     """Problems with a rule, checked by matching it against its own finding.
 
@@ -106,6 +126,9 @@ def validate_sigma(text: str, finding: dict, *, decoys: Optional[list] = None) -
     emitted text, not against the objects that produced it.
     """
     problems: list[str] = []
+    for tag in _tags(text):
+        if not SIGMA_ATTACK_TAG.match(tag):
+            problems.append("tag %s is not a Sigma ATT&CK tag" % tag)
     for key in ("title", "logsource", "detection", "level"):
         if "\n%s:" % key not in "\n" + text:
             problems.append("missing required key %s" % key)
