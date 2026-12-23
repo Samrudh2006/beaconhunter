@@ -50,7 +50,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**275 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**282 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -709,6 +709,62 @@ runs the same action through GitHub's own machinery on every push and asserts
 the count, the ticket and the failing mode; its first green run is what proves
 the GitHub side, and this page will say that until one exists.
 
+### Installing it, short of the publish (23 December 2026)
+
+```bash
+python -m build                                        # sdist and wheel into dist/
+python -m venv /tmp/venv
+/tmp/venv/bin/pip install dist/beaconhunter-1.0.0-py3-none-any.whl
+/tmp/venv/bin/beaconhunter --version                   # beaconhunter 1.0.0
+cd /tmp && /tmp/venv/bin/beaconhunter analyze sample-beacon.pcap
+```
+
+**Verified from the built artefacts, not from the repository.** Both the wheel
+and the sdist were built here and installed into a fresh virtualenv whose only
+packages are pip and setuptools, with `--no-index` so nothing could be fetched
+to fill a gap: `beaconhunter --version` prints `beaconhunter 1.0.0`, and a run
+from a different working directory over the sample capture reports the beacon at
+70.1 on 203.0.113.9 and exits 0. The wheel holds 48 files: the console script,
+every module, and all thirteen console assets including the favicons.
+
+Four things had to be fixed for that to be true, and each was wrong in a way a
+repository run never shows:
+
+- **The version was written twice**, in `pyproject.toml` and in
+  `analyze.ENGINE_VERSION`. It now lives in `beaconhunter/__init__.py` only;
+  `pyproject.toml` reads it through `[tool.setuptools.dynamic]`, the engine
+  stamps the same value into every result file, and `--version` prints it, so a
+  wheel cannot claim a version the code does not have.
+- **The package data missed two file types.** It declared `.html`, `.css` and
+  `.js`; the page loads two SVG marks and four PNG favicons, so an installed
+  console would have loaded without them. `tests/test_packaging.py` now walks
+  what `index.html` loads and fails when a file type is not declared.
+- **The intel tables are not shipped** - they are 11 MB. An installed CLI
+  resolves them to `~/.cache/beaconhunter/data` instead of a `data/` directory
+  beside the package, `beaconhunter fetch-intel` fills that directory, and a run
+  without them says so on stderr rather than quietly scoring without the SNI and
+  telemetry discount: a quieter number passing for the measured one is the
+  failure this project spends most of its README avoiding.
+- **`serve` needs a results directory**, and the wheel does not carry one: the
+  452 KB of measurements belong to this corpus. Pass `--results`, or run the
+  console from the repository.
+
+**Publishing is one step, and it is the repository owner's.**
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs on a
+published release: it builds, runs `twine check`, installs the wheel into a clean
+environment and analyses the sample capture with it, attaches `dist/` to the run,
+and uploads only when a `PYPI_API_TOKEN` secret exists. Without that secret the
+job is green with a notice saying the upload was skipped - a workflow that turns
+red because a secret is missing teaches everyone to ignore red. The one line the
+owner runs once:
+
+```bash
+gh secret set PYPI_API_TOKEN        # or Settings -> Secrets and variables -> Actions
+```
+
+then publish a release. Nothing was uploaded from here, no PyPI account was
+created and no token exists, so the upload path has not run.
+
 ## What it does not do
 
 - **It carries no ATT&CK mapping, on purpose.** BeaconHunter detects behaviour - periodicity, session shape, DNS tunnel structure, TLS fingerprints - and each detector is measured as a family. Putting a technique id on a detector would attach a T-number to a claim the code cannot support: a beacon score says nothing about which technique the implant implements. The families and their numbers are in `results/eval.json`; the ATT&CK mapping, including what is deliberately not covered, is LogHawk's.
@@ -730,7 +786,7 @@ the GitHub side, and this page will say that until one exists.
 ## Quickstart
 
 ```bash
-pip install -e .
+pip install -e .                        # or: python -m build && pip install dist/*.whl
 python -m beaconhunter fetch-captures
 python -m beaconhunter analyze 2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap
 ```
