@@ -54,7 +54,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**301 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**304 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -63,6 +63,18 @@ the next `analyze --suppress` holding that finding back.
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
 **Decisions:** [`DECISIONS.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+
+## Try it in one command
+
+```bash
+pip install beaconhunter
+beaconhunter demo
+```
+
+`demo` scores a bundled 23-minute capture (144 packets, one beacon at 70.1) and then
+prints the paragraph that explains that score - the five components, what each gave,
+and what would make it benign. `--json out.json` also writes the analysis. The capture
+ships inside the wheel, so it works in a fresh virtualenv with nothing to fetch.
 
 ## Start here if you are new: [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md)
 

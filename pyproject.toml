@@ -35,3 +35,4 @@ version = { attr = "beaconhunter.__version__" }
 
 [tool.setuptools.package-data]
 "beaconhunter.web" = ["*.html", "*.css", "*.js", "*.svg", "*.png"]
+"beaconhunter" = ["demo/*.pcap"]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import shutil
 import os
 import re
 import sys
@@ -121,6 +122,61 @@ def _print_capture(result: dict, min_score: float) -> None:
     if result.get("ja3s"):
         print("  server fingerprints (JA3S): %d distinct" % len(result["ja3s"]))
     print()
+
+
+DEMO_NOTE = (
+    "This is the demo: one bundled capture, the real engine, and nothing to fetch. "
+    "Point `beaconhunter analyze` at your own pcap when you have one."
+)
+
+
+def demo_sample() -> str:
+    """The bundled capture, whether this is a wheel, an sdist or a checkout."""
+    try:
+        from importlib.resources import files
+        return str(files("beaconhunter").joinpath("demo", "sample-beacon.pcap"))
+    except (ImportError, FileNotFoundError):  # pragma: no cover - very old Python
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo",
+                            "sample-beacon.pcap")
+
+
+def cmd_demo(args) -> int:
+    """Score the bundled capture and print the paragraph that explains it."""
+    sample = demo_sample()
+    if not os.path.exists(sample):
+        print("the demo capture is missing from this installation (%s)" % sample,
+              file=sys.stderr)
+        return 2
+    print(DEMO_NOTE)
+    print("capture: %s" % sample)
+    print()
+    import tempfile
+    handle, payload_path = tempfile.mkstemp(suffix=".json")
+    os.close(handle)
+    analyze_args = argparse.Namespace(
+        pcaps=[sample], json=payload_path, markdown="", min_score=55.0,
+        host=None, include_internal=False,
+        popular=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None,
+        ja3=None, asn=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
+        suppress=None, enrich=False, baseline=False, verbose=False)
+    code = cmd_analyze(analyze_args)
+    if code != 0:
+        return code
+    print()
+    try:
+        with open(payload_path, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        # The explanation is printed here rather than described: a demo that ends
+        # by telling someone which command to run has shown them a table, not what
+        # the tool is for.
+        from . import explain as explain_mod
+        print(explain_mod.explain_analysis(payload))
+    finally:
+        if args.json:
+            shutil.copyfile(payload_path, args.json)
+            print("\nwrote %s" % args.json)
+        os.unlink(payload_path)
+    return 0
 
 
 def cmd_analyze(args) -> int:
@@ -658,6 +714,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="beaconhunter", description="C2 beacon, session, DNS tunnel and TLS fingerprint detector for real pcaps")
     p.add_argument("--version", action="version", version="beaconhunter %s" % __version__)
     sub = p.add_subparsers(dest="command", required=True)
+
+    d = sub.add_parser("demo", help="score the bundled capture, no arguments needed")
+    d.add_argument("--json", nargs="?", const="demo-finding.json", default="",
+                   help="also write the analysis here")
+    d.set_defaults(func=cmd_demo)
 
     a = sub.add_parser("analyze", help="score one or more capture files")
     a.add_argument("pcaps", nargs="+")
