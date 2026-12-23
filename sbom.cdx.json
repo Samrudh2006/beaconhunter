@@ -1,0 +1,63 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/beaconhunter@1.0.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/beaconhunter@1.0.0",
+      "description": "C2 beacon, session, DNS tunnel and TLS fingerprint detector for real packet captures",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Samrudh2006/beaconhunter"
+        },
+        {
+          "type": "website",
+          "url": "https://samrudh2006.github.io/beaconhunter/"
+        },
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/beaconhunter/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "beaconhunter",
+      "properties": [
+        {
+          "name": "python:requires",
+          "value": ">=3.9"
+        },
+        {
+          "name": "dependencies:third-party",
+          "value": "none"
+        }
+      ],
+      "purl": "pkg:pypi/beaconhunter@1.0.0",
+      "type": "application",
+      "version": "1.0.0"
+    },
+    "tools": {
+      "components": [
+        {
+          "description": "Generated from pyproject.toml and the package version",
+          "name": "build_sbom.py",
+          "type": "application",
+          "version": "1"
+        }
+      ]
+    }
+  },
+  "specVersion": "1.5",
+  "version": 1
+}
