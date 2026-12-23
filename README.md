@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**160 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**166 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,39 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Scale on a flow-record stream (24 December 2026)
+
+The corpus above is 18 packet captures, 491 k flows. A sensor does not see
+packets for weeks; it sees flow records, and the streaming engine now reads
+them: `beaconhunter/netflow.py` parses the Argus `binetflow` records the CTU-13
+botnet dataset ships, and `beaconhunter live --zeek` reads Zeek `conn.log`.
+`scripts/scale_bench.py` streams those records through the same engine and
+measures cost, state and coverage.
+
+What was measured: 7 CTU-13 scenarios, 2 156 659 flow records covering 12.5
+hours of traffic (each file capped at 400 000 records, and the cap is recorded
+in [`results/scale.json`](results/scale.json)), at 8 864 records per second on
+one core, peak resident memory 99.1 MB, against a stated state bound of
+2 216 MB for the 4 096 hosts x 256 destinations x 128 timestamps the run was
+configured with. The bound is worst case and the measurement is what was held;
+both are in the file.
+
+What it does not prove: this is not a detection measurement and nothing here is
+added to the precision and recall above. CTU-13 is 2011 IRC-botnet traffic as
+flow records, so there is no payload to fingerprint, the session detector
+cannot run, and the labels are the publisher's per-flow ones rather than the
+labelled C2 endpoints the corpus uses. What the coverage line does show is
+uncomfortable and is published as measured: of 2 078 destinations the publisher
+labels as botnet traffic, 24 were flagged, and 1 438 flagged destinations carry
+no botnet label at all. At university-network host cardinality the configured
+4 096-host cap is also binding - scenario 1 alone evicted 132 528 hosts, and
+only 38 of the 4 096 tracked hosts ever earned a line of their own.
+
+That is the honest state of "weeks of flow data": the engine streams, the state
+is bounded, the cost is measured, and it does not yet scale to a network with
+that many hosts. The next change is to baseline the hosts an operator names as
+monitored rather than every source address in the stream.
 
 ## What it does not do
 

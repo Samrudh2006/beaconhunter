@@ -450,3 +450,29 @@ an answer to pass the candidate filters).
 on the flagged endpoint set in 8 of the 16 captures measured, and the gap is
 published per capture in `results/live.json`. Closing the second direction is
 outstanding work, not a solved problem.
+
+---
+
+## BH-24 - Flow records are a second input, measured on their own terms
+
+**Decision.** The streaming engine accepts Argus `binetflow` and Zeek
+`conn.log` records, and its scale is measured on the CTU-13 dataset (7
+scenarios, 2 156 659 flow records) rather than by re-running the 18-capture
+corpus more times.
+
+**Alternatives.** Repeat the packet corpus until the record count looks large,
+which measures nothing new; or fold CTU-13 into the published precision and
+recall, which would mix a 2011 IRC-botnet flow corpus into a number measured on
+labelled C2 endpoints from packet captures.
+
+**Why this one.** A flow record is the input a sensor actually has, and CTU-13
+is real traffic with the publisher's own labels, so it can answer the scale
+question honestly. Keeping it out of the published table keeps that table
+meaning what it says.
+
+**Cost.** The scale run reports a coverage figure that is poor (24 of 2 078
+labelled botnet destinations, 1 438 flagged destinations with no botnet label)
+and a host cap that is binding at university cardinality (132 528 host
+evictions in one scenario). It is published because it is what was measured;
+the fix - baseline only the hosts an operator names - is outstanding work, not
+a caveat that makes the number look better.
