@@ -56,6 +56,10 @@ jobs:
         run: python scripts/stamp_facts.py --check
       - name: the README's test count is the collected count
         run: python scripts/check_test_count.py
+      - name: The citation metadata validates against CFF 1.2.0
+        run: |
+          python -m pip install --disable-pip-version-check cffconvert
+          cffconvert --validate
       - name: The SBOM is what its generator writes, and the schema accepts it
         run: |
           python -m pip install --disable-pip-version-check "cyclonedx-python-lib>=11,<12"
