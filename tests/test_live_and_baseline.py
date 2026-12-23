@@ -195,3 +195,30 @@ class LiveEngineTests(unittest.TestCase):
         else:
             source.close()
             self.skipTest("AF_PACKET is available here, so there is no failure to check")
+
+
+class MonitoredNetworkTests(unittest.TestCase):
+    def test_only_hosts_inside_the_named_network_are_tracked(self):
+        engine = live.LiveEngine(monitored=["10.0.0.0/24"])
+        for ts in periodic(count=14):
+            engine.feed_connection(live.Connection(
+                client="8.8.4.4", server="203.0.113.9", port=443, proto=6,
+                start=ts, end=ts + 0.4, client_bytes=200, server_bytes=100,
+                packets=8, timestamps=(ts,)))
+        self.assertEqual(engine.findings, [])
+        self.assertEqual(engine.untracked, 14)
+        self.assertEqual(engine.stats()["hosts"], 0)
+
+    def test_a_host_inside_the_network_is_tracked_and_flagged(self):
+        engine = live.LiveEngine(monitored=["10.0.0.0/24"])
+        for ts in periodic(count=14):
+            engine.feed_connection(live.Connection(
+                client="10.0.0.5", server="203.0.113.9", port=443, proto=6,
+                start=ts, end=ts + 0.4, client_bytes=200, server_bytes=100,
+                packets=8, timestamps=(ts,)))
+        self.assertTrue(engine.findings)
+        self.assertEqual(engine.untracked, 0)
+
+    def test_a_bare_address_is_read_as_a_single_host(self):
+        engine = live.LiveEngine(monitored=["10.0.0.5"])
+        self.assertEqual([str(n) for n in engine.monitored], ["10.0.0.5/32"])

@@ -26,6 +26,7 @@ what is actually held.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import os
 import time
@@ -95,6 +96,16 @@ class Finding:
             "first_seen": self.first_seen, "last_seen": self.last_seen,
             "emitted_at": self.at, "reasons": self.reasons, "baseline": self.baseline,
         }
+
+
+def _networks(values: Optional[list[str]]):
+    """Parse --monitored values into networks; a bare address is a /32."""
+    if not values:
+        return []
+    out = []
+    for value in values:
+        out.append(ipaddress.ip_network(value, strict=False))
+    return out
 
 
 class _LiveFlows:
@@ -184,7 +195,8 @@ class LiveEngine:
     def __init__(self, *, sensor: str = "local", tracker: Optional[basemod.HostTracker] = None,
                  idle_timeout: float = DEFAULT_IDLE_TIMEOUT, asn_lookup=None,
                  keep_findings: int = 5000, min_score: float = 0.0,
-                 include_internal: bool = False) -> None:
+                 include_internal: bool = False,
+                 monitored: Optional[list[str]] = None) -> None:
         self.sensor = sensor
         self.tracker = tracker or basemod.HostTracker()
         self.idle_timeout = idle_timeout
@@ -192,6 +204,13 @@ class LiveEngine:
         self.keep_findings = keep_findings
         self.min_score = min_score
         self.include_internal = include_internal
+        # Which addresses are ours.  A sensor sees the whole internet as
+        # source addresses; baselining every one of them is what made the
+        # CTU-13 run evict 132,528 hosts in a single scenario while 38 of the
+        # 4,096 it tracked ever earned a line.  An operator names the
+        # networks being defended, and only hosts inside them are tracked.
+        self.monitored = _networks(monitored)
+        self.untracked = 0
         self.flows = _LiveFlows()
         self.findings: list[Finding] = []
         self.connections = 0
@@ -211,8 +230,21 @@ class LiveEngine:
         for flow in expired:
             self._score_flow(flow)
 
+    def _is_monitored(self, host: str) -> bool:
+        if not self.monitored:
+            return True
+        try:
+            addr = ipaddress.ip_address(host)
+        except ValueError:
+            return False
+        return any(addr in net for net in self.monitored)
+
     def feed_connection(self, conn: Connection) -> None:
         """A source that hands over finished connections, such as Zeek."""
+        if not self._is_monitored(conn.client):
+            self.untracked += 1
+            self.last_ts = max(self.last_ts, conn.end)
+            return
         self.connections += 1
         self.last_ts = max(self.last_ts, conn.end)
         verdict = self.tracker.observe(
@@ -332,6 +364,8 @@ class LiveEngine:
             "sensor": self.sensor,
             "packets": self.packets,
             "connections": self.connections,
+            "untracked_connections": self.untracked,
+            "monitored": [str(n) for n in self.monitored],
             "open_flows": len(self.flows),
             "dropped_flows": self.flows.dropped,
             "findings": len(self.findings),
