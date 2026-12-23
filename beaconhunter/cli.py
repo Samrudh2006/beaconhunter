@@ -158,7 +158,7 @@ def cmd_demo(args) -> int:
         host=None, include_internal=False,
         popular=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None,
         ja3=None, asn=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
-        suppress=None, enrich=False, baseline=False, verbose=False)
+        suppress=None, enrich=False, baseline=False, verbose=False, quiet_json=True)
     code = cmd_analyze(analyze_args)
     if code != 0:
         return code
@@ -254,7 +254,10 @@ def cmd_analyze(args) -> int:
         else:
             with open(args.json, "w") as fh:
                 fh.write(text)
-            print("wrote %s" % args.json, file=sys.stderr)
+            # `demo` writes its scratch payload here; naming a temp file the reader
+            # never asked for is noise on the one command meant to be noise-free.
+            if not getattr(args, "quiet_json", False):
+                print("wrote %s" % args.json, file=sys.stderr)
     if args.markdown:
         with open(args.markdown, "w") as fh:
             fh.write(render_markdown(results))
