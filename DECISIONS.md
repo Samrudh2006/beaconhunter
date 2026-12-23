@@ -583,3 +583,28 @@ from anywhere else has to be validated with a real parser, and the module says
 so rather than pretending to be general. The STIX pattern is a two-clause
 indicator over an address and a port, which is what a Sigma-style match can
 honestly express and is narrower than the finding's evidence.
+
+---
+
+## BH-29 - Passive DNS from the sensor's own traffic, and no reputation claim without a snapshot
+
+**Decision.** Enrichment fills ASN, first sighting and observed names from data
+the tool already has, and reports reputation as absent unless a dated blocklist
+snapshot is supplied. The output names every source and states which ones were
+unavailable.
+
+**Alternatives.** Call a free reputation API at analysis time, which needs an
+account key and network access the sensor may not have; or leave the context out
+entirely and let the analyst paste addresses into a search engine one at a time.
+
+**Why this one.** The names a sensor can produce from its own traffic are real
+passive DNS - the SNI and the DNS answers are exactly what a passive-DNS feed is
+built from - and they cost nothing and work offline. The honest gap is
+reputation, and filling it with a guess or with a stale undated list would be
+worse than saying nothing: an analyst who reads "no hit" as "clean" makes a
+worse decision than one who is told the check did not happen.
+
+**Cost.** Twenty of the 28 flagged addresses on the corpus have no name, because
+the malware addressed them by IP literal, so the context column is thin exactly
+where the detection is strongest. That is published rather than padded, and it
+is the reason a name is not required to flag.

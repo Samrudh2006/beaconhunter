@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**199 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**208 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,42 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Enrichment: what the sensor can say about an address, from free sources (24 December 2026)
+
+A finding that says one host talked to one address is a lead. The analyst's next
+questions are who that address is, when it was first seen, and what name it
+answers to. `beaconhunter/enrich.py` answers them from sources that need no
+account: the committed iptoasn table, the earliest sighting of the address in
+the traffic being analysed, and the names the traffic itself carried - the SNI
+the client sent and the DNS answers that resolved to it, which is passive DNS
+built from the sensor's own traffic rather than bought from a feed.
+`beaconhunter analyze --enrich` collects that context and `beaconhunter enrich`
+attaches it to every finding.
+
+Measured over every flagged finding on the corpus
+([`scripts/enrich_check.py`](scripts/enrich_check.py),
+[`results/enrich.json`](results/enrich.json)):
+
+| context | findings it could be filled for |
+|---|---:|
+| ASN and organisation | 27 of 28 |
+| a name the traffic carried | 8 of 28 |
+| earliest sighting | 28 of 28 |
+| a reputation hit | 0 of 28 |
+
+The two numbers worth reading are the small ones. Twenty of the 28 flagged
+addresses have no name at all, because the malware addressed them by IP literal
+and the traffic never carried an SNI or a DNS answer for them - which is itself
+a detection signal, and the reason a name is not required to flag. And
+reputation is zero because no snapshot is committed: abuse.ch's URLhaus and
+ThreatFox now require a free account key, and there is no keyless passive-DNS
+API worth using. Rather than claim a clean verdict it cannot support, the output
+names each source, says whether it was available, and states in the finding
+itself that no reputation was checked. A snapshot can be supplied with
+`--blocklist` in `address,threat,first_seen` form with a `# source:` and
+`# date:` header, and the source and date travel into every hit so a stale list
+cannot be read as today's.
 
 ### Taking a finding out: Sigma and STIX, read back and checked (24 December 2026)
 
