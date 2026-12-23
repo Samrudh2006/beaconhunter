@@ -502,3 +502,30 @@ has no history worth holding, and keeping it evicts the hosts that do.
 seven scenarios the change removes the churn and 118 unlabelled findings, and
 coverage barely moves (24 to 25 of 2 078 labelled destinations): the state
 problem is fixed, the detection gap on that corpus is not.
+
+---
+
+## BH-26 - The second detection family is published as a measured negative
+
+**Decision.** A per-host anomaly model over JA4 rarity, upload ratio, ASN
+rarity and port/destination novelty is implemented (`--anomaly`), measured
+alone and as a union with the other two detectors, and published in the README
+with the result it actually produced: 3 TP / 4 FP alone, and zero endpoints
+added to the union at the cost of four false positives (precision 0.857 to
+0.720).
+
+**Alternatives.** Leave it out and say the tool has two families; or tune the
+weights until the row looks respectable, which on 18 endpoints and 18 captures
+means fitting the corpus.
+
+**Why this one.** The question behind it - "is there ML in it" - deserves a
+number rather than an adjective, and a negative that is measured is worth more
+than a positive that is tuned. The reason is also measurable: the model needs a
+host's history before a deviation means anything, and only 11 of the 17 hosts
+across the corpus ever earned a line.
+
+**Cost.** A detector in the repository that does not earn its place on the
+published corpus. It stays because deleting it would also delete the evidence
+that it was tried, and because the CTU-13 flow stream is the setting where it
+could warm up - though that corpus has no labelled C2 endpoints to score it
+against, so the question stays open rather than answered.

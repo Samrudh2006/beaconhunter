@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**173 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**180 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,38 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### A second detection family, measured and published as a negative (24 December 2026)
+
+Periodicity and session shape both answer "is this a check-in?". A second
+family scores evidence that is not timing: JA4 rarity across the capture,
+upload-to-download ratio, ASN rarity, destination-port novelty and destination
+novelty, each judged as a deviation from the host's own median and spread
+(`beaconhunter/anomaly.py`, `--anomaly`). It is a per-host model in the same
+sense as the baselining above - every comparison is against that host, and the
+line it must cross is the host's own quantile once the host has history - and
+it is published as its own row, never blended into the two above.
+
+| detector | threshold | TP | FP | precision | recall | captures hit |
+|---|---:|---:|---:|---:|---:|---:|
+| per-host anomaly, alone | 60 | 3 | 4 | 0.429 | 0.167 | 2 / 14 |
+| beacons 55 + sessions 50 (published) | - | 18 | 3 | 0.857 | 1.000 | 14 / 14 |
+| beacons 55 + sessions 50 + anomaly 60 | - | 18 | 7 | 0.720 | 1.000 | 14 / 14 |
+
+The threshold sweep is in [`results/anomaly.json`](results/anomaly.json)
+(`scripts/anomaly_eval.py`); 40 to 60 all give the same 3 TP / 4 FP, and above
+65 it finds one endpoint or none.
+
+Read plainly: on this corpus the anomaly family adds **no endpoint** that the
+other two miss, and costs four false positives, taking the union's precision
+from 0.857 to 0.720. The reason is measurable rather than mysterious - the
+model needs a host's history before it can be surprised, and 18 short captures
+do not give it one: 11 of the 17 hosts across the corpus ever earned a line,
+and the captures where nothing warmed are exactly the ones where it finds
+nothing. It is kept in the repository as a measured negative rather than
+deleted, because "there is no ML in it" now has a number behind it and the
+question "would a second family help" can be re-asked on a stream long enough
+to answer it.
 
 ### Scale on a flow-record stream (24 December 2026)
 
