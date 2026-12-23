@@ -110,6 +110,25 @@ class Store:
         self.save()
         return case
 
+    def resolve(self, needle: str) -> str:
+        """The case id an analyst meant by a fragment of it.
+
+        A case id is capture|client|server|port and runs past seventy
+        characters, so the table truncates it and nobody retypes it. `case
+        mark --id 109.172.91.23` should find the case whose server that is;
+        a fragment that matches more than one case is an error naming them,
+        not a guess.
+        """
+        if needle in self.cases:
+            return needle
+        matches = [case_id for case_id in self.cases if needle in case_id]
+        if len(matches) == 1:
+            return matches[0]
+        if not matches:
+            raise KeyError("no case matches %r" % needle)
+        raise KeyError("%r matches %d cases: %s" % (needle, len(matches),
+                                                   ", ".join(sorted(matches)[:6])))
+
     def set_state(self, case_id: str, state: str, *, by: str = "", reason: str = "",
                   scope: str = "endpoint") -> Case:
         if state not in STATES:

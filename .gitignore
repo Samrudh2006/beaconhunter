@@ -6,3 +6,5 @@ package-lock.json
 data/tranco-top1m.csv
 data/ja3-blocklist.csv
 package.json
+build/
+*.egg-info/
