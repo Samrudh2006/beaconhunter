@@ -608,3 +608,26 @@ worse decision than one who is told the check did not happen.
 the malware addressed them by IP literal, so the context column is thin exactly
 where the detection is strongest. That is published rather than padded, and it
 is the reason a name is not required to flag.
+
+---
+
+## BH-30 - The PDF is written by hand, and the ticket is for a flagged finding
+
+**Decision.** The case ticket is a one-page PDF produced by a small writer in
+`ticket.py` with no dependency, beside a JSON version that carries the same
+fields plus the finding itself.
+
+**Alternatives.** Add reportlab, which is the usual answer and would have taken
+ten lines; or ship only JSON and let the consumer render it.
+
+**Why this one.** The package has no dependencies on purpose and the engine runs
+in a browser build; a PDF library would be the largest thing in the tree and
+would not run there. A ticket is a summary - a title, eight fields, evidence and
+sources - which is a few hundred bytes of text operators, and writing it by hand
+kept the dependency count at zero.
+
+**Cost.** The writer does one page of Helvetica and will not lay out a table or
+wrap a long word; anything richer needs a real library. The first version also
+ticketed a low-scoring candidate when a capture's real finding came from the
+session detector, which is why the ticket now takes the strongest finding that
+crossed the published line and marks a below-line candidate as one.
