@@ -215,3 +215,37 @@ kbd{background:#16202b;border:1px solid var(--line);border-radius:4px;padding:1p
   .drawer{width:100vw}
   .foot{font-size:var(--fs-10)}
 }
+
+/* ---------- suite band: one mark, one name, three tools, one hub ----------
+   Identical on all three consoles. The console keeps its own bar underneath,
+   its own accent and its own engine status; this band only carries what the
+   three share. */
+.suiteband{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:7px 18px;
+  background:#0b0c0e;border-bottom:1px solid #1b1f26;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:12px;line-height:1;
+}
+.suiteband a{text-decoration:none;color:inherit}
+.suiteband .sb-home{display:flex;align-items:center;gap:9px}
+.suiteband .sb-mark{width:17px;height:17px;display:block;flex:none}
+.suiteband .sb-name{
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:#98a1ad;font-weight:600;white-space:nowrap;
+}
+.suiteband .sb-home:hover .sb-name{color:#e9ecf1}
+.suiteband .sb-links{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.suiteband .sb-link{
+  font-size:12px;color:#98a1ad;padding:4px 9px;border-radius:6px;white-space:nowrap;
+}
+.suiteband .sb-link:hover{color:#e9ecf1;background:#15181c}
+.suiteband .sb-link.cur{font-weight:650}
+.suiteband.lh .sb-link.cur{background:#f0a726;color:#171410}
+.suiteband.bh .sb-link.cur{background:#2dd4bf;color:#08110f}
+.suiteband.ps .sb-link.cur{background:#f4f1ea;color:#14243d}
+@media (max-width:620px){
+  .suiteband{padding:8px 14px;gap:8px}
+  .suiteband .sb-links{margin-left:0;width:100%;padding-top:2px}
+  .suiteband .sb-link{padding:4px 8px;font-size:11.5px}
+}
