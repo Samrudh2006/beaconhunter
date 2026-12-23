@@ -183,13 +183,15 @@ class LiveEngine:
 
     def __init__(self, *, sensor: str = "local", tracker: Optional[basemod.HostTracker] = None,
                  idle_timeout: float = DEFAULT_IDLE_TIMEOUT, asn_lookup=None,
-                 keep_findings: int = 5000, min_score: float = 0.0) -> None:
+                 keep_findings: int = 5000, min_score: float = 0.0,
+                 include_internal: bool = False) -> None:
         self.sensor = sensor
         self.tracker = tracker or basemod.HostTracker()
         self.idle_timeout = idle_timeout
         self.asn_lookup = asn_lookup
         self.keep_findings = keep_findings
         self.min_score = min_score
+        self.include_internal = include_internal
         self.flows = _LiveFlows()
         self.findings: list[Finding] = []
         self.connections = 0
@@ -246,8 +248,32 @@ class LiveEngine:
             return starts
         return list(conn.timestamps) or [conn.start]
 
+    def _is_candidate(self, flow: flows.Flow) -> bool:
+        """The batch engine's candidate filters, applied to a streamed flow.
+
+        Without these the streaming path scores traffic the batch ranking never
+        looks at - DNS, LAN chatter, refused connections, scans - and reports
+        them as beacons.  Measured on the two week-long server captures, the
+        difference was 23 and 24 findings the batch ranking calls benign, which
+        is the whole parity gap on those files.
+        """
+        from .analyze import _non_routable
+
+        if flow.proto == 17 and (flow.cport == 53 or flow.sport_srv == 53):
+            return False
+        if not self.include_internal and _non_routable(flow.server):
+            return False
+        if flow.proto == 6:
+            if flow.synack == 0 and flow.rst > 0 and (flow.server_bytes == 0
+                                                      or flow.server_bytes > 512
+                                                      or flow.client_bytes > 2048):
+                return False
+            if flow.packets < 6 or not flow.server_ts:
+                return False
+        return bool(flow.client_ts)
+
     def _score_flow(self, flow: flows.Flow) -> None:
-        if not flow.client:
+        if not flow.client or not self._is_candidate(flow):
             return
         conn = Connection(
             client=flow.client, server=flow.server, port=flow.sport_srv, proto=flow.proto,
@@ -261,6 +287,8 @@ class LiveEngine:
                   anomaly: float, reasons: list, method: str) -> None:
         if len(series) < 4:
             return
+        from .analyze import _apply_penalties
+
         sizes = list(conn.client_sizes) or [conn.client_bytes]
         score = beacon.score_events(
             series, sizes,
@@ -270,6 +298,12 @@ class LiveEngine:
             rarity_reason=("host has contacted this destination %d time(s) before"
                            % verdict.prior_connections),
         )
+        state = self.tracker.hosts.get(conn.client)
+        ports = 0
+        if state is not None:
+            stat = state.dests.get((conn.server, conn.port, conn.proto))
+            ports = len(stat.ports) if stat is not None else 0
+        _apply_penalties(score, ports)
         self.tracker.record_score(verdict, score.score)
         threshold = verdict.threshold
         if score.score < threshold or score.score < self.min_score:

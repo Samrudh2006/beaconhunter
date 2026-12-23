@@ -42,19 +42,30 @@ class HostBaselineTests(unittest.TestCase):
         self.assertEqual(verdict.threshold, baseline.GLOBAL_THRESHOLD)
         self.assertFalse(verdict.warm)
 
-    def test_a_host_with_history_gets_its_own_line(self):
+    def test_a_quiet_host_keeps_the_published_line(self):
         tracker = baseline.HostTracker()
-        # Twenty quiet destinations, each scored low: the host's own line
-        # should settle at the floor rather than stay at the corpus line.
+        # A host whose own destinations all score low has no evidence that its
+        # normal traffic is unusual, so its line stays where the published one
+        # is: baselining raises the bar for a noisy host, it does not lower it.
         for i in range(baseline.WARMUP_CONNECTIONS + baseline.MIN_SCORED_DESTINATIONS):
             verdict = tracker.observe(host="10.0.0.5", server="198.51.100.%d" % i,
                                       port=443, proto=6, start=1000.0 + i)
             tracker.record_score(verdict, 10.0)
         verdict = tracker.observe(host="10.0.0.5", server="203.0.113.9", port=8443,
                                   proto=6, start=2000.0)
-        self.assertTrue(verdict.warm)
-        self.assertEqual(verdict.threshold, baseline.HOST_THRESHOLD_FLOOR)
+        self.assertFalse(verdict.warm)
+        self.assertEqual(verdict.threshold, baseline.GLOBAL_THRESHOLD)
         self.assertIn("never contacted", " ".join(verdict.reasons))
+
+    def test_a_host_line_never_drops_below_the_published_line(self):
+        tracker = baseline.HostTracker()
+        for i in range(baseline.WARMUP_CONNECTIONS + baseline.MIN_SCORED_DESTINATIONS):
+            verdict = tracker.observe(host="10.0.0.5", server="198.51.100.%d" % i,
+                                      port=443, proto=6, start=1000.0 + i)
+            tracker.record_score(verdict, 0.0)
+        verdict = tracker.observe(host="10.0.0.5", server="203.0.113.9", port=443,
+                                  proto=6, start=3000.0)
+        self.assertEqual(verdict.threshold, baseline.GLOBAL_THRESHOLD)
 
     def test_a_busy_host_raises_its_own_line(self):
         tracker = baseline.HostTracker()
