@@ -220,3 +220,15 @@ kbd{background:#16202b;border:1px solid var(--line);border-radius:4px;padding:1p
 /* ---------- suite band: one mark, one name, three tools, one hub ----------
    Identical on all three consoles. The console keeps its own bar underneath,
    its own accent and its own engine status; this band only carries what the
+
+/* ------------------------------------------------------------ detector lab */
+.lab { margin: 28px auto; max-width: 1180px; padding: 18px 20px; border: 1px solid var(--line, #1f2a37); border-radius: 14px; background: var(--panel, #0d1319); }
+.lab-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; margin-bottom: 12px; }
+.lab-head h2 { margin: 0; font-size: 18px; }
+.lab-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+.lab-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted, #8b9bb0); }
+.lab-field textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; padding: 10px; border-radius: 10px; border: 1px solid var(--line, #1f2a37); background: #070b0f; color: #d7e3f0; resize: vertical; }
+.lab-side { display: flex; flex-direction: column; gap: 10px; }
+.lab-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.lab-out { margin: 0; padding: 12px; border-radius: 10px; background: #070b0f; border: 1px solid var(--line, #1f2a37); color: #cfe0ef; font-size: 12px; line-height: 1.5; min-height: 120px; white-space: pre-wrap; }
+@media (max-width: 860px) { .lab-body { grid-template-columns: 1fr; } }

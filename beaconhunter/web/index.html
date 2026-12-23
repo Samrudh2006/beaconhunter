@@ -125,6 +125,28 @@
   </section>
 </main>
 
+<section class="lab" id="lab">
+  <div class="lab-head">
+    <h2>Detector lab</h2>
+    <span class="note">Write a rule, check it against the engine's own fields, run it on the capture loaded above. Nothing is uploaded; the rule is validated by the same code the CLI uses.</span>
+  </div>
+  <div class="lab-body">
+    <label class="lab-field">
+      <span>Rule (JSON)</span>
+      <textarea id="lab-spec" spellcheck="false" rows="14"></textarea>
+    </label>
+    <div class="lab-side">
+      <div class="lab-actions">
+        <button id="lab-validate" class="ghost">Validate</button>
+        <button id="lab-run" class="primary">Run on this capture</button>
+        <button id="lab-download" class="ghost">Download rule</button>
+      </div>
+      <pre id="lab-out" class="lab-out">Validate a rule to see what the engine thinks of it.</pre>
+      <p class="note" id="lab-commit">Installing writes the rule into <code>detectors/</code> and prints the command to commit it. The page holds no write credential, so the commit is yours.</p>
+    </div>
+  </div>
+</section>
+
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-head">
     <h2>Cases</h2>

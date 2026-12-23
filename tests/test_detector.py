@@ -127,3 +127,30 @@ class InstallTests(unittest.TestCase):
             json.dump({**detector.EXAMPLE, "severity": "nope"}, fh)
         with self.assertRaises(ValueError):
             detector.load(path)
+
+
+class ConsolePanelTests(unittest.TestCase):
+    """The panel has to exist in the page that ships, not only in the sources."""
+
+    def test_the_console_page_carries_the_lab(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "beaconhunter", "web", "index.html")) as fh:
+            page = fh.read()
+        self.assertIn("Detector lab", page)
+        for anchor in ("lab-spec", "lab-validate", "lab-run", "lab-download", "lab-out"):
+            self.assertIn(anchor, page)
+
+    def test_the_worker_validates_with_the_same_module(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "beaconhunter", "web", "engine.worker.js")) as fh:
+            worker = fh.read()
+        self.assertIn("from beaconhunter import analyze, detector", worker)
+        self.assertIn("detector.validate(spec)", worker)
+        self.assertIn("detector.run(spec, detector.rows_from_result(LAST))", worker)
+
+    def test_the_panel_offers_a_download_and_a_commit_command_not_a_commit(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "beaconhunter", "web", "app.js")) as fh:
+            app = fh.read()
+        self.assertIn("git add detectors/", app)
+        self.assertNotIn("api.github.com", app)
