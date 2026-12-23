@@ -51,11 +51,35 @@ INDEX_PAGE = """<!doctype html>
 """
 
 
+def _external_property() -> dict | None:
+    """The external-capture figure, only when a committed result file backs it.
+
+    The facts page reports how many published C2 names the tool found on
+    captures outside the corpus. That number is real, but nothing committed
+    records it: scripts/external_check.py prints its result and keeps no file.
+    A number in structured data has to come from a file, so this property is
+    emitted only when results/external.json exists - the shape external_check.py
+    writes with --json - and the facts page keeps the figure in its visible
+    table either way.
+    """
+    path = os.path.join(ROOT, "results", "external.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        rows = json.load(fh)
+    found = sum(1 for row in rows if row.get("found"))
+    labels = sum(len(row.get("labels") or []) for row in rows)
+    if not labels:
+        return None
+    return {"@type": "PropertyValue", "name": "External captures, published names found",
+            "value": "%d of %d" % (found, labels)}
+
+
 def structured_data(evaluated: dict, bench: dict) -> dict:
     """The schema.org block, every number read from a committed result file."""
     combined = evaluated["combined"]
     totals = bench["totals"]
-    return {
+    block = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "BeaconHunter",
@@ -71,7 +95,8 @@ def structured_data(evaluated: dict, bench: dict) -> dict:
         "author": {"@type": "Person", "name": "Samrudh Dwivedula",
                    "url": "https://github.com/Samrudh2006"},
         "sameAs": ["https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-"
-                   "detection-on-18-captures-then-checking-whether-the-number-48pg"],
+                   "detection-on-18-captures-then-checking-whether-the-number-48pg",
+                   "https://samrudh2006.github.io/soc-suite/"],
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "Captures evaluated",
              "value": str(len(evaluated["captures"]))},
@@ -88,7 +113,16 @@ def structured_data(evaluated: dict, bench: dict) -> dict:
             {"@type": "PropertyValue", "name": "Throughput megabytes per second",
              "value": "%.1f" % totals["megabytes_per_second"]},
         ],
+        "subjectOf": {
+            "@type": "TechArticle",
+            "url": "https://samrudh2006.github.io/soc-suite/docs/reports/beaconhunter-technical-report.pdf",
+            "name": "BeaconHunter technical report (PDF)",
+        },
     }
+    external = _external_property()
+    if external is not None:
+        block["additionalProperty"].insert(6, external)
+    return block
 
 
 def write_index(block: dict) -> None:
