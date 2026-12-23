@@ -635,20 +635,35 @@ path inside the mount. The 11 MB of intel tables under `data/` are left out;
 `beaconhunter fetch-intel` downloads them into a volume when an analyst wants
 the popularity discount and the ASN table.
 
-**Where the image is built.** Not on this machine: it has no container runtime -
-no `docker`, no `podman`, no `buildah`, and no `/var/run/docker.sock`.
+**Where the image is built, and what the build proved.** Not on this machine: it
+has no container runtime - no `docker`, no `podman`, no `buildah`, and no
+`/var/run/docker.sock`.
 [`.github/workflows/container.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/container.yml)
-does it on a GitHub runner and asserts what a person would check by hand: the
-process is uid 10001, the committed sample capture comes back with one finding
-and exit code 0 through a mounted volume, and `--min-score 100` returns none.
-The build step passed on its first run. That run also failed, and the defect was
-in the check rather than in the image: `docker run image id -u` runs the image's
-entrypoint, so it measured the CLI's argument parser instead of the user. The
-check now passes `--entrypoint id`. The other Dockerfile steps were verified
-here independently of any container: `python:3.12-slim` exists as a tag (Docker
-Hub registry API, HTTP 200), and the exact files the Dockerfile copies
-(`pyproject.toml`, `README.md`, `LICENSE`, `beaconhunter/`) install into a fresh
-virtualenv with `pip install .` and nothing else.
+does it on a GitHub runner and asserts what a person would check by hand. All
+four assertions are green on run
+[51377821293](https://github.com/Samrudh2006/beaconhunter/actions/runs/51377821293):
+the process is uid 10001; the committed sample capture comes back with one
+finding and exit code 0 through the documented stdout path; a mounted output
+directory owned by 10001 receives the same JSON; and a `--min-score` of 100
+leaves the finding in place, because a ranking floor ranks candidates and cannot
+unmake a finding that crossed a published line. The image is then pushed to
+GHCR and it pulls anonymously: `ghcr.io/samrudh2006/beaconhunter` resolves with
+tags `1.0.0` and `latest`.
+
+Getting there took four failures, and only one was the image's fault. `docker run
+image id -u` runs the image's entrypoint, so it measured the CLI's argument
+parser instead of the user; the check passes `--entrypoint id` now. The
+documented example mounted an output directory the container could not write to,
+because uid 10001 is not the host user; the example writes JSON to stdout now and
+the caveat is in the Dockerfile. The count then ran on a runner with no package
+installed; the runner installs it. And the assertion that a floor of 100 would
+find nothing was wrong about the tool - the tool was right.
+
+The other Dockerfile steps were verified here independently of any container:
+`python:3.12-slim` exists as a tag (Docker Hub registry API, HTTP 200), and the
+exact files the Dockerfile copies (`pyproject.toml`, `README.md`, `LICENSE`,
+`beaconhunter/`) install into a fresh virtualenv with `pip install .` and nothing
+else.
 
 ### A directory it follows (23 December 2026)
 
