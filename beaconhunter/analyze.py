@@ -19,7 +19,9 @@ SESSION_FLAG_THRESHOLD = 50.0
 DNS_FLAG_THRESHOLD = FLAG_THRESHOLD
 COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25, 21, 22}
 
-ENGINE_VERSION = "1.0.0"
+from . import __version__
+
+ENGINE_VERSION = __version__
 
 
 def flagged_rows(result: dict) -> list[dict]:
