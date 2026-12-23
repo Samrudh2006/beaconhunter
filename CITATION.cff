@@ -10,7 +10,11 @@ authors:
 repository-code: "https://github.com/Samrudh2006/beaconhunter"
 url: "https://samrudh2006.github.io/beaconhunter/"
 license: MIT
-version: "1.0.0"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25574281
+    description: "Zenodo DOI for this version"
+version: "1.0.1"
 date-released: "2026-12-23"
 abstract: >-
   A Python tool that scores packet captures for C2 beacons, sustained sessions, DNS tunnels and JA3 fingerprints, with the measurement behind every published number and the reasons behind every alert.

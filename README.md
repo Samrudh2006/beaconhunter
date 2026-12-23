@@ -2,6 +2,10 @@
 
 # BeaconHunter
 
+![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg)
+
+DOI: [10.5281/zenodo.25574281](https://doi.org/10.5281/zenodo.25574281)
+
 A detector that runs on a packet capture. It scores the connections in a file,
 prints the ones that look like command-and-control with the score and the
 reasons behind it, and writes a finding out as a Sigma rule, a STIX indicator
