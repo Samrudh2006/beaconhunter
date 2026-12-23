@@ -1,0 +1,126 @@
+{
+  "about": "Detector -> ATT&CK mapping for BeaconHunter. Each covered row cites the function in this repository that produces the signal; scripts/build_attack_matrix.py fails when a cited function no longer exists, so the mapping cannot outlive the code it describes. Rows with claim 'none' are techniques a packet capture could in principle speak to and this tool does not, with what it would take.",
+  "rows": [
+    {
+      "technique": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "claim": "covered",
+      "detector": "beacon",
+      "evidence": "beacon.score_events",
+      "detail": "Periodic check-ins on 80/443 scored on interval regularity, gap multiples, jitter and payload consistency."
+    },
+    {
+      "technique": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "claim": "covered",
+      "detector": "session",
+      "evidence": "session.score_session",
+      "detail": "Sustained sessions scored on non-TLS payload on 443, TLS without SNI, IP-literal addressing, byte direction and destination rarity."
+    },
+    {
+      "technique": "T1071.004",
+      "name": "Application Layer Protocol: DNS",
+      "claim": "covered",
+      "detector": "dnstunnel",
+      "evidence": "dnstunnel.analyse",
+      "detail": "Per-domain query bursts scored on unique-name count, subdomain length, entropy, TXT share, response bytes and query rate."
+    },
+    {
+      "technique": "T1571",
+      "name": "Non-Standard Port",
+      "claim": "covered",
+      "detector": "session",
+      "evidence": "session.score_session",
+      "detail": "A destination port outside the common set adds 15 points; it is one component of the session score, not a finding of its own.",
+      "measured": "component"
+    },
+    {
+      "technique": "T1573.002",
+      "name": "Encrypted Channel: Asymmetric Cryptography",
+      "claim": "partial",
+      "detector": "session",
+      "evidence": "tls.parse_client_hello",
+      "detail": "The JA3 and JA4 fingerprints are computed and a blocklist match scores; the payload is never decrypted, so what the channel carries is unknown to this tool."
+    },
+    {
+      "technique": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "claim": "partial",
+      "detector": "session",
+      "evidence": "session.score_session",
+      "detail": "Non-TLS payload on 443 and non-standard ports are scored, which is where a raw-socket implant usually appears, but no protocol identification is attempted: the tool cannot say which protocol it is."
+    },
+    {
+      "technique": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "claim": "partial",
+      "detector": "session",
+      "evidence": "session.score_session",
+      "detail": "The client/server byte ratio is scored in one direction only, as evidence of a check-in rather than a download. There is no per-host volume baseline, so a slow exfiltration under those thresholds is not visible."
+    },
+    {
+      "technique": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "claim": "partial",
+      "detector": "dnstunnel",
+      "evidence": "dnstunnel.analyse",
+      "detail": "Response bytes, TXT share and name entropy are the tunnelling signals that carry data out; the tool scores the channel, it does not reconstruct what left."
+    },
+    {
+      "technique": "T1008",
+      "name": "Fallback Channels",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Would need correlation across a host's destinations over a window long enough to see one channel stop and another start. aggregate.py merges sensors, not channels, and nothing here keeps that state."
+    },
+    {
+      "technique": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Would need a model over the queried names themselves. The DNS parser counts queries per name; it does not score a name as generated."
+    },
+    {
+      "technique": "T1568.001",
+      "name": "Dynamic Resolution: Fast Flux DNS",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Would need the answer sets across repeated resolutions of one name. The DNS pass keeps query counts and response bytes, not the address sets, so churn is invisible here."
+    },
+    {
+      "technique": "T1105",
+      "name": "Ingress Tool Transfer",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Would need the payload: file magic, entropy, or an HTTP body that is not HTML. The tool reads headers and sizes, never bodies."
+    },
+    {
+      "technique": "T1090",
+      "name": "Proxy",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Would need to notice a host that both accepts inbound sessions and originates beacon-like ones. Sessions are scored per destination, with no view of the host's role."
+    },
+    {
+      "technique": "T1205",
+      "name": "Traffic Signaling",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Port-knock and magic-packet signalling are sequences of refused connections, which the session scorer never sees: it only looks at sessions that established."
+    },
+    {
+      "technique": "T1046",
+      "name": "Network Service Discovery",
+      "claim": "none",
+      "detector": null,
+      "evidence": null,
+      "detail": "Deliberately not covered: the session scorer discounts a destination contacted on five or more ports as scanner-like, because scanning is the noise this tool is trying to see past. A scanner detector would need its own pass."
+    }
+  ]
+}

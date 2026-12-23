@@ -70,6 +70,21 @@ One beacon, start to finish - score the capture, read which score component carr
 the claim and argue with that one, turn the finding into the single question that
 needs the host, and the trap that catches everyone (0.0% jitter is not proof).
 
+## ATT&CK coverage, including what it does not cover
+
+[`docs/ATTACK-MATRIX.md`](docs/ATTACK-MATRIX.md) is generated from a detector-to-technique
+mapping (`docs/attack-mapping.json`), the measured results and the leave-one-capture-out
+held-out run. Each covered row names the function in this repository that produces the
+signal, and the generator fails when a cited function no longer exists - so the page
+cannot outlive the code it describes.
+
+It prints 4 covered rows across 3 techniques, 4 partial, and **7 techniques a packet
+capture could speak to and this tool does not** - fallback channels, DGA, fast flux,
+ingress tool transfer, proxy, traffic signalling and service discovery - each with what
+it would take. Coverage counts come from the 18 labelled endpoints in
+`results/eval.json`; the held-out recall and precision sit in the same row, so the
+written-against number and the held-out number are never read separately.
+
 ## The console is a view over the same engine
 
 **Live console:** https://samrudh2006.github.io/beaconhunter/ - drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere. The console reads the same engine and the same result files the command line writes; it is a view over the detector, not the detector.
