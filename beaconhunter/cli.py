@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import sys
@@ -11,6 +12,29 @@ from . import analyze, asn, evaluate, pcap
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
+
+
+def _check_inputs(args) -> list[str]:
+    """Problems with the arguments that would otherwise be silently ignored.
+
+    A mistyped --host did not fail: it became the label of a host that is not
+    in the capture, so the run scored nothing against it and looked clean. A
+    mistyped --popular, --ja3 or --asn path did not fail either: the loader
+    returned an empty table and the scoring quietly ran without the popularity
+    discount, which changes what the numbers mean. Both are inputs the analyst
+    asked for, so both stop the run instead of being dropped.
+    """
+    problems: list[str] = []
+    for value in args.host or []:
+        try:
+            ipaddress.ip_address(value)
+        except ValueError:
+            problems.append("--host %s: not an IP address" % value)
+    for attr, flag in (("popular", "--popular"), ("ja3", "--ja3"), ("asn", "--asn")):
+        path = getattr(args, attr, None)
+        if path and not os.path.exists(path):
+            problems.append("%s %s: no such file" % (flag, path))
+    return problems
 
 
 def _load_intel(args):
@@ -76,6 +100,11 @@ def _print_capture(result: dict, min_score: float) -> None:
 
 
 def cmd_analyze(args) -> int:
+    problems = _check_inputs(args)
+    if problems:
+        for problem in problems:
+            print("beaconhunter: %s" % problem, file=sys.stderr)
+        return 2
     popular, blocklist, asn_lookup = _load_intel(args)
     results = []
     unreadable = 0

@@ -196,3 +196,57 @@ class RobustnessTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommandLineInputTests(unittest.TestCase):
+    """An argument that cannot be honoured stops the run instead of vanishing.
+
+    A mistyped --host used to become the label of a host that is not in the
+    capture, so the run scored nothing against it and looked clean; a mistyped
+    --popular, --ja3 or --asn path used to load an empty table, and the scoring
+    silently ran without the popularity discount that the published numbers
+    depend on.
+    """
+
+    def _run(self, *args):
+        import io
+        import contextlib
+        from beaconhunter import cli
+
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cli.main(["analyze", *args])
+        return code, out.getvalue(), err.getvalue()
+
+    def _empty_capture(self):
+        handle = tempfile.NamedTemporaryFile("wb", suffix=".pcap", delete=False)
+        handle.write(struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1))
+        handle.close()
+        self.addCleanup(os.unlink, handle.name)
+        return handle.name
+
+    def test_a_host_that_is_not_an_ip_stops_the_run(self):
+        code, _, err = self._run(self._empty_capture(), "--host", "notanip")
+        self.assertEqual(code, 2)
+        self.assertIn("notanip", err)
+        self.assertIn("not an IP address", err)
+
+    def test_an_ipv6_host_is_accepted(self):
+        code, _, err = self._run(self._empty_capture(), "--host", "2001:db8::1")
+        self.assertNotIn("not an IP address", err)
+
+    def test_a_missing_popular_table_stops_the_run(self):
+        code, _, err = self._run(self._empty_capture(), "--popular", "/nope/popular.csv")
+        self.assertEqual(code, 2)
+        self.assertIn("--popular", err)
+        self.assertIn("no such file", err)
+
+    def test_a_missing_asn_table_stops_the_run(self):
+        code, _, err = self._run(self._empty_capture(), "--asn", "/nope/asn.tsv.gz")
+        self.assertEqual(code, 2)
+        self.assertIn("--asn", err)
+
+    def test_a_missing_ja3_blocklist_stops_the_run(self):
+        code, _, err = self._run(self._empty_capture(), "--ja3", "/nope/ja3.csv")
+        self.assertEqual(code, 2)
+        self.assertIn("--ja3", err)
