@@ -12,7 +12,7 @@ import time
 
 from . import aggregate as aggregatemod
 from . import detector as detectormod
-from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage
+from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage, watch as watchmod
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
@@ -66,6 +66,11 @@ def _print_capture(result: dict, min_score: float) -> None:
              "%.1f MB" % (result["size_bytes"] / 1e6), result["packets_total"],
              "" if result["packets_total"] == 1 else "s",
              result["flows"], ", ".join(result["monitored_hosts"]) or "no host"))
+    if result.get("suppressed"):
+        # Otherwise a run with a decision on record looks exactly like a run
+        # where the detector found nothing, and the analyst cannot tell a
+        # remembered benign from a miss.
+        print("  %d finding(s) held back by a case marked benign" % result["suppressed"])
     beacons = [b for b in result["beacons"] if b["score"] >= min_score]
     if beacons:
         print("  beacons")
@@ -379,22 +384,26 @@ def cmd_ticket(args) -> int:
         payload = json.load(fh)
     rows = list(payload.get("findings") or [])
     if not rows:
-        rows = list(payload.get("beacons") or []) + list(payload.get("sessions") or [])
+        # What crossed a published line, with the line it crossed: a ticket for
+        # a session judged at 50 was printing "line 55.0" and calling itself a
+        # beacon, because this read the two candidate lists and hard-coded the
+        # beacon threshold for both.
+        rows = analyze.flagged_rows(payload)
+    if not rows:
+        rows = detectormod.rows_from_result(payload)
     if not rows:
         print("beaconhunter ticket: no findings in %s" % args.json_path, file=sys.stderr)
         return 2
     # The ticket is for the strongest finding unless a specific one is asked
     # for: a list sorted by score starts at the top, and a list of low-scoring
-    # candidates does not.
-    # A ticket is written for something that was actually flagged. Candidates
-    # below the published line are kept in the analysis file as ranking
-    # evidence, and are only used here when nothing crossed the line.
-    flagged = [r for r in rows if float(r.get("score", 0.0)) >= 55.0]
-    ordered = sorted(flagged or rows, key=lambda r: float(r.get("score", 0.0)), reverse=True)
+    # candidates does not. Candidates below the published line are kept in the
+    # analysis file as ranking evidence, and are only used here when nothing
+    # crossed the line.
+    ordered = sorted(rows, key=lambda r: float(r.get("score", 0.0)), reverse=True)
     finding = ordered[args.finding_index] if args.finding_index < len(ordered) else ordered[0]
-    below_line = float(finding.get("score", 0.0)) < 55.0
-    finding = {**finding, "threshold": finding.get("threshold", 55.0),
-               "below_line": below_line}
+    threshold = float(finding.get("threshold") or 55.0)
+    below_line = float(finding.get("score", 0.0)) < threshold
+    finding = {**finding, "threshold": threshold, "below_line": below_line}
     context = (payload.get("address_context") or {})
     names = context.get("names") or {}
     first_seen = context.get("first_seen") or {}
@@ -440,9 +449,17 @@ def cmd_enrich(args) -> int:
 def cmd_export(args) -> int:
     with open(args.json_path) as fh:
         payload = json.load(fh)
-    rows = payload.get("findings") or payload.get("beacons") or []
+    # What crossed a published line, not the whole candidate list: exporting
+    # every candidate wrote a rule per connection above the ranking floor, so a
+    # capture with one finding produced twenty rules and the one that mattered
+    # was not the file a reader opened first. --all keeps the old behaviour for
+    # anyone who wants to sweep the candidates.
+    rows = payload.get("findings") or (
+        detectormod.rows_from_result(payload) if args.all else analyze.flagged_rows(payload))
+    skipped = 0 if payload.get("findings") or args.all else analyze.candidate_rows(payload) - len(rows)
     if not rows:
-        print("beaconhunter export: no findings in %s" % args.json_path, file=sys.stderr)
+        print("beaconhunter export: nothing in %s crossed a published line; --all exports the candidates"
+              % args.json_path, file=sys.stderr)
         return 2
     results = [exportmod.export(finding) for finding in rows]
     bad = [r for r in results if r["sigma_problems"] or r["stix_problems"]]
@@ -459,7 +476,10 @@ def cmd_export(args) -> int:
         target = args.out if args.format == "stix" else os.path.join(args.out, "stix.json")
         with open(target, "w") as fh:
             json.dump(bundle, fh, indent=1)
-    print("exported %d finding(s), %d with validation problems" % (len(results), len(bad)))
+    print("exported %d finding(s) that crossed a published line, %d with validation problems"
+          % (len(results), len(bad)))
+    if skipped:
+        print("  %d candidate(s) below the line were not exported; --all exports them" % skipped)
     for row in bad:
         for problem in row["sigma_problems"] + row["stix_problems"]:
             print("  %s: %s" % (row["finding_id"], problem), file=sys.stderr)
@@ -486,7 +506,13 @@ def cmd_case(args) -> int:
     if args.action == "import":
         with open(args.json_path) as fh:
             payload = json.load(fh)
-        rows = payload.get("findings") or payload.get("beacons") or []
+        # A queue holds what crossed a line. Importing the candidate list opened
+        # nineteen cases for a capture whose finding was the twentieth, and the
+        # one the analyst needed was not among them, because it was a session
+        # and this read only the beacon list.
+        rows = payload.get("findings") or analyze.flagged_rows(payload)
+        candidates = (len(rows) if payload.get("findings")
+                      else analyze.candidate_rows(payload))
         sensor = payload.get("sensor") or payload.get("file") or "local"
         opened = 0
         for finding in rows:
@@ -496,12 +522,24 @@ def cmd_case(args) -> int:
             opened += 1
         store.save()
         print("opened %d case(s) in %s" % (opened, args.store))
+        if candidates > opened:
+            print("  %d candidate(s) stayed below the published line and were not opened"
+                  % (candidates - opened))
         return 0
     if args.action == "mark":
-        case = store.set_state(args.id, args.state, by=args.by, reason=args.reason,
-                               scope=args.scope)
-        print("%s -> %s%s" % (case.id[:28], case.state,
-                              " (suppressed)" if case.state == "benign" else ""))
+        if not args.id:
+            print("beaconhunter case: mark needs --id", file=sys.stderr)
+            return 2
+        try:
+            case_id = store.resolve(args.id)
+            case = store.set_state(case_id, args.state, by=args.by, reason=args.reason,
+                                   scope=args.scope)
+        except (KeyError, ValueError) as exc:
+            print("beaconhunter case: %s" % (exc.args[0] if exc.args else exc), file=sys.stderr)
+            return 2
+        print("%s -> %s  %s:%d%s"
+              % (case.client, case.state, case.server, case.port,
+                 "  (suppressed)" if case.state == "benign" else ""))
         return 0
     if args.action == "suppressions":
         if args.json:
@@ -514,6 +552,50 @@ def cmd_case(args) -> int:
         return 0
     print("beaconhunter case: choose list, import, mark or suppressions", file=sys.stderr)
     return 2
+
+
+def cmd_watch(args) -> int:
+    if not os.path.isdir(args.directory):
+        print("beaconhunter watch: %s is not a directory" % args.directory, file=sys.stderr)
+        return 2
+    # A watcher writes to a pipe or a container log; without this the first
+    # report sits in a 8 KB buffer and `docker logs` shows nothing for minutes.
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
+    popular = args.popular if args.popular and os.path.exists(args.popular) else None
+    asn_table = args.asn if args.asn and os.path.exists(args.asn) else None
+
+    def report(rep) -> None:
+        if rep["error"]:
+            print("beaconhunter: %s: %s" % (rep["file"], rep["error"]), file=sys.stderr)
+            return
+        _print_capture(rep["result"], args.min_score)
+        print("  %d finding(s) queued as case(s), %d held back by a decision on record"
+              % (rep["opened"], rep["held_back"]))
+
+    print("following %s, %s -> %s"
+          % (args.directory, "one pass" if args.once else "every %gs" % args.interval, args.cases),
+          file=sys.stderr)
+    reports = watchmod.watch(args.directory, on_report=report, once=args.once,
+                             interval=args.interval, store_path=args.cases,
+                             settle=args.settle, min_score=args.min_score,
+                             popular=popular, asn_table=asn_table, ja3_blocklist=args.ja3,
+                             sensor=args.sensor)
+    if args.json:
+        summary = [{k: v for k, v in rep.items() if k != "result"} for rep in reports]
+        text = json.dumps(summary, indent=1)
+        if args.json == "-":
+            print(text)
+        else:
+            with open(args.json, "w") as fh:
+                fh.write(text)
+            print("wrote %s" % args.json, file=sys.stderr)
+    print("%d capture(s) analysed, %d case(s) opened"
+          % (len([r for r in reports if not r["error"]]),
+             sum(r["opened"] for r in reports)), file=sys.stderr)
+    return 0
 
 
 def cmd_serve(args) -> int:
@@ -624,6 +706,8 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("--json-path", required=True, help="analysis JSON holding the findings")
     ex.add_argument("--format", default="both", choices=["sigma", "stix", "both"])
     ex.add_argument("--out", required=True, help="directory for Sigma rules, or the STIX file path")
+    ex.add_argument("--all", action="store_true",
+                    help="export every candidate, not only findings that crossed a published line")
     ex.set_defaults(func=cmd_export)
 
     cs = sub.add_parser("case", help="cases and suppressions: take a finding, move it, remember the decision")
@@ -635,7 +719,23 @@ def build_parser() -> argparse.ArgumentParser:
     cs.add_argument("--by", default="")
     cs.add_argument("--scope", default="endpoint", choices=list(triage.SCOPES))
     cs.add_argument("--json-path", help="analysis JSON for `import`")
+    cs.add_argument("--json", action="store_true", help="machine-readable output for `list` and `suppressions`")
     cs.set_defaults(func=cmd_case)
+
+    w = sub.add_parser("watch", help="follow a directory and analyse each capture that lands in it")
+    w.add_argument("directory")
+    w.add_argument("--cases", default="cases.json", help="case store the new findings are queued into")
+    w.add_argument("--interval", type=float, default=2.0, help="seconds between passes")
+    w.add_argument("--settle", type=float, default=2.0,
+                   help="a file must be unchanged for this many seconds before it is read")
+    w.add_argument("--min-score", type=float, default=50.0)
+    w.add_argument("--once", action="store_true", help="one pass over the directory, then exit")
+    w.add_argument("--json", help="write a JSON summary of the pass here, or - for stdout")
+    w.add_argument("--sensor", help="label decisions are recorded against; default: the directory name")
+    w.add_argument("--popular", default=DEFAULT_POPULAR)
+    w.add_argument("--ja3")
+    w.add_argument("--asn", default=DEFAULT_ASN)
+    w.set_defaults(func=cmd_watch)
 
     s = sub.add_parser("serve", help="serve the local web demo")
     s.add_argument("--results", default="results")

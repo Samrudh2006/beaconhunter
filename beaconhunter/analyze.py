@@ -22,6 +22,37 @@ COMMON_SERVER_PORTS = {53, 80, 123, 443, 8080, 8443, 853, 993, 995, 587, 465, 25
 ENGINE_VERSION = "1.0.0"
 
 
+def flagged_rows(result: dict) -> list[dict]:
+    """The findings that crossed a published line, strongest first.
+
+    The candidate lists in a result file are ranking evidence: `beacons` holds
+    every connection above the ranking floor and most of it is below the line,
+    and a capture's real finding can sit in `sessions` or `dns_tunnels`
+    instead. Anything that acts on findings - a queue import, an export, a
+    ticket - has to start from what crossed, or the one finding that mattered
+    is one row in twenty and the list stops being a queue.
+    """
+    rows: list[dict] = []
+    for key, method, threshold in (
+        ("beacons", "beacon", FLAG_THRESHOLD),
+        ("sessions", "session", SESSION_FLAG_THRESHOLD),
+        ("dns_tunnels", "dns", DNS_FLAG_THRESHOLD),
+    ):
+        for row in result.get(key) or []:
+            if float(row.get("score", 0.0)) < threshold:
+                continue
+            rows.append({**row, "method": row.get("method") or method,
+                         "detector": method, "threshold": threshold})
+    rows.sort(key=lambda row: float(row.get("score", 0.0)), reverse=True)
+    return rows
+
+
+def candidate_rows(result: dict) -> int:
+    """How many candidate rows a result file holds, flagged or not."""
+    return sum(len(result.get(key) or [])
+               for key in ("beacons", "sessions", "dns_tunnels"))
+
+
 def engine_identity() -> dict:
     """Which engine and which cut-offs produced a capture result.
 
