@@ -43,32 +43,51 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/out"
-          mkdir -p "$out"
+          # The JSON goes to stdout and is redirected on the host, which needs no
+          # writable mount and is what the Dockerfile documents. The first run of
+          # this job mounted an output directory owned by the runner and failed
+          # with "Permission denied: '/out/analysis.json'": the container runs as
+          # uid 10001 and the mount was not writable by it. That is a real
+          # property of an unprivileged image, not a bug in the check, so this
+          # step proves the path that needs nothing, and the next step proves the
+          # mounted path once ownership is right.
           set +e
           docker run --rm \
             -v "$GITHUB_WORKSPACE/examples:/data:ro" \
-            -v "$out:/out" \
-            beaconhunter:ci analyze sample-beacon.pcap --json /out/analysis.json
+            beaconhunter:ci analyze sample-beacon.pcap --json - > "$RUNNER_TEMP/analysis.json"
           code=$?
           set -e
           echo "exit code: $code"
           test "$code" = "0"
+          test -s "$RUNNER_TEMP/analysis.json"
+          findings="$(python scripts/count_findings.py "$RUNNER_TEMP/analysis.json")"
+          echo "findings: $findings"
+          test "$findings" = "1"
+
+      - name: A mounted output directory works when its owner is the container's user
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/out"
+          mkdir -p "$out"
+          sudo chown -R 10001:10001 "$out"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/examples:/data:ro" \
+            -v "$out:/out" \
+            beaconhunter:ci analyze sample-beacon.pcap --json /out/analysis.json
           test -s "$out/analysis.json"
           findings="$(python scripts/count_findings.py "$out/analysis.json")"
-          echo "findings: $findings"
+          echo "findings through a writable mount: $findings"
           test "$findings" = "1"
 
       - name: A floor above the finding finds nothing
         shell: bash
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/out2"
-          mkdir -p "$out2"
           docker run --rm \
             -v "$GITHUB_WORKSPACE/examples:/data:ro" \
-            -v "$out2:/out" \
-            beaconhunter:ci analyze sample-beacon.pcap --min-score 100 --json /out/analysis.json
-          findings="$(python scripts/count_findings.py "$out2/analysis.json")"
+            beaconhunter:ci analyze sample-beacon.pcap --min-score 100 \
+            --json - > "$RUNNER_TEMP/analysis2.json"
+          findings="$(python scripts/count_findings.py "$RUNNER_TEMP/analysis2.json")"
           echo "findings above a floor of 100: $findings"
           test "$findings" = "0"
