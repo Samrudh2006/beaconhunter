@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**187 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**199 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,44 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Taking a finding out: Sigma and STIX, read back and checked (24 December 2026)
+
+An alert that cannot leave the tool is not an alert. `beaconhunter/export.py`
+writes a finding as a Sigma rule for Splunk or Elastic and as a STIX 2.1
+bundle, and `beaconhunter export --json-path result.json --format both --out
+rules/` writes them in bulk. Both formats are emitted as text and JSON by hand -
+no YAML library, no STIX library - so the exporter runs wherever the engine
+runs, including the browser build.
+
+The part that matters is that the output is read back. For every flagged
+finding on the corpus, [`scripts/export_check.py`](scripts/export_check.py)
+re-reads the emitted rule, matches it against the finding that produced it and
+against a decoy destination, and checks the STIX object's required properties,
+its RFC 3339 timestamps and the address and port inside its pattern:
+
+| step | findings |
+|---|---:|
+| flagged findings exported from 18 captures | 28 |
+| passed both validators | 28 |
+| failed | 0 |
+
+[`results/export.json`](results/export.json) holds the run and its failure list,
+which is empty here and is the bug list when it is not.
+
+What the rule claims and what it does not: the Sigma rule matches the
+destination address and port as they appear in a firewall or proxy log. A Sigma
+rule is a matching rule, not a detector, and shipping one that implied the
+behaviour would be a lie about what fires. The behaviour stays in the score and
+in the reasons, which are carried in the rule's description.
+
+Two bugs the validators caught while this was being written, both worth
+recording because both shipped past a passing test: the first version put a
+`note:` line inside the `tags:` list, which produced YAML that no parser
+accepts, and it wrote the date as `2026/12/2026`. The matching validator passed
+both, because it only ever looked at the selection block. Reading the output
+back is not the same as reading all of it, and the test that now parses the
+emitted YAML with a real parser is the one that would have caught it.
 
 ### Triage and feedback: a decision that is remembered (24 December 2026)
 

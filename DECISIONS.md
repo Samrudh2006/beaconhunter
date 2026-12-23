@@ -555,3 +555,31 @@ decision made deliberately. That is a real cost in analyst time and it is the
 trade this chooses: fewer silent holes, more keystrokes. Measured on the corpus:
 three decisions suppressed three findings on the next run and cost nothing, and
 one deliberately wrong decision hid exactly one labelled endpoint.
+
+---
+
+## BH-28 - An export is validated by reading it back, including its syntax
+
+**Decision.** Sigma and STIX output is validated by re-reading the emitted text:
+the Sigma rule is matched against the finding that produced it and against a
+decoy destination, and the STIX bundle is checked for its required properties,
+its timestamps and the address and port in its pattern. `scripts/export_check.py`
+runs both over every flagged finding on the corpus.
+
+**Alternatives.** Trust the objects that produced the text, which is what the
+first version did; or depend on a YAML and a STIX library to validate, which
+would put two dependencies in a package that deliberately has none and would
+not run in the browser build.
+
+**Why this one.** The emitter and the validator are written against the same
+narrow subset, so they can only catch each other's mistakes - which is exactly
+what happened: the first rule put a `note:` inside the `tags:` list and wrote
+`2026/12/2026` as a date, and the matching validator passed it because it never
+looked outside the selection block. A parse with a real YAML parser in the test
+suite now guards the syntax, and the validator guards the meaning.
+
+**Cost.** The validator only understands the subset this module emits; a rule
+from anywhere else has to be validated with a real parser, and the module says
+so rather than pretending to be general. The STIX pattern is a two-clause
+indicator over an address and a port, which is what a Sigma-style match can
+honestly express and is narrower than the finding's evidence.
