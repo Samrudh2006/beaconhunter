@@ -32,6 +32,11 @@ SENTENCE = re.compile(
 
 
 def results_commit() -> tuple[str, str]:
+    shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True).stdout.strip()
+    if shallow == "true":
+        raise SystemExit("this clone has no history; the check needs a full checkout "
+                         "(actions/checkout with fetch-depth: 0)")
     out = subprocess.run(
         ["git", "-C", ROOT, "log", "-1", "--format=%h %ad", "--date=short", "--", *RESULTS],
         capture_output=True, text=True, check=True).stdout.split()
