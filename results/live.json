@@ -1,0 +1,265 @@
+{
+ "generated": "2026-12-23",
+ "captures_dir": "/tmp/bh-captures",
+ "captures_measured": 10,
+ "captures_missing": [
+  "mta-2026-01-22-remcos (larger than --limit)",
+  "mta-2026-03-12-remcos (larger than --limit)",
+  "mta-2026-05-22-netsupport (larger than --limit)",
+  "mta-2026-11-12-cncmachinerms (larger than --limit)",
+  "mta-2026-12-01-downthedrain",
+  "mta-2026-11-25-web-server",
+  "mta-2026-12-04-web-server",
+  "elastic-dns-tunnel-iodine"
+ ],
+ "line": 55.0,
+ "parity": {
+  "captures_with_identical_endpoint_sets": 4,
+  "captures_compared": 10
+ },
+ "totals": {
+  "packets": 201978,
+  "seconds": 2.26
+ },
+ "captures": [
+  {
+   "id": "mta-2026-01-29-njrat",
+   "kind": "malware",
+   "packets": 2621,
+   "batch_endpoints": [
+    "104.248.130.195:10042",
+    "104.248.130.195:7492"
+   ],
+   "live_endpoints": [
+    "104.248.130.195:7492"
+   ],
+   "batch_only": [
+    "104.248.130.195:10042"
+   ],
+   "live_only": [],
+   "packets_per_second": 24704.7,
+   "elapsed_s": 0.11,
+   "first_finding_at_capture_s": 438.45,
+   "hosts": 2,
+   "destinations": 10,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-02-02-ghostweaver",
+   "kind": "malware",
+   "packets": 25841,
+   "batch_endpoints": [],
+   "live_endpoints": [
+    "142.250.114.94:443",
+    "142.251.151.119:443",
+    "142.251.186.94:443"
+   ],
+   "batch_only": [],
+   "live_only": [
+    "142.250.114.94:443",
+    "142.251.151.119:443",
+    "142.251.186.94:443"
+   ],
+   "packets_per_second": 83055.0,
+   "elapsed_s": 0.31,
+   "first_finding_at_capture_s": 94.87,
+   "hosts": 3,
+   "destinations": 46,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-05-27-netsupport",
+   "kind": "malware",
+   "packets": 45281,
+   "batch_endpoints": [
+    "89.110.110.119:443"
+   ],
+   "live_endpoints": [
+    "104.208.203.89:443",
+    "199.232.210.172:80",
+    "23.215.55.132:80",
+    "239.255.255.250:1900",
+    "89.110.110.119:443"
+   ],
+   "batch_only": [],
+   "live_only": [
+    "104.208.203.89:443",
+    "199.232.210.172:80",
+    "23.215.55.132:80",
+    "239.255.255.250:1900"
+   ],
+   "packets_per_second": 83544.5,
+   "elapsed_s": 0.54,
+   "first_finding_at_capture_s": 396.02,
+   "hosts": 1,
+   "destinations": 70,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-08-06-remcos",
+   "kind": "malware",
+   "packets": 619,
+   "batch_endpoints": [
+    "185.14.92.102:443"
+   ],
+   "live_endpoints": [
+    "185.14.92.102:443"
+   ],
+   "batch_only": [],
+   "live_only": [],
+   "packets_per_second": 113503.3,
+   "elapsed_s": 0.01,
+   "first_finding_at_capture_s": 1849.41,
+   "hosts": 1,
+   "destinations": 2,
+   "warm_hosts": 0,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-08-12-two-rats",
+   "kind": "malware",
+   "packets": 41041,
+   "batch_endpoints": [],
+   "live_endpoints": [
+    "10.8.12.1:53",
+    "5.161.67.220:443"
+   ],
+   "batch_only": [],
+   "live_only": [
+    "10.8.12.1:53",
+    "5.161.67.220:443"
+   ],
+   "packets_per_second": 113275.3,
+   "elapsed_s": 0.36,
+   "first_finding_at_capture_s": 148.76,
+   "hosts": 1,
+   "destinations": 23,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-09-08-xworm",
+   "kind": "malware",
+   "packets": 146,
+   "batch_endpoints": [
+    "43.228.157.141:7007"
+   ],
+   "live_endpoints": [
+    "43.228.157.141:7007"
+   ],
+   "batch_only": [],
+   "live_only": [],
+   "packets_per_second": 103458.1,
+   "elapsed_s": 0.0,
+   "first_finding_at_capture_s": 291.68,
+   "hosts": 1,
+   "destinations": 1,
+   "warm_hosts": 0,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-09-15-meshagent",
+   "kind": "malware",
+   "packets": 22998,
+   "batch_endpoints": [],
+   "live_endpoints": [],
+   "batch_only": [],
+   "live_only": [],
+   "packets_per_second": 122649.0,
+   "elapsed_s": 0.19,
+   "first_finding_at_capture_s": null,
+   "hosts": 1,
+   "destinations": 6,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-09-30-cncmachinerms",
+   "kind": "malware",
+   "packets": 32140,
+   "batch_endpoints": [],
+   "live_endpoints": [
+    "44.203.10.190:443",
+    "50.63.8.175:443"
+   ],
+   "batch_only": [],
+   "live_only": [
+    "44.203.10.190:443",
+    "50.63.8.175:443"
+   ],
+   "packets_per_second": 120344.8,
+   "elapsed_s": 0.27,
+   "first_finding_at_capture_s": 78.64,
+   "hosts": 1,
+   "destinations": 8,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-11-16-netsupport",
+   "kind": "malware",
+   "packets": 30269,
+   "batch_endpoints": [
+    "52.123.128.14:443",
+    "93.152.209.36:443"
+   ],
+   "live_endpoints": [
+    "10.11.16.2:53",
+    "104.208.203.89:443",
+    "104.21.35.159:443",
+    "150.171.87.254:443",
+    "167.82.48.223:443",
+    "23.219.89.37:443",
+    "40.90.67.15:443"
+   ],
+   "batch_only": [
+    "52.123.128.14:443",
+    "93.152.209.36:443"
+   ],
+   "live_only": [
+    "10.11.16.2:53",
+    "104.208.203.89:443",
+    "104.21.35.159:443",
+    "150.171.87.254:443",
+    "167.82.48.223:443",
+    "23.219.89.37:443",
+    "40.90.67.15:443"
+   ],
+   "packets_per_second": 65283.3,
+   "elapsed_s": 0.46,
+   "first_finding_at_capture_s": 179.08,
+   "hosts": 1,
+   "destinations": 88,
+   "warm_hosts": 1,
+   "state_bound_bytes": 138477568
+  },
+  {
+   "id": "mta-2026-08-06-initial-download",
+   "kind": "benign",
+   "packets": 1022,
+   "batch_endpoints": [],
+   "live_endpoints": [],
+   "batch_only": [],
+   "live_only": [],
+   "packets_per_second": 116552.8,
+   "elapsed_s": 0.01,
+   "first_finding_at_capture_s": null,
+   "hosts": 1,
+   "destinations": 3,
+   "warm_hosts": 0,
+   "state_bound_bytes": 138477568
+  }
+ ],
+ "engine": {
+  "version": "1.0.0",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "fa74cc76eb82b625ece65031a394fd59bf383834"
+ }
+}
