@@ -102,7 +102,15 @@ def validate(text: str) -> list:
         from cyclonedx.validation.json import JsonStrictValidator
     except ImportError:
         return ["cyclonedx-python-lib is not installed; cannot validate"]
-    error = JsonStrictValidator(SchemaVersion.V1_5).validate_str(text)
+    try:
+        error = JsonStrictValidator(SchemaVersion.V1_5).validate_str(text)
+    except Exception as exc:  # MissingOptionalDependencyException, and anything else
+        # The validator needs the "json-validation" extra; without it this raises
+        # rather than validating, and a check that quietly passes when it could
+        # not run is worse than no check. CI installs the extra, and this message
+        # is what tells the next person why.
+        return ["the CycloneDX validator could not run (%s: %s); install "
+                "cyclonedx-python-lib[json-validation]" % (type(exc).__name__, exc)]
     return [] if error is None else [str(error)]
 
 

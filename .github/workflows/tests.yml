@@ -62,5 +62,5 @@ jobs:
           cffconvert --validate
       - name: The SBOM is what its generator writes, and the schema accepts it
         run: |
-          python -m pip install --disable-pip-version-check "cyclonedx-python-lib>=11,<12"
+          python -m pip install --disable-pip-version-check "cyclonedx-python-lib[json-validation]>=11,<12"
           python scripts/build_sbom.py --check
