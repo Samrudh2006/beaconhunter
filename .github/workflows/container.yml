@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   image:
@@ -92,14 +93,48 @@ jobs:
           echo "findings through a writable mount: $findings"
           test "$findings" = "1"
 
-      - name: A floor above the finding finds nothing
+      - name: A ranking floor ranks, it does not unmake a finding
         shell: bash
         run: |
           set -euo pipefail
+          # The first version of this step asserted that --min-score 100 finds
+          # nothing. It found the finding, and it was right: --min-score is a
+          # ranking floor for the printed candidate list, and a finding is what
+          # crossed a published line - a floor that could hide one would be a way
+          # to make a real finding disappear by passing a number. So the step
+          # now asserts the documented behaviour: the floor changes the printed
+          # ranking and leaves the finding, and the artefact, untouched.
           docker run --rm \
             -v "$GITHUB_WORKSPACE/examples:/data:ro" \
             beaconhunter:ci analyze sample-beacon.pcap --min-score 100 \
             --json - > "$RUNNER_TEMP/analysis2.json"
           findings="$(python scripts/count_findings.py "$RUNNER_TEMP/analysis2.json")"
-          echo "findings above a floor of 100: $findings"
-          test "$findings" = "0"
+          echo "findings with a floor of 100: $findings"
+          test "$findings" = "1"
+          python - "$RUNNER_TEMP/analysis.json" "$RUNNER_TEMP/analysis2.json" <<'PY'
+          import json, sys
+          a, b = (json.load(open(path)) for path in sys.argv[1:3])
+          for capture_a, capture_b in zip(a.get("captures") or [a], b.get("captures") or [b]):
+              assert capture_a.get("beacons") == capture_b.get("beacons"), "the floor changed the artefact"
+          print("the floor left the artefact identical")
+          PY
+
+      # Only after the four assertions above have passed: an image nobody can
+      # pull is a CI artefact, and an image published before it works is worse
+      # than one that is not there. The repository's own GITHUB_TOKEN can write
+      # packages, so there is no PAT and no secret here either.
+      - name: Publish the image to GHCR
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          version="$(python -c 'import beaconhunter; print(beaconhunter.__version__)')"
+          docker tag beaconhunter:ci "$image:$version"
+          docker tag beaconhunter:ci "$image:latest"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$image:$version"
+          if [ "${GITHUB_REF}" = "refs/heads/main" ] || [ "${GITHUB_EVENT_NAME}" = "release" ]; then
+            docker push "$image:latest"
+          fi
+          echo "pushed $image:$version"
