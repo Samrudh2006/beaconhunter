@@ -731,3 +731,26 @@ two of them are missed for a different reason that no filter change fixes: on
 njRAT the host's own traffic is uniformly periodic, so its per-host line sits
 above the score its C2 reaches. That is the per-host baseline working as
 designed and costing recall, which is the trade BH-22 already records.
+
+---
+
+## BH-35 - The panel's statuses are translated into the store's states, and only driving it found that
+
+**Decision.** The console keeps its own words - `fp`, `assigned`, `closed` - and
+maps them onto the store's states (`benign`, `triaged`, `closed`) in one place
+before calling `/api/cases/mark`.
+
+**Alternatives.** Send the panel's status straight through, which is what the
+first version did.
+
+**Why this one.** The store refuses a state it does not know, which is right:
+a record reading `fp` cannot be acted on by anything. But the first version sent
+`fp` unchanged, so the mark call returned 400, the browser swallowed it because
+the call is fire-and-forget, and the panel showed a case that was never written
+anywhere. The HTTP tests passed throughout, because they call the API with the
+store's own words.
+
+**Cost.** A translation table to maintain. It was found by driving the panel in
+a headless browser against a local server and then reading the file on disk -
+which is the only check that would have caught it, and the reason the console is
+now verified that way rather than by a syntax check.
