@@ -1,0 +1,35 @@
+{
+ "generated": "2026-12-23",
+ "captures": 18,
+ "specs": [
+  {
+   "name": "smb-from-a-new-host",
+   "valid": true,
+   "problems": [],
+   "matches": 0,
+   "captures_hit": 0,
+   "examples": []
+  },
+  {
+   "name": "irregular-https-check-in",
+   "valid": true,
+   "problems": [],
+   "matches": 1,
+   "captures_hit": 1,
+   "examples": [
+    "mta-2026-11-16-netsupport 23.219.89.37:443"
+   ]
+  },
+  {
+   "name": "upload-heavy-session",
+   "valid": true,
+   "problems": [],
+   "matches": 2,
+   "captures_hit": 2,
+   "examples": [
+    "mta-2026-08-12-two-rats 5.252.177.69:80",
+    "mta-2026-09-15-meshagent 144.124.242.171:443"
+   ]
+  }
+ ]
+}

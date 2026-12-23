@@ -1,0 +1,129 @@
+"""A detector an analyst writes: validated before it runs, refused when it lies."""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import unittest
+
+from beaconhunter import detector
+
+ROW = {"server_port": 445, "events": 6, "score": 61.0, "method": "reconnect",
+       "jitter_pct": 22.5, "client_bytes": 250000, "server_bytes": 1000,
+       "server": "203.0.113.9", "sni": None}
+
+
+class ValidateTests(unittest.TestCase):
+    def test_the_shipped_example_is_valid(self):
+        self.assertEqual(detector.validate(detector.EXAMPLE), [])
+
+    def test_an_unknown_field_is_refused_with_the_known_ones_named(self):
+        problems = detector.validate({**detector.EXAMPLE,
+                                      "conditions": [{"field": "packet_loss", "op": "eq",
+                                                      "value": 1}]})
+        self.assertTrue(any("unknown field" in p and "server_port" in p for p in problems))
+
+    def test_an_unknown_operator_is_refused(self):
+        problems = detector.validate({**detector.EXAMPLE,
+                                      "conditions": [{"field": "events", "op": "approx",
+                                                      "value": 4}]})
+        self.assertTrue(any("unknown operator" in p for p in problems))
+
+    def test_a_value_of_the_wrong_type_is_refused(self):
+        problems = detector.validate({**detector.EXAMPLE,
+                                      "conditions": [{"field": "events", "op": "gte",
+                                                      "value": "four"}]})
+        self.assertTrue(any("value must be int" in p for p in problems))
+
+    def test_an_integer_is_accepted_where_a_float_is_expected(self):
+        spec = {**detector.EXAMPLE,
+                "conditions": [{"field": "jitter_pct", "op": "gte", "value": 15}]}
+        self.assertEqual(detector.validate(spec), [])
+
+    def test_a_rule_without_a_description_is_refused(self):
+        spec = {k: v for k, v in detector.EXAMPLE.items() if k != "description"}
+        self.assertTrue(any("description is required" in p for p in detector.validate(spec)))
+
+    def test_a_bad_severity_is_refused(self):
+        self.assertTrue(any("severity" in p
+                            for p in detector.validate({**detector.EXAMPLE,
+                                                        "severity": "urgent"})))
+
+    def test_a_bad_name_is_refused(self):
+        self.assertTrue(any("name must be" in p
+                            for p in detector.validate({**detector.EXAMPLE,
+                                                        "name": "SMB Rule!"})))
+
+    def test_a_pattern_that_does_not_compile_is_refused(self):
+        spec = {**detector.EXAMPLE,
+                "conditions": [{"field": "server", "op": "matches", "value": "[unclosed"}]}
+        self.assertTrue(any("does not compile" in p for p in detector.validate(spec)))
+
+    def test_a_pattern_on_a_numeric_field_is_refused(self):
+        spec = {**detector.EXAMPLE,
+                "conditions": [{"field": "events", "op": "matches", "value": "6"}]}
+        self.assertTrue(any("only applies to text fields" in p for p in detector.validate(spec)))
+
+
+class RunTests(unittest.TestCase):
+    def test_all_requires_every_condition(self):
+        spec = {**detector.EXAMPLE}
+        self.assertTrue(detector.matches(spec, ROW))
+        self.assertFalse(detector.matches(spec, {**ROW, "events": 1}))
+
+    def test_any_requires_one(self):
+        spec = {**detector.EXAMPLE, "match": "any",
+                "conditions": [{"field": "server_port", "op": "eq", "value": 445},
+                               {"field": "server_port", "op": "eq", "value": 8080}]}
+        self.assertTrue(detector.matches(spec, ROW))
+
+    def test_null_operators_work_on_a_missing_name(self):
+        self.assertTrue(detector.matches({"name": "no-sni-check", "description": "d",
+                                          "severity": "low", "conditions": [
+                                              {"field": "sni", "op": "is_null"}]}, ROW))
+
+    def test_run_counts_matches_and_refuses_an_invalid_spec(self):
+        out = detector.run(detector.EXAMPLE, [ROW, {**ROW, "server_port": 443}])
+        self.assertEqual(out["matches"], 1)
+        with self.assertRaises(ValueError):
+            detector.run({**detector.EXAMPLE, "severity": "nope"}, [ROW])
+
+    def test_rows_come_from_a_capture_result(self):
+        result = {"beacons": [{"server": "1.2.3.4", "server_port": 443, "score": 60}],
+                  "sessions": [{"server": "5.6.7.8", "server_port": 80, "score": 70}],
+                  "dns_tunnels": [{"domain": "x.example", "score": 80}]}
+        rows = detector.rows_from_result(result)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["method"], "beacon")
+        self.assertEqual(rows[1]["method"], "session")
+
+    def test_an_operator_against_a_missing_field_does_not_match(self):
+        spec = {"name": "port-check", "description": "d", "severity": "low",
+                "conditions": [{"field": "server_port", "op": "eq", "value": 445}]}
+        self.assertFalse(detector.matches(spec, {"server": "203.0.113.9"}))
+
+
+class InstallTests(unittest.TestCase):
+    def test_install_writes_the_spec_and_returns_a_commit_command(self):
+        directory = tempfile.mkdtemp(prefix="bh-detectors-")
+        written = detector.install(detector.EXAMPLE, directory=directory)
+        self.assertTrue(os.path.exists(written["path"]))
+        with open(written["path"]) as fh:
+            loaded = json.load(fh)
+        self.assertEqual(loaded["name"], detector.EXAMPLE["name"])
+        self.assertIn("git add", written["command"])
+        self.assertIn("git commit", written["command"])
+
+    def test_install_refuses_an_invalid_spec(self):
+        with self.assertRaises(ValueError):
+            detector.install({**detector.EXAMPLE, "severity": "nope"},
+                             directory=tempfile.mkdtemp())
+
+    def test_load_validates_what_it_reads(self):
+        directory = tempfile.mkdtemp(prefix="bh-detectors-")
+        path = os.path.join(directory, "bad.json")
+        with open(path, "w") as fh:
+            json.dump({**detector.EXAMPLE, "severity": "nope"}, fh)
+        with self.assertRaises(ValueError):
+            detector.load(path)

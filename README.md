@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**225 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**244 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,43 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### Detectors an analyst can write (24 December 2026)
+
+The three detectors are code because their scoring is arithmetic. A rule like
+"flag a flow to 445 from a host that repeats it" is not arithmetic, it is a
+predicate, and an analyst should be able to write it without touching Python.
+`beaconhunter/detector.py` is the small language for that: a spec is JSON with a
+name, a description, a severity and a list of conditions (field, operator,
+value, joined by `all` or `any`), and `beaconhunter detector validate|run|install`
+validates it, runs it over a capture result and writes it into `detectors/`.
+
+Validation is the point. A spec that names a field the engine does not produce,
+an operator that is not implemented, a value of the wrong type, a pattern that
+does not compile, or a rule with no description is refused with the known fields
+listed, rather than quietly matching nothing. A rule that matches nothing looks
+exactly like a quiet network.
+
+Measured with [`scripts/detector_check.py`](scripts/detector_check.py)
+([`results/detectors.json`](results/detectors.json)), three specs written by
+hand and run over all 18 captures:
+
+| spec | matches | captures |
+|---|---:|---:|
+| SMB with a repeatable interval (port 445, 4+ events) | 0 | 0 |
+| HTTPS check-ins that jitter (443, 8+ events, 15%+ jitter) | 1 | 1 |
+| upload-heavy session (client pushed more than 100 kB, server less) | 2 | 2 |
+
+Small numbers, and they are what the rules say: this corpus has no SMB traffic,
+one jittered HTTPS pattern and two upload-dominant sessions. A rule that found
+nothing is a fact about the traffic, not a failure of the rule.
+
+What the console does and does not do with this: it can author, validate and run
+a spec in the tab, and it hands the analyst the file plus the one-line command
+to commit it. It cannot commit from the browser, and it will not be given a
+write credential to do so - a token in a tab is a worse idea than the feature is
+good. The command is printed, the analyst's own git makes the commit, and the
+change lands with a name and a review on it.
 
 ### Several sensors, one console (24 December 2026)
 

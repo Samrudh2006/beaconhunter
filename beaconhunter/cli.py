@@ -11,6 +11,7 @@ import sys
 import time
 
 from . import aggregate as aggregatemod
+from . import detector as detectormod
 from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
@@ -312,6 +313,45 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_detector(args) -> int:
+    if args.action == "example":
+        print(json.dumps(detectormod.EXAMPLE, indent=1))
+        return 0
+    if args.action == "validate":
+        spec = json.load(open(args.spec))
+        problems = detectormod.validate(spec)
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        print("%s: %s" % (args.spec, "valid" if not problems else "invalid"))
+        return 0 if not problems else 1
+    if args.action == "run":
+        spec = detectormod.load(args.spec)
+        with open(args.json_path) as fh:
+            payload = json.load(fh)
+        results = payload.get("captures") or [payload]
+        total = 0
+        for result in results:
+            out = detectormod.run(spec, detectormod.rows_from_result(result))
+            total += out["matches"]
+            if out["matches"]:
+                print("%-40s %d match(es)" % (result.get("file", "capture"), out["matches"]))
+                for hit in out["hits"][:5]:
+                    print("   %5.1f  %-15s %-15s %5d  %s"
+                          % (hit.get("score", 0.0), hit.get("client", ""), hit.get("server", ""),
+                             hit.get("server_port", 0), hit.get("method", "")))
+        print("%d match(es) across %d capture(s)" % (total, len(results)))
+        return 0
+    if args.action == "install":
+        spec = detectormod.load(args.spec)
+        written = detectormod.install(spec, directory=args.directory)
+        print("wrote %s" % written["path"])
+        print("commit it with:")
+        print("  %s" % written["command"])
+        return 0
+    print("beaconhunter detector: choose example, validate, run or install", file=sys.stderr)
+    return 2
+
+
 def cmd_aggregate(args) -> int:
     blocks = []
     for path in args.results:
@@ -549,6 +589,13 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    dt = sub.add_parser("detector", help="write, validate, run and install a detector spec")
+    dt.add_argument("action", choices=["example", "validate", "run", "install"])
+    dt.add_argument("--spec", help="detector JSON file")
+    dt.add_argument("--json-path", help="analysis JSON to run the spec over")
+    dt.add_argument("--directory", default="detectors", help="where `install` writes the spec")
+    dt.set_defaults(func=cmd_detector)
 
     ag = sub.add_parser("aggregate", help="merge findings from several sensors into one ranked view")
     ag.add_argument("--results", nargs="+", required=True, help="analysis JSON files, one per sensor")
