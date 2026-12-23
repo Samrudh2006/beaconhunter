@@ -285,3 +285,119 @@ whether to trust it.
 **Cost.** The work reads as smaller than a "benchmark" would. It is also why the
 per-capture table and the per-family table are published: the reader can see how
 thin the evidence is for each family.
+
+---
+
+## BH-16 — A flag that cannot be honoured stops the run
+
+**Decision.** `--host` is parsed as an IP address before anything is read, and a
+value that is not one ends the run. `--popular`, `--ja3` and `--asn` fail with
+the flag and the path named when the file is missing (`9e5cf18`).
+
+**Alternatives.** Accept the value and carry on, which is what the first version
+did: a mistyped host became the label of a host that is not in the capture, so
+nothing was scored and the run printed a clean result for a host that does not
+exist. A mistyped intel path loaded an empty table, so scoring ran without the
+popularity discount and produced a normal-looking result that meant something
+else.
+
+**Why this one.** Both failures produce a plausible output rather than an error,
+and the intel one silently changes what the numbers mean. A tool whose output is
+evidence cannot guess.
+
+**Cost.** Five tests, and a run that stops where it used to continue. The same
+reasoning governs damaged captures (BH-12): a failed read must look like a
+failed read.
+
+---
+
+## BH-17 — Recall is counted per labelled endpoint, precision per finding
+
+**Decision.** Precision is per flagged finding; recall is per labelled C2
+endpoint, so 18 of 18 endpoints across 14 of 14 captures.
+
+**Alternatives.** Count both per flow, which makes the two numbers comparable
+and both meaningless: a capture with three endpoints is not three times as hard
+as one with one, and a tool that flags the same endpoint five times should not
+score better for it.
+
+**Why this one.** The unit a defender cares about is the implant conversation,
+not the flow. Counting endpoints is also what makes the misses legible: "two
+honest misses" is a sentence about endpoints.
+
+**Cost.** Precision and recall no longer share a denominator, so the pair cannot
+be read as a single confusion matrix. The README explains the two units next to
+the table.
+
+---
+
+## BH-18 — The corpus includes two week-long server captures on purpose
+
+**Decision.** 18 captures: 14 malware-traffic infections, 3 benign (a file
+download and two seven-day web-server scan captures with 489k flows between
+them), 1 DNS tunnel.
+
+**Alternatives.** Only infection captures plus a small clean sample, which is
+the usual shape and would produce a flattering false-positive count.
+
+**Why this one.** All three false positives come from the server captures. A
+corpus without them would report precision 1.000 and would never have found the
+inbound-scan problem that BH-11 exists to fix.
+
+**Cost.** 96% of the packets and most of the runtime are in two captures that
+carry no C2, and the benchmark takes 14 seconds instead of a fraction of one.
+
+---
+
+## BH-19 — The console never uploads the capture
+
+**Decision.** The engine runs in the tab through Pyodide in a Web Worker; the
+pcap is read from the file input and never leaves the browser.
+
+**Alternatives.** A server that accepts an upload, which is simpler and works on
+a phone.
+
+**Why this one.** A packet capture is the most sensitive artefact in this domain:
+it contains internal addresses, hostnames and often credentials. A public demo
+that asks for one would be asking strangers to hand over exactly what they
+should not.
+
+**Cost.** The browser path is roughly an order of magnitude slower (BH-13), and
+large captures are limited by tab memory. The demo cannot be used from a phone
+with a 500 MB capture.
+
+---
+
+## BH-20 — Charts, console and facts page all read the results files
+
+**Decision.** `scripts/charts.py`, the console and the facts page read
+`results/eval.json` and `results/index.json`; nothing is typed into a picture.
+
+**Alternatives.** Hand-maintained charts, which is how the first version worked.
+
+**Why this one.** A number in a chart is the hardest kind to notice going stale:
+it looks like a measurement and it never appears in a diff anyone reads. Reading
+the same file the table reads means a number cannot change in the table without
+changing in the picture.
+
+**Cost.** Regenerating charts is a build step, and a broken results file breaks
+the page rather than degrading quietly.
+
+---
+
+## BH-21 — The DNS tunnel detector is its own module with its own number
+
+**Decision.** DNS tunnelling is scored separately (1 of 1 capture, precision and
+recall 1.000) rather than folded into the beacon or session scores.
+
+**Alternatives.** Add a tunnel term to the flow score, which would give one
+number for the whole tool.
+
+**Why this one.** A tunnel is a different behaviour measured on different
+evidence (unique-label ratio, label entropy, TXT share, query rate) and there is
+exactly one capture with a label. Folding a 1-of-1 result into a corpus score
+would let one capture move the headline.
+
+**Cost.** A headline that is really three detectors, and a reader who has to
+hold three numbers. The README states the DNS result next to the others rather
+than burying it.

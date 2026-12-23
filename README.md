@@ -12,7 +12,7 @@ A C2 detection console for real packet captures: periodic beacons, sustained RAT
 
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
-**Decisions:** [`DECISIONS.md`](DECISIONS.md) - 15 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+**Decisions:** [`DECISIONS.md`](DECISIONS.md) - 21 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
 
 **Walkthrough film (1:47):** <https://samrudh2006.github.io/beaconhunter/video/beaconhunter-walkthrough.mp4> - the console running over the corpus, with the measured numbers on screen.
 
