@@ -655,3 +655,28 @@ capture disappears upstream the nightly fails for a reason that has nothing to
 do with the detectors, and the artifact is what tells the two apart. The
 workflow itself was written here and not executed by GitHub, which the README
 says rather than implying a green run.
+
+---
+
+## BH-32 - Multi-sensor merging keeps provenance and orders by corroboration
+
+**Decision.** Merging several sensors produces one row per (sensor, host,
+destination, port), keeps the strongest score, carries the list of sensors that
+saw it, and sorts by how many sensors agree before score. No score is averaged
+or combined.
+
+**Alternatives.** Sum or average the scores across sensors, which produces a
+number that is not a score of anything; or keep one row per sensor and let the
+analyst deduplicate by eye.
+
+**Why this one.** A destination three sensors flagged is corroborated - a fact
+about the network, not a stronger version of one sensor's judgement. Keeping
+provenance means a merged alert can still be traced to the machine that saw it,
+and the ordering gives corroboration the weight it deserves without inventing
+arithmetic.
+
+**Cost.** Two sensors that disagree about the same endpoint are shown as one row
+with the stronger score, so the disagreement itself is invisible; the losing row
+is still in the per-sensor files. And the measurement on this corpus is
+mechanical: no destination appears on two segments, so corroboration is zero by
+construction and the number says nothing about a real deployment.

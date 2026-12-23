@@ -10,6 +10,7 @@ import re
 import sys
 import time
 
+from . import aggregate as aggregatemod
 from . import analyze, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
@@ -311,6 +312,28 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_aggregate(args) -> int:
+    blocks = []
+    for path in args.results:
+        with open(path) as fh:
+            payload = json.load(fh)
+        if "captures" in payload:
+            for capture in payload["captures"]:
+                blocks.append({"sensor": capture.get("id", path), "findings": capture.get("beacons", [])})
+            continue
+        findings = payload.get("findings") or payload.get("beacons") or []
+        blocks.append({"sensor": payload.get("sensor") or payload.get("file") or path,
+                       "findings": findings})
+    merged = aggregatemod.merge(blocks)
+    with open(args.out, "w") as fh:
+        json.dump(merged, fh, indent=1)
+    print("%d sensor(s), %d findings in, %d endpoints out, %d corroborated by more than one sensor"
+          % (merged["sensor_count"], merged["findings_in"], merged["endpoints_out"],
+             merged["corroborated"]))
+    print("wrote %s" % args.out)
+    return 0
+
+
 def cmd_ticket(args) -> int:
     with open(args.json_path) as fh:
         payload = json.load(fh)
@@ -526,6 +549,11 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    ag = sub.add_parser("aggregate", help="merge findings from several sensors into one ranked view")
+    ag.add_argument("--results", nargs="+", required=True, help="analysis JSON files, one per sensor")
+    ag.add_argument("--out", default="merged.json")
+    ag.set_defaults(func=cmd_aggregate)
 
     tk = sub.add_parser("ticket", help="write a case ticket as JSON and/or a one-page PDF")
     tk.add_argument("--json-path", required=True, help="analysis JSON holding the findings")
