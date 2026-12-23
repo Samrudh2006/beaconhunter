@@ -14,7 +14,7 @@ import time
 from . import aggregate as aggregatemod
 from . import detector as detectormod
 from . import __version__
-from . import analyze, explain, asn, enrich as enrichmod, evaluate, export as exportmod, pcap, ticket as ticketmod, triage, watch as watchmod
+from . import analyze, explain, asn, enrich as enrichmod, evaluate, export as exportmod, ionout, pcap, ticket as ticketmod, triage, watch as watchmod
 
 def data_dir() -> str:
     """Where the intel tables live: this repository's data/, or a user cache.
@@ -262,6 +262,12 @@ def cmd_analyze(args) -> int:
         with open(args.markdown, "w") as fh:
             fh.write(render_markdown(results))
         print("wrote %s" % args.markdown, file=sys.stderr)
+    if getattr(args, "ion", None):
+        if not ionout.available():
+            print(ionout.MISSING, file=sys.stderr)
+            return 2
+        written = ionout.write(payload, args.ion)
+        print("wrote %s (%d bytes of Ion)" % (args.ion, written), file=sys.stderr)
     if unreadable and unreadable == len(args.pcaps):
         return 2
     if results and not any(r["packets_parsed"] for r in results):
@@ -727,6 +733,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("pcaps", nargs="+")
     a.add_argument("--json", nargs="?", const="-", help="write JSON to this path, or '-' for stdout")
     a.add_argument("--markdown", help="write a markdown report")
+    a.add_argument("--ion", metavar="PATH",
+                   help="also write the analysis as Amazon Ion (needs beaconhunter[ion])")
     a.add_argument("--min-score", type=float, default=55.0)
     a.add_argument("--host", action="append", help="monitored host IP (repeatable); default: auto-detect")
     a.add_argument("--include-internal", action="store_true", help="also score LAN/multicast destinations")

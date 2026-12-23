@@ -54,7 +54,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**307 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**312 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -63,6 +63,22 @@ the next `analyze --suppress` holding that finding back.
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
 **Decisions:** [`DECISIONS.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+
+## Ion output, when a pipeline wants types instead of strings
+
+```bash
+pip install "beaconhunter[ion]"
+beaconhunter analyze capture.pcap --ion analysis.ion
+```
+
+`--ion` writes the same analysis as Amazon Ion beside the JSON. Measured on the demo
+DNS-tunnel capture: **1,759 bytes of Ion against 2,292 bytes of JSON** for the same
+analysis. The gain is not compression - an analysis is mostly typed values (byte counts,
+intervals, scores) and JSON flattens them into strings, which Ion keeps.
+
+It is an optional extra on purpose: the engine has no dependencies and that stays true for
+anyone who does not ask for Ion. Asking for it without the extra prints the
+`pip install "beaconhunter[ion]"` line and exits 2 rather than raising ImportError.
 
 ## Try it in one command
 
