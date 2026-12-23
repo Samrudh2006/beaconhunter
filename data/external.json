@@ -8,7 +8,13 @@
    "zip": "https://www.malware-traffic-analysis.net/2026/11/13/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap.zip",
    "pcap": "2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap",
    "password": "infected_20261113",
-   "labels": ["socket.hollowick.cc", "edge.wickenfell.cc", "we.datanode.in.net", "reg.datanode.in.net", "brunchusher.global"]
+   "labels": [
+    "socket.hollowick.cc",
+    "edge.wickenfell.cc",
+    "we.datanode.in.net",
+    "reg.datanode.in.net",
+    "brunchusher.global"
+   ]
   },
   {
    "id": "clearfake-macos-2026-11-12",
@@ -17,7 +23,9 @@
    "zip": "https://www.malware-traffic-analysis.net/2026/11/12/2026-11-12-Clearfake-ClickFix-for-Essential-macOS-stealer.pcap.zip",
    "pcap": "2026-11-12-Clearfake-ClickFix-for-Essential-macOS-stealer.pcap",
    "password": "infected_20261112",
-   "labels": ["zhxnmxcm.lol"]
+   "labels": [
+    "zhxnmxcm.lol"
+   ]
   },
   {
    "id": "amos-macos-2026-10-02",
@@ -26,7 +34,39 @@
    "zip": "https://www.malware-traffic-analysis.net/2026/10/02/2026-10-02-AMOS-Stealer-traffic.pcap.zip",
    "pcap": "2026-10-02-AMOS-Stealer-traffic.pcap",
    "password": "infected_20261002",
-   "labels": ["152.42.143.45", "199.91.221.4", "193.233.210.226", "delta-canvas.com", "lake-90.com", "loop-88.com"]
+   "labels": [
+    "152.42.143.45",
+    "199.91.221.4",
+    "193.233.210.226",
+    "delta-canvas.com",
+    "lake-90.com",
+    "loop-88.com"
+   ]
+  },
+  {
+   "id": "smartapesg-2026-12-09",
+   "publisher": "Malware Traffic Analysis",
+   "url": "https://www.malware-traffic-analysis.net/2026/12/09/index.html",
+   "zip": "https://www.malware-traffic-analysis.net/2026/12/09/2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap.zip",
+   "pcap": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+   "password": "infected_20261209",
+   "labels": [
+    "92.118.234.152",
+    "45.84.222.15"
+   ],
+   "note": "Both labels are addresses the write-up publishes. The one that was found sits exactly on the session line (50.0), on the same four reasons as a benign download in the same capture, which is why the unmatched finding costs precision."
+  },
+  {
+   "id": "smartapesg-2026-12-02",
+   "publisher": "Malware Traffic Analysis",
+   "url": "https://www.malware-traffic-analysis.net/2026/12/02/index.html",
+   "zip": "https://www.malware-traffic-analysis.net/2026/12/02/2026-12-02-SmartApeSG-ClickFix-and-post-infection-traffic.zip",
+   "pcap": "2026-12-03-C2-traffic-from-initial-infection-when-follow-up-malware-is-sent.pcap",
+   "password": "infected_20261202",
+   "labels": [
+    "sunflowersacristy.org"
+   ],
+   "note": "The publisher's zip carries two captures; the labelled C2 traffic is in the 2026-12-03 file, so that is the one measured. The name the write-up labels (sunflowersacristy.org) does not appear in the capture in plaintext, and the domain resolves to a different address today, so a name-based label cannot be tied to any flow here - the check reports it as missed and that is a limit of the label, not evidence either way."
   }
  ]
 }

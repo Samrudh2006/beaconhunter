@@ -18,6 +18,66 @@ which labels a finding matched and what the closest miss scored:
 python scripts/external_check.py --dir /tmp/beaconhunter-external
 ```
 
+## 2026-12-09 SmartApeSG ClickFix, post-infection activity (Windows)
+
+Measured 2026-12-24. This is the newest capture in the set and the first one
+measured after the shared-CDN fix, on a campaign family the corpus does not
+carry.
+
+| | |
+|---|---|
+| Publisher | Malware Traffic Analysis, post 2026-12-09 |
+| Capture | `2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap` (85.3 MB zip, password `infected_20261209`) |
+| Size | 95,711 packets parsed, 73 flows, one host `10.12.9.101` |
+| Labels | the two post-infection endpoints in the publisher's notes: `92.118.234.152:443` (`chaseandtufa.beer`) and `45.84.222.15:443` (`shared1hub.net`) |
+
+**Result at the published cutoffs (beacon 55, session 50): 1 of 2 labels found,
+precision 0.500.**
+
+| label | outcome |
+| --- | --- |
+| `92.118.234.152:443` | found, score **50.0** (session) - exactly on the line |
+| `45.84.222.15:443` | missed; best score 11.7 (beacon) |
+
+**Why the hit is not worth much.** The found endpoint scored 50.0 on four
+reasons: never-talked-to destination, session held open 17 minutes with 29,885
+packets, server pushing more than the client, and small client packets. The one
+unmatched finding in the same capture scored 50.0 on the *same four reasons* -
+it is a 54 MB download from a legitimate address. So the detector found the C2
+on evidence it also fires on for a download, which is a precision failure the
+aggregate 0.857 on the corpus does not show. This capture is one case, and one
+case is not a trend, but it is the kind of case the corpus does not contain.
+
+**The miss is a check-in the timing detector does not see.** `45.84.222.15` got
+six POSTs over TLS 1.3 in the publisher's write-up. Six events is not a
+schedule, and the beacon detector scored it 11.7. The session detector did not
+score it at all, because the flow is short. A family that sends a handful of
+posts and stops is invisible to both detectors, and this file says so rather
+than leaving the aggregate recall of 1.000 to imply otherwise.
+
+## 2026-12-02 SmartApeSG ClickFix, C2 traffic (Windows)
+
+Measured 2026-12-24.
+
+| | |
+|---|---|
+| Publisher | Malware Traffic Analysis, post 2026-12-02 |
+| Capture | `2026-12-03-C2-traffic-from-initial-infection-when-follow-up-malware-is-sent.pcap` (the publisher's zip carries two captures; the C2 traffic is in this one) |
+| Size | 4,724 packets, 1 flow, one host `10.12.2.53` |
+| Labels | `sunflowersacristy.org:443`, the "bot management" server named in the publisher's notes |
+
+**Result: the label cannot be matched from this capture, and the one finding is
+unlabelled.** The destination the tool reports is `89.124.103.180:443`, scored
+63.3 (beacon, above the 55 line) and 50.0 (session). The name
+`sunflowersacristy.org` does not appear anywhere in the capture in plaintext,
+and the domain resolves to a different address today (`91.84.101.21`), so
+nothing ties the finding to the label - and nothing rules it out either.
+
+This is recorded as **unverified**, not as a hit and not as a miss. A name label
+on a domain that moves needs the SNI from the capture to be usable, and this
+capture does not carry it. `scripts/external_check.py` prints it as missed,
+which is the honest mechanical answer to "did a finding carry this name".
+
 ## 2026-11-13 ClearFake ClickFix pushes ACR/Amatera Stealer (Windows)
 
 Measured 2026-12-23.
