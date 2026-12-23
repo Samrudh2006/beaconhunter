@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**214 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**219 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -200,6 +200,32 @@ that the stream finds the same endpoint set on half the corpus, that its
 throughput is 30k to 140k packets per second on one core, and that the first
 finding lands 10 to 85k seconds into a capture depending on the file - both
 figures per capture in `results/live.json`.
+
+### A nightly corpus regression (24 December 2026)
+
+The unit tests build their traffic by hand and the gate reads committed result
+files. Neither would notice a detector that got worse on the real corpus. The
+nightly job (`.github/workflows/nightly.yml`) fetches the 18 captures from their
+publishers, evaluates them into a scratch directory, and runs
+[`scripts/regression_nightly.py`](scripts/regression_nightly.py), which compares
+the fresh evaluation against the committed one per detector and fails when
+precision or recall drops. It reports every movement, up or down, and keeps the
+comparison as an artifact.
+
+The full corpus is used rather than a subset, because the evaluation takes about
+15 seconds on one core and the captures are cached by manifest hash; the only
+real cost is the first download. A subset mode exists for a faster run and says
+so in its output, since comparing a subset's numbers against the whole corpus's
+would be a false alarm or a false pass.
+
+Run by hand, a fresh evaluation of the corpus reproduces the committed numbers
+exactly: beacons 9 TP / 1 FP at 55, sessions 16 TP / 2 FP at 50, combined
+18 TP / 3 FP, 0.900 / 0.444, 0.889 / 0.889 and 0.857 / 1.000 before and after.
+
+What is not claimed: the workflow has not been executed by GitHub from here. Its
+shape matches the tests workflow and the script it calls is exercised locally,
+but a workflow is only proven by its first green run, and this page will say so
+until one exists.
 
 ### A case ticket, as JSON and as a PDF (24 December 2026)
 

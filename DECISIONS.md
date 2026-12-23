@@ -631,3 +631,27 @@ wrap a long word; anything richer needs a real library. The first version also
 ticketed a low-scoring candidate when a capture's real finding came from the
 session detector, which is why the ticket now takes the strongest finding that
 crossed the published line and marks a below-line candidate as one.
+
+---
+
+## BH-31 - The nightly job runs the whole corpus, and its own limits are on the page
+
+**Decision.** A scheduled workflow evaluates all 18 captures and fails when any
+detector's precision or recall drops below the committed evaluation. It runs the
+full corpus rather than a subset, because the evaluation costs about 15 seconds
+and the captures are cached.
+
+**Alternatives.** A subset run, which is faster to start and much weaker: the
+false positives this corpus produces live in two captures, and a subset that
+happens to omit them would report a clean night forever.
+
+**Why this one.** The measured cost of the whole thing is small enough that a
+subset would be saving nothing worth the blindness. A subset mode still exists
+for a quick local run, and it announces itself, because comparing a subset's
+numbers against the whole corpus's is worse than not running at all.
+
+**Cost.** The job depends on the publishers' servers and on a 669 MB cache; if a
+capture disappears upstream the nightly fails for a reason that has nothing to
+do with the detectors, and the artifact is what tells the two apart. The
+workflow itself was written here and not executed by GitHub, which the README
+says rather than implying a green run.
