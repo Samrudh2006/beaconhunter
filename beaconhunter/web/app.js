@@ -673,7 +673,11 @@ async function analyseFile(file) {
     state.userCaptures.unshift({ id, name: file.name, note: `${(file.size / 1e6).toFixed(1)} MB · ${((res.ms || 0) / 1000).toFixed(1)}s in browser`, data });
     state.meta = { id, family: file.name, kind: "upload" };
     state.data = data;
-    state.tab = "beacons"; state.selected = null; state.q = ""; state.filter = "all";
+    // open on the detector that actually found something, so an upload never lands on an empty tab
+    state.tab = data.flagged_beacons ? "beacons"
+      : data.flagged_sessions ? "sessions"
+      : data.flagged_dns ? "dns" : "beacons";
+    state.selected = null; state.q = ""; state.filter = "all";
     resetReplay(); renderSidebar(); renderCapture();
     toast(`Analysed ${file.name}: ${data.flagged_beacons} beacons, ${data.flagged_sessions} sessions, ${data.flagged_dns} DNS`, "ok");
   } catch (err) {
@@ -749,6 +753,20 @@ document.addEventListener("keydown", (e) => {
 });
 
 $("#load-btn").onclick = () => $("#file-input").click();
+async function loadSampleCapture() {
+  const name = "dns-tunnel-iodine.pcap";
+  try {
+    const res = await fetch("captures/" + name, { cache: "no-cache" });
+    if (!res.ok) throw new Error(name + " -> " + res.status);
+    const buf = await res.arrayBuffer();
+    await analyseFile(new File([buf], name, { type: "application/vnd.tcpdump.pcap" }));
+  } catch (err) {
+    toast("Sample capture not available: " + err.message, "bad");
+  }
+}
+const sampleBtn = $("#sample-btn");
+if (sampleBtn) sampleBtn.onclick = () => loadSampleCapture();
+if (new URLSearchParams(location.search).has("sample")) setTimeout(loadSampleCapture, 300);
 $("#help-btn").onclick = () => toggleHelp();
 $("#drawer-close").onclick = closeDrawer;
 $("#file-input").onchange = (e) => { if (e.target.files[0]) analyseFile(e.target.files[0]); };
