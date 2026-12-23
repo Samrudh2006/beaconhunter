@@ -183,23 +183,37 @@ effect on this corpus, and it is small because the corpus is small.
 replays each capture through the streaming engine and compares the flagged
 endpoint set with the batch result ([`results/live.json`](results/live.json)).
 On the 16 captures it could finish (two are skipped by `--limit` and named in
-that file) the two agree on 8. The differences are real and both ways:
+that file) the two agree on 7. The differences are real and both ways:
 
 - The batch rarity term counts every flow to a destination in the whole
   capture, which is a fact about the future a stream cannot have. A stream can
   only count what it has already seen, so a destination looks rarer to it and
-  scores higher: that is where the extra streaming findings come from, 24 of
+  scores higher: that is where the extra streaming findings come from, 26 of
   them across the 16 captures, mostly on the two week-long server captures
   where the batch ranking is quiet.
-- Four endpoints the batch ranking flags are not flagged by the stream: on the
-  njRAT and 5.3-hour NetSupport captures the connection is torn down before the
-  flow holds enough of an answer to pass the candidate filters.
+- Four endpoints the batch ranking flags are not flagged by the stream, and the
+  cause is measured rather than guessed. On njRAT, both endpoints belong to a
+  host whose own traffic is uniformly periodic, so the host's line sits above
+  the score those destinations reach - the per-host baseline doing its job and
+  costing two endpoints. On the 5.3-hour NetSupport capture the two missing
+  endpoints are destinations whose connections are torn down before the flow
+  holds enough of an answer to pass the candidate filters.
 
 So "live equals batch" is not claimed and is not true yet. What is measured is
-that the stream finds the same endpoint set on half the corpus, that its
-throughput is 30k to 140k packets per second on one core, and that the first
-finding lands 10 to 85k seconds into a capture depending on the file - both
-figures per capture in `results/live.json`.
+that the stream finds the same endpoint set on 7 of the 16 captures it can
+finish, that its throughput is 30k to 140k packets per second on one core, and
+that the first finding lands 10 to 85k seconds into a capture depending on the
+file - both figures per capture in `results/live.json`.
+
+One attempt at closing the second cause was built, measured and reverted:
+counting a connection that is too short to score on its own, so that a
+destination's series of them exists for the reconnect rule to score, recovered
+one endpoint and added 87 findings across the two week-long scan captures,
+where every scanned address then accumulates a series and gets judged. Parity
+fell from 7 of 16 to 6 and the false positives went up, so it was reverted and
+the numbers above are from the code that ships. The njRAT cause - a host whose
+own line is above what its C2 reaches - is a design tension rather than a bug,
+and is stated as one.
 
 ### Detectors an analyst can write (24 December 2026)
 

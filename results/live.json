@@ -8,12 +8,12 @@
  ],
  "line": 55.0,
  "parity": {
-  "captures_with_identical_endpoint_sets": 8,
+  "captures_with_identical_endpoint_sets": 7,
   "captures_compared": 16
  },
  "totals": {
   "packets": 1616370,
-  "seconds": 20.1
+  "seconds": 19.67
  },
  "captures": [
   {
@@ -28,7 +28,7 @@
    "live_only": [
     "23.221.24.37:443"
    ],
-   "packets_per_second": 83205.5,
+   "packets_per_second": 84070.1,
    "elapsed_s": 0.42,
    "first_finding_at_capture_s": 67.01,
    "hosts": 1,
@@ -50,7 +50,7 @@
     "104.248.130.195:7492"
    ],
    "live_only": [],
-   "packets_per_second": 96959.5,
+   "packets_per_second": 95756.9,
    "elapsed_s": 0.03,
    "first_finding_at_capture_s": null,
    "hosts": 1,
@@ -72,8 +72,8 @@
     "142.250.114.94:443",
     "142.251.151.119:443"
    ],
-   "packets_per_second": 87091.8,
-   "elapsed_s": 0.3,
+   "packets_per_second": 88196.1,
+   "elapsed_s": 0.29,
    "first_finding_at_capture_s": 94.87,
    "hosts": 1,
    "destinations": 28,
@@ -103,7 +103,7 @@
     "23.194.131.55:443",
     "23.219.89.33:443"
    ],
-   "packets_per_second": 110489.6,
+   "packets_per_second": 111789.9,
    "elapsed_s": 0.46,
    "first_finding_at_capture_s": 74.14,
    "hosts": 1,
@@ -119,12 +119,15 @@
     "89.110.110.119:443"
    ],
    "live_endpoints": [
+    "23.215.55.132:80",
     "89.110.110.119:443"
    ],
    "batch_only": [],
-   "live_only": [],
-   "packets_per_second": 99787.6,
-   "elapsed_s": 0.45,
+   "live_only": [
+    "23.215.55.132:80"
+   ],
+   "packets_per_second": 102708.2,
+   "elapsed_s": 0.44,
    "first_finding_at_capture_s": 396.02,
    "hosts": 1,
    "destinations": 64,
@@ -143,7 +146,7 @@
    ],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 112906.0,
+   "packets_per_second": 111763.8,
    "elapsed_s": 0.01,
    "first_finding_at_capture_s": 1849.41,
    "hosts": 1,
@@ -159,7 +162,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 118579.3,
+   "packets_per_second": 118512.7,
    "elapsed_s": 0.35,
    "first_finding_at_capture_s": null,
    "hosts": 1,
@@ -179,7 +182,7 @@
    ],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 92279.7,
+   "packets_per_second": 96955.1,
    "elapsed_s": 0.0,
    "first_finding_at_capture_s": 291.68,
    "hosts": 1,
@@ -195,7 +198,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 119279.6,
+   "packets_per_second": 122985.8,
    "elapsed_s": 0.19,
    "first_finding_at_capture_s": null,
    "hosts": 1,
@@ -219,8 +222,8 @@
     "44.203.10.190:443",
     "50.63.8.175:443"
    ],
-   "packets_per_second": 121451.8,
-   "elapsed_s": 0.26,
+   "packets_per_second": 119794.8,
+   "elapsed_s": 0.27,
    "first_finding_at_capture_s": 78.64,
    "hosts": 1,
    "destinations": 7,
@@ -249,8 +252,8 @@
     "23.219.89.37:443",
     "40.90.67.15:443"
    ],
-   "packets_per_second": 97234.1,
-   "elapsed_s": 0.31,
+   "packets_per_second": 100539.8,
+   "elapsed_s": 0.3,
    "first_finding_at_capture_s": 527.69,
    "hosts": 1,
    "destinations": 84,
@@ -265,7 +268,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 118373.0,
+   "packets_per_second": 121698.7,
    "elapsed_s": 0.33,
    "first_finding_at_capture_s": null,
    "hosts": 1,
@@ -281,7 +284,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 113509.7,
+   "packets_per_second": 114153.5,
    "elapsed_s": 0.01,
    "first_finding_at_capture_s": null,
    "hosts": 1,
@@ -309,9 +312,9 @@
     "203.161.44.208:80",
     "203.161.44.208:8080"
    ],
-   "packets_per_second": 74734.7,
-   "elapsed_s": 8.82,
-   "first_finding_at_capture_s": 84441.89,
+   "packets_per_second": 76066.2,
+   "elapsed_s": 8.67,
+   "first_finding_at_capture_s": 6144.27,
    "hosts": 256,
    "destinations": 298,
    "warm_hosts": 0,
@@ -326,6 +329,7 @@
     "203.161.44.208:12346",
     "203.161.44.208:161",
     "203.161.44.208:27017",
+    "203.161.44.208:29900",
     "203.161.44.208:443",
     "203.161.44.208:80",
     "203.161.44.208:8080"
@@ -335,16 +339,17 @@
     "203.161.44.208:12346",
     "203.161.44.208:161",
     "203.161.44.208:27017",
+    "203.161.44.208:29900",
     "203.161.44.208:443",
     "203.161.44.208:80",
     "203.161.44.208:8080"
    ],
-   "packets_per_second": 77008.9,
-   "elapsed_s": 8.16,
-   "first_finding_at_capture_s": 35877.57,
+   "packets_per_second": 79638.9,
+   "elapsed_s": 7.9,
+   "first_finding_at_capture_s": 8842.49,
    "hosts": 256,
    "destinations": 314,
-   "warm_hosts": 2,
+   "warm_hosts": 0,
    "state_bound_bytes": 138477568
   },
   {
@@ -355,7 +360,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 141653.6,
+   "packets_per_second": 140462.2,
    "elapsed_s": 0.0,
    "first_finding_at_capture_s": null,
    "hosts": 0,
@@ -371,6 +376,6 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "f62fbf399fbb8dc73a0870f066c3d81ddd222ad0"
+  "commit": "0870cd099b8a545fb90c9abea992d2c38fc347d5"
  }
 }
