@@ -7,6 +7,7 @@ import ipaddress
 import json
 import os
 import sys
+import time
 
 from . import analyze, asn, evaluate, pcap
 
@@ -118,6 +119,7 @@ def cmd_analyze(args) -> int:
                 min_score=args.min_score,
                 monitored_hosts=args.host or None,
                 include_internal=args.include_internal,
+                baseline=args.baseline,
             )
         except pcap.PcapError as exc:
             print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
@@ -222,6 +224,68 @@ def cmd_eval(args) -> int:
     return 0
 
 
+def _print_live_findings(engine, seen: list) -> None:
+    from .live import Finding  # noqa: F401  (type only)
+
+    for finding in engine.findings[seen[0]:]:
+        print("  %5.1f  %-15s %-15s %5d  %-10s %4d events  %6.1fs  line %.1f  %s"
+              % (finding.score, finding.client, finding.server, finding.port,
+                 finding.method, finding.events, finding.interval_median,
+                 finding.threshold, "; ".join(finding.reasons[:2])[:70]))
+    seen[0] = len(engine.findings)
+
+
+def cmd_live(args) -> int:
+    """Score a stream instead of a file: an interface, a conn.log, or a replay."""
+    from . import live
+
+    popular, blocklist, asn_lookup = _load_intel(args)
+    engine = live.LiveEngine(sensor=args.sensor, asn_lookup=asn_lookup,
+                             idle_timeout=args.idle_timeout, min_score=args.min_score)
+    seen = [0]
+    started = time.time()
+    if args.iface:
+        source = live.InterfaceSource(args.iface)
+        print("listening on %s as sensor %s (idle timeout %.0fs)"
+              % (args.iface, args.sensor, args.idle_timeout))
+        try:
+            for packet in source.packets(duration=args.duration):
+                engine.feed_packet(packet)
+                if len(engine.findings) > seen[0]:
+                    _print_live_findings(engine, seen)
+        finally:
+            source.close()
+    elif args.zeek:
+        print("reading %s as sensor %s%s"
+              % (args.zeek, args.sensor, " (following)" if args.follow else ""))
+        live.run_zeek(args.zeek, engine, follow=args.follow,
+                      on_finding=lambda eng: _print_live_findings(eng, seen))
+    elif args.replay:
+        for path in args.replay:
+            print("replaying %s as sensor %s" % (path, args.sensor))
+            live.replay_pcap(path, engine,
+                             on_finding=lambda eng: _print_live_findings(eng, seen))
+    else:
+        print("beaconhunter live: give --iface, --zeek or --replay", file=sys.stderr)
+        return 2
+    stats = engine.stats()
+    stats["elapsed_s"] = round(time.time() - started, 2)
+    if args.json:
+        payload = {"stats": stats, "findings": [f.to_dict() for f in engine.findings]}
+        text = json.dumps(payload, indent=1)
+        if args.json == "-":
+            print(text)
+        else:
+            with open(args.json, "w") as fh:
+                fh.write(text)
+            print("wrote %s" % args.json, file=sys.stderr)
+    print("%d connections, %d packets, %d findings, %d hosts (%d with a learned line),"
+          " %.1fs"
+          % (stats["connections"], stats["packets"], stats["findings"], stats["hosts"],
+             stats["warm_hosts"], stats["elapsed_s"]))
+    return 0
+
+
 def cmd_serve(args) -> int:
     from .web.server import serve
     serve(args.results, port=args.port, host=args.bind, intel=args)
@@ -255,8 +319,27 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--ja3", help="JA3 blocklist CSV (abuse.ch format)")
     a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
                    help="ip2asn TSV table (optionally .gz)")
+    a.add_argument("--baseline", action="store_true",
+                   help="also rank each destination against its own host's history")
     a.add_argument("--verbose", action="store_true")
     a.set_defaults(func=cmd_analyze)
+
+    lv = sub.add_parser("live", help="score a stream: a live interface, a Zeek conn.log, or a pcap replay")
+    lv.add_argument("--iface", help="capture from this interface (Linux AF_PACKET, root or CAP_NET_RAW)")
+    lv.add_argument("--zeek", help="read a Zeek conn.log (TSV or JSON lines)")
+    lv.add_argument("--follow", action="store_true", help="keep reading the conn.log as it is written")
+    lv.add_argument("--replay", nargs="+", help="feed capture file(s) through the streaming path")
+    lv.add_argument("--sensor", default="local", help="sensor id recorded on every finding")
+    lv.add_argument("--duration", type=float, help="stop an interface capture after this many seconds")
+    lv.add_argument("--idle-timeout", type=float, default=120.0,
+                    help="close a connection after this many seconds of silence (default 120)")
+    lv.add_argument("--min-score", type=float, default=0.0)
+    lv.add_argument("--json", nargs="?", const="-", help="write findings and stats to this path, or '-'")
+    lv.add_argument("--popular", default=DEFAULT_POPULAR if os.path.exists(DEFAULT_POPULAR) else None)
+    lv.add_argument("--ja3")
+    lv.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
+                    help="ip2asn TSV table (optionally .gz)")
+    lv.set_defaults(func=cmd_live)
 
     e = sub.add_parser("eval", help="run the labelled corpus evaluation")
     e.add_argument("--manifest", default="data/manifest.json")

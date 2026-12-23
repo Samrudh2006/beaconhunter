@@ -78,8 +78,17 @@ def score_events(
     benign_evidence: float = 0.0,
     benign_reasons: Optional[list[str]] = None,
     min_interval: float = 1.0,
+    rarity: Optional[float] = None,
+    rarity_reason: Optional[str] = None,
 ) -> BeaconScore:
-    """Score one direction's event times (client -> server)."""
+    """Score one direction's event times (client -> server).
+
+    ``rarity`` overrides the corpus-wide rarity term with a caller-supplied
+    one, which is how per-host baselining judges a destination against the
+    host's own history instead of against every host in the capture.  When it
+    is None the batch behaviour is unchanged, so the published numbers keep
+    the meaning they were measured with.
+    """
     result = BeaconScore()
     anomaly_reasons = anomaly_reasons or []
     if len(timestamps) < 4:
@@ -125,7 +134,10 @@ def score_events(
     coverage = min(1.0, len(ts) / expected)
     volume = min(1.0, len(ts) / 10.0) * min(1.0, span / max(60.0, 8 * median))
     payload = _payload_consistency(sizes or [])
-    rarity = 1.0 / (1.0 + math.log1p(max(0, destination_flow_count - 1)))
+    if rarity is None:
+        rarity = 1.0 / (1.0 + math.log1p(max(0, destination_flow_count - 1)))
+    else:
+        rarity = max(0.0, min(1.0, rarity))
 
     score = 100.0 * (
         0.38 * regularity
@@ -172,7 +184,9 @@ def score_events(
     if payload >= 0.8:
         reasons.append("client payload sizes are near-constant")
     if rarity >= 0.9:
-        reasons.append("destination is rarely contacted by this host")
+        reasons.append(rarity_reason or "destination is rarely contacted by this host")
+    elif rarity_reason:
+        reasons.append(rarity_reason)
     reasons.extend(anomaly_reasons)
     reasons.extend(benign_reasons)
     result.reasons = reasons
