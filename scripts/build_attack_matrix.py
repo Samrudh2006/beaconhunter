@@ -23,6 +23,11 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Run as `python scripts/build_attack_matrix.py`, Python puts scripts/ on the
+# path and not the repository root, so `import beaconhunter` fails in a clone
+# that has not been installed - which is exactly how CI runs it.
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 MAPPING = os.path.join(ROOT, "docs", "attack-mapping.json")
 EVAL = os.path.join(ROOT, "results", "eval.json")
 HOLDOUT = os.path.join(ROOT, "results", "holdout.json")

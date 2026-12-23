@@ -11,6 +11,16 @@ pick up.
 
 from __future__ import annotations
 
+import os as _os
+import sys as _sys
+
+# Run as `python scripts/count_findings.py`, Python puts scripts/ on the path and not the
+# repository root, so `import beaconhunter` fails in a clone that has not been
+# installed - which is how CI runs it.
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if _ROOT not in _sys.path:
+    _sys.path.insert(0, _ROOT)
+
 import json
 import sys
 
