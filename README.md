@@ -129,6 +129,8 @@ The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detect
 
 The case panel is real state, not a mockup: a false positive with its reason, a closed case, and per-finding ticket export (Markdown with the capture hash, the evidence lines and the analyst's decision).
 
+**Which mode you are in, because it decides whether a decision survives.** On this static site there is no server, so the panel's decisions live in that browser's storage: they survive a reload of this tab and nothing else. Run `beaconhunter serve --cases <path>` and the panel writes to `/api/cases`, the same JSON store `beaconhunter case` reads - so a decision made in the console is on disk, visible to the CLI, and independent of which browser made it. The panel shows which store it is talking to rather than leaving a reader to guess.
+
 ## Comparison with RITA
 
 RITA v5 is the established open-source beacon detector. Its Go binary ingests captures into MongoDB, which this build environment cannot run, so [`docs/COMPARISON.md`](docs/COMPARISON.md) uses a line-by-line port of `analysis/beacons.go` (commit `bf1a126`) validated against RITA's own timestamp-score test vectors.
