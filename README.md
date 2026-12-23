@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logos/header.svg" width="880" alt="BeaconHunter - C2 beacon, session, DNS-tunnel and JA3 detection over real packet captures"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/logos/header.svg" width="880" alt="BeaconHunter - C2 beacon, session, DNS-tunnel and JA3 detection over real packet captures"></p>
 
 # BeaconHunter
 
@@ -42,10 +42,10 @@ Python standard library, so it runs where the captures are: a laptop, a
 container, or a CI job. What follows is a measurement of how well it does that
 on 18 public captures, not a feature list.
 
-![A recorded session: analyse a capture, export the rule, write the ticket, decide the case, and the next run honouring that decision](docs/demo/beaconhunter-session.gif)
+![A recorded session: analyse a capture, export the rule, write the ticket, decide the case, and the next run honouring that decision](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/demo/beaconhunter-session.gif)
 
 One recorded terminal session, seven seconds, nothing edited:
-[the cast file](docs/demo/session.cast) is beside the recording. It runs
+[the cast file](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/demo/session.cast) is beside the recording. It runs
 `analyze` on a capture, `export` the Sigma rule for the finding that crossed the
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
@@ -53,12 +53,12 @@ the next `analyze --suppress` holding that finding back.
 **282 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
-[![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
-[![python](https://img.shields.io/badge/python-3.9%2B-2dd4bf)](pyproject.toml)
+[![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
+[![python](https://img.shields.io/badge/python-3.9%2B-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/pyproject.toml)
 
 **Write-up:** [Measuring C2 beacon detection on 18 captures, and whether the number survives](https://dev.to/dwivedula_samrudh_e8cad8d/beaconhunter-measuring-c2-beacon-detection-on-18-captures-then-checking-whether-the-number-48pg) - the leave-one-capture-out check, the two honest misses and the threshold sweep.
 **Measured facts:** [what was measured, on what data, and how to reproduce it](https://samrudh2006.github.io/beaconhunter/facts.html) - also as [llms.txt](https://samrudh2006.github.io/beaconhunter/llms.txt).
-**Decisions:** [`DECISIONS.md`](DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
+**Decisions:** [`DECISIONS.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/DECISIONS.md) - 38 numbered entries, each with the alternatives, why this one won and what it cost, including the ones that were reversed.
 
 ## The console is a view over the same engine
 
@@ -66,9 +66,9 @@ the next `analyze --suppress` holding that finding back.
 
 **Walkthrough film (1:47):** <https://samrudh2006.github.io/beaconhunter/video/beaconhunter-walkthrough.mp4> - the console running over the corpus, with the measured numbers on screen.
 
-![Console overview](docs/screenshots/overview.png)
+![Console overview](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/screenshots/overview.png)
 
-![Case actions and ticket export](docs/screenshots/cases.png)
+![Case actions and ticket export](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/screenshots/cases.png)
 
 The case panel is real state, not a mockup: a false positive with its reason, a closed case, and per-finding ticket export (Markdown with the capture hash, the evidence lines and the analyst's decision).
 
@@ -76,7 +76,7 @@ The case panel is real state, not a mockup: a false positive with its reason, a 
 
 ## Results
 
-Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 669 MB, analysed in 14.0 seconds on one core (48 MB/s, 129 k packets/s, peak memory 400 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](scripts/bench.py) and are committed in [`results/bench.json`](results/bench.json).
+Measured on 18 public captures: 14 malware-traffic infections (each with its own published IOC write-up), 3 benign captures, 1 DNS tunnel capture. 1.80 M packets, 491 k flows, 669 MB, analysed in 14.0 seconds on one core (48 MB/s, 129 k packets/s, peak memory 400 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/bench.py) and are committed in [`results/bench.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/bench.json).
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
@@ -85,11 +85,11 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 | both detectors | – | 18 | 3 | **0.857** | **1.000** | 14 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
-![Precision and recall per detector](docs/charts/precision-recall.svg)
+![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](results/captures) and the labels in [`data/manifest.json`](data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
 
-![Labelled C2 endpoints per capture](docs/charts/per-capture.svg)
+![Labelled C2 endpoints per capture](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/per-capture.svg)
 
 Per-capture outcome:
 
@@ -125,24 +125,24 @@ The first version of this measurement found 14 of 18 endpoints and published the
 | two RATs, 5.252.177.69:80 | 2519 packets in 16 s, `POST /` with `application/json`, 2.2 MB of bodies pushed up | same six-NUL framing, and no notion of a client-dominant upload |
 | DowntheDRAIN, 83.141.88.113:8133 | 69 short `POST /api/t` check-ins, fixed 1214 B replies, irregular bursts | beacon score 45.7 against a 55 line |
 
-Two changes close all four, both read from the packets. [`beaconhunter/http.py`](beaconhunter/http.py) recognises an HTTP request behind a length prefix: it skips up to eight leading NUL bytes, parses the request line and headers, and reports whether the Host is an IP literal. The session detector gains two facts from that: +15 when an HTTP request addresses the server by IP literal instead of by name, and +20 when the client addressed the server by IP literal and sent at least half of the session's bytes in a session of 20 or more packets. The direction test is the load-bearing half: without it two bare-IP download hosts (94.26.0.162:80 and 2.56.127.220:80, both fetching a file from an address) cross the line and precision falls to 0.783. With it they sit at 45, five points below the cutoff, and the four endpoints above land at 55, 50, 60 and 55.
+Two changes close all four, both read from the packets. [`beaconhunter/http.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/beaconhunter/http.py) recognises an HTTP request behind a length prefix: it skips up to eight leading NUL bytes, parses the request line and headers, and reports whether the Host is an IP literal. The session detector gains two facts from that: +15 when an HTTP request addresses the server by IP literal instead of by name, and +20 when the client addressed the server by IP literal and sent at least half of the session's bytes in a session of 20 or more packets. The direction test is the load-bearing half: without it two bare-IP download hosts (94.26.0.162:80 and 2.56.127.220:80, both fetching a file from an address) cross the line and precision falls to 0.783. With it they sit at 45, five points below the cutoff, and the four endpoints above land at 55, 50, 60 and 55.
 
 DowntheDRAIN is caught by the session detector and still not by the beacon detector, and the README keeps both truths: its 69 POSTs arrive in 16 bursts over 545 seconds (check-ins less than five seconds apart count as one burst), with start-to-start gaps from 3.3 to 78.4 seconds, so the beacon detector measures no schedule and scores it 45.7. What the session detector sees is that every one of those check-ins is an HTTP POST addressed to an IP literal.
 
 ### Does the number survive a capture it has never seen?
 
-The threshold was picked by looking at all 18 captures, which is tuning on the test set. [`scripts/holdout.py`](scripts/holdout.py) measures how much that flatters the result with leave-one-capture-out cross-validation: hold one capture out, choose the threshold that scores best on the other 17, then score the held-out capture with it, and repeat for every capture. Nothing is re-analysed, it reads the per-candidate scores already in [`results/eval.json`](results/eval.json), so the check is cheap enough to run in CI.
+The threshold was picked by looking at all 18 captures, which is tuning on the test set. [`scripts/holdout.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/holdout.py) measures how much that flatters the result with leave-one-capture-out cross-validation: hold one capture out, choose the threshold that scores best on the other 17, then score the held-out capture with it, and repeat for every capture. Nothing is re-analysed, it reads the per-candidate scores already in [`results/eval.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/eval.json), so the check is cheap enough to run in CI.
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
 | periodic beacons | 55 in all 18 folds | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 |
 | sustained sessions | 50 in all 18 folds | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 | 16 TP / 2 FP / 2 FN, precision 0.889, recall 0.889 |
 
-These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The tuning costs nothing measurable on this corpus: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](results/holdout.json).
+These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The tuning costs nothing measurable on this corpus: both detectors choose the same threshold whether or not they can see the capture they are about to score, and both held-out rows are identical to the published ones. That is a property of this corpus, not a promise about the next one, and it is the reason the sweep is published alongside the single number. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
 
 ### External check: a capture that is not in the corpus
 
-[`docs/EXTERNAL.md`](docs/EXTERNAL.md) measures captures that are not part of the 18 and keeps them out of the table above, each with its dataset named and dated. Three captures are measured there (2026-12-23) - ClearFake Windows, ClearFake macOS and AMOS macOS - with twelve published labels between them, and 3 are found at the published cutoffs (1 of 5, 1 of 1 and 1 of 6; the Windows capture was 0 of 5 before the shared-CDN fix below). The nine that are missed are one-shot fetches and short check-ins with no timing shape, the closest miss is 45.0 against a cutoff of 50, and that file says so rather than implying a family-wide win.
+[`docs/EXTERNAL.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/EXTERNAL.md) measures captures that are not part of the 18 and keeps them out of the table above, each with its dataset named and dated. Three captures are measured there (2026-12-23) - ClearFake Windows, ClearFake macOS and AMOS macOS - with twelve published labels between them, and 3 are found at the published cutoffs (1 of 5, 1 of 1 and 1 of 6; the Windows capture was 0 of 5 before the shared-CDN fix below). The nine that are missed are one-shot fetches and short check-ins with no timing shape, the closest miss is 45.0 against a cutoff of 50, and that file says so rather than implying a family-wide win.
 
 ### Where it fails, by family
 
@@ -173,13 +173,13 @@ The corpus carries two kinds of traffic a TCP-only reader would have reported no
 
 **What that measures and what it does not.** QUIC support is exercised on real traffic for identification and scoring, not for detection: none of the labelled C2 endpoints in this corpus used QUIC, so there is no QUIC detection number to report and none is claimed. DTLS is not parsed at all.
 
-![Beacon threshold sweep](docs/charts/threshold-sweep.svg)
+![Beacon threshold sweep](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/threshold-sweep.svg)
 
-The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 8 endpoints with 1 false positive. Dropping to 50 keeps the same 8 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses two true positives without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](scripts/charts.py), so a number cannot change in the table without changing in the picture.
+The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 8 endpoints with 1 false positive. Dropping to 50 keeps the same 8 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses two true positives without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/charts.py), so a number cannot change in the table without changing in the picture.
 
 ## Comparison with RITA
 
-RITA v5 is the established open-source beacon detector. Its Go binary ingests captures into MongoDB, which this build environment cannot run, so [`docs/COMPARISON.md`](docs/COMPARISON.md) uses a line-by-line port of `analysis/beacons.go` (commit `bf1a126`) validated against RITA's own timestamp-score test vectors.
+RITA v5 is the established open-source beacon detector. Its Go binary ingests captures into MongoDB, which this build environment cannot run, so [`docs/COMPARISON.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/COMPARISON.md) uses a line-by-line port of `analysis/beacons.go` (commit `bf1a126`) validated against RITA's own timestamp-score test vectors.
 
 On the same 18 captures, at RITA's `base` threshold of 50:
 
@@ -220,16 +220,16 @@ the batch table above is still produced by the same code with the same line.
 | per-host line | 10 | 0 | 1.000 | 0.389 | 7 / 14 |
 
 Both rows come from one pass over all 18 captures, in
-[`results/baseline.json`](results/baseline.json) via
-[`scripts/baseline_eval.py`](scripts/baseline_eval.py). The per-host line trades
+[`results/baseline.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/baseline.json) via
+[`scripts/baseline_eval.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/baseline_eval.py). The per-host line trades
 one endpoint of recall for the false positive: it removes the one the corpus
 line produces and adds one endpoint the corpus line misses, so precision rises
 to 1.000 and recall falls from 0.444 to 0.389. That is the whole measured
 effect on this corpus, and it is small because the corpus is small.
 
-**Where the streaming path is not the batch path.** [`scripts/live_check.py`](scripts/live_check.py)
+**Where the streaming path is not the batch path.** [`scripts/live_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/live_check.py)
 replays each capture through the streaming engine and compares the flagged
-endpoint set with the batch result ([`results/live.json`](results/live.json)).
+endpoint set with the batch result ([`results/live.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/live.json)).
 On the 16 captures it could finish (two are skipped by `--limit` and named in
 that file) the two agree on 7. The differences are real and both ways:
 
@@ -279,8 +279,8 @@ does not compile, or a rule with no description is refused with the known fields
 listed, rather than quietly matching nothing. A rule that matches nothing looks
 exactly like a quiet network.
 
-Measured with [`scripts/detector_check.py`](scripts/detector_check.py)
-([`results/detectors.json`](results/detectors.json)), three specs written by
+Measured with [`scripts/detector_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/detector_check.py)
+([`results/detectors.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/detectors.json)), three specs written by
 hand and run over all 18 captures:
 
 | spec | matches | captures |
@@ -321,8 +321,8 @@ sensors agree before how high the score is. A destination three sensors flagged
 is corroborated, not three times as malicious, and the ordering says so without
 inventing a combined score.
 
-Measured by [`scripts/multisensor_check.py`](scripts/multisensor_check.py)
-([`results/multisensor.json`](results/multisensor.json)): each capture is split
+Measured by [`scripts/multisensor_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/multisensor_check.py)
+([`results/multisensor.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/multisensor.json)): each capture is split
 between two sensors by a hash of the address pair, each half is analysed on its
 own, and the findings are merged. Across the 14 captures that fits the split,
 one sensor finds 18 endpoints and two sensors plus the merge find the same 18 -
@@ -348,7 +348,7 @@ The unit tests build their traffic by hand and the gate reads committed result
 files. Neither would notice a detector that got worse on the real corpus. The
 nightly job (`.github/workflows/nightly.yml`) fetches the 18 captures from their
 publishers, evaluates them into a scratch directory, and runs
-[`scripts/regression_nightly.py`](scripts/regression_nightly.py), which compares
+[`scripts/regression_nightly.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/regression_nightly.py), which compares
 the fresh evaluation against the committed one per detector and fails when
 precision or recall drops. It reports every movement, up or down, and keeps the
 comparison as an artifact.
@@ -403,8 +403,8 @@ built from the sensor's own traffic rather than bought from a feed.
 attaches it to every finding.
 
 Measured over every flagged finding on the corpus
-([`scripts/enrich_check.py`](scripts/enrich_check.py),
-[`results/enrich.json`](results/enrich.json)):
+([`scripts/enrich_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/enrich_check.py),
+[`results/enrich.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/enrich.json)):
 
 | context | findings it could be filled for |
 |---|---:|
@@ -436,7 +436,7 @@ no YAML library, no STIX library - so the exporter runs wherever the engine
 runs, including the browser build.
 
 The part that matters is that the output is read back. For every flagged
-finding on the corpus, [`scripts/export_check.py`](scripts/export_check.py)
+finding on the corpus, [`scripts/export_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/export_check.py)
 re-reads the emitted rule, matches it against the finding that produced it and
 against a decoy destination, and checks the STIX object's required properties,
 its RFC 3339 timestamps and the address and port inside its pattern:
@@ -447,7 +447,7 @@ its RFC 3339 timestamps and the address and port inside its pattern:
 | passed both validators | 28 |
 | failed | 0 |
 
-[`results/export.json`](results/export.json) holds the run and its failure list,
+[`results/export.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/export.json) holds the run and its failure list,
 which is empty here and is the bug list when it is not.
 
 What the rule claims and what it does not: the Sigma rule matches the
@@ -480,9 +480,9 @@ host, or from another sensor, is a different decision, which is the point of
 doing this per host; a host known to be good can be suppressed host-wide
 instead, and the record says which scope was used.
 
-Measured by [`scripts/triage_check.py`](scripts/triage_check.py), which runs the
+Measured by [`scripts/triage_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/triage_check.py), which runs the
 loop on the 14 malware captures and reports the result in
-[`results/triage.json`](results/triage.json):
+[`results/triage.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/triage.json):
 
 | step | findings | labelled endpoints still flagged |
 |---|---:|---:|
@@ -517,7 +517,7 @@ it is published as its own row, never blended into the two above.
 | beacons 55 + sessions 50 (published) | - | 18 | 3 | 0.857 | 1.000 | 14 / 14 |
 | beacons 55 + sessions 50 + anomaly 60 | - | 18 | 7 | 0.720 | 1.000 | 14 / 14 |
 
-The threshold sweep is in [`results/anomaly.json`](results/anomaly.json)
+The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/anomaly.json)
 (`scripts/anomaly_eval.py`); 40 to 60 all give the same 3 TP / 4 FP, and above
 65 it finds one endpoint or none.
 
@@ -577,8 +577,8 @@ the publisher's per-flow ones rather than the labelled C2 endpoints the packet
 corpus uses. The low coverage is largely the wrong detector family for that
 traffic rather than a tuning failure: IRC C2 is a long typed conversation, not
 a periodic check-in. None of this is added to the precision and recall above.
-Both runs are committed: [`results/scale.json`](results/scale.json) and
-[`results/scale-unmonitored.json`](results/scale-unmonitored.json).
+Both runs are committed: [`results/scale.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/scale.json) and
+[`results/scale-unmonitored.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/scale-unmonitored.json).
 
 One operational consequence of `--monitored` that a reader has to be told: it
 is only as good as the network named. A wrong or missing CIDR silently excludes
@@ -675,12 +675,12 @@ CPU and 1 GB of RAM, below either product's own minimum; neither was installed,
 so there is no screenshot and no import claim. What the exporter does verify is
 the rule itself: the emitted YAML is parsed by a real parser and the selection is
 matched against the finding it came from and against decoys
-([`results/export.json`](results/export.json)). That is a check of the rule, not
+([`results/export.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/export.json)). That is a check of the rule, not
 of a SIEM's import, and the roadmap carries the import as open.
 
 ### Three lines in someone else's CI (23 December 2026)
 
-[`action.yml`](action.yml) at the repository root is a composite action:
+[`action.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/action.yml) at the repository root is a composite action:
 
 ```yaml
 - uses: actions/checkout@v4
@@ -700,11 +700,11 @@ set and something crossed.
 `action.yml` and executed here against `examples/sample-beacon.pcap`: 1 finding
 at 70.1, the case queued, `ticket.json` and `ticket.pdf` written, the job summary
 written, and exit status 1 with `fail-on-findings` set. That capture is
-synthetic, written by [`scripts/make_sample.py`](scripts/make_sample.py) - one
+synthetic, written by [`scripts/make_sample.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/make_sample.py) - one
 check-in every 60 seconds to a documentation address in 203.0.113.0/24, 13 KB, no
 malware sample and no third party's traffic - so the self-test proves the
 plumbing, not detection quality.
-[`.github/workflows/action-selftest.yml`](.github/workflows/action-selftest.yml)
+[`.github/workflows/action-selftest.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/action-selftest.yml)
 runs the same action through GitHub's own machinery on every push and asserts
 the count, the ticket and the failing mode; its first green run is what proves
 the GitHub side, and this page will say that until one exists.
@@ -750,7 +750,7 @@ repository run never shows:
   console from the repository.
 
 **Publishing is one step, and it is the repository owner's.**
-[`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs on a
+[`.github/workflows/publish.yml`](https://github.com/Samrudh2006/beaconhunter/blob/main/.github/workflows/publish.yml) runs on a
 published release: it builds, runs `twine check`, installs the wheel into a clean
 environment and analyses the sample capture with it, attaches `dist/` to the run,
 and uploads only when a `PYPI_API_TOKEN` secret exists. Without that secret the
@@ -768,7 +768,7 @@ created and no token exists, so the upload path has not run.
 ## What it does not do
 
 - **It carries no ATT&CK mapping, on purpose.** BeaconHunter detects behaviour - periodicity, session shape, DNS tunnel structure, TLS fingerprints - and each detector is measured as a family. Putting a technique id on a detector would attach a T-number to a claim the code cannot support: a beacon score says nothing about which technique the implant implements. The families and their numbers are in `results/eval.json`; the ATT&CK mapping, including what is deliberately not covered, is LogHawk's.
-- **On captures it was not tuned on, it finds 3 of 12 published labels.** Three Malware Traffic Analysis captures published after the corpus was frozen carry twelve named C2 hosts or addresses between them; at the published cutoffs the tool finds three, one in each capture, and the closest miss scores 45 against a session cutoff of 50. That is the honest ceiling of timing and session structure on one-shot delivery over shared CDN addresses, and it is published in [`docs/EXTERNAL.md`](docs/EXTERNAL.md) rather than folded into the corpus numbers.
+- **On captures it was not tuned on, it finds 3 of 12 published labels.** Three Malware Traffic Analysis captures published after the corpus was frozen carry twelve named C2 hosts or addresses between them; at the published cutoffs the tool finds three, one in each capture, and the closest miss scores 45 against a session cutoff of 50. That is the honest ceiling of timing and session structure on one-shot delivery over shared CDN addresses, and it is published in [`docs/EXTERNAL.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/EXTERNAL.md) rather than folded into the corpus numbers.
 - **Interactive C2 is not a beacon.** When an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.
 - **Short polls are caught by the session detector, not the beacon detector.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and minutes apart between bursts, so the beacon detector measures no schedule (45.7). The session detector catches that endpoint because every check-in is an HTTP POST addressed to an IP literal. An implant that polled a host name on a short schedule would still be missed, and this corpus has no example to measure that against.
 - **The new facts are worth five points of margin on two hosts.** Two bare-IP download hosts in the corpus reach 45 against the session cutoff of 50; the direction test is what keeps them out, and a download host that also uploaded half the session would look like a check-in.
@@ -830,7 +830,7 @@ python scripts/build_static.py
 
 ## Architecture
 
-![Pipeline](docs/charts/pipeline.svg)
+![Pipeline](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/pipeline.svg)
 
 | module | job |
 |---|---|
@@ -849,7 +849,7 @@ python scripts/build_static.py
 | `evaluate.py` | labelled-corpus evaluation |
 | `web/` | console (vanilla HTML/CSS/JS), Pyodide worker, stdlib server |
 
-The scoring maths, every weight and every penalty are written out in [`docs/METHOD.md`](docs/METHOD.md).
+The scoring maths, every weight and every penalty are written out in [`docs/METHOD.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/METHOD.md).
 
 ## Roadmap
 
