@@ -33,7 +33,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          uid="$(docker run --rm beaconhunter:ci id -u)"
+          # --entrypoint: the image's entrypoint is the CLI, so `docker run
+          # image id -u` would hand `id -u` to the argument parser instead
+          uid="$(docker run --rm --entrypoint id beaconhunter:ci -u)"
           echo "uid inside the image: $uid"
           test "$uid" = "10001"
 
