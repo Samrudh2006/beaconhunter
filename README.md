@@ -4,7 +4,7 @@
 
 A C2 detection console for real packet captures: periodic beacons, sustained RAT sessions, DNS tunnelling and JA3, with the Python engine running in the browser.
 
-**169 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**173 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
@@ -210,36 +210,57 @@ botnet dataset ships, and `beaconhunter live --zeek` reads Zeek `conn.log`.
 `scripts/scale_bench.py` streams those records through the same engine and
 measures cost, state and coverage.
 
-What was measured: 7 CTU-13 scenarios, 2 156 659 flow records covering 12.5
-hours of traffic (each file capped at 400 000 records, and the cap is recorded
-in [`results/scale.json`](results/scale.json)), at 8 864 records per second on
-one core, peak resident memory 99.1 MB, against a stated state bound of
-2 216 MB for the 4 096 hosts x 256 destinations x 128 timestamps the run was
-configured with. That bound is a ceiling, not a forecast: it is reached only if
-all 4 096 host slots hold 256 destinations each with a full 128-entry history.
-This traffic is nowhere near it - the fullest scenario held **28.1 MB of state,
-1.3% of the ceiling**, because it averaged **3.1 destinations per host** rather
-than 256 while evicting **66 869 hosts**, and only 94 of the 4 096 tracked hosts
-ever earned a line of their own. The 99.1 MB peak is that state plus the
-interpreter, the parser and the record buffers. Bound, held figure and eviction
-counts are all in [`results/scale.json`](results/scale.json), and a test
-recomputes the sentence above from that file so it cannot drift.
+Both runs below are the same 7 CTU-13 scenarios, 2 156 659 flow records over
+12.5 hours of traffic, each file capped at 400 000 records (the cap is in the
+result files). They differ in one thing: whether every source address in the
+stream is tracked as a host, or only the hosts inside a network the operator
+names with `--monitored`.
 
-What it does not prove: this is not a detection measurement and nothing here is
-added to the precision and recall above. CTU-13 is 2011 IRC-botnet traffic as
-flow records, so there is no payload to fingerprint, the session detector
-cannot run, and the labels are the publisher's per-flow ones rather than the
-labelled C2 endpoints the corpus uses. What the coverage line does show is
-uncomfortable and is published as measured: of 2 078 destinations the publisher
-labels as botnet traffic, 24 were flagged, and 1 438 flagged destinations carry
-no botnet label at all. At university-network host cardinality the configured
-4 096-host cap is also binding - scenario 1 alone evicted 132 528 hosts, and
-only 38 of the 4 096 tracked hosts ever earned a line of their own.
+| run | findings | labelled botnet destinations flagged | flagged with no botnet label | host evictions | hosts with a learned line | records/s | peak memory |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| every source address tracked | 3 338 | 24 of 2 078 | 1 438 | 463 976 | 576 | 8 864 | 99.1 MB |
+| `--monitored 147.32.0.0/16` | 2 885 | 25 of 2 078 | 1 320 | 0 | 740 | 9 216 | 84.0 MB |
 
-That is the honest state of "weeks of flow data": the engine streams, the state
-is bounded, the cost is measured, and it does not yet scale to a network with
-that many hosts. The next change is to baseline the hosts an operator names as
-monitored rather than every source address in the stream.
+**The bound, what was held, and why they are far apart.** The stated state
+bound is a ceiling of 2 216 MB, and it is reached only if all 4 096 host slots
+hold 256 destinations each with a full 128-entry history. Neither run came
+close, and the occupancy is the reason. In the unmonitored run the fullest
+scenario held **28.1 MB of state, 1.3% of the ceiling**, because it averaged
+**3.1 destinations per host** rather than 256 - while evicting **66 869 hosts**
+in that scenario alone, and only 94 of the 4 096 tracked hosts ever earned a
+line of their own. Evicting a host throws away the history that made it worth
+tracking, which is why the churn and the low occupancy are the same fact. In
+the monitored run the churn is gone: zero evictions, the fullest scenario holds
+24.9 MB at 35.9 destinations per host, and peak resident memory falls from
+99.1 MB to 84.0 MB. The peak is the held state plus the interpreter, the
+parser and the record buffers. `state_held_bytes` applies the same per-item
+arithmetic to what a tracker really has in it, `HostTracker.stats()` reports
+`held_bytes` beside `bound_bytes`, and `tests/test_scale_docs.py` recomputes the
+figures in this paragraph from the two committed files so they cannot drift.
+
+What the change did not fix, stated the same way: coverage is still 25 of 2 078
+labelled botnet destinations (1.2 %), and 1 320 flagged destinations carry no
+botnet label. This corpus is 2011 IRC-botnet traffic as flow records - no
+payload to fingerprint, so the session detector cannot run, and the labels are
+the publisher's per-flow ones rather than the labelled C2 endpoints the packet
+corpus uses. The low coverage is largely the wrong detector family for that
+traffic rather than a tuning failure: IRC C2 is a long typed conversation, not
+a periodic check-in. None of this is added to the precision and recall above.
+Both runs are committed: [`results/scale.json`](results/scale.json) and
+[`results/scale-unmonitored.json`](results/scale-unmonitored.json).
+
+One operational consequence of `--monitored` that a reader has to be told: it
+is only as good as the network named. A wrong or missing CIDR silently excludes
+real hosts from baselining, which is a detection failure with no error message,
+so the engine counts those connections as `untracked_connections` and reports
+the count in `stats()` and in the benchmark output rather than dropping them
+invisibly. With no `--monitored` at all, every source address is tracked, which
+is the first row of the table.
+
+The cost fix behind the throughput is worth its own line: recomputing each
+host's robust statistics on every connection capped the engine at 6 671
+records/s; caching them and refreshing every 64 connections took the same file
+to about 12 000/s.
 
 ## What it does not do
 
