@@ -6,10 +6,11 @@ import argparse
 import ipaddress
 import json
 import os
+import re
 import sys
 import time
 
-from . import analyze, asn, evaluate, pcap, triage
+from . import analyze, asn, evaluate, export as exportmod, pcap, triage
 
 DEFAULT_POPULAR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "popular-domains-top100k.csv")
 DEFAULT_ASN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ip2asn-v4.tsv.gz")
@@ -309,6 +310,35 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_export(args) -> int:
+    with open(args.json_path) as fh:
+        payload = json.load(fh)
+    rows = payload.get("findings") or payload.get("beacons") or []
+    if not rows:
+        print("beaconhunter export: no findings in %s" % args.json_path, file=sys.stderr)
+        return 2
+    results = [exportmod.export(finding) for finding in rows]
+    bad = [r for r in results if r["sigma_problems"] or r["stix_problems"]]
+    if args.format in ("sigma", "both"):
+        os.makedirs(args.out, exist_ok=True)
+        for row in results:
+            name = re.sub(r"[^A-Za-z0-9_.-]", "_", row["finding_id"])
+            with open(os.path.join(args.out, "%s.yml" % name), "w") as fh:
+                fh.write(row["sigma"])
+    if args.format in ("stix", "both"):
+        bundle = {"type": "bundle", "id": "bundle--%s" % __import__("uuid").uuid5(
+            exportmod.STIX_NAMESPACE, "batch|%d" % len(results)),
+            "objects": [row["stix"]["objects"][0] for row in results]}
+        target = args.out if args.format == "stix" else os.path.join(args.out, "stix.json")
+        with open(target, "w") as fh:
+            json.dump(bundle, fh, indent=1)
+    print("exported %d finding(s), %d with validation problems" % (len(results), len(bad)))
+    for row in bad:
+        for problem in row["sigma_problems"] + row["stix_problems"]:
+            print("  %s: %s" % (row["finding_id"], problem), file=sys.stderr)
+    return 1 if bad else 0
+
+
 def cmd_case(args) -> int:
     store = triage.Store(args.store)
     if args.action == "list":
@@ -430,6 +460,12 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--no-intel", action="store_true",
                    help="score without the popularity and ASN tables; not comparable with the published numbers")
     e.set_defaults(func=cmd_eval)
+
+    ex = sub.add_parser("export", help="write a finding as a Sigma rule and a STIX 2.1 indicator, validated")
+    ex.add_argument("--json-path", required=True, help="analysis JSON holding the findings")
+    ex.add_argument("--format", default="both", choices=["sigma", "stix", "both"])
+    ex.add_argument("--out", required=True, help="directory for Sigma rules, or the STIX file path")
+    ex.set_defaults(func=cmd_export)
 
     cs = sub.add_parser("case", help="cases and suppressions: take a finding, move it, remember the decision")
     cs.add_argument("action", choices=["list", "import", "mark", "suppressions"])
