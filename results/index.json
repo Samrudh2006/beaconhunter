@@ -11,7 +11,7 @@
    "flagged_beacons": 0,
    "flagged_sessions": 1,
    "flagged_dns": 0,
-   "top_score": 28.0,
+   "top_score": 22.9,
    "monitored_hosts": [
     "10.1.22.101"
    ]
@@ -123,7 +123,7 @@
    "flagged_beacons": 0,
    "flagged_sessions": 2,
    "flagged_dns": 0,
-   "top_score": 10.5,
+   "top_score": 0,
    "monitored_hosts": [
     "10.8.12.152"
    ]
@@ -187,7 +187,7 @@
    "flagged_beacons": 0,
    "flagged_sessions": 1,
    "flagged_dns": 0,
-   "top_score": 51.5,
+   "top_score": 44.4,
    "monitored_hosts": [
     "10.11.12.57"
    ]

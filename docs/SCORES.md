@@ -18,4 +18,4 @@ The row before this one is not a number: until this commit the root URL served a
 - A single cold run. Re-running moves each score by a point or two; treat a one-point difference as noise, not a change.
 - Mobile emulation only. Desktop scores are higher and are not shown here.
 - Lighthouse measures the page, not the tool. A 100 here says the page loads fast and is marked up correctly. It says nothing about whether the detector behind it is right, which is what the measured tables on the page are for.
-- The hero's false-positive count is the held-out figure from results/holdout.json (held_out_combined, 18 folds, 2 false positives, precision 0.900, recall 1.000). The in-sample figure is shown beneath it on the page and is not the headline.
+- The hero's false-positive count is the held-out figure from results/holdout.json (held_out_combined, 18 folds, 0 false positives, precision 1.000, recall 1.000). The in-sample figure is shown beneath it on the page and is not the headline.

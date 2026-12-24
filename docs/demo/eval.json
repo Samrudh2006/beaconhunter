@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
+  "commit": "162a143e3413b0122267cefb96123ae6def8e40a"
  },
  "combined": {
   "tp": 18,
@@ -233,11 +233,11 @@
   {
    "threshold": 40,
    "tp": 10,
-   "fp": 7,
+   "fp": 3,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.588,
+   "precision": 0.769,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
@@ -245,11 +245,11 @@
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 2,
+   "fp": 0,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.833,
+   "precision": 1.0,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
@@ -257,11 +257,11 @@
   {
    "threshold": 50,
    "tp": 9,
-   "fp": 1,
+   "fp": 0,
    "fn": 10,
    "endpoints_matched": 8,
    "endpoints_total": 18,
-   "precision": 0.9,
+   "precision": 1.0,
    "recall": 0.444,
    "captures_detected": 7,
    "malware_captures": 14
@@ -375,7 +375,7 @@
     {
      "server": "104.16.174.226",
      "port": 443,
-     "score": 28.0,
+     "score": 22.9,
      "interval": 22.54,
      "events": 16,
      "method": "single-flow",
@@ -386,7 +386,7 @@
     {
      "server": "142.250.115.94",
      "port": 443,
-     "score": 27.9,
+     "score": 22.9,
      "interval": 45.01,
      "events": 11,
      "method": "single-flow",
@@ -397,7 +397,7 @@
     {
      "server": "151.101.2.137",
      "port": 443,
-     "score": 27.4,
+     "score": 22.4,
      "interval": 45.01,
      "events": 27,
      "method": "single-flow",
@@ -408,7 +408,7 @@
     {
      "server": "142.250.115.95",
      "port": 443,
-     "score": 24.5,
+     "score": 20.0,
      "interval": 22.54,
      "events": 17,
      "method": "single-flow",
@@ -419,7 +419,7 @@
     {
      "server": "142.250.115.94",
      "port": 443,
-     "score": 19.1,
+     "score": 15.6,
      "interval": 1.15,
      "events": 8,
      "method": "reconnect",
@@ -430,7 +430,7 @@
     {
      "server": "142.250.113.157",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.01,
      "events": 5,
      "method": "single-flow",
@@ -441,7 +441,7 @@
     {
      "server": "142.251.186.139",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.01,
      "events": 5,
      "method": "single-flow",
@@ -452,7 +452,7 @@
     {
      "server": "142.250.26.91",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.01,
      "events": 5,
      "method": "single-flow",
@@ -463,7 +463,7 @@
     {
      "server": "142.251.186.156",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.01,
      "events": 5,
      "method": "single-flow",
@@ -474,7 +474,7 @@
     {
      "server": "142.250.113.105",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.01,
      "events": 5,
      "method": "single-flow",
@@ -485,7 +485,7 @@
     {
      "server": "192.178.220.95",
      "port": 443,
-     "score": 17.1,
+     "score": 14.8,
      "interval": 45.02,
      "events": 5,
      "method": "single-flow",
@@ -496,7 +496,7 @@
     {
      "server": "142.250.113.149",
      "port": 443,
-     "score": 16.8,
+     "score": 14.5,
      "interval": 45.01,
      "events": 4,
      "method": "single-flow",
@@ -630,7 +630,7 @@
     {
      "server": "142.250.114.154",
      "port": 443,
-     "score": 13.2,
+     "score": 11.4,
      "interval": 16.06,
      "events": 4,
      "method": "single-flow",
@@ -641,7 +641,7 @@
     {
      "server": "142.250.113.95",
      "port": 443,
-     "score": 13.2,
+     "score": 11.4,
      "interval": 15.89,
      "events": 4,
      "method": "single-flow",
@@ -652,7 +652,7 @@
     {
      "server": "142.250.138.132",
      "port": 443,
-     "score": 13.2,
+     "score": 11.4,
      "interval": 15.54,
      "events": 4,
      "method": "single-flow",
@@ -663,7 +663,7 @@
     {
      "server": "142.251.116.97",
      "port": 443,
-     "score": 12.1,
+     "score": 10.4,
      "interval": 16.06,
      "events": 4,
      "method": "single-flow",
@@ -674,19 +674,8 @@
     {
      "server": "192.178.220.139",
      "port": 443,
-     "score": 12.1,
+     "score": 10.4,
      "interval": 14.91,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.26.138",
-     "port": 443,
-     "score": 11.9,
-     "interval": 32.63,
      "events": 4,
      "method": "single-flow",
      "sni": null,
@@ -696,7 +685,7 @@
     {
      "server": "142.250.115.101",
      "port": 443,
-     "score": 11.8,
+     "score": 10.2,
      "interval": 34.83,
      "events": 4,
      "method": "single-flow",
@@ -707,7 +696,7 @@
     {
      "server": "142.250.114.102",
      "port": 443,
-     "score": 11.8,
+     "score": 10.2,
      "interval": 34.79,
      "events": 4,
      "method": "single-flow",
@@ -716,21 +705,10 @@
      "is_c2": false
     },
     {
-     "server": "142.251.186.94",
-     "port": 443,
-     "score": 10.8,
-     "interval": 40.35,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.114.94",
+     "server": "142.250.26.138",
      "port": 443,
      "score": 10.2,
-     "interval": 36.98,
+     "interval": 32.63,
      "events": 4,
      "method": "single-flow",
      "sni": null,
@@ -939,7 +917,7 @@
     {
      "server": "104.208.203.90",
      "port": 443,
-     "score": 43.5,
+     "score": 37.5,
      "interval": 118.76,
      "events": 11,
      "method": "single-flow",
@@ -950,7 +928,7 @@
     {
      "server": "184.29.90.9",
      "port": 443,
-     "score": 39.0,
+     "score": 31.9,
      "interval": 45.0,
      "events": 21,
      "method": "single-flow",
@@ -961,7 +939,7 @@
     {
      "server": "23.194.131.55",
      "port": 443,
-     "score": 36.0,
+     "score": 29.5,
      "interval": 45.0,
      "events": 21,
      "method": "single-flow",
@@ -972,7 +950,7 @@
     {
      "server": "23.219.89.34",
      "port": 443,
-     "score": 34.6,
+     "score": 28.3,
      "interval": 45.0,
      "events": 16,
      "method": "single-flow",
@@ -983,7 +961,7 @@
     {
      "server": "23.219.89.25",
      "port": 443,
-     "score": 33.3,
+     "score": 27.2,
      "interval": 9.99,
      "events": 12,
      "method": "single-flow",
@@ -994,7 +972,7 @@
     {
      "server": "23.219.89.33",
      "port": 443,
-     "score": 28.9,
+     "score": 23.6,
      "interval": 11.0,
      "events": 11,
      "method": "single-flow",
@@ -1021,17 +999,6 @@
      "events": 6,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.113.94",
-     "port": 443,
-     "score": 10.1,
-     "interval": 1.67,
-     "events": 5,
-     "method": "reconnect",
-     "sni": "www.gstatic.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1190,22 +1157,11 @@
     {
      "server": "104.208.203.89",
      "port": 443,
-     "score": 48.9,
+     "score": 42.2,
      "interval": 244.96,
      "events": 25,
      "method": "single-flow",
      "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "2.20.178.238",
-     "port": 443,
-     "score": 22.3,
-     "interval": 2.52,
-     "events": 16,
-     "method": "reconnect",
-     "sni": "assets.msn.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1219,6 +1175,17 @@
      "sni": null,
      "tier": "none",
      "is_c2": true
+    },
+    {
+     "server": "2.20.178.238",
+     "port": 443,
+     "score": 18.3,
+     "interval": 2.52,
+     "events": 16,
+     "method": "reconnect",
+     "sni": "assets.msn.com",
+     "tier": "none",
+     "is_c2": false
     },
     {
      "server": "199.232.214.172",
@@ -1396,19 +1363,7 @@
    "family": "unidentified RAT + follow-up RAT",
    "duration_s": 607.8,
    "flows": 70,
-   "beacons": [
-    {
-     "server": "4.150.223.98",
-     "port": 443,
-     "score": 10.5,
-     "interval": 8.19,
-     "events": 4,
-     "method": "reconnect",
-     "sni": "v10.events.data.microsoft.com",
-     "tier": "none",
-     "is_c2": false
-    }
-   ],
+   "beacons": [],
    "sessions": [
     {
      "server": "144.124.242.171",
@@ -1558,18 +1513,18 @@
     {
      "server": "104.208.203.88",
      "port": 443,
-     "score": 51.5,
+     "score": 44.4,
      "interval": 245.07,
      "events": 14,
      "method": "single-flow",
      "sni": null,
-     "tier": "low",
+     "tier": "none",
      "is_c2": false
     },
     {
      "server": "150.171.27.11",
      "port": 443,
-     "score": 40.3,
+     "score": 34.8,
      "interval": 9.01,
      "events": 9,
      "method": "single-flow",
@@ -1580,22 +1535,11 @@
     {
      "server": "54.171.217.6",
      "port": 443,
-     "score": 35.0,
+     "score": 28.6,
      "interval": 1.01,
      "events": 43,
      "method": "single-flow",
      "sni": "ws.hotjar.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "172.253.156.102",
-     "port": 443,
-     "score": 13.8,
-     "interval": 6.81,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
      "tier": "none",
      "is_c2": false
     },
@@ -1611,76 +1555,10 @@
      "is_c2": false
     },
     {
-     "server": "173.194.208.141",
+     "server": "172.253.156.102",
      "port": 443,
-     "score": 10.3,
-     "interval": 3.88,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.251.150.120",
-     "port": 443,
-     "score": 10.3,
-     "interval": 3.73,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "173.194.208.156",
-     "port": 443,
-     "score": 10.3,
-     "interval": 3.73,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "172.253.135.95",
-     "port": 443,
-     "score": 10.3,
-     "interval": 3.63,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "172.253.156.84",
-     "port": 443,
-     "score": 10.3,
-     "interval": 2.93,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.251.151.7",
-     "port": 443,
-     "score": 10.3,
-     "interval": 2.61,
-     "events": 4,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "173.194.208.157",
-     "port": 443,
-     "score": 10.3,
-     "interval": 2.41,
+     "score": 11.9,
+     "interval": 6.81,
      "events": 4,
      "method": "single-flow",
      "sni": null,
@@ -1826,7 +1704,7 @@
     {
      "server": "150.171.87.254",
      "port": 443,
-     "score": 43.8,
+     "score": 35.8,
      "interval": 45.0,
      "events": 332,
      "method": "single-flow",
@@ -1837,7 +1715,7 @@
     {
      "server": "40.90.67.15",
      "port": 443,
-     "score": 40.9,
+     "score": 33.4,
      "interval": 45.0,
      "events": 332,
      "method": "single-flow",
@@ -1848,7 +1726,7 @@
     {
      "server": "150.171.110.177",
      "port": 443,
-     "score": 38.0,
+     "score": 31.1,
      "interval": 45.01,
      "events": 100,
      "method": "single-flow",
@@ -1859,7 +1737,7 @@
     {
      "server": "104.208.203.89",
      "port": 443,
-     "score": 35.9,
+     "score": 29.3,
      "interval": 244.88,
      "events": 130,
      "method": "single-flow",
@@ -1870,7 +1748,7 @@
     {
      "server": "52.123.128.14",
      "port": 443,
-     "score": 34.3,
+     "score": 28.1,
      "interval": 300.32,
      "events": 15,
      "method": "reconnect",
@@ -1881,7 +1759,7 @@
     {
      "server": "23.219.89.37",
      "port": 443,
-     "score": 33.2,
+     "score": 27.2,
      "interval": 38.2,
      "events": 16,
      "method": "single-flow",
@@ -1897,28 +1775,6 @@
      "events": 5,
      "method": "reconnect",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "74.151.238.134",
-     "port": 443,
-     "score": 10.5,
-     "interval": 7.2,
-     "events": 4,
-     "method": "reconnect",
-     "sni": "v10.events.data.microsoft.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "52.123.250.31",
-     "port": 443,
-     "score": 10.1,
-     "interval": 300.27,
-     "events": 5,
-     "method": "reconnect",
-     "sni": "ecs.office.com",
      "tier": "none",
      "is_c2": false
     }

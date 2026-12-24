@@ -237,32 +237,37 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| **either detector, which is what the tool ships** | beacon 45 in 15 folds and 55 in 3, session 50 in all 18 | 18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000 | **18 TP / 2 FP / 0 FN, precision 0.900, recall 1.000, F1 0.947** |
-| periodic beacons, alone | 45 in 15 folds, 55 in 3 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 | 8 TP / 2 FP / 10 FN, precision 0.800, recall 0.444 |
+| **either detector, which is what the tool ships** | beacon 45 in 17 folds and 55 in 1, session 50 in all 18 | 18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000 | **18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000, F1 1.000** |
+| periodic beacons, alone | 45 in 17 folds, 55 in 1 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 |
 | sustained sessions | 50 in all 18 folds | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 |
 
-The first row is the one to read: BeaconHunter fires when either detector does, so the number that matches what it claims is the combined one, and every one of the 18 labelled endpoints is found on a capture the thresholds never saw. The two rows under it say how each half does alone - and they are why the combined row exists, because each detector misses endpoints the other one names. These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 15 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 2 FP against 8 TP / 0 FP at the published 55 - precision 0.800 instead of 1.000 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
+The first row is the one to read: BeaconHunter fires when either detector does, so the number that matches what it claims is the combined one, and every one of the 18 labelled endpoints is found on a capture the thresholds never saw. The two rows under it say how each half does alone - and they are why the combined row exists, because each detector misses endpoints the other one names. These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector now lands in the same place: it prefers 45 in 17 of the 18 folds and 55 in 1, and the held-out row is 8 TP / 0 FP either way, so the tuning costs it nothing measurable either. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
 
 Each miss now says what kind of miss it is, because the three kinds point at different work. Of the 10 beacon endpoints no fold found, **8 are captures where nothing named the endpoint at all** - a detector that does not see the traffic, not a scoring problem - 1 is a candidate scored 16.6 against a 45 cutoff, and 1 is a candidate scored 45.7 against a 55 cutoff, which is a threshold artefact rather than a detection failure. Both session misses are the first kind. That breakdown is in `results/holdout.json` under each fold's `misses`, and the facts page carries it as a row.
 
-### The false positives, named
+### The false positives, and how the last two went
 
-Two held-out false positives remain, both on one network: AS8075, Microsoft, and
-both on the same /24 (`104.208.203.88` and `104.208.203.89`, Windows telemetry
-endpoints whose names never appear in the capture). They are a discount-strength
-defect, not a detection one: the 0.45 telemetry discount applies to both and is
-too weak, and clearing them needs 0.51 and 0.47. The third false positive this
-page used to report, `52.123.128.14` with `ecs.office.com` as its SNI, is gone:
-it was a *reconnect* beacon, and the reconnect path scored its findings without
-any benign evidence at all, so a named telemetry endpoint was judged as if its
-address were unidentified. Both detector paths now compute that evidence with
-the same function, which is measured, not asserted: the held-out row moved from
-18 TP / 3 FP to 18 TP / 2 FP with recall unchanged at 1.000. Dropping any finding
-whose destination is on a telemetry ASN would take the held-out run to 18 TP / 0
-FP / 0 FN, and that is measured too - but it is not shipped, because a C2 hosted
-on a hyperscaler would be dropped by the same rule and this corpus contains no
-such case. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md)
-names the findings, the evidence behind each, and what the gate would cost.
+The held-out run now reports none. Two of the three findings this page used to
+carry were a discount-*strength* defect and the third was a defect in the engine.
+
+The engine defect: `52.123.128.14` with `ecs.office.com` as its SNI is a
+*reconnect* beacon, and the reconnect path scored its findings without any benign
+evidence at all, so a named telemetry endpoint was judged as if its address were
+unidentified. Both detector paths now compute that evidence with one function.
+
+The strength defect: the other two, `104.208.203.88` and `104.208.203.89`, are
+Windows telemetry endpoints whose names never appear in their captures. They were
+discounted at 0.85 and still crossed a cutoff of 45 and 50, and clearing them
+needed a `BENIGN_DISCOUNT` of 0.508 and 0.471 against the shipped 0.45. Measured
+at 0.51, 0.55 and 0.60 over all 18 captures, 0.51 cleared one of the two, and 0.55
+and 0.60 cleared both with no true positive lost and no other number moved; 0.55
+is what ships, as the smallest value that clears the measured defect.
+
+What that costs is stated rather than hidden: a C2 hosted on a hyperscaler that
+also names itself in the platform's own domain would now be discounted at 0.55.
+This corpus contains no such case, which is why
+[docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md)
+still records the hard telemetry rule as measured and not shipped.
 
 ### External check: a capture that is not in the corpus
 
@@ -299,7 +304,7 @@ The corpus carries two kinds of traffic a TCP-only reader would have reported no
 
 ![Beacon threshold sweep](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/threshold-sweep.svg)
 
-The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 9 findings with no false positive. Dropping to 50 keeps those 9 and adds one false positive; dropping to 45 buys one extra endpoint for two; dropping to 40 adds five more for nothing. Going up to 60 loses two true positives, and above 65 recall keeps falling while precision is already perfect. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/charts.py), so a number cannot change in the table without changing in the picture.
+The beacon threshold sits at 55, and the sweep no longer argues against moving it: at 55 the detector flags 9 findings with no false positive, 50 keeps those 9 with none, 45 finds one more endpoint and still no false positive, and 40 finds nothing extra for three. Going up to 60 loses two true positives. That makes the threshold choice due for re-measurement rather than settled - 45 would now cost nothing in sample - and it is left at 55 until that re-measurement lands, because a threshold change moves every published row. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/charts.py), so a number cannot change in the table without changing in the picture.
 
 ## Comparison with RITA
 

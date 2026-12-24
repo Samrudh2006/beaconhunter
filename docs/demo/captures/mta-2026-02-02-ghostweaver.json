@@ -209,7 +209,7 @@
     61.1,
     61.15
    ],
-   "score": 13.2,
+   "score": 11.4,
    "tier": "none",
    "interval_median": 16.06,
    "jitter_pct": 0.0,
@@ -269,7 +269,7 @@
     60.94,
     60.99
    ],
-   "score": 13.2,
+   "score": 11.4,
    "tier": "none",
    "interval_median": 15.89,
    "jitter_pct": 0.0,
@@ -329,7 +329,7 @@
     60.58,
     60.63
    ],
-   "score": 13.2,
+   "score": 11.4,
    "tier": "none",
    "interval_median": 15.54,
    "jitter_pct": 0.0,
@@ -389,7 +389,7 @@
     61.1,
     61.15
    ],
-   "score": 12.1,
+   "score": 10.4,
    "tier": "none",
    "interval_median": 16.06,
    "jitter_pct": 0.0,
@@ -448,7 +448,7 @@
     59.95,
     59.99
    ],
-   "score": 12.1,
+   "score": 10.4,
    "tier": "none",
    "interval_median": 14.91,
    "jitter_pct": 0.0,
@@ -482,62 +482,6 @@
   },
   {
    "client": "10.2.2.37",
-   "server": "142.250.26.138",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054579.543,
-   "last_seen": 1770054657.266,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.04,
-    77.67,
-    77.72
-   ],
-   "score": 11.9,
-   "tier": "none",
-   "interval_median": 32.63,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 77.7,
-   "beat_coverage": 0.333,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.733,
-    "volume": 0.119,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 78s, median gap 32.6s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
    "server": "142.250.115.101",
    "server_port": 443,
    "proto": "TCP",
@@ -563,7 +507,7 @@
     79.88,
     79.92
    ],
-   "score": 11.8,
+   "score": 10.2,
    "tier": "none",
    "interval_median": 34.83,
    "jitter_pct": 0.0,
@@ -619,7 +563,7 @@
     79.83,
     79.88
    ],
-   "score": 11.8,
+   "score": 10.2,
    "tier": "none",
    "interval_median": 34.79,
    "jitter_pct": 0.0,
@@ -650,12 +594,12 @@
   },
   {
    "client": "10.2.2.37",
-   "server": "142.251.186.94",
+   "server": "142.250.26.138",
    "server_port": 443,
    "proto": "TCP",
    "method": "single-flow",
    "sessions": 1,
-   "first_seen": 1770054571.823,
+   "first_seen": 1770054579.543,
    "last_seen": 1770054657.266,
    "packets": 7,
    "bytes": 306,
@@ -672,84 +616,30 @@
    "timeline": [
     0.0,
     45.04,
-    85.39,
-    85.44
-   ],
-   "score": 10.8,
-   "tier": "none",
-   "interval_median": 40.35,
-   "jitter_pct": 5.8,
-   "events": 4,
-   "span_seconds": 85.4,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.787,
-    "volume": 0.106,
-    "payload": 0.0,
-    "rarity": 0.477,
-    "anomaly": 0.6
-   },
-   "reasons": [
-    "4 events over 85s, median gap 40.4s",
-    "jitter 5.8% of the interval",
-    "payload on port 443 is not TLS",
-    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
-   "server": "142.250.114.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1770054575.178,
-   "last_seen": 1770054657.271,
-   "packets": 7,
-   "bytes": 306,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.85,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    45.05,
-    82.04,
-    82.09
+    77.67,
+    77.72
    ],
    "score": 10.2,
    "tier": "none",
-   "interval_median": 36.98,
+   "interval_median": 32.63,
    "jitter_pct": 0.0,
    "events": 4,
-   "span_seconds": 82.1,
+   "span_seconds": 77.7,
    "beat_coverage": 0.333,
    "payload_consistency": 0.0,
    "components": {
     "regularity": 0.733,
-    "volume": 0.111,
+    "volume": 0.119,
     "payload": 0.0,
-    "rarity": 0.419,
+    "rarity": 1.0,
     "anomaly": 0.6
    },
    "reasons": [
-    "4 events over 82s, median gap 37.0s",
+    "4 events over 78s, median gap 32.6s",
     "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169) and the name www.gstatic.com belongs to it, so this is telemetry"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -1455,7 +1345,7 @@
   {
    "host": "10.2.2.37",
    "flows": 124,
-   "beacons": 12,
+   "beacons": 10,
    "max_score": 37.0,
    "dns_tunnels": 3
   }
@@ -1475,7 +1365,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
+  "commit": "162a143e3413b0122267cefb96123ae6def8e40a"
  },
  "linktypes": [
   1

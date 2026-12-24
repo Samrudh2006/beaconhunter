@@ -57,7 +57,7 @@
     135.3,
     180.31
    ],
-   "score": 28.0,
+   "score": 22.9,
    "tier": "none",
    "interval_median": 22.54,
    "jitter_pct": 0.0,
@@ -127,7 +127,7 @@
     135.25,
     180.26
    ],
-   "score": 27.9,
+   "score": 22.9,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -208,7 +208,7 @@
     135.31,
     180.32
    ],
-   "score": 27.4,
+   "score": 22.4,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -279,7 +279,7 @@
     135.31,
     180.32
    ],
-   "score": 24.5,
+   "score": 20.0,
    "tier": "none",
    "interval_median": 22.54,
    "jitter_pct": 0.0,
@@ -344,7 +344,7 @@
     0.13,
     0.13
    ],
-   "score": 19.1,
+   "score": 15.6,
    "tier": "none",
    "interval_median": 1.15,
    "jitter_pct": 0.0,
@@ -408,7 +408,7 @@
     135.1,
     180.11
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -467,7 +467,7 @@
     135.1,
     180.11
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -526,7 +526,7 @@
     135.11,
     180.12
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -585,7 +585,7 @@
     135.1,
     180.11
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -644,7 +644,7 @@
     135.12,
     180.13
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -703,7 +703,7 @@
     135.12,
     180.13
    ],
-   "score": 17.1,
+   "score": 14.8,
    "tier": "none",
    "interval_median": 45.02,
    "jitter_pct": 0.0,
@@ -761,7 +761,7 @@
     90.09,
     135.11
    ],
-   "score": 16.8,
+   "score": 14.5,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -821,7 +821,7 @@
     150.1,
     150.1
    ],
-   "score": 16.3,
+   "score": 14.1,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -879,7 +879,7 @@
     135.1,
     180.11
    ],
-   "score": 16.0,
+   "score": 13.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -937,7 +937,7 @@
     135.1,
     180.1
    ],
-   "score": 16.0,
+   "score": 13.8,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -995,7 +995,7 @@
     135.1,
     180.1
    ],
-   "score": 15.7,
+   "score": 13.5,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -1053,7 +1053,7 @@
     135.09,
     180.11
    ],
-   "score": 15.7,
+   "score": 13.5,
    "tier": "none",
    "interval_median": 45.01,
    "jitter_pct": 0.0,
@@ -2011,7 +2011,7 @@
    "host": "10.1.22.101",
    "flows": 172,
    "beacons": 18,
-   "max_score": 28.0,
+   "max_score": 22.9,
    "dns_tunnels": 1
   }
  ],
@@ -2030,7 +2030,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
+  "commit": "162a143e3413b0122267cefb96123ae6def8e40a"
  },
  "linktypes": [
   1

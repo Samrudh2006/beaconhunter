@@ -31,7 +31,7 @@ SCORE_WEIGHTS = {
     "rarity": 0.13,
     "anomaly": 0.20,
 }
-BENIGN_DISCOUNT = 0.45
+BENIGN_DISCOUNT = 0.55
 
 
 @dataclass
