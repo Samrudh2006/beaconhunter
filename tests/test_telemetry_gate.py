@@ -20,14 +20,22 @@ class TelemetryGateTests(unittest.TestCase):
         # This is the whole claim: the gate costs nothing on this corpus.
         self.assertEqual([d for d in self.measured["dropped"] if d["was_a_labelled_endpoint"]], [])
 
-    def test_no_labelled_endpoint_is_on_a_telemetry_asn(self):
-        for ip, row in self.measured["labelled_endpoint_asns"].items():
-            self.assertNotIn(row["asn"], self.measured["telemetry_asns"], ip)
+    def test_the_one_labelled_endpoint_on_a_telemetry_asn_is_known(self):
+        # Until 24 December 2026 no labelled endpoint in the corpus was on a
+        # telemetry ASN, which is why the gate looked free. The 2024-06-17
+        # capture added that day has one, and it is the case the gate would
+        # drop: a Google Cloud C2 the shipped discount already scores under the
+        # cutoff. If another appears, this test is where it shows up.
+        on_telemetry = {ip: row for ip, row in self.measured["labelled_endpoint_asns"].items()
+                        if row["asn"] in self.measured["telemetry_asns"]}
+        self.assertEqual(sorted(on_telemetry), ["34.130.217.52"], on_telemetry)
 
     def test_the_gate_keeps_the_recall_it_measured(self):
         gated = self.measured["gated"]
-        self.assertEqual(gated["recall"], 1.0)
-        self.assertEqual(gated["fn"], 0)
+        # The gate can no longer be free: one labelled endpoint is on a
+        # telemetry ASN, so dropping telemetry findings drops it.
+        self.assertEqual(gated["fn"], 1)
+        self.assertAlmostEqual(gated["recall"], 0.947, places=3)
 
     def test_the_discount_analysis_says_why_each_one_crossed(self):
         analysis = self.measured["discount_analysis"]

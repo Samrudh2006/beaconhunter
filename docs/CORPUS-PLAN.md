@@ -58,7 +58,9 @@ being what the page is really about - which is the point of growing it.
 
 ## Status
 
-Specified 2026-12-24. Not started: the fetch pipeline, the manifest fields and the
+First capture added 2026-12-24 (`2024-06-17`, the one that prices the discount;
+see the section above). Corpus is 19 captures, 20 labelled endpoints. The rest is
+not started: the fetch pipeline, the manifest fields and the
 nightly regression's new runtime come with the first batch of captures, and the
 nightly job is allowed to get slower than its current ~15 seconds to pay for them.
 

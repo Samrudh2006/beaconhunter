@@ -1,0 +1,1619 @@
+{
+ "file": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+ "path": "/tmp/bh-corpus/2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+ "sha256": "b4295b09cda99713ef7192321339e1d238701f42c397e6d731b97dc3a1fbbded",
+ "size_bytes": 38311052,
+ "linktype": 1,
+ "packets_total": 31449,
+ "packets_parsed": 31425,
+ "flows": 194,
+ "start_ts": 1718663912.525,
+ "end_ts": 1718665795.4,
+ "duration_s": 1882.9,
+ "elapsed_s": 0.2,
+ "monitored_hosts": [
+  "10.6.17.101"
+ ],
+ "beacons": [
+  {
+   "client": "10.6.17.101",
+   "server": "194.67.193.206",
+   "server_port": 59619,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 15,
+   "first_seen": 1718664165.034,
+   "last_seen": 1718664165.837,
+   "packets": 10,
+   "bytes": 1623,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 211072,
+    "org": "MFI-AS MFI INVESTMENTS LIMITED"
+   },
+   "timeline": [
+    0.0,
+    0.23,
+    0.24,
+    0.58,
+    0.8
+   ],
+   "score": 78.1,
+   "tier": "high",
+   "interval_median": 130.67,
+   "jitter_pct": 0.0,
+   "events": 15,
+   "span_seconds": 1572.6,
+   "beat_coverage": 0.857,
+   "payload_consistency": 0.933,
+   "components": {
+    "regularity": 0.943,
+    "volume": 1.0,
+    "payload": 0.933,
+    "rarity": 0.237,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "15 events over 26 min, median gap 130.7s",
+    "86% of gaps land on a multiple of the median",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "non-standard destination port 59619"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 14
+    }
+   ]
+  },
+  {
+   "client": "10.6.17.101",
+   "server": "194.67.193.206",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 10,
+   "first_seen": 1718664159.641,
+   "last_seen": 1718664265.702,
+   "packets": 588,
+   "bytes": 739550,
+   "ja3": "3c293bdf2a25c07559b560ba86debc77",
+   "ja3s": null,
+   "quic": false,
+   "sni": "ahazko.com",
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 211072,
+    "org": "MFI-AS MFI INVESTMENTS LIMITED"
+   },
+   "timeline": [
+    0.0,
+    0.3,
+    0.3,
+    0.61,
+    0.61,
+    0.72,
+    0.82,
+    0.82,
+    1.12,
+    1.12,
+    1.33,
+    1.33,
+    1.33,
+    1.33,
+    1.33,
+    1.53,
+    1.53,
+    1.54,
+    1.54,
+    1.55,
+    1.55,
+    1.55,
+    1.73,
+    1.74,
+    1.75,
+    1.76,
+    1.76,
+    1.76,
+    1.93,
+    2.0,
+    2.0,
+    2.14,
+    2.14,
+    2.21,
+    2.21,
+    2.23,
+    2.23,
+    2.23,
+    2.23,
+    2.35,
+    2.35,
+    2.36,
+    2.36,
+    2.41,
+    2.43,
+    2.43,
+    2.45,
+    2.45,
+    2.45,
+    2.46,
+    2.55,
+    2.55,
+    2.57,
+    2.57,
+    2.61,
+    2.64,
+    2.64,
+    2.66,
+    2.76,
+    2.77,
+    2.77,
+    2.77,
+    2.77,
+    2.78,
+    2.78,
+    8.2,
+    106.06,
+    106.06,
+    106.06
+   ],
+   "score": 70.1,
+   "tier": "medium",
+   "interval_median": 180.02,
+   "jitter_pct": 0.0,
+   "events": 10,
+   "span_seconds": 1621.1,
+   "beat_coverage": 1.0,
+   "payload_consistency": 1.0,
+   "components": {
+    "regularity": 1.0,
+    "volume": 1.0,
+    "payload": 1.0,
+    "rarity": 0.237,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "10 events over 27 min, median gap 180.0s",
+    "100% of gaps land on a multiple of the median",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 9
+    }
+   ]
+  },
+  {
+   "client": "10.6.17.101",
+   "server": "192.229.211.108",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1718663912.918,
+   "last_seen": 1718664089.039,
+   "packets": 17,
+   "bytes": 2488,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.11,
+    45.11,
+    90.06,
+    135.07,
+    176.05,
+    176.12
+   ],
+   "score": 56.6,
+   "tier": "low",
+   "interval_median": 40.98,
+   "jitter_pct": 9.8,
+   "events": 9,
+   "span_seconds": 176.1,
+   "beat_coverage": 0.571,
+   "payload_consistency": 0.75,
+   "components": {
+    "regularity": 0.695,
+    "volume": 0.484,
+    "payload": 0.75,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "9 events over 3 min, median gap 41.0s",
+    "jitter 9.8% of the interval",
+    "destination is rarely contacted by this host"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "client": "10.6.17.101",
+   "server": "34.130.217.52",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 9,
+   "first_seen": 1718664169.925,
+   "last_seen": 1718664187.435,
+   "packets": 8313,
+   "bytes": 10807564,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.85,
+   "asn": {
+    "asn": 396982,
+    "org": "GOOGLE-CLOUD-PLATFORM - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.59,
+    1.59,
+    1.59,
+    2.15,
+    2.2,
+    2.21,
+    2.72,
+    2.72,
+    2.72,
+    2.72,
+    3.1,
+    3.1,
+    3.1,
+    3.53,
+    3.63,
+    3.63,
+    4.05,
+    4.05,
+    4.05,
+    4.46,
+    4.55,
+    4.56,
+    4.97,
+    5.06,
+    5.06,
+    5.53,
+    5.62,
+    5.92,
+    5.92,
+    6.71,
+    6.81,
+    6.81,
+    6.81,
+    6.87,
+    6.97,
+    6.98,
+    7.06,
+    7.08,
+    7.08,
+    7.08,
+    7.1,
+    7.14,
+    7.16,
+    7.16,
+    7.23,
+    7.23,
+    7.24,
+    7.24,
+    7.24,
+    7.24,
+    7.25,
+    7.26,
+    7.32,
+    7.32,
+    7.38,
+    7.38,
+    7.38,
+    7.38,
+    7.39,
+    7.39,
+    7.39,
+    7.39,
+    7.48,
+    7.48,
+    7.48,
+    7.5,
+    7.51,
+    7.51,
+    7.51,
+    7.51,
+    7.64,
+    7.64,
+    7.64,
+    7.64,
+    7.64,
+    7.64,
+    7.65,
+    7.65,
+    7.65,
+    7.65,
+    7.66,
+    7.66,
+    7.66,
+    7.66,
+    7.67,
+    7.67,
+    7.67,
+    7.67,
+    7.67,
+    7.67,
+    7.68,
+    7.68,
+    7.68,
+    7.68,
+    7.71,
+    7.73,
+    7.73,
+    7.73,
+    7.74,
+    7.74,
+    7.74,
+    7.75,
+    7.75,
+    7.75,
+    7.75,
+    7.75,
+    7.76,
+    7.76,
+    7.76,
+    7.76,
+    7.76,
+    7.76,
+    7.76,
+    7.77,
+    7.77,
+    7.77,
+    7.77,
+    7.78,
+    7.78,
+    7.79,
+    7.79,
+    7.79,
+    7.79,
+    7.8,
+    7.8,
+    7.8,
+    7.8,
+    7.8,
+    7.81,
+    7.81,
+    7.81,
+    7.81,
+    7.81,
+    7.81,
+    7.81,
+    7.82,
+    7.82,
+    7.82,
+    7.82,
+    7.82,
+    7.82,
+    7.82,
+    7.82,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.83,
+    7.85,
+    7.85,
+    7.86,
+    7.86,
+    7.86,
+    7.86,
+    7.86,
+    7.86,
+    7.86,
+    7.87,
+    7.87,
+    7.87,
+    7.87,
+    7.87,
+    7.88,
+    7.88,
+    7.96,
+    7.96,
+    7.97,
+    7.98,
+    7.98,
+    8.07,
+    8.07,
+    8.09,
+    8.09,
+    8.09,
+    8.09,
+    8.17,
+    8.22,
+    8.22,
+    8.24,
+    8.24,
+    8.24,
+    8.32,
+    8.32,
+    8.32,
+    8.32,
+    8.32,
+    8.33,
+    8.33,
+    8.33,
+    8.33,
+    8.33,
+    8.44,
+    8.44,
+    8.46,
+    8.46,
+    8.46,
+    8.46,
+    8.53,
+    8.56,
+    8.56,
+    8.56,
+    8.56,
+    8.57,
+    8.57,
+    8.57,
+    8.57,
+    8.57,
+    8.57,
+    8.6,
+    8.68,
+    8.75,
+    8.75,
+    8.75,
+    8.76,
+    8.76,
+    8.8,
+    8.82,
+    8.82,
+    8.82,
+    8.82,
+    8.86,
+    8.92,
+    8.92,
+    8.94,
+    8.94,
+    8.94,
+    8.94,
+    8.96,
+    9.04,
+    9.04,
+    9.04,
+    9.04,
+    9.04,
+    9.04,
+    9.04,
+    9.05,
+    9.05,
+    9.05,
+    9.05,
+    9.05,
+    9.05,
+    9.05,
+    9.05,
+    9.16,
+    9.17,
+    9.17,
+    9.17,
+    9.17,
+    9.21,
+    9.28,
+    9.28,
+    9.28,
+    9.28,
+    9.28,
+    9.29,
+    9.29,
+    9.29,
+    9.29,
+    9.29,
+    9.29,
+    9.29,
+    9.3,
+    9.41,
+    9.41,
+    9.42,
+    9.42,
+    9.42,
+    9.42,
+    9.43,
+    9.52,
+    9.53,
+    9.61,
+    9.61,
+    9.62,
+    9.62,
+    9.62,
+    9.64,
+    9.64,
+    9.66,
+    9.67,
+    9.67,
+    9.67,
+    9.67,
+    9.71,
+    9.77,
+    9.77,
+    9.79,
+    9.79,
+    9.79,
+    9.8,
+    9.81,
+    9.82,
+    9.85,
+    9.89,
+    9.89,
+    9.89,
+    9.89,
+    9.89,
+    9.89,
+    9.89,
+    9.9,
+    9.9,
+    9.9,
+    9.9,
+    9.9,
+    9.9,
+    9.91,
+    9.91,
+    9.91,
+    9.91,
+    9.91,
+    9.91,
+    9.91,
+    9.91,
+    9.92,
+    9.92,
+    9.92,
+    9.92,
+    9.92,
+    9.92,
+    9.93,
+    9.93,
+    10.01,
+    10.02,
+    10.02,
+    10.02,
+    10.03,
+    10.03,
+    10.03,
+    10.13,
+    10.14,
+    10.14,
+    10.15,
+    10.15,
+    10.16,
+    10.16,
+    10.23,
+    10.25,
+    10.25,
+    10.27,
+    10.27,
+    10.27,
+    10.27,
+    10.27,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.37,
+    10.5,
+    10.5,
+    10.5,
+    10.5,
+    10.5,
+    10.51,
+    10.51,
+    10.51,
+    10.51,
+    10.53,
+    10.61,
+    10.61,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.62,
+    10.63,
+    10.63,
+    10.63,
+    10.73,
+    10.73,
+    10.75,
+    10.75,
+    10.75,
+    10.84,
+    10.87,
+    10.87,
+    10.87,
+    10.87,
+    10.99
+   ],
+   "score": 36.2,
+   "tier": "none",
+   "interval_median": 183.98,
+   "jitter_pct": 0.1,
+   "events": 9,
+   "span_seconds": 1486.7,
+   "beat_coverage": 1.0,
+   "payload_consistency": 0.889,
+   "components": {
+    "regularity": 0.999,
+    "volume": 0.9,
+    "payload": 0.889,
+    "rarity": 0.313,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "9 events over 25 min, median gap 184.0s",
+    "100% of gaps land on a multiple of the median",
+    "jitter 0.1% of the interval",
+    "client payload sizes are near-constant",
+    "destination is Google Cloud (AS396982) and no name for it was captured, so the address alone is the evidence"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 8
+    }
+   ]
+  },
+  {
+   "client": "10.6.17.101",
+   "server": "52.113.194.132",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 9,
+   "first_seen": 1718664180.486,
+   "last_seen": 1718664247.79,
+   "packets": 18,
+   "bytes": 4122,
+   "ja3": "5919f6108f098e14c2f37619021ebd4d",
+   "ja3s": null,
+   "quic": false,
+   "sni": "ecs.office.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 8068,
+    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
+   },
+   "timeline": [
+    0.0,
+    0.07,
+    0.07,
+    0.15,
+    0.15,
+    0.23,
+    0.23,
+    0.23,
+    0.45
+   ],
+   "score": 22.8,
+   "tier": "none",
+   "interval_median": 263.45,
+   "jitter_pct": 14.1,
+   "events": 9,
+   "span_seconds": 1501.0,
+   "beat_coverage": 0.625,
+   "payload_consistency": 0.889,
+   "components": {
+    "regularity": 0.657,
+    "volume": 0.641,
+    "payload": 0.889,
+    "rarity": 0.313,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "9 events over 25 min, median gap 263.4s",
+    "client payload sizes are near-constant",
+    "SNI ecs.office.com is popular web infrastructure (Tranco rank 41)",
+    "destination is Microsoft (AS8068) and the name ecs.office.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "sessions": [],
+ "flagged_sessions": 0,
+ "dns_tunnels": [
+  {
+   "client": "10.6.17.101",
+   "domain": "microsoft.com",
+   "queries": 28,
+   "unique_names": 15,
+   "mean_subdomain_len": 15.9,
+   "max_subdomain_len": 35,
+   "mean_entropy": 3.02,
+   "max_qname_len": 49,
+   "txt_share": 0.0,
+   "queries_per_minute": 1.0,
+   "response_bytes": 0,
+   "first_seen": 1718663925.312,
+   "last_seen": 1718665603.618,
+   "score": 17.6,
+   "tier": "none",
+   "reasons": [
+    "28 queries for 15 unique names in 28 min"
+   ],
+   "sample_names": [
+    "edge.microsoft.com",
+    "settings-win.data.microsoft.com",
+    "v10.events.data.microsoft.com"
+   ],
+   "components": {
+    "unique_ratio": 0.5357142857142857,
+    "name_length": 0.1392857142857143,
+    "entropy": 0.013333333333333345,
+    "rate": 0.05,
+    "record_types": 0.0,
+    "qname_length": 0.15
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "10.6.17.101",
+   "domain": "msftconnecttest.com",
+   "queries": 10,
+   "unique_names": 2,
+   "mean_subdomain_len": 3.9,
+   "max_subdomain_len": 4,
+   "mean_entropy": 1.8,
+   "max_qname_len": 24,
+   "txt_share": 0.0,
+   "queries_per_minute": 1.8,
+   "response_bytes": 0,
+   "first_seen": 1718664175.889,
+   "last_seen": 1718664511.691,
+   "score": 3.4,
+   "tier": "none",
+   "reasons": [
+    "10 queries for 2 unique names in 6 min"
+   ],
+   "sample_names": [
+    "ipv6.msftconnecttest.com",
+    "www.msftconnecttest.com",
+    "ipv6.msftconnecttest.com"
+   ],
+   "components": {
+    "unique_ratio": 0.2,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.09,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "10.6.17.101",
+   "domain": "ahazko.com",
+   "queries": 24,
+   "unique_names": 1,
+   "mean_subdomain_len": 0.0,
+   "max_subdomain_len": 0,
+   "mean_entropy": 0.0,
+   "max_qname_len": 10,
+   "txt_share": 0.0,
+   "queries_per_minute": 0.9,
+   "response_bytes": 0,
+   "first_seen": 1718664159.619,
+   "last_seen": 1718665780.739,
+   "score": 1.5,
+   "tier": "none",
+   "reasons": [
+    "24 queries for 1 unique names in 27 min"
+   ],
+   "sample_names": [
+    "ahazko.com",
+    "ahazko.com",
+    "ahazko.com"
+   ],
+   "components": {
+    "unique_ratio": 0.041666666666666664,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.045,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "10.6.17.101",
+   "domain": "wpad.localdomain",
+   "queries": 33,
+   "unique_names": 1,
+   "mean_subdomain_len": 0.0,
+   "max_subdomain_len": 0,
+   "mean_entropy": 0.0,
+   "max_qname_len": 16,
+   "txt_share": 0.0,
+   "queries_per_minute": 1.1,
+   "response_bytes": 0,
+   "first_seen": 1718663989.356,
+   "last_seen": 1718665721.785,
+   "score": 1.4,
+   "tier": "none",
+   "reasons": [
+    "33 queries for 1 unique names in 29 min"
+   ],
+   "sample_names": [
+    "wpad.localdomain",
+    "wpad.localdomain",
+    "wpad.localdomain"
+   ],
+   "components": {
+    "unique_ratio": 0.030303030303030304,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.05500000000000001,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "926e253335c75d13e9407721e53d2b74",
+   "ja4": "t12d500600_dee23d818e7f_a1e935682795",
+   "count": 31,
+   "snis": [
+    "ahazko.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "cp501.prod.do.dsp.mp.microsoft.com",
+    "geover.prod.do.dsp.mp.microsoft.com",
+    "v10.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "count": 14,
+   "snis": [
+    "settings-win.data.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "fe2cr.update.microsoft.com",
+    "login.live.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "5919f6108f098e14c2f37619021ebd4d",
+   "ja4": "t13d201200_2b729b4bf6f3_2e4f304f1f45",
+   "count": 10,
+   "snis": [
+    "ecs.office.com",
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "65005c9d9ae0f0ebeaf22c210571d482",
+   "ja4": "t13d2012h2_2b729b4bf6f3_9e7b989ebec8",
+   "count": 8,
+   "snis": [
+    "b-ring.msedge.net",
+    "teams-ring.msedge.net",
+    "static-ecst.licdn.com",
+    "fd.api.iris.microsoft.com",
+    "lab.aceranes.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "3c293bdf2a25c07559b560ba86debc77",
+   "ja4": "t13d201100_2b729b4bf6f3_9e7b989ebec8",
+   "count": 2,
+   "snis": [
+    "ricoshea.com",
+    "ahazko.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "7326cdd19ddfd100df29e4a93841210c",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "treasuryfinance.org"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "bcc8d6c25ab70230b03b3859e10b66b7",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "fonts.googleapis.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "b03fa79e445a02f459ed0532afe1c843",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "js.hcaptcha.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "1031f9d302990a2c6af484f3dd9dcfe1",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "cfef1b220a74d51c8cea19f67dab1ba2",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "746d44a11f9d643993b4791ec6a0b882",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "fonts.gstatic.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "d90fccaa4c65b5d5043d978b0c3af5e1",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "newassets.hcaptcha.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fadf7c67ee12e147831c6a37e77b7b15",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "3448d5b318094994d1b4741b64b56bf8",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "api.hcaptcha.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "4ce8513124059bc92feb4ffc6b78f5b6",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "edge.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "f5ba3683f069487b9f87d7787119bde1",
+   "ja4": "t13d1517h2_8daaf6152771_b0da82dd1658",
+   "count": 1,
+   "snis": [
+    "functional.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "7188c1053dfb29848f8fe226f65a21a3",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "get.treasuryfinance.org"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "32f96707497e0814bcc7ccbe53c42db3",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "get.treasuryfinance.org"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "738acdcd5db67f2f8f0e74873c185553",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "windows.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "030d28634206ef7ab377ef10a83590a1",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "www.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "569d2e65b5aefc5b6844c892f5eba9d5",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "91350c5aaa9efcdac0832aab7c7893d8",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "api.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8bfec42efa5405a60f547e6b1d2864c6",
+   "ja4": "t13d1517h2_8daaf6152771_b0da82dd1658",
+   "count": 1,
+   "snis": [
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "5ca3c81e6e662a86f427bd799adfde77",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "srtb.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "ea06d211b6869a1b801712f2a20aa9e5",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "th.bing.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "33356e38a216b98cd9e47bf78db8416c",
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "count": 1,
+   "snis": [
+    "img-s-msn-com.akamaized.net"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t12d500600_dee23d818e7f_a1e935682795",
+   "ja3": "926e253335c75d13e9407721e53d2b74",
+   "count": 31,
+   "snis": [
+    "ahazko.com",
+    "geo.prod.do.dsp.mp.microsoft.com",
+    "cp501.prod.do.dsp.mp.microsoft.com",
+    "geover.prod.do.dsp.mp.microsoft.com",
+    "v10.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d1516h2_8daaf6152771_02713d6af862",
+   "ja3": "7326cdd19ddfd100df29e4a93841210c",
+   "count": 19,
+   "snis": [
+    "treasuryfinance.org",
+    "fonts.googleapis.com",
+    "js.hcaptcha.com",
+    "fonts.gstatic.com",
+    "newassets.hcaptcha.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t12d1809h2_4b22cbed5bed_7af1ed941c26",
+   "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+   "count": 14,
+   "snis": [
+    "settings-win.data.microsoft.com",
+    "v10.events.data.microsoft.com",
+    "fe2cr.update.microsoft.com",
+    "login.live.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_2e4f304f1f45",
+   "ja3": "5919f6108f098e14c2f37619021ebd4d",
+   "count": 10,
+   "snis": [
+    "ecs.office.com",
+    "mobile.events.data.microsoft.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d2012h2_2b729b4bf6f3_9e7b989ebec8",
+   "ja3": "65005c9d9ae0f0ebeaf22c210571d482",
+   "count": 6,
+   "snis": [
+    "b-ring.msedge.net",
+    "teams-ring.msedge.net",
+    "static-ecst.licdn.com",
+    "fd.api.iris.microsoft.com",
+    "login.live.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d1517h2_8daaf6152771_b0da82dd1658",
+   "ja3": "f5ba3683f069487b9f87d7787119bde1",
+   "count": 2,
+   "snis": [
+    "functional.events.data.microsoft.com",
+    "assets.msn.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_9e7b989ebec8",
+   "ja3": "65005c9d9ae0f0ebeaf22c210571d482",
+   "count": 2,
+   "snis": [
+    "lab.aceranes.com",
+    "dev.aceranes.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_9e7b989ebec8",
+   "ja3": "3c293bdf2a25c07559b560ba86debc77",
+   "count": 2,
+   "snis": [
+    "ricoshea.com",
+    "ahazko.com"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  }
+ ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 23,
+   "servers": [
+    "13.107.6.254",
+    "52.113.196.254",
+    "152.199.24.163",
+    "104.208.16.88",
+    "204.79.197.203"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "version": 771,
+   "cipher": 49200,
+   "count": 12,
+   "servers": [
+    "20.72.205.209",
+    "20.189.173.1",
+    "40.119.249.228",
+    "52.191.219.104",
+    "20.49.150.241"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "d227a8dd2bb7d7ee4f648c1af087578a",
+   "version": 771,
+   "cipher": 49200,
+   "count": 12,
+   "servers": [
+    "194.67.193.206",
+    "23.196.49.178",
+    "23.199.164.65"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "ccefe2aaac0d81816111910f9f50b9c1",
+   "version": 771,
+   "cipher": 49200,
+   "count": 12,
+   "servers": [
+    "20.189.173.7",
+    "20.189.173.12",
+    "20.189.173.5",
+    "20.189.173.21",
+    "20.42.73.27"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "version": 771,
+   "cipher": 4865,
+   "count": 7,
+   "servers": [
+    "142.250.114.95",
+    "104.19.229.21",
+    "142.251.116.94",
+    "104.19.230.21"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 5,
+   "servers": [
+    "47.89.157.126",
+    "8.211.34.5"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "6814ca4ccdf3a389b8c352b33fccef70",
+   "version": 771,
+   "cipher": 49196,
+   "count": 4,
+   "servers": [
+    "20.114.59.183"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "7d8fd34fdb13a7fff30d5a52846b6c4c",
+   "version": 771,
+   "cipher": 49200,
+   "count": 3,
+   "servers": [
+    "40.126.29.13",
+    "40.126.29.10"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "0f14538e1c9070becdad7739c67d6363",
+   "version": 771,
+   "cipher": 49200,
+   "count": 2,
+   "servers": [
+    "204.79.197.239",
+    "13.107.21.239"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "a8e0da2f607d2a3c1956f56afc6da012",
+   "version": 771,
+   "cipher": 49196,
+   "count": 2,
+   "servers": [
+    "40.69.76.189"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "67bfe5d15ae567fb35fd7837f0116eec",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "23.96.180.189"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "23.33.85.201"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "87b9bed0515be16c82bdc44d88a4a0ec",
+   "version": 771,
+   "cipher": 49196,
+   "count": 1,
+   "servers": [
+    "20.163.45.176"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  },
+  {
+   "ja3s": "e35df3e00ca4ef31d42b34bebaa2f86e",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "20.99.133.109"
+   ],
+   "clients": [
+    "10.6.17.101"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 1,
+  "initial": 1,
+  "versions": [
+   "v1"
+  ],
+  "by_server": [
+   {
+    "client": "10.6.17.101",
+    "server": "23.198.7.167",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "a891fcc67327f427",
+    "packets": 249
+   }
+  ],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
+ "hosts": [
+  {
+   "host": "10.6.17.101",
+   "flows": 194,
+   "beacons": 5,
+   "max_score": 78.1,
+   "dns_tunnels": 4
+  }
+ ],
+ "dns_queries": 147,
+ "flagged_beacons": 3,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
+ "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "e342d6b85721738ef4af5dbc8bebba8d5975c571"
+ },
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
+ "id": "mta-2024-06-17-matanbuchus",
+ "kind": "malware",
+ "family": "Matanbuchus/Danbot",
+ "source": "https://www.malware-traffic-analysis.net/2024/06/17/index.html",
+ "label_source": "publisher",
+ "c2": [
+  {
+   "ip": "34.130.217.52",
+   "port": null,
+   "note": "Google Cloud AS396982; the capture that prices the telemetry discount"
+  }
+ ],
+ "tunnel_domain": null
+}

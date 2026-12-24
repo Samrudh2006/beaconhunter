@@ -3,10 +3,10 @@
   "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
   "gated": {
     "tp": 18,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.857,
+    "recall": 0.947
   },
   "dropped": [],
   "labelled_endpoint_asns": {
@@ -73,6 +73,10 @@
     "83.141.88.113": {
       "asn": 0,
       "org": "Not routed"
+    },
+    "34.130.217.52": {
+      "asn": 396982,
+      "org": "GOOGLE-CLOUD-PLATFORM - Google LLC"
     }
   },
   "telemetry_asns": [

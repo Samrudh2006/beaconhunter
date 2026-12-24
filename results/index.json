@@ -291,6 +291,22 @@
    "monitored_hosts": [
     "10.0.2.30"
    ]
+  },
+  {
+   "id": "mta-2024-06-17-matanbuchus",
+   "file": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+   "kind": "malware",
+   "family": "Matanbuchus/Danbot",
+   "duration_s": 1882.9,
+   "flows": 194,
+   "packets": 31449,
+   "flagged_beacons": 3,
+   "flagged_sessions": 0,
+   "flagged_dns": 0,
+   "top_score": 78.1,
+   "monitored_hosts": [
+    "10.6.17.101"
+   ]
   }
  ]
 }

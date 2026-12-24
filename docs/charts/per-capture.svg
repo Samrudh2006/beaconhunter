@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img">
-<rect width="760" height="410" fill="#111821"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" role="img">
+<rect width="760" height="432" fill="#111821"/>
 <text x="0" y="22" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e2e9f2" text-anchor="start" font-weight="600">Labelled C2 endpoints per capture</text>
 <text x="0" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">each cell is one labelled endpoint; filled = flagged by either detector</text>
 <text x="0" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">njRAT / MassLogger  01-29</text>
@@ -22,31 +22,34 @@
 <rect x="233.0" y="158" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
 <rect x="468.0" y="158" width="232.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">2/2</text>
-<text x="0" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  01-22</text>
-<rect x="233.0" y="180" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
-<text x="756" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  03-12</text>
+<text x="0" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Matanbuchus/Danbot  06-17</text>
+<rect x="233.0" y="180" width="467.0" height="13" rx="2" fill="#1f2b38"/>
+<text x="756" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">0/1</text>
+<text x="0" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  01-22</text>
 <rect x="233.0" y="202" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  08-06</text>
+<text x="0" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  03-12</text>
 <rect x="233.0" y="224" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">XWorm  09-08</text>
+<text x="0" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">Remcos RAT  08-06</text>
 <rect x="233.0" y="246" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">unidentified RAT + M…  09-15</text>
+<text x="0" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">XWorm  09-08</text>
 <rect x="233.0" y="268" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">CNCmachineRMS RAT  09-30</text>
+<text x="0" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">unidentified RAT + M…  09-15</text>
 <rect x="233.0" y="290" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">CNCmachineRMS RAT  11-12</text>
+<text x="0" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">CNCmachineRMS RAT  09-30</text>
 <rect x="233.0" y="312" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">NetSupport RAT  11-16</text>
+<text x="0" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">CNCmachineRMS RAT  11-12</text>
 <rect x="233.0" y="334" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
-<text x="0" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">DowntheDRAIN infoste…  12-01</text>
+<text x="0" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">NetSupport RAT  11-16</text>
 <rect x="233.0" y="356" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
 <text x="756" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
+<text x="0" y="390" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">DowntheDRAIN infoste…  12-01</text>
+<rect x="233.0" y="378" width="467.0" height="13" rx="2" fill="#2dd4bf"/>
+<text x="756" y="390" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#e2e9f2" text-anchor="end" font-weight="400">1/1</text>
 </svg>

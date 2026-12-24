@@ -1,7 +1,10 @@
 # The false positives, and what removing them would cost
 
-The leave-one-capture-out run on the combined rule flags 18 of 18 labelled C2
-endpoints with 2 false positives: precision 0.900, recall 1.000. This page is
+The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
+endpoints with 3 false positives: precision 0.857, recall 0.947. The three false
+positives and the one miss all come from the same capture, added on 24 December
+2026 to test the telemetry discount, and that capture is described at the end of
+this page. This page is
 about those two, about the third one that used to be here and is gone, and about
 what a hard telemetry rule would buy and cost.
 
@@ -121,3 +124,27 @@ page is the reason that corpus is worth building.
 `results/telemetry_gate.json` holds the measurement, including the dropped
 findings and the ASN of every labelled endpoint; `scripts/measure_telemetry_gate.py --check`
 fails when it stops matching the committed data.
+
+## The capture added on 24 December 2026, and what it changed
+
+`2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap` was added because the
+corpus had no labelled endpoint on a telemetry ASN, which made the discount
+unfalsifiable. It has one: `34.130.217.52`, Google Cloud, AS396982. Measured:
+
+| run | score for the labelled endpoint | flagged at the cutoff of 55 |
+| --- | ---: | :---: |
+| shipped, with the telemetry discount | 36.2 (benign evidence 0.85) | no |
+| no ASN table, so no discount | 68.0 | yes |
+
+So the discount is the only reason that endpoint is missed, and the corpus now
+carries a measured false negative instead of a caveat. The same capture also adds
+three false positives - `194.67.193.206` on two ports and `192.229.211.108`, all
+above 55 and none of them a labelled C2 - which is why the combined row reads
+18 TP / 3 FP / 1 FN rather than anything better.
+
+The gate measurement changes with it: dropping findings on telemetry ASNs can no
+longer be free, because one labelled endpoint is now on one. It drops the same
+three false positives and costs the one true positive, taking the held-out run to
+18 TP / 0 FP / 1 FN - precision 1.000, recall 0.947 - which is the honest price of
+the rule rather than the 1.000/1.000 it appeared to cost when the corpus contained
+no hyperscaler-hosted C2.

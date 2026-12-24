@@ -182,14 +182,14 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
-| periodic beacons | 55 | 9 | 0 | **1.000** | 0.444 | 7 / 14 |
-| sustained sessions | 50 | 16 | 0 | **1.000** | 0.889 | 13 / 14 |
-| both detectors | – | 18 | 0 | **1.000** | **1.000** | 14 / 14 |
+| periodic beacons | 55 | 9 | 3 | **0.750** | 0.421 | 7 / 15 |
+| sustained sessions | 50 | 16 | 0 | **1.000** | 0.842 | 13 / 15 |
+| both detectors | – | 18 | 3 | **0.857** | **0.947** | 14 / 15 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced no false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so 18 of the 19 endpoints were flagged across 14 of the 15 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced no false positives. The one missed endpoint and the three false positives both come from the same capture, added on 24 December to test the telemetry discount: `2024-06-17` has a labelled C2 at `34.130.217.52` on Google Cloud (AS396982) that the discount scores at 36.2 against a cutoff of 55, where the same flow scores 68.0 with no discount at all. That is the discount's cost, stated as a number rather than a caveat. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
 
 ![Labelled C2 endpoints per capture](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/per-capture.svg)
 
@@ -237,9 +237,9 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| **either detector, which is what the tool ships** | beacon 45 in 17 folds and 55 in 1, session 50 in all 18 | 18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000 | **18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000, F1 1.000** |
-| periodic beacons, alone | 45 in 17 folds, 55 in 1 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 |
-| sustained sessions | 50 in all 18 folds | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 |
+| **either detector, which is what the tool ships** | beacon 45 in 18 folds and 55 in 1, session 50 in all 19 | 18 TP / 3 FP / 1 FN, precision 0.857, recall 0.947 | **18 TP / 3 FP / 1 FN, precision 0.857, recall 0.947, F1 0.900** |
+| periodic beacons, alone | 45 in 18 folds, 55 in 1 | 8 TP / 3 FP / 11 FN, precision 0.727, recall 0.421 | 8 TP / 3 FP / 11 FN, precision 0.727, recall 0.421 |
+| sustained sessions | 50 in all 19 folds | 16 TP / 0 FP / 3 FN, precision 1.000, recall 0.842 | 16 TP / 0 FP / 3 FN, precision 1.000, recall 0.842 |
 
 **This parameter was fitted on all 18 captures.** `BENIGN_DISCOUNT` was chosen by measuring 0.51, 0.55 and 0.60 over the whole corpus, so for this one parameter the held-out rows below are in-sample and should be read as such. The detector's own thresholds are still chosen per fold; the discount is not. The F1 of 1.000 is a fitted number, not a held-out one. **And the split says the corpus cannot choose.** Choosing the discount on one half of the captures and scoring the other half (`scripts/measure_discount_split.py`, halves by manifest order, 7 malware and 1 to 2 benign per side) gives every candidate the same score on both fitting halves: at the published cutoffs of beacon 55 and session 50, 0.45, 0.51, 0.55 and 0.60 all produce 13 TP / 0 FP on one half and 12 TP / 0 FP on the other. The two false positives exist only in the leave-one-capture-out folds, where the cutoff falls to 45 or 50, so the discount is justified against the fold-level cutoffs and not against the shipped configuration, and 18 captures cannot tell the candidates apart. 0.55 is kept with that label; the alternative reading, reverting to 0.45 and naming the two findings again, is recorded in `results/discount_split.json`.
 
@@ -317,7 +317,7 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 | tool | C2 endpoints | captures | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|
 | RITA v5 scoring (port) | 2 / 18 | 2 / 14 | 232 | 0.009 | 0.111 |
-| BeaconHunter | 18 / 18 | 14 / 14 | 0 | 1.000 | 1.000 |
+| BeaconHunter | 18 / 19 | 14 / 15 | 3 | 0.857 | 0.947 |
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
@@ -491,8 +491,8 @@ so in its output, since comparing a subset's numbers against the whole corpus's
 would be a false alarm or a false pass.
 
 Run by hand, a fresh evaluation of the corpus reproduces the committed numbers
-exactly: beacons 9 TP / 0 FP at 55, sessions 16 TP / 0 FP at 50, combined
-18 TP / 0 FP, 1.000 / 0.444, 1.000 / 0.889 and 1.000 / 1.000 before and after.
+exactly: beacons 9 TP / 3 FP at 55, sessions 16 TP / 0 FP at 50, combined
+18 TP / 3 FP, 0.750 / 0.421, 1.000 / 0.842 and 0.857 / 0.947 before and after.
 
 What is not claimed: the workflow has not been executed by GitHub from here. Its
 shape matches the tests workflow and the script it calls is exercised locally,
@@ -693,7 +693,7 @@ it is published as its own row, never blended into the two above.
 | detector | threshold | TP | FP | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | per-host anomaly, alone | 60 | 3 | 4 | 0.429 | 0.167 | 2 / 14 |
-| beacons 55 + sessions 50 (published) | - | 18 | 0 | 1.000 | 1.000 | 14 / 14 |
+| beacons 55 + sessions 50 (published) | - | 18 | 3 | 0.857 | 0.947 | 14 / 15 |
 | beacons 55 + sessions 50 + anomaly 60 | - | 18 | 7 | 0.720 | 1.000 | 14 / 14 |
 
 The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/anomaly.json)
@@ -702,7 +702,7 @@ The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh200
 
 Read plainly: on this corpus the anomaly family adds **no endpoint** that the
 other two miss, and costs four false positives, taking the union's precision
-from 1.000 to 0.720. The reason is measurable rather than mysterious - the
+from 0.857 to 0.720. The reason is measurable rather than mysterious - the
 model needs a host's history before it can be surprised, and 18 short captures
 do not give it one: 11 of the 17 hosts across the corpus ever earned a line,
 and the captures where nothing warmed are exactly the ones where it finds
@@ -1005,6 +1005,7 @@ beacon at 70.1 on 203.0.113.9, exit 0. That is the path a reader takes.
 - **On captures it was not tuned on, it finds 3 of 12 published labels.** Three Malware Traffic Analysis captures published after the corpus was frozen carry twelve named C2 hosts or addresses between them; at the published cutoffs the tool finds three, one in each capture, and the closest miss scores 45 against a session cutoff of 50. That is the honest ceiling of timing and session structure on one-shot delivery over shared CDN addresses, and it is published in [`docs/EXTERNAL.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/EXTERNAL.md) rather than folded into the corpus numbers.
 - **Interactive C2 is not a beacon.** When an operator is typing, the traffic is bursty and periodic scoring is the wrong tool. The session detector covers some of it; the rest is out of scope.
 - **Short polls are caught by the session detector, not the beacon detector.** DowntheDRAIN's POSTs are 0.5 s apart inside a burst and minutes apart between bursts, so the beacon detector measures no schedule (45.7). The session detector catches that endpoint because every check-in is an HTTP POST addressed to an IP literal. An implant that polled a host name on a short schedule would still be missed, and this corpus has no example to measure that against.
+- **The telemetry discount costs a known detection.** A labelled C2 on Google Cloud (AS396982) in the 2024-06-17 capture scores 68.0 with no discount and 36.2 with it, against a cutoff of 55: the discount is the only reason that endpoint is missed. It is one endpoint out of nineteen, and it is stated here rather than treated as a tuning choice with no price.
 - **The new facts are worth five points of margin on two hosts.** Two bare-IP download hosts in the corpus reach 45 against the session cutoff of 50; the direction test is what keeps them out, and a download host that also uploaded half the session would look like a check-in.
 - **QUIC has no fingerprint here.** Its handshake is encrypted; the tool reads the header and scores the flow on timing only, and the corpus has no QUIC-based C2 to measure against.
 - **DTLS is not parsed.** A DTLS ClientHello is not fingerprinted, and its flow is only scored if it looks periodic.

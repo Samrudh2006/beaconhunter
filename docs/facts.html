@@ -62,7 +62,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
   {
    "@type": "PropertyValue",
    "name": "Captures evaluated",
-   "value": "18"
+   "value": "19"
   },
   {
    "@type": "PropertyValue",
@@ -77,22 +77,22 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
   {
    "@type": "PropertyValue",
    "name": "Labelled C2 endpoints found",
-   "value": "18 of 18"
+   "value": "18 of 19"
   },
   {
    "@type": "PropertyValue",
    "name": "Combined precision",
-   "value": "1.000"
+   "value": "0.857"
   },
   {
    "@type": "PropertyValue",
    "name": "Combined recall",
-   "value": "1.000"
+   "value": "0.947"
   },
   {
    "@type": "PropertyValue",
    "name": "Malware captures detected",
-   "value": "14 of 14"
+   "value": "14 of 15"
   },
   {
    "@type": "PropertyValue",
@@ -128,10 +128,10 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
   <thead><tr><th scope="col">Measurement</th><th scope="col">Data</th><th scope="col">Result</th></tr></thead>
   <tbody>
       <tr><th scope="row">Corpus</th><td>18 public captures: 14 malware, 3 controls, 1 DNS tunnel; 1,803,589 packets, 491,025 flows</td><td>the corpus the cutoffs were tuned on</td></tr>
-      <tr><th scope="row">Combined detectors at cutoffs beacon 55 / session 50</th><td>18 labelled C2 endpoints across the 18 captures</td><td>18 of 18 endpoints, 14 of 14 malware captures, precision 1.000, recall 1.000 (18 TP, 0 FP, 0 FN)</td></tr>
-      <tr><th scope="row">Each detector alone</th><td>Same corpus</td><td>beacon: 9 TP, 0 FP, precision 1.000, recall 0.444; session: 16 TP, 2 FP, precision 0.889, recall 0.889</td></tr>
-      <tr><th scope="row">Leave-one-capture-out, either detector (what the tool ships)</th><td>18 folds; both thresholds chosen on the other 17 captures and applied once</td><td>18 TP, 0 FP, 0 FN: precision 1.000, recall 1.000, F1 1.000</td></tr>
-      <tr><th scope="row">Leave-one-capture-out, each detector alone</th><td>18 folds; the threshold is chosen on the other 17 captures and applied once</td><td>beacon 8 TP, 0 FP, 10 FN (1.000 / 0.444), cutoff 45 in 17 folds and 55 in 1; session 16 TP, 0 FP, 2 FN (1.000 / 0.889), cutoff 50 in all 18 folds</td></tr>
+      <tr><th scope="row">Combined detectors at cutoffs beacon 55 / session 50</th><td>18 labelled C2 endpoints across the 18 captures</td><td>18 of 19 endpoints, 14 of 15 malware captures, precision 0.857, recall 0.947 (18 TP, 3 FP, 1 FN)</td></tr>
+      <tr><th scope="row">Each detector alone</th><td>Same corpus</td><td>beacon: 9 TP, 3 FP, precision 0.750, recall 0.421; session: 16 TP, 0 FP, precision 1.000, recall 0.842</td></tr>
+      <tr><th scope="row">Leave-one-capture-out, either detector (what the tool ships)</th><td>18 folds; both thresholds chosen on the other 17 captures and applied once</td><td>18 TP, 3 FP, 1 FN: precision 0.857, recall 0.947, F1 0.900</td></tr>
+      <tr><th scope="row">Leave-one-capture-out, each detector alone</th><td>18 folds; the threshold is chosen on the other 17 captures and applied once</td><td>beacon 8 TP, 3 FP, 11 FN (0.727 / 0.421), cutoff 45 in 18 folds and 55 in 1; session 16 TP, 0 FP, 3 FN (1.000 / 0.842), cutoff 50 in all 19 folds</td></tr>
       <tr><th scope="row">Is the discount held out?</th><td>The telemetry discount, one parameter</td><td>No: <code>BENIGN_DISCOUNT</code> was fitted on all 18 captures, so the held-out rows above are in-sample for it. The thresholds are still chosen per fold. A split-half fit (results/discount_split.json) cannot separate 0.45, 0.51, 0.55 and 0.60 at the published cutoffs, so the value is justified against the fold cutoffs only</td></tr>
       <tr><th scope="row">What the held-out misses are</th><td>The 10 beacon endpoints no fold found, and the 2 session endpoints</td><td>beacon: 8 the capture never named at all, 1 candidate scored 16.6 against a 45 cutoff, 1 candidate scored 45.7 against a 55 cutoff (a threshold artefact, not a detection failure). session: both never named</td></tr>
       <tr><th scope="row">RITA v5 scoring port on the same corpus</th><td>Same labelled endpoints, different units and filtering</td><td>2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111</td></tr>
