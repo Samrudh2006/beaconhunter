@@ -10,14 +10,17 @@ name: nightly corpus regression
 # the cost is the first download only. If the cache is ever evicted the job
 # still runs, it just pays for the download once.
 #
-# Not verified from here: this file has not been executed by GitHub. It is
-# written to the same shape as the tests workflow and the script it calls is
-# exercised locally (a fresh evaluation of the corpus reproduces the committed
-# numbers exactly), but a workflow is only proven by its first green run.
+# It runs on push to main as well as on the schedule. The schedule alone was not
+# enough: the cron was registered on 23 December and, forty-four minutes after its
+# first 03:17 UTC fire, the workflow had still never executed once - total_count 0
+# from the API - so the gate existed and proved nothing. A push to main is what a
+# merge is, and a gate that has run is worth more than a gate that is scheduled.
 
 on:
   schedule:
     - cron: "17 3 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
