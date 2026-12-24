@@ -6,7 +6,7 @@ Page: https://samrudh2006.github.io/BeaconHunter/
 
 | run | performance | accessibility | best practices | SEO | CLS |
 |---|---|---|---|---|---|
-| before the July fixes | 92 | 97 | 100 | 100 | 0.175 |
+| before this pass | 92 | 97 | 100 | 100 | 0.175 |
 | current | 100 | 100 | 100 | 100 | 0 |
 
 Largest Contentful Paint 1.05s, Total Blocking Time 38ms, Cumulative Layout Shift 0.000.
