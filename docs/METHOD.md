@@ -81,6 +81,13 @@ that itself negotiates HTTP/2, which this corpus contains none of; if one
 appears, the exclusion is where to look, and the count in the output says how
 much it is doing on any capture you point it at.
 
+**The blind spot, in one sentence.** A C2 hosted on a CDN or a consumer ISP is
+indistinguishable from ordinary traffic by every signal this detector uses, and
+`scripts/destination_class_audit.py` measures why: the CDNs' own published ranges
+cover 1 of 13 false positives and 0 of 9 true positives, and PeeringDB's network
+types do not separate them at all, so that class is where this detector will
+always be weakest.
+
 **Reconnect beacons.** Flows that share `(client, server, port, proto)` are
 also scored on their start times, so a RAT that opens a new TCP connection for
 every check-in is detected even though each individual flow is short.

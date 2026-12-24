@@ -1,0 +1,57 @@
+{
+ "note": "PeeringDB info_type for every ASN named in a BeaconHunter finding, fetched on the date below. PeeringDB classifies by network type, not by behaviour: Content covers both a CDN edge and a VPS host.",
+ "url": "https://www.peeringdb.com/api/net",
+ "fetched": "2026-12-24",
+ "networks": [
+  {
+   "asn": 13335,
+   "name": "Cloudflare",
+   "info_type": "Content"
+  },
+  {
+   "asn": 13768,
+   "name": "Aptum Technologies",
+   "info_type": "Network Services"
+  },
+  {
+   "asn": 14061,
+   "name": "DigitalOcean",
+   "info_type": "Content"
+  },
+  {
+   "asn": 16509,
+   "name": "Amazon.com",
+   "info_type": "Enterprise"
+  },
+  {
+   "asn": 17506,
+   "name": "ARTERIA Networks Corporation (UCOM)",
+   "info_type": "NSP"
+  },
+  {
+   "asn": 20940,
+   "name": "Akamai Technologies",
+   "info_type": "Content"
+  },
+  {
+   "asn": 39798,
+   "name": "MivoCloud",
+   "info_type": ""
+  },
+  {
+   "asn": 58087,
+   "name": "Datalix",
+   "info_type": "NSP"
+  },
+  {
+   "asn": 211072,
+   "name": "MFI INVESTMENTS",
+   "info_type": "Educational/Research"
+  },
+  {
+   "asn": 216071,
+   "name": "VDSINA",
+   "info_type": "Content"
+  }
+ ]
+}

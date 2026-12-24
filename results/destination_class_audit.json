@@ -1,0 +1,241 @@
+{
+ "findings": [
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "52.84.26.228",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Enterprise",
+   "asn": 16509
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "23.208.92.71",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 20940
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "64.34.226.94",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Network Services",
+   "asn": 13768
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "72.21.91.29",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "",
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "104.27.175.43",
+   "port": 80,
+   "kind": "fp",
+   "cdn": "Cloudflare",
+   "info_type": "",
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "23.194.108.45",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 20940
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "124.39.4.138",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "NSP",
+   "asn": 17506
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "server": "65.39.202.99",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Network Services",
+   "asn": 13768
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "server": "104.28.6.120",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 13335
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "server": "72.21.91.29",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "",
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "server": "104.28.12.116",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 13335
+  },
+  {
+   "capture": "mta-2024-06-17-matanbuchus",
+   "server": "194.67.193.206",
+   "port": 59619,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Educational/Research",
+   "asn": 211072
+  },
+  {
+   "capture": "mta-2024-06-17-matanbuchus",
+   "server": "194.67.193.206",
+   "port": 443,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Educational/Research",
+   "asn": 211072
+  },
+  {
+   "capture": "mta-2026-01-29-njrat",
+   "server": "104.248.130.195",
+   "port": 10042,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 14061
+  },
+  {
+   "capture": "mta-2026-01-29-njrat",
+   "server": "104.248.130.195",
+   "port": 7492,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 14061
+  },
+  {
+   "capture": "mta-2026-03-12-remcos",
+   "server": "193.178.170.155",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 48282
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "89.110.110.119",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 216071
+  },
+  {
+   "capture": "mta-2026-05-22-netsupport",
+   "server": "194.180.191.223",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 39798
+  },
+  {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "89.110.110.119",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 216071
+  },
+  {
+   "capture": "mta-2026-08-06-remcos",
+   "server": "185.14.92.102",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "NSP",
+   "asn": 58087
+  },
+  {
+   "capture": "mta-2026-09-08-xworm",
+   "server": "43.228.157.141",
+   "port": 7007,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 403005
+  },
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "server": "93.152.209.36",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 58215
+  }
+ ],
+ "cdn_range": {
+  "tp_in_cdn_range": 0,
+  "fp_in_cdn_range": 1,
+  "sources": [
+   "Cloudflare"
+  ]
+ },
+ "peeringdb": {
+  "classes": {
+   "": {
+    "tp": 4,
+    "fp": 3
+   },
+   "Content": {
+    "tp": 4,
+    "fp": 4
+   },
+   "Educational/Research": {
+    "tp": 0,
+    "fp": 2
+   },
+   "Enterprise": {
+    "tp": 0,
+    "fp": 1
+   },
+   "NSP": {
+    "tp": 1,
+    "fp": 1
+   },
+   "Network Services": {
+    "tp": 0,
+    "fp": 2
+   }
+  }
+ },
+ "counts": {
+  "fp": 13,
+  "tp": 9
+ }
+}

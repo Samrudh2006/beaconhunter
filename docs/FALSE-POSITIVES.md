@@ -232,8 +232,24 @@ same thing.
 
 The one signal that does separate them is who owns the address: the true positives
 sit on hosting and VPS networks, the false positives on content delivery and
-consumer ISPs. That is reputation, not timing, and turning it into an allowlist
-has a cost this page will not hide: a C2 hosted on Cloudflare or Akamai - which is
-common - would be suppressed with the ad traffic. It is therefore not shipped as a
-rule. It is the next decision, and it needs a public category source and a
-measured recall cost on the held-out folds before it becomes one.
+consumer ISPs. That is reputation, so it was built from public sources and measured
+rather than argued (`scripts/destination_class_audit.py`, committed output in
+`results/destination_class_audit.json`):
+
+| public source | true positives it covers | false positives it covers |
+|---|---:|---:|
+| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 9 | 1 of 13 |
+| PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 4 of 9 | 4 of 13 |
+| PeeringDB, every other class | 5 of 9 | 8 of 13 |
+
+Neither is applied to the score. The CDN ranges remove one finding and would hide
+any C2 a customer fronts with that same CDN - a common case and a bad trade for one
+false positive. PeeringDB cannot be used at all: it calls a VPS host and a CDN edge
+the same thing, so its `Content` class holds four true positives for four false
+positives. Akamai publishes no machine-readable range list, so its addresses could
+not be classified from its own source either.
+
+That is the honest end of this line of work for now: on this corpus, no public
+classification separates a benign destination from a C2 destination without
+suppressing detections. The detector's blind spot is the CDN-fronted C2, and it is
+written into docs/METHOD.md rather than hidden behind a rule.

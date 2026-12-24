@@ -101,7 +101,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**354 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**358 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -268,12 +268,16 @@ them below the cutoff anyway). It is in the output rather than hidden in a filte
 and the cost is stated: a C2 that itself negotiates HTTP/2 would be missed. None
 in this corpus does, so recall does not move.
 
-What is left is a detector question, not a list question. The 1M-row Tranco list
-removes the destinations it can name; these eleven it cannot, and they will keep
-crossing a timing-only cutoff until the score demands a second signal - repeated
-connections to the same destination, byte symmetry, or a name that does not match
-the resolved address. That is the next measurement, and 0.581 / 0.947 is the
-number it has to beat.
+What is left is reputation, and two public sources were measured against it rather
+than assumed (`scripts/destination_class_audit.py`, `results/destination_class_audit.json`).
+The CDN ranges that Cloudflare and Fastly publish for themselves cover **1 of the 13
+false positives and none of the 9 true positives**; PeeringDB's network type does not
+separate them at all - its `Content` class holds 4 true positives and 4 false
+positives, because it calls a VPS host and a CDN edge the same thing. Neither is
+applied to the score: an exclusion that suppresses CDN-fronted traffic to remove one
+finding would hide a C2 fronted by that same CDN, which is a common case, and that is
+a worse trade than one false positive. The blind spot is written down in
+[docs/METHOD.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/METHOD.md).
 
 ### External check: a capture that is not in the corpus
 
