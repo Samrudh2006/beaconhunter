@@ -144,6 +144,46 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
 @media(min-width:901px){ .narrow-only{display:none} }
 
 :root{--accent:#E0A458}
+
+/* shared structural pieces for the layout variants */
+.hero-band{position:relative;border-bottom:1px solid var(--rule)}
+.hero-band .stmt{max-width:940px;margin:0 auto;padding:72px 32px 34px;text-align:center}
+.hero-band .stmt h1{font-size:48px;line-height:1.06;letter-spacing:-.03em;margin:18px auto 20px;max-width:26ch}
+.hero-band .stmt .lede{margin:0 auto;max-width:56ch}
+.hero-band .stmt .cta{justify-content:center}
+.hero-band .stmt .note{margin-left:auto;margin-right:auto}
+.hero-band .inset{position:relative;margin:0 auto;max-width:1020px;padding:0 32px 60px}
+.hero-mark{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;
+ padding:64px 0 56px}
+.hero-mark .markbox{border:1px solid var(--line2,var(--rule2));border-radius:3px;padding:34px 28px;background:var(--card,var(--bg2))}
+.hero-mark .markbox .glyph{font:600 64px/1 var(--display);letter-spacing:-.04em;color:var(--accent)}
+.hero-mark .markbox .te{display:block;font-size:34px;line-height:1.2;margin-top:10px;color:var(--soft)}
+.hero-mark .markbox .sub{display:block;margin-top:18px;font-family:var(--mono);font-size:10.5px;
+ letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-mark h1{font-size:50px;line-height:1.04;letter-spacing:-.03em;margin:14px 0 18px;max-width:20ch}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule2);
+ border-bottom:1px solid var(--rule2);background:var(--bg2)}
+.strip div{padding:18px 20px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:none}
+.strip b{display:block;font-family:var(--mono);font-size:22px;letter-spacing:-.02em}
+.strip span{display:block;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.narrow{max-width:860px}
+.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:start}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards3 .card{margin:0}
+.cards3 .card b{display:block;font-family:var(--mono);font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+@media(max-width:900px){
+ .hero-band .stmt{padding:44px 20px 60px;text-align:left}
+ .hero-band .stmt h1{font-size:34px}
+ .hero-band .stmt .cta{justify-content:flex-start}
+ .hero-band .inset{margin:0 auto;padding:0 20px 40px}
+ .hero-mark{grid-template-columns:1fr;gap:26px;padding:36px 0 32px}
+ .hero-mark .markbox{padding:22px}
+ .hero-mark h1{font-size:34px}
+ .strip{grid-template-columns:repeat(2,1fr)}
+ .strip div:nth-child(2){border-right:none}
+ .side,.cards3{grid-template-columns:1fr}
+}
 @media(min-width:901px){.shead{grid-template-columns:262px minmax(0,1fr)}.shead h2{font-size:29px;max-width:26ch}h1{font-size:48px}}@media(max-width:900px){.panel table,.panel tbody,.panel tr,.panel td{display:block;width:100%}.panel thead{display:none}.panel tr{border-bottom:1px solid var(--rule);padding:9px 0}.panel tr:last-child{border-bottom:none}.panel td{border:none;padding:3px 14px;font-size:13.5px}.panel td:before{content:attr(data-l);display:inline-block;min-width:120px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}}</style>
 </head>
 <body>
@@ -152,32 +192,15 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
   <nav><a href="#tool">use now</a><a href="#measured">measured</a><a href="#limits">limits</a><a href="#install">install</a><a class="ghost" href="https://github.com/Samrudh2006/beaconhunter">github</a></nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap hgrid">
-  <div>
-    <p class="k">c2 hunting &middot; runs in the tab</p>
-    <h1>Eighteen captures.<br>Eighteen endpoints.<br><span style="color:var(--accent)">One false positive.</span></h1>
-    <p class="lede">BeaconHunter reads pcap and pcapng, scores periodic check-ins, sustained sessions, DNS
-      tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.
-      1.80 M packets and 491 k flows in 14.0 seconds on one core.</p>
-    <div class="cta">
-      <a class="btn" href="./demo/">Use now</a>
-      <a class="btn alt" href="https://github.com/Samrudh2006/beaconhunter">Read the source</a>
-    </div>
-    <p class="note" style="margin-top:14px">The console parses your capture in the tab through Pyodide. Your file is
-      never uploaded, and the corpus on its left is pre-analysed so the measured numbers can be explored without
-      loading the engine.</p>
-  </div>
-  <div class="panel">
-    <div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      &nbsp;results/eval.json &middot; 18 public captures</div>
-    <div class="tscroll"><table><thead><tr><th>detector</th><th>cut</th><th>endpoints</th><th>fp</th><th>recall</th></tr></thead><tbody><tr><td data-l="detector">beacons</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">8 / 18</td><td class="num" data-l="fp">1</td><td class="num" data-l="recall">0.444</td></tr><tr><td data-l="detector">sessions</td><td class="num" data-l="cut">50</td><td class="num" data-l="endpoints">16 / 18</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">0.889</td></tr><tr><td data-l="detector">dns tunnel</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">1 / 1</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">top score 76.7</td></tr></tbody></table></div>
-    <div style="padding:12px 14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)">
-      Combined: <b style="color:var(--fg)">18 of 18</b> labelled endpoints, 14 of 14 malware
-      captures, precision <b style="color:var(--fg)">0.947</b>, recall <b style="color:var(--fg)">1.000</b>.
-    </div>
-  </div>
-</div></section>
-<div class="wrap"><div class="stats"><div class="stat"><b>18/18</b><span>labelled C2 endpoints found</span></div><div class="stat"><b>14/14</b><span>malware captures detected</span></div><div class="stat"><b>0.947</b><span>precision, one false positive</span></div><div class="stat"><b>47.7</b><span>MB/s on one core</span></div></div></div><section id="tool"><div class="wrap">
+<section class="hero"><div class="wrap" style="padding-top:56px;padding-bottom:0">
+  <p class="k">c2 hunting &middot; runs in the tab</p>
+  <h1 style="max-width:26ch">Eighteen captures. Eighteen endpoints. <span style="color:var(--accent)">One false positive.</span></h1>
+  <p class="lede" style="max-width:58ch">BeaconHunter reads pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control. 1.80 M packets and 491 k flows in 14.0 seconds on one core.</p>
+  <div class="cta"><a class="btn" href="./demo/">Use now</a><a class="btn alt" href="https://github.com/Samrudh2006/beaconhunter">Read the source</a></div>
+  <p class="note" style="margin-top:14px">The console parses your capture in the tab through Pyodide. Your file is never uploaded, and the corpus on its left is pre-analysed so the measured numbers can be explored without loading the engine.</p>
+</div>
+<div class="wrap" style="padding-top:26px;padding-bottom:44px"><div class="panel"><div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;results/eval.json &middot; 18 public captures</div><div class="tscroll"><table><thead><tr><th>detector</th><th>cut</th><th>endpoints</th><th>fp</th><th>recall</th></tr></thead><tbody><tr><td data-l="detector">beacons</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">8 / 18</td><td class="num" data-l="fp">1</td><td class="num" data-l="recall">0.444</td></tr><tr><td data-l="detector">sessions</td><td class="num" data-l="cut">50</td><td class="num" data-l="endpoints">16 / 18</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">0.889</td></tr><tr><td data-l="detector">dns tunnel</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">1 / 1</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">top score 76.7</td></tr></tbody></table></div><div style="padding:12px 14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)">Combined: <b style="color:var(--fg)">18 of 18</b> labelled endpoints, 14 of 14 malware captures, precision <b style="color:var(--fg)">0.947</b>, recall <b style="color:var(--fg)">1.000</b>.</div></div></div>
+</section><div class="wrap"><div class="strip"><div><b>18/18</b><span>labelled C2 endpoints found</span></div><div><b>14/14</b><span>malware captures detected</span></div><div><b>0.947</b><span>precision, one false positive</span></div><div><b>47.7</b><span>MB/s on one core</span></div></div></div><section id="tool"><div class="wrap">
   <div class="shead"><div><p class="k">use it now</p><h2>Drop a capture, get a ranking</h2></div>
     <div><p>Drop a pcap anywhere on the console and the detector runs in the page: the same parsers and the same
       scoring as the command line, with the thresholds in <span class="mono">results/eval.json</span>. The detector
