@@ -1,203 +1,59 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeaconHunter - C2 detection that publishes its own holdout</title>
-<meta name="description" content="BeaconHunter reads packet captures, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control. Measured on 18 public captures; runs in the browser.">
-<meta name="theme-color" content="#fbf1de">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="canonical" href="https://samrudh2006.github.io/beaconhunter/">
+<title>BeaconHunter - C2 detection measured on traffic it did not choose</title>
+<meta name="description" content="BeaconHunter finds C2 beacons, sustained sessions and DNS tunnels in packet captures, with precision and recall measured on 22 public captures, 7 of them benign.">
 <link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
- --bg:#faf7f0; --bg2:#f4f0e6; --panel:#fffdf8; --fg:#14140e; --soft:rgba(20,20,14,.78);
- --muted:rgba(20,20,14,.68); --rule:rgba(20,20,14,.13); --rule2:rgba(20,20,14,.26);
- --accent:#E2542B; --amber:#E9B23C; --ok:#63B08A;
- --display:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.6;
- -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-.mono{font-family:var(--mono)}
-.k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-header{position:sticky;top:0;z-index:20;background:var(--bg);
- border-bottom:1px solid var(--rule)}
-.hrow{height:64px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.brand svg{width:28px;height:28px;fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav{display:flex;align-items:center;gap:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
- text-transform:uppercase;color:var(--soft)}
-nav a:hover{color:var(--fg)}
-.ghost{border:1px solid var(--rule2);padding:7px 12px;border-radius:2px;color:var(--fg)}
-.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero:before{content:"";position:absolute;inset:0;background:
- repeating-linear-gradient(135deg,transparent 0 22px,rgba(20,20,14,.03) 22px 23px);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:0.92fr 1.08fr;gap:48px;padding-top:64px;padding-bottom:56px;align-items:start}
-h1{font-size:58px;line-height:1.02;letter-spacing:-.032em;font-weight:700;margin:16px 0 20px}
-.lede{font-size:17px;line-height:1.62;color:var(--soft);max-width:46ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{font-family:var(--mono);font-size:12.5px;font-weight:600;padding:13px 18px;border-radius:2px;
- background:var(--accent);color:#fffdf8;letter-spacing:.01em}
-.btn.alt{background:transparent;border:1px solid var(--rule2);color:var(--fg)}
-.inst{margin-top:16px;border:1px solid var(--rule);background:var(--bg2);display:flex;flex-wrap:wrap;align-items:center;
- justify-content:space-between;gap:12px;padding:11px 12px;border-radius:2px;font-family:var(--mono);font-size:11.5px;color:var(--soft)}
-.inst span{min-width:0;overflow-wrap:anywhere}
-.inst button{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
- background:transparent;border:1px solid var(--rule2);color:var(--muted);padding:5px 8px;border-radius:2px;cursor:pointer}
-.inst button:hover{color:var(--accent);border-color:var(--accent)}
-.hgrid>*{min-width:0}
-.panel{min-width:0;background:var(--panel);border:1px solid var(--rule2);border-radius:3px;overflow:hidden;
- box-shadow:0 18px 44px rgba(0,0,0,.10);position:relative}
-.pbar{height:36px;display:flex;align-items:center;gap:8px;padding:0 13px;border-bottom:1px solid var(--rule);
- font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
-pre{font-family:var(--mono);font-size:11.4px;line-height:1.75;padding:16px 16px 18px;white-space:pre;overflow-x:auto;
- background:#14140e;color:#e9e3d5}
-pre .c{color:#E9B23C}pre .r{color:#F0866A}pre .g{color:#7FD1A6}pre .d{color:#A29C8D}
-.stamp{position:absolute;top:-11px;right:16px;transform:rotate(-2.5deg);background:var(--accent);color:#fffdf8;
- font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;padding:6px 10px;border:1px solid #140806}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);background:var(--bg2)}
-.stat{padding:18px 0 20px;border-right:1px solid var(--rule)}
+<link rel="stylesheet" href="theme.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<style>.sys-skip{position:absolute;left:-9999px;top:8px;z-index:90;background:var(--card);color:var(--ink);border:1px solid var(--line2);padding:10px 16px;font:500 12px/1 var(--mono)}
+.sys-skip:focus{left:12px}
+.sys-prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;pointer-events:none}
+.sys-top{position:fixed;right:20px;bottom:20px;z-index:55;width:42px;height:42px;display:none;align-items:center;justify-content:center;cursor:pointer;font:500 15px/1 var(--mono);background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.sys-top[data-show="1"]{display:flex}
+.sys-theme,.searchbtn{margin-left:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line2);color:var(--ink);cursor:pointer;font:400 15px/1 var(--mono)}
+.syssearch{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.55);display:none;padding:14vh 16px 0}
+.syssearch[open]{display:block}
+.syssearch .box{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line2);padding:14px}
+.syssearch input{width:100%;box-sizing:border-box;font:400 15px/1.4 var(--sans);padding:11px 12px;border:1px solid var(--line2);background:var(--paper);color:var(--ink)}
+.syssearch ul{list-style:none;margin:10px 0 0;padding:0;max-height:52vh;overflow:auto}
+.syssearch li a{display:block;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.syssearch li a b{display:block;font:500 13px/1.3 var(--sans)}
+.syssearch li a span{display:block;font:400 11.5px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.syssearch .hint{font:400 10.5px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin:10px 0 0}
+html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded7c6;--muted:#a49c8b;--line:#2f2b27;--line2:#4a453f;--accent:#9DB6DE;--ochre:#D9A86F;--brick:#E08A5C}
+@media (max-width:720px){.sys-theme,.searchbtn{width:30px;height:30px;margin-left:6px}.syssearch{padding-top:9vh}}
+.hero{display:block;padding:40px 0 26px}
+.hero .panel{margin-top:24px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:24px 0 6px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:14px 0}
+.node{flex:1 1 200px;padding:10px 18px;border-left:1px solid var(--line);position:relative}
+.node:first-child{border-left:none}
+.node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.node span{display:block;font:12.5px/1.5 var(--mono);margin-top:6px;color:var(--ink);word-break:break-all}
+.node i{display:block;font:11px/1.5 var(--mono);color:var(--muted);margin-top:4px;font-style:normal}
+.node:after{content:"\2192";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:13px;background:var(--paper);padding:0 2px}
+.node:last-child:after{display:none}
+section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:26px;padding:22px 0;border-top:1px solid var(--line)}
+.rtype{font:500 10.5px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:4px}
+section.hero,section.stats{display:block;border-top:none}
+section h2{font-size:26px;margin:0 0 8px}
+section p{max-width:74ch}
+.stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stat{flex:1 1 200px;padding:14px 18px 14px 0;border-right:1px solid var(--line)}
 .stat:last-child{border-right:none}
-.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em}
-.stat span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
-section{padding:64px 0;border-bottom:1px solid var(--rule)}
-.shead{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:baseline;margin-bottom:28px}
-.shead h2{font-size:32px;line-height:1.15;letter-spacing:-.025em;font-weight:700;max-width:22ch}
-.shead p{color:var(--soft);font-size:15.5px;max-width:60ch;margin-top:10px}
-.tscroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
- text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule2);background:var(--bg2);white-space:nowrap}
-td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
-tr:last-child td{border-bottom:none}
-td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.win{color:var(--fg);font-weight:700}
-.mut{color:var(--muted)}
-.note{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:78ch}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
-.cell{padding:20px;border-right:1px solid var(--rule);background:var(--bg2)}
-.cell:last-child{border-right:none}
-.cell h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.cell p{font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}
-.cell code{font-family:var(--mono);font-size:12px;color:var(--fg)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{border:1px solid var(--rule);border-radius:3px;padding:22px;background:var(--bg2)}
-.card h3{font-size:17px;margin-bottom:10px;letter-spacing:-.01em}
-.card p{font-size:14px;color:var(--soft)}
-.card ul{list-style:none;font-size:14px;color:var(--soft)}
-.card li{padding-left:16px;position:relative;margin-bottom:7px}
-.card li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--accent)}
-.formula{font-family:var(--mono);font-size:12.5px;line-height:1.9;background:var(--panel);border:1px solid var(--rule);
- padding:18px;border-radius:3px;white-space:pre;overflow-x:auto;color:var(--soft)}
-.grid2>*,.grid3>*,.dbody>*{min-width:0}
-.demo{border:1px solid var(--rule2);border-radius:3px;background:var(--bg2);overflow:hidden}
-.dhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule);
- font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.dbody{display:grid;grid-template-columns:1fr 300px;gap:0}
-.dform{padding:18px}
-.dform label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
- color:var(--muted);margin:0 0 6px}
-.dform select{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--rule2);border-radius:2px;
- font-family:var(--mono);font-size:12px;padding:9px 10px;margin-bottom:16px}
-.dout{border-left:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.dscore{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1}
-.dverdict{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-.dverdict.keep{color:var(--ok)}.dverdict.drop{color:var(--accent)}
-.dwhy{font-size:12.5px;color:var(--muted);line-height:1.5}
-.limits{border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:3px;padding:22px 24px;background:var(--bg2)}
-.limits h3{font-size:16px;margin-bottom:10px}
-.limits ul{list-style:none;font-size:14px;color:var(--soft)}
-.limits li{padding-left:18px;position:relative;margin-bottom:9px}
-.limits li:before{content:"-";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
-footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:900px){
- .wrap{padding:0 20px}
- .hgrid{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:36px}
- h1{font-size:38px;letter-spacing:-.03em}
- .lede{font-size:15.5px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(2){border-right:none}
- .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--rule)}
- .shead{grid-template-columns:1fr;gap:8px}
- .shead h2{font-size:25px}
- section{padding:44px 0}
- .grid3,.grid2,.dbody{grid-template-columns:1fr}
- .cell{border-right:none;border-bottom:1px solid var(--rule)}
- .cell:last-child{border-bottom:none}
- .dout{border-left:none;border-top:1px solid var(--rule)}
- nav{gap:14px}
- nav a:not(.ghost){display:none}
- .tscroll table{min-width:560px}
- .tscroll.wrap table{min-width:0}
- .tscroll.wrap td{overflow-wrap:anywhere}
- .tscroll.fit table{display:block;table-layout:auto;width:100%;max-width:100%;min-width:0}
- .tscroll.fit thead{display:none}
- .tscroll.fit tbody,.tscroll.fit tr{display:block;width:100%}
- .tscroll.fit tr+tr{border-top:1px solid var(--rule);padding:12px 0}
- .tscroll.fit td{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:14px;
-   border:0;padding:2px 0;text-align:right;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
- .tscroll.fit td::before{content:attr(data-l);flex:0 0 auto;font:500 9.5px/1.6 var(--mono);letter-spacing:.14em;
-   text-transform:uppercase;color:var(--accent);text-align:left}
- .tscroll.fit td:first-child{font-family:var(--sans);font-size:14px;padding-bottom:4px;justify-content:flex-start;text-align:left}
- .tscroll.fit td:first-child::before{content:"";width:0}
- pre{font-size:10px}
- .formula{font-size:11.5px}
- .wide-only{display:none}
- .stamp{position:static;transform:none;display:block;margin:0;padding:7px 12px;
-  font-size:8.5px;letter-spacing:.14em;border:none;border-bottom:1px solid #140806}
+@media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:"\2193";right:auto;left:0;top:auto;bottom:-9px}}
+html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none !important}
+</style>
+<style>/* shared motion */
+@media (prefers-reduced-motion: no-preference){
+  .mo{opacity:0;transform:translateY(10px);transition:opacity .3s ease-out,transform .3s ease-out}
+  .mo.in{opacity:1;transform:none}
+  .mo-w{display:inline-block;opacity:0;transform:translateY(6px);transition:opacity .28s ease-out,transform .28s ease-out}
+  .mo-w.in{opacity:1;transform:none}
 }
-@media(min-width:901px){ .narrow-only{display:none} }
-
-:root{--accent:#7d5310}
-:root{--bg:#fbf1de;--bg2:#f6e8cd;--panel:#fffaf0;--fg:#241a12;--soft:rgba(36,26,18,.77);--muted:rgba(36,26,18,.71);--rule:rgba(36,26,18,.13);--rule2:rgba(36,26,18,.26);--accent:#8a3f1c;--amber:#7d4a12;--ok:#1a5c42}
-
-/* shared structural pieces for the layout variants */
-.hero-band{position:relative;border-bottom:1px solid var(--rule)}
-.hero-band .stmt{max-width:940px;margin:0 auto;padding:72px 32px 34px;text-align:center}
-.hero-band .stmt h1{font-size:48px;line-height:1.06;letter-spacing:-.03em;margin:18px auto 20px;max-width:26ch}
-.hero-band .stmt .lede{margin:0 auto;max-width:56ch}
-.hero-band .stmt .cta{justify-content:center}
-.hero-band .stmt .note{margin-left:auto;margin-right:auto}
-.hero-band .inset{position:relative;margin:0 auto;max-width:1020px;padding:0 32px 60px}
-.hero-mark{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;
- padding:64px 0 56px}
-.hero-mark .markbox{border:1px solid var(--line2,var(--rule2));border-radius:3px;padding:34px 28px;background:var(--card,var(--bg2))}
-.hero-mark .markbox .glyph{font:600 64px/1 var(--display);letter-spacing:-.04em;color:var(--accent)}
-.hero-mark .markbox .te{display:block;font-size:34px;line-height:1.2;margin-top:10px;color:var(--soft)}
-.hero-mark .markbox .sub{display:block;margin-top:18px;font-family:var(--mono);font-size:10.5px;
- letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.hero-mark h1{font-size:50px;line-height:1.04;letter-spacing:-.03em;margin:14px 0 18px;max-width:20ch}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule2);
- border-bottom:1px solid var(--rule2);background:var(--bg2)}
-.strip div{padding:18px 20px;border-right:1px solid var(--rule)}
-.strip div:last-child{border-right:none}
-.strip b{display:block;font-family:var(--mono);font-size:22px;letter-spacing:-.02em}
-.strip span{display:block;margin-top:5px;font-size:11.5px;color:var(--muted)}
-.narrow{max-width:860px}
-.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:start}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cards3 .card{margin:0}
-.cards3 .card b{display:block;font-family:var(--mono);font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
-@media(max-width:900px){
- .hero-band .stmt{padding:44px 20px 60px;text-align:left}
- .hero-band .stmt h1{font-size:34px}
- .hero-band .stmt .cta{justify-content:flex-start}
- .hero-band .inset{margin:0 auto;padding:0 20px 40px}
- .hero-mark{grid-template-columns:1fr;gap:26px;padding:36px 0 32px}
- .hero-mark .markbox{padding:22px}
- .hero-mark h1{font-size:34px}
- .strip{grid-template-columns:repeat(2,1fr)}
- .strip div:nth-child(2){border-right:none}
- .side,.cards3{grid-template-columns:1fr}
-}
-@media(min-width:901px){.shead{grid-template-columns:262px minmax(0,1fr)}.shead h2{font-size:29px;max-width:26ch}h1{font-size:48px}}@media(max-width:900px){.panel table,.panel tbody,.panel tr,.panel td{display:block;width:100%}.panel thead{display:none}.panel tr{border-bottom:1px solid var(--rule);padding:9px 0}.panel tr:last-child{border-bottom:none}.panel td{border:none;padding:3px 14px;font-size:13.5px}.panel td:before{content:attr(data-l);display:inline-block;min-width:120px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}}</style>
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -270,86 +126,127 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
  }
 }
 </script>
-<meta property="og:type" content="website">
-<meta property="og:title" content="BeaconHunter - C2 detection over packet captures">
-<meta property="og:description" content="C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.">
-<meta property="og:url" content="https://samrudh2006.github.io/beaconhunter/">
-<meta property="og:image" content="https://samrudh2006.github.io/beaconhunter/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BeaconHunter - C2 detection over packet captures">
-<meta name="twitter:description" content="C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.">
-<meta name="twitter:image" content="https://samrudh2006.github.io/beaconhunter/og.png">
-<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 12l6-6"/><circle cx="12" cy="12" r="2.2"/><path d="M6.5 17.5a7.8 7.8 0 0 1 0-11M17.5 6.5a7.8 7.8 0 0 1 0 11"/></svg>BeaconHunter</a>
-  <nav><a href="#tool">use now</a><a href="#measured">measured</a><a href="#limits">limits</a><a href="#install">install</a><a class="ghost" href="https://github.com/Samrudh2006/beaconhunter">github</a></nav>
+<a class="sys-skip" href="#top">Skip to content</a>
+<header class="topbar"><div class="wrap sys-wrap">
+  <a class="brand" href="#top"><b>beaconhunter</b></a>
+  <nav><a href="./demo/">Demo</a><a href="#rule">What it scores</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
+    <a class="src" href="https://github.com/Samrudh2006/beaconhunter">Source</a></nav>
 </div></header>
-<main id="top">
-<section class="hero"><div class="wrap" style="padding-top:56px;padding-bottom:0">
-  <p class="k">c2 hunting &middot; runs in the tab</p>
-  <h1 style="max-width:26ch">Eighteen captures. Eighteen endpoints. <span style="color:var(--accent)">3 false positives, held out.</span></h1>
-  <p class="lede" style="max-width:58ch">BeaconHunter reads pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control. 1.80 M packets and 491 k flows in 14.0 seconds on one core.</p>
-  <div class="cta"><a class="btn" href="./demo/">Use now</a><a class="btn alt" href="https://github.com/Samrudh2006/beaconhunter">Read the source</a></div>
-  <p class="note" style="margin-top:14px">The console parses your capture in the tab through Pyodide. Your file is never uploaded, and the corpus on its left is pre-analysed so the measured numbers can be explored without loading the engine.</p>
-</div>
-<div class="wrap" style="padding-top:26px;padding-bottom:44px"><div class="panel"><div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;results/eval.json &middot; 18 public captures</div><div class="tscroll"><table><thead><tr><th>detector</th><th>cut</th><th>endpoints</th><th>fp</th><th>recall</th></tr></thead><tbody><tr><td data-l="detector">beacons</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">8 / 18</td><td class="num" data-l="fp">1</td><td class="num" data-l="recall">0.444</td></tr><tr><td data-l="detector">sessions</td><td class="num" data-l="cut">50</td><td class="num" data-l="endpoints">16 / 18</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">0.889</td></tr><tr><td data-l="detector">dns tunnel</td><td class="num" data-l="cut">55</td><td class="num" data-l="endpoints">1 / 1</td><td class="num" data-l="fp">0</td><td class="num" data-l="recall">top score 76.7</td></tr></tbody></table></div><div style="padding:12px 14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)">Combined: <b style="color:var(--fg)">18 of 18</b> labelled endpoints, 14 of 14 malware captures, precision <b style="color:var(--fg)">0.947</b>, recall <b style="color:var(--fg)">1.000</b>.</div></div></div>
-</section><div class="wrap"><div class="strip"><div><b>18/18</b><span>labelled C2 endpoints found</span></div><div><b>14/14</b><span>malware captures detected</span></div><div><b>0.947</b><span>precision, one false positive</span></div><div><b>47.7</b><span>MB/s on one core</span></div></div></div><section id="tool"><div class="wrap">
-  <div class="shead"><div><p class="k">use it now</p><h2>Drop a capture, get a ranking</h2></div>
-    <div><p>Drop a pcap anywhere on the console and the detector runs in the page: the same parsers and the same
-      scoring as the command line, with the thresholds in <span class="mono">results/eval.json</span>. The detector
-      lab at the bottom validates a rule against the engine's own fields and runs it on the capture you loaded.</p>
-      <p style="margin-top:10px"><a class="btn" href="./demo/">Open the console</a></p></div></div>
-  <div class="limits"><h3>What the page cannot do</h3><ul><li>The engine is fetched on first load. It runs through Pyodide from a CDN, so the console needs the network once; offline it does not start.</li><li>It reads files, not an interface. There is no live capture from a NIC in the page, and the streaming path is command-line only.</li><li>The detector lab validates and runs a rule but holds no write credential: the commit is yours.</li><li>TLS fingerprints are read from the capture. No JA3 intel file ships with the tool, so no reputation is attached to a fingerprint.</li></ul></div>
-</div></section>
-<section id="measured"><div class="wrap">
-  <div class="shead"><div><p class="k">measured</p><h2>The corpus and what it cost</h2></div>
-    <div><p>18 public captures: 14 malware-traffic infections, each with its own published IOC write-up, 3 benign
-      captures and 1 DNS tunnel capture. Every figure below is a field of a committed file.</p></div></div>
-  <div class="tscroll wrap"><table><thead><tr><th>what</th><th>value</th><th>file</th></tr></thead><tbody><tr><td>corpus</td><td>18 captures, 1,803,589 packets, 491,025 flows, 668.7 MB</td><td>bench.json &rarr; totals</td></tr><tr><td>analysis time</td><td>14.02 s on one core, 47.7 MB/s, 128,616 packets/s, peak 400 MB</td><td>bench.json &rarr; totals</td></tr><tr><td>median capture</td><td>0.317 s, so a single infection capture is scored in about a third of a second</td><td>bench.json &rarr; totals</td></tr><tr><td>combined, held out</td><td>18 of 18 endpoints across 18 folds, 3 false positives, precision 0.857, recall 1.000, threshold chosen by max F1 on the training captures, ties to the higher threshold</td><td>holdout.json &rarr; held_out_combined</td></tr><tr><td>combined, in sample</td><td>18 of 18 endpoints, 14 of 14 malware captures, precision 0.947, recall 1.000</td><td>eval.json &rarr; combined</td></tr><tr><td>sessions</td><td>16 of 18 endpoints, precision 1.000, recall 0.889</td><td>eval.json &rarr; sessions</td></tr><tr><td>dns tunnel</td><td>1 of 1 capture, top score 76.7, 0 benign false positives</td><td>eval.json &rarr; dns</td></tr><tr><td>leave-one-capture-out</td><td>beacons precision <b>0.727</b>, recall <b>0.444</b> against the published 0.889 and 0.444</td><td>holdout.json &rarr; held_out</td></tr></tbody></table></div>
-  <p class="note">Throughput comes from <span class="mono">scripts/bench.py</span> into
-    <span class="mono">results/bench.json</span>; the detectors' own results from
-    <span class="mono">results/eval.json</span>.</p>
-</div></section>
-<section id="honest"><div class="wrap">
-  <div class="shead"><div><p class="k">the honest part</p><h2>What the corpus flatters</h2></div>
-    <div><div class="limits"><h3>Where the corpus flatters the result</h3><ul><li>The threshold was chosen by looking at all 18 captures. Held one capture out at a time and the beacon detector scores precision 0.727 and recall 0.444, not the published 0.889 and 0.444.</li><li>Eighteen captures is a small corpus, and the malware families in it are known. A novel beacon shape that keeps a clean period and no volume signature is what this is built to catch; one that jitters outside the tolerance is not.</li><li>Beacon recall is 0.444: 8 of 18 labelled endpoints. Sessions carry the rest of the detection, and sessions need a session long enough to have a shape.</li><li>The benign side is 3 captures. Three benign captures cannot establish a false-positive rate for your network.</li><li>Interoperability is proven on fixtures, not at scale: the Zeek check reads 5 connections and 95 packets from Zeek's own btest baseline, which shows the reader reads Zeek's output, not that it scales.</li><li>The Suricata EVE check runs on a 301-line slice of a 278 MB file for the same reason: a reader proof, not a throughput claim.</li></ul></div></div></div>
-</div></section>
-<section id="interop"><div class="wrap">
-  <div class="shead"><div><p class="k">interoperability, measured</p><h2>Other people's output, read correctly</h2></div>
-    <div><div class="grid3"><div class="cell"><h3>Zeek conn.log</h3><p>Zeek's own btest baseline, 5 connections and 95 packets, expected ports and totals committed in <span class="mono">interop/zeek/manifest.json</span>.</p></div><div class="cell"><h3>Suricata EVE</h3><p>A 301-line slice of the WRCCDC 2018 <span class="mono">eve.json</span>, with the original line numbers, so the parser is checked against real Suricata output.</p></div><div class="cell"><h3>Not a sensor</h3><p>It does not replace Zeek or Suricata. It reads what they write, and ranks the flows that behave like command and control.</p></div></div>
-    <p class="note">Both fixtures are committed with their sha256 and re-checked in CI by
-      <span class="mono">scripts/check_zeek_fixture.py</span> and
-      <span class="mono">scripts/check_eve_slice.py</span>, so a reader that stops working fails the build.</p></div></div>
-</div></section>
-<section id="install"><div class="wrap">
-  <div class="shead"><div><p class="k">install and rebuild</p><h2>From a capture to the same numbers</h2></div>
-    <div class="grid2">
-      <div class="card"><h3>Install</h3>
-        <pre>pip install beaconhunter
-beaconhunter analyse capture.pcap</pre>
-        <p style="margin-top:10px">Python 3.9+. Reads pcap and pcapng.</p></div>
-      <div class="card"><h3>Rebuild the measurement</h3>
-        <pre>python scripts/bench.py        # results/bench.json
-python scripts/holdout.py      # results/holdout.json
-python scripts/detector_check.py</pre>
-        <p style="margin-top:10px">The captures are public and named in <span class="mono">data/manifest.json</span>
-          with their sources; <span class="mono">results/eval.json</span> is the file every number here comes from.</p></div>
-    </div></div>
-</div></section>
-<section id="limits"><div class="wrap">
-  <div class="shead"><div><p class="k">scope</p><h2>What this does not claim</h2></div>
-    <div><div class="limits"><h3>What this does not claim</h3><ul><li>It is not an IDS. It ranks flows that look like C2; it does not decide whether traffic is malicious.</li><li>It does not claim a false-positive rate for a real network. Three benign captures are what the corpus has.</li><li>It does not enrich. There is no threat-intel lookup, no JA3 reputation and no external call at analysis time.</li><li>It does not replace Zeek or Suricata. It reads their output and adds a ranking.</li><li>The numbers are for the captures listed in the manifest. A different network is a different measurement.</li></ul></div></div></div>
-</div></section>
 
+<main class="wrap" id="top" tabindex="-1">
+<div class="chain" aria-label="the four facts a beacon finding is built from, drawn as a chain">
+<div class="node"><b>flow</b><span>10.1.22.101 &rarr; 185.14.92.102:443</span><i>one connection, 199 packets</i></div>
+<div class="node"><b>schedule</b><span>65 events, median gap 60.0 s</span><i>jitter 0.4% of the interval</i></div>
+<div class="node"><b>evidence</b><span>no SNI &middot; hosting ASN &middot; 240 B per check-in</span><i>nothing names the destination</i></div>
+<div class="node"><b>verdict</b><span>BEACON 85.1</span><i>above the 55 cutoff</i></div>
+</div>
+<p style="font:11px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is one real finding from the corpus (2026-08-06 Remcos), drawn as a chain. A finding needs a repeated schedule and the flow facts behind it; a schedule alone is printed with its components and can be read as ordinary traffic.</p>
+
+  <section class="hero">
+    <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
+    <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 22 public captures, seven of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
+    <p style="font:11.5px/1.6 var(--mono);color:var(--muted)">22 captures &middot; 14 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,539 flows &middot; 2.46 M packets &middot; measured 2026-12-24</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>0.581</b><span>precision on 31 flagged<br>findings, 18 TP / 13 FP</span></div>
+    <div class="stat"><b>0.947</b><span>recall, 18 of 19<br>labelled C2 endpoints</span></div>
+    <div class="stat"><b>0.567</b><span>precision held out<br>across 22 folds</span></div>
+    <div class="stat"><b>13</b><span>false positives, all<br>named on this page</span></div>
+  </section>
+
+  <section id="rule"><div class="rtype">SCORING</div><div>
+    <h2>What it scores, and what it refuses</h2>
+    <p>Five components make up a beacon score: regularity of the interval, volume of events, payload consistency, rarity of the destination for this host, and a per-host anomaly term. Penalties follow: fewer than eight events, coverage under 0.3, an interval over an hour, a destination contacted on five or more ports, and discounts for a name that belongs to a hyperscaler's own telemetry.</p>
+    <p>Two things are refused before scoring rather than after: non-routable peers (link-local multicast, NTP by design) and findings whose client offered <code>h2</code> in its ALPN. That last one is a counted exclusion, not a filter: the capture result carries <code>exclusions.browser_stack.dropped</code>, and on the three CIC working-hours captures it drops 46 findings, 12 of which were above the cutoff. It costs a C2 that itself negotiates HTTP/2, and this corpus contains none.</p>
+  </div></section>
+
+  <section id="measured"><div class="rtype">MEASURED</div><div>
+    <h2>The measurement, and the benign traffic that set it</h2>
+    <p>In sample, at the shipped cutoffs of beacon 55 and session 50: 18 true positives, 13 false positives, 1 false negative, precision <b>0.581</b> and recall <b>0.947</b>. Each detector alone: beacons 9 TP / 13 FP (0.409 / 0.421), sustained sessions 16 TP / 0 FP (1.000 / 0.842), DNS tunnelling 1 of 1 capture with 3 benign false positives.</p>
+    <p>Held out, leave one capture out and choose the cutoff on the other 21: 17 true positives, 13 false positives, 2 false negatives, precision <b>0.567</b>, recall <b>0.895</b>, F1 <b>0.694</b>. The beacon detector alone is 6 TP / 13 FP held out (0.316 / 0.316), which is the honest size of it: most of the recall in the combined row is the session detector.</p>
+    <p>Seven of the 22 captures are benign. Three are the publisher's own controls; three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day; one is a plain file download. They are 2017 corporate traffic, which limits what the rate means, and they are the reason precision is 0.581 rather than the 0.9 the malware captures alone suggested.</p>
+  </div></section>
+
+  <section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
+    <h2>The 13 false positives, named</h2>
+    <p>Eleven are unnamed addresses on the CIC working hours that repeat on a fixed interval: <code>72.21.91.29</code>, <code>23.208.92.71</code>, <code>64.34.226.94</code>, <code>104.27.175.43</code>, <code>23.194.108.45</code>, <code>124.39.4.138</code>, <code>65.39.202.99</code>, <code>52.84.26.228</code>, <code>104.28.6.120</code>, <code>104.28.12.116</code>. Two more are Windows telemetry endpoints on the 2024-06-17 capture whose names never appear in their own traffic. None is malware.</p>
+    <p>Two public classifications were measured against them and neither ships. The ranges Cloudflare and Fastly publish for themselves cover 1 of the 13 and 0 of the 9 true positives; PeeringDB's <code>Content</code> class holds 4 true positives for 4 false positives, because it calls a VPS host and a CDN edge the same thing. Suppressing CDN-fronted traffic to remove one finding would hide a C2 fronted by the same CDN, so the rule was measured and refused. The audit is committed as <code>scripts/destination_class_audit.py</code> with its output.</p>
+  </div></section>
+
+  <section id="limits"><div class="rtype">LIMITS</div><div>
+    <h2>Where it is weak, with numbers</h2>
+    <p><b>The blind spot:</b> a C2 hosted on a CDN or a consumer ISP is indistinguishable from ordinary traffic by every signal this detector uses. That is one sentence in <a href="METHOD.md">METHOD.md</a> and it is the class this tool will always be weakest on.</p>
+    <p><b>19 endpoints is a small denominator.</b> One false positive moves precision by about two points; one missed endpoint moves recall by five. The corpus plan calls for 40 labelled endpoints, 30 malware captures and 20 benign before the number is worth quoting as a rate.</p>
+    <p><b>The benign traffic is 2017.</b> Corporate working hours from eight years ago are not a modern network, and the ad-tech destinations that dominate the false positives have changed since.</p>
+    <p><b>The held-out beacon row is 0.316.</b> Tuned on everything it is 0.381; the difference is the cost of choosing a cutoff, and it is published rather than smoothed.</p>
+  </div></section>
+
+  <section id="run"><div class="rtype">RUN</div><div>
+    <h2>Run it on your own capture</h2>
+    <p><code>python -m beaconhunter analyze capture.pcap</code> scores one capture and prints the findings with their components. <code>python -m beaconhunter eval --captures DIR</code> reproduces the table above from the committed per-capture results, and the nightly workflow re-derives every number in the README from the captures themselves.</p>
+    <p>It fails honestly: a malformed capture, a missing intel table or an unsupported link type is reported with what it could not do, rather than producing an empty result that looks clean.</p>
+  </div></section>
+
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <p style="margin:0">beaconhunter &middot; MIT &middot; Python 3.10+ &middot; measured 2026-12-24</p>
+    <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/beaconhunter">github.com/Samrudh2006/beaconhunter</a> &middot; corpus and labels committed</p>
+  </div></footer>
 </main>
-<footer><div class="wrap frow">
-  <span>BeaconHunter 1.0.1 &middot; MIT &middot; Python 3.9+ &middot; 319 tests &middot; results/eval.json</span>
-  <span><a href="https://github.com/Samrudh2006/beaconhunter">github.com/Samrudh2006/beaconhunter</a> &middot; <a href="./demo/">console</a> &middot; <a href="https://pypi.org/project/beaconhunter/">pypi</a></span>
-</div></footer>
-</body>
-</html>
+
+<div class="syssearch" id="syssearch" role="dialog" aria-modal="true" aria-label="Search this page">
+  <div class="box">
+    <input type="search" id="sysq" placeholder="Search this page: cname, provider, false positives, limits..." aria-label="Search this page" autocomplete="off">
+    <ul id="syslist"></ul>
+    <p class="hint">ESC closes &middot; ENTER opens the first match &middot; / or Cmd-K opens this</p>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('syssearch'),q=document.getElementById('sysq'),list=document.getElementById('syslist');
+  if(!panel||!q) return;
+  var items=[];
+  document.querySelectorAll('main section[id]').forEach(function(sec){
+    var h=sec.querySelector('h2'),p=sec.querySelector('p');
+    if(!h) return;
+    items.push({id:sec.id,title:h.textContent.trim().replace(/\s+/g,' '),
+      blurb:(p?p.textContent:'').trim().replace(/\s+/g,' ').slice(0,110),
+      hay:sec.textContent.toLowerCase().replace(/\s+/g,' ')});
+  });
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='searchbtn'; btn.setAttribute('aria-label','search this page');
+  btn.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var bar=document.querySelector('.topbar .sys-wrap');
+  var nv=bar&&bar.querySelector('nav'); if(nv){bar.insertBefore(btn,nv.nextSibling);} else if(bar){bar.appendChild(btn);}
+  function render(v){
+    var t=v.trim().toLowerCase(); list.innerHTML='';
+    items.filter(function(it){return !t||it.title.toLowerCase().indexOf(t)>-1||it.hay.indexOf(t)>-1;})
+      .forEach(function(it){
+        var li=document.createElement('li'),a=document.createElement('a');
+        a.href='#'+it.id; var b=document.createElement('b'); b.textContent=it.title;
+        var sp=document.createElement('span'); sp.textContent=it.blurb;
+        a.appendChild(b); a.appendChild(sp); li.appendChild(a); list.appendChild(li);
+      });
+    if(!list.children.length){var li=document.createElement('li');li.innerHTML='<a><b>No section matches</b><span>try a word from a heading</span></a>';list.appendChild(li);}
+  }
+  function open(){panel.setAttribute('open','');render('');q.value='';q.focus();}
+  function close(){panel.removeAttribute('open');btn.focus();}
+  btn.addEventListener('click',open);
+  q.addEventListener('input',function(){render(q.value);});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close();return;}
+    if(e.key==='Enter'){var a=list.querySelector('a');if(a){a.click();close();}}
+  });
+  panel.addEventListener('click',function(e){if(e.target===panel)close();});
+  list.addEventListener('click',function(e){var a=e.target.closest('a');if(a)close();});
+  document.addEventListener('keydown',function(e){
+    if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('open')){e.preventDefault();open();}
+  });
+})();
+</script>
+
+<script src="system.js" defer></script>
+<script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>
+</body></html>
