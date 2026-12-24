@@ -61,3 +61,42 @@ being what the page is really about - which is the point of growing it.
 Specified 2026-12-24. Not started: the fetch pipeline, the manifest fields and the
 nightly regression's new runtime come with the first batch of captures, and the
 nightly job is allowed to get slower than its current ~15 seconds to pay for them.
+
+## The first candidates, and the one that prices the discount
+
+`tools/mta_scan.py` walks a year of the archive, opens each day's post, downloads
+the publisher's own IOC zip with the publisher's password, reads the addresses out
+of it and reports which sit on a telemetry ASN. Run over three years at one
+request a second:
+
+| year | day-pages | with an IOC zip | labelled addresses | days with a labelled address on a telemetry ASN |
+| --- | ---: | ---: | ---: | ---: |
+| 2026 | 58 | 21 | 51 | 2 |
+| 2025 | 56 | 31 | 71 | 1 |
+| 2024 | 54 | 28 | 82 | 8 |
+
+So the requirement is satisfiable from the archive the corpus already uses, and
+the candidates are in `results/corpus_candidates.json` with `label_source:
+publisher` for every address.
+
+Five of those captures were fetched and scored. Four of them add nothing to this
+question: their labelled addresses are delivery hosts, and the engine raises no
+beacon row for them at all, so they would be recall misses of the already
+documented `no_candidate` kind rather than a test of the discount.
+
+The fifth does price it. `2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap`
+has a labelled C2 at `34.130.217.52`, which is Google Cloud (AS396982), and the
+engine does raise a beacon row for it:
+
+| run | score | benign evidence | flagged at the shipped cutoff of 55 |
+| --- | ---: | ---: | :---: |
+| shipped, with the telemetry discount | 36.2 | 0.85 | no |
+| with no ASN table, so no discount | 68.0 | 0.00 | yes |
+
+That is the risk the discount carries, measured for the first time: on a public
+capture, the discount turns a labelled hyperscaler-hosted C2 from a finding the
+shipped cutoff flags into one it does not. It is one endpoint, and it is the
+reason this capture belongs in the corpus before the discount is tuned again.
+
+The sharper requirement for the plan, then, is not "a labelled endpoint on a
+telemetry ASN" but "a labelled endpoint on a telemetry ASN that also beacons".

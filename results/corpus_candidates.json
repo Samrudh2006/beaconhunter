@@ -1,0 +1,99 @@
+{
+ "_comment": "Candidate captures for growing the corpus, produced by tools/mta_scan.py from the publisher's own IOC zips (label_source: publisher). 'telemetry' lists labelled addresses whose ASN is in beaconhunter.asn.TELEMETRY_ASNS - the case the current corpus does not contain.",
+ "scanned": {
+  "2026": {
+   "days": 58,
+   "days_with_iocs": 21,
+   "labelled_ips": 51,
+   "days_with_a_telemetry_asn_label": 2
+  },
+  "2025": {
+   "days": 56,
+   "days_with_iocs": 31,
+   "labelled_ips": 71,
+   "days_with_a_telemetry_asn_label": 1
+  },
+  "2024": {
+   "days": 54,
+   "days_with_iocs": 28,
+   "labelled_ips": 82,
+   "days_with_a_telemetry_asn_label": 8
+  }
+ },
+ "found": [
+  {
+   "capture": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+   "post": "https://www.malware-traffic-analysis.net/2024/06/17/index.html",
+   "labelled": [
+    "34.130.217.52"
+   ],
+   "asn": 396982,
+   "asn_org": "Google Cloud",
+   "measured": {
+    "score_with_discount": 36.2,
+    "benign_evidence": 0.85,
+    "method": "reconnect",
+    "score_without_asn_table": 68.0,
+    "reading": "the shipped telemetry discount turns a labelled Google Cloud C2 from a 68.0 finding, which the shipped cutoff of 55 flags, into a 36.2 non-finding. This is the first public capture found in which the discount hides a labelled endpoint."
+   }
+  },
+  {
+   "capture": "2024-01-30-DarkGate-infection-traffic.pcap",
+   "post": "https://www.malware-traffic-analysis.net/2024/01/30/index.html",
+   "labelled": [
+    "3.3.14.5"
+   ],
+   "asn": 16509,
+   "asn_org": "Amazon",
+   "measured": {
+    "score_with_discount": null,
+    "reading": "no beacon row and no session row: the labelled address is a delivery host, not a check-in"
+   }
+  },
+  {
+   "capture": "2026-06-09-AMOS-infection-traffic.pcap",
+   "post": "https://www.malware-traffic-analysis.net/2026/06/09/index.html",
+   "labelled": [
+    "104.21.1.30",
+    "104.21.22.105",
+    "104.21.29.243",
+    "104.21.76.201",
+    "172.67.151.230",
+    "172.67.204.95"
+   ],
+   "asn": 13335,
+   "asn_org": "Cloudflare",
+   "measured": {
+    "score_with_discount": null,
+    "reading": "no beacon row for any of the six: Cloudflare delivery hosts, no periodic check-in"
+   }
+  },
+  {
+   "capture": "2026-01-08-KongTuke-activity-part-1-of-2.pcap",
+   "post": "https://www.malware-traffic-analysis.net/2026/01/08/index.html",
+   "labelled": [
+    "104.16.230.132"
+   ],
+   "asn": 13335,
+   "asn_org": "Cloudflare",
+   "measured": {
+    "score_with_discount": null,
+    "reading": "no beacon row: delivery host"
+   }
+  },
+  {
+   "capture": "2024-03-07-Latrodectus-infection-with-Lumma-Stealer.pcap",
+   "post": "https://www.malware-traffic-analysis.net/2024/03/07/index.html",
+   "labelled": [
+    "104.21.36.52",
+    "142.251.116.95"
+   ],
+   "asn": 13335,
+   "asn_org": "Cloudflare",
+   "measured": {
+    "score_with_discount": null,
+    "reading": "no beacon row for either labelled address"
+   }
+  }
+ ]
+}
