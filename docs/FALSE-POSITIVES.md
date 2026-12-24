@@ -205,3 +205,35 @@ The 11 that remain are addresses no list of that size names, which makes the res
 a detector question: a score that accepts timing regularity alone will keep firing
 on them. The next change has to make the score require a second signal, and
 0.581 / 0.947 is the number it has to beat.
+
+## What the 13 have in common, measured, and the second signal the data refused
+
+Every remaining finding was measured on the signals a second-signal rule would
+use: port, whether a TLS handshake or a parsable HTTP request was seen, whether the
+destination was named at all, its network, how many connections it took, and bytes
+per check-in.
+
+| | true positives (9) | false positives (13) |
+|---|---|---|
+| port | 443 in 5, 7492, 10042, 7007 in the rest; none on 80 | 80 in 11, 443 and 59619 in 2 |
+| TLS or parsable HTTP seen | 5 TLS, 4 neither | 1 TLS, 0 HTTP, 12 neither |
+| destination named (SNI or Host) | 0 of 9 | 1 of 13 |
+| network | hosting and VPS providers: DigitalOcean, VDSINA, MivoCloud, BlatantHost, Omniline | content delivery and consumer ISPs: Akamai, CloudFront, Cloudflare, Aptum, Ucom |
+| connections per destination | 1 in 6, 11 to 97 in 3 | 1 in 9, 10 to 18 in 4 |
+| bytes per check-in | 5 to 9540, median 286 | 108 to 73955, median 504 |
+
+Read plainly: **none of the timing or volume signals separates them.** Connections
+per destination overlaps (both sides have one-connection and many-connection
+beacons), bytes per check-in overlaps, payload consistency overlaps, and the
+absence of a name is true of 9 of 9 true positives and 12 of 13 false positives -
+so "unnamed destination" cannot be the rule. A rule on any of those would have
+dropped true positives to remove false positives, and the held-out split says the
+same thing.
+
+The one signal that does separate them is who owns the address: the true positives
+sit on hosting and VPS networks, the false positives on content delivery and
+consumer ISPs. That is reputation, not timing, and turning it into an allowlist
+has a cost this page will not hide: a C2 hosted on Cloudflare or Akamai - which is
+common - would be suppressed with the ad traffic. It is therefore not shipped as a
+rule. It is the next decision, and it needs a public category source and a
+measured recall cost on the held-out folds before it becomes one.
