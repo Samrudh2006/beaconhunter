@@ -148,6 +148,13 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <li>JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos where JA4 gives 9.</li>
 </ul>
 
+<h2>Interoperability status</h2>
+<ul>
+  <li><strong>Suricata EVE: measured, enforced in CI.</strong> 386,782 alerts over 386,784 lines of the WRCCDC 2018 capture, 0 lines skipped, 66,843 alerts carrying no app-layer object, and the named ET EXPLOIT ETERNALBLUE record. CI re-parses a committed 301-line slice of that real file on every push.</li>
+  <li><strong>Zeek conn.log: measured, enforced in CI.</strong> Zeek's own btest conn.log is committed with its sha256; CI re-reads it and fails if the connection count (5), the ports or the packet count (95) move. Five connections is format coverage, not volume.</li>
+  <li><strong>Not done:</strong> running as a live sensor. This reads files, not an interface, and nothing here claims otherwise.</li>
+</ul>
+
 <h2>How to reproduce</h2>
 <pre><code>git clone https://github.com/Samrudh2006/beaconhunter &amp;&amp; cd beaconhunter &amp;&amp; pip install -e .
 python -m beaconhunter fetch-intel &amp;&amp; python -m beaconhunter fetch-captures
