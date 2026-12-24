@@ -10,7 +10,7 @@
  "start_ts": 1796144040.653,
  "end_ts": 1796144781.779,
  "duration_s": 741.1,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.6,
  "monitored_hosts": [
   "10.12.1.234"
  ],
@@ -133,7 +133,7 @@
     "8 events over 2 min, median gap 15.0s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI ip-api.com is popular web infrastructure (Tranco rank 357)"
+    "SNI ip-api.com is popular web infrastructure (Tranco rank 360)"
    ],
    "histogram": [
     {
@@ -423,7 +423,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

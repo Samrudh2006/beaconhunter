@@ -10,7 +10,7 @@
  "start_ts": 1718663912.525,
  "end_ts": 1718665795.4,
  "duration_s": 1882.9,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.4,
  "monitored_hosts": [
   "10.6.17.101"
  ],
@@ -692,7 +692,7 @@
     "9 events over 3 min, median gap 41.0s",
     "jitter 9.8% of the interval",
     "destination is rarely contacted by this host",
-    "SNI cacerts.geotrust.com is popular web infrastructure (Tranco rank 2371)"
+    "SNI cacerts.geotrust.com is popular web infrastructure (Tranco rank 2375)"
    ],
    "histogram": [
     {
@@ -751,7 +751,7 @@
    "reasons": [
     "9 events over 25 min, median gap 263.4s",
     "client payload sizes are near-constant",
-    "SNI ecs.office.com is popular web infrastructure (Tranco rank 41)",
+    "SNI ecs.office.com is popular web infrastructure (Tranco rank 43)",
     "destination is Microsoft (AS8068) and the name ecs.office.com belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1598,7 +1598,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

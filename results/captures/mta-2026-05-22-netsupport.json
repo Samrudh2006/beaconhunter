@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.3,
+ "elapsed_s": 1.2,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -267,7 +267,7 @@
     "21 events over 8 min, median gap 45.0s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI images-eds-ssl.xboxlive.com is popular web infrastructure (Tranco rank 352)",
+    "SNI images-eds-ssl.xboxlive.com is popular web infrastructure (Tranco rank 358)",
     "destination address is Akamai (AS16625) but the name images-eds-ssl.xboxlive.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -342,7 +342,7 @@
    "reasons": [
     "21 events over 8 min, median gap 45.0s",
     "jitter 0.0% of the interval",
-    "SNI aefd.nelreports.net is popular web infrastructure (Tranco rank 2246)",
+    "SNI aefd.nelreports.net is popular web infrastructure (Tranco rank 2205)",
     "destination address is Akamai (AS20940) but the name aefd.nelreports.net does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -1724,7 +1724,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

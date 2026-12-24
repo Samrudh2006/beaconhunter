@@ -5,13 +5,13 @@
    "ok": true,
    "eval": [
     8,
-    40,
+    25,
     11
    ],
    "eval_findings": 9,
    "here": [
     8,
-    40,
+    25,
     11
    ]
   },
@@ -44,11 +44,11 @@
   "beacons": {
    "threshold": 55,
    "tp": 8,
-   "fp": 40,
+   "fp": 25,
    "fn": 11,
-   "precision": 0.167,
+   "precision": 0.242,
    "recall": 0.421,
-   "f1": 0.239
+   "f1": 0.308
   },
   "sessions": {
    "threshold": 50,
@@ -65,24 +65,24 @@
    "detector": "beacons",
    "folds": 22,
    "tp": 4,
-   "fp": 31,
+   "fp": 25,
    "fn": 15,
-   "precision": 0.114,
+   "precision": 0.138,
    "recall": 0.211,
-   "f1": 0.148,
+   "f1": 0.167,
    "threshold_min": 55,
    "threshold_max": 70,
-   "threshold_median": 70,
+   "threshold_median": 65,
    "threshold_counts": {
-    "55": 1,
-    "65": 5,
-    "70": 16
+    "55": 2,
+    "65": 18,
+    "70": 2
    },
    "per_fold": [
     {
      "held_out": "mta-2026-01-22-remcos",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -93,7 +93,7 @@
        "port": 443,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
@@ -101,7 +101,7 @@
     {
      "held_out": "mta-2026-01-29-njrat",
      "threshold": 70,
-     "train_f1": 0.296,
+     "train_f1": 0.308,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -128,8 +128,8 @@
     },
     {
      "held_out": "mta-2026-02-02-ghostweaver",
-     "threshold": 70,
-     "train_f1": 0.308,
+     "threshold": 65,
+     "train_f1": 0.353,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -140,8 +140,8 @@
        "port": 25658,
        "kind": "far_miss",
        "best_score": 16.6,
-       "threshold": 70,
-       "margin": 53.4
+       "threshold": 65,
+       "margin": 48.4
       },
       {
        "capture": "mta-2026-02-02-ghostweaver",
@@ -149,15 +149,15 @@
        "port": 3456,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
     },
     {
      "held_out": "mta-2026-03-12-remcos",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -166,17 +166,17 @@
        "capture": "mta-2026-03-12-remcos",
        "server": "193.178.170.155",
        "port": 443,
-       "kind": "far_miss",
+       "kind": "near_miss",
        "best_score": 58.6,
-       "threshold": 70,
-       "margin": 11.4
+       "threshold": 65,
+       "margin": 6.4
       }
      ]
     },
     {
      "held_out": "mta-2026-05-22-netsupport",
      "threshold": 65,
-     "train_f1": 0.25,
+     "train_f1": 0.303,
      "tp": 1,
      "fp": 0,
      "fn": 1,
@@ -195,7 +195,7 @@
     {
      "held_out": "mta-2026-05-27-netsupport",
      "threshold": 65,
-     "train_f1": 0.25,
+     "train_f1": 0.303,
      "tp": 1,
      "fp": 0,
      "fn": 1,
@@ -214,7 +214,7 @@
     {
      "held_out": "mta-2026-08-06-remcos",
      "threshold": 65,
-     "train_f1": 0.244,
+     "train_f1": 0.294,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -222,8 +222,8 @@
     },
     {
      "held_out": "mta-2026-08-12-two-rats",
-     "threshold": 70,
-     "train_f1": 0.308,
+     "threshold": 65,
+     "train_f1": 0.353,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -234,7 +234,7 @@
        "port": 443,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       },
       {
@@ -243,7 +243,7 @@
        "port": 80,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
@@ -251,7 +251,7 @@
     {
      "held_out": "mta-2026-09-08-xworm",
      "threshold": 70,
-     "train_f1": 0.296,
+     "train_f1": 0.308,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -269,8 +269,8 @@
     },
     {
      "held_out": "mta-2026-09-15-meshagent",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -281,15 +281,15 @@
        "port": 443,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
     },
     {
      "held_out": "mta-2026-09-30-cncmachinerms",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -300,15 +300,15 @@
        "port": 443,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
     },
     {
      "held_out": "mta-2026-11-12-cncmachinerms",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -319,7 +319,7 @@
        "port": 443,
        "kind": "no_candidate",
        "best_score": null,
-       "threshold": 70,
+       "threshold": 65,
        "margin": null
       }
      ]
@@ -327,7 +327,7 @@
     {
      "held_out": "mta-2026-11-16-netsupport",
      "threshold": 65,
-     "train_f1": 0.244,
+     "train_f1": 0.294,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -335,8 +335,8 @@
     },
     {
      "held_out": "mta-2026-12-01-downthedrain",
-     "threshold": 70,
-     "train_f1": 0.296,
+     "threshold": 65,
+     "train_f1": 0.343,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -347,15 +347,15 @@
        "port": 8133,
        "kind": "far_miss",
        "best_score": 45.7,
-       "threshold": 70,
-       "margin": 24.3
+       "threshold": 65,
+       "margin": 19.3
       }
      ]
     },
     {
      "held_out": "mta-2026-08-06-initial-download",
-     "threshold": 70,
-     "train_f1": 0.286,
+     "threshold": 65,
+     "train_f1": 0.333,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -363,8 +363,8 @@
     },
     {
      "held_out": "mta-2026-11-25-web-server",
-     "threshold": 70,
-     "train_f1": 0.286,
+     "threshold": 65,
+     "train_f1": 0.333,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -372,8 +372,8 @@
     },
     {
      "held_out": "mta-2026-12-04-web-server",
-     "threshold": 70,
-     "train_f1": 0.286,
+     "threshold": 65,
+     "train_f1": 0.333,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -381,8 +381,8 @@
     },
     {
      "held_out": "elastic-dns-tunnel-iodine",
-     "threshold": 70,
-     "train_f1": 0.286,
+     "threshold": 65,
+     "train_f1": 0.333,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -390,8 +390,8 @@
     },
     {
      "held_out": "mta-2024-06-17-matanbuchus",
-     "threshold": 70,
-     "train_f1": 0.32,
+     "threshold": 65,
+     "train_f1": 0.364,
      "tp": 0,
      "fp": 2,
      "fn": 1,
@@ -402,33 +402,33 @@
        "port": null,
        "kind": "far_miss",
        "best_score": 36.2,
-       "threshold": 70,
-       "margin": 33.8
+       "threshold": 65,
+       "margin": 28.8
       }
      ]
     },
     {
      "held_out": "cic-ids2017-monday-prefix",
      "threshold": 55,
-     "train_f1": 0.34,
+     "train_f1": 0.381,
      "tp": 0,
-     "fp": 20,
+     "fp": 10,
      "fn": 0,
      "misses": []
     },
     {
      "held_out": "cic-ids2017-tuesday-prefix",
-     "threshold": 65,
-     "train_f1": 0.353,
+     "threshold": 55,
+     "train_f1": 0.41,
      "tp": 0,
-     "fp": 9,
+     "fp": 13,
      "fn": 0,
      "misses": []
     },
     {
      "held_out": "cic-ids2017-wednesday-prefix",
-     "threshold": 70,
-     "train_f1": 0.286,
+     "threshold": 65,
+     "train_f1": 0.333,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -687,15 +687,15 @@
   "detector": "beacons or sessions",
   "folds": 22,
   "tp": 16,
-  "fp": 31,
+  "fp": 25,
   "fn": 3,
-  "precision": 0.34,
+  "precision": 0.39,
   "recall": 0.842,
-  "f1": 0.485,
+  "f1": 0.533,
   "per_fold": [
    {
     "held_out": "mta-2026-01-22-remcos",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -711,7 +711,7 @@
    },
    {
     "held_out": "mta-2026-02-02-ghostweaver",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 2,
     "fp": 0,
@@ -719,7 +719,7 @@
    },
    {
     "held_out": "mta-2026-03-12-remcos",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -751,7 +751,7 @@
    },
    {
     "held_out": "mta-2026-08-12-two-rats",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 2,
     "fp": 0,
@@ -767,7 +767,7 @@
    },
    {
     "held_out": "mta-2026-09-15-meshagent",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -775,7 +775,7 @@
    },
    {
     "held_out": "mta-2026-09-30-cncmachinerms",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -783,7 +783,7 @@
    },
    {
     "held_out": "mta-2026-11-12-cncmachinerms",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -799,7 +799,7 @@
    },
    {
     "held_out": "mta-2026-12-01-downthedrain",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -807,7 +807,7 @@
    },
    {
     "held_out": "mta-2026-08-06-initial-download",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 0,
@@ -815,7 +815,7 @@
    },
    {
     "held_out": "mta-2026-11-25-web-server",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 0,
@@ -823,7 +823,7 @@
    },
    {
     "held_out": "mta-2026-12-04-web-server",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 0,
@@ -831,7 +831,7 @@
    },
    {
     "held_out": "elastic-dns-tunnel-iodine",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 0,
@@ -839,7 +839,7 @@
    },
    {
     "held_out": "mta-2024-06-17-matanbuchus",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 2,
@@ -850,20 +850,20 @@
     "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 0,
-    "fp": 20,
+    "fp": 10,
     "fn": 0
    },
    {
     "held_out": "cic-ids2017-tuesday-prefix",
-    "beacon_threshold": 65,
+    "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 0,
-    "fp": 9,
+    "fp": 13,
     "fn": 0
    },
    {
     "held_out": "cic-ids2017-wednesday-prefix",
-    "beacon_threshold": 70,
+    "beacon_threshold": 65,
     "session_threshold": 50,
     "tp": 0,
     "fp": 0,

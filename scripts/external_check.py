@@ -71,7 +71,7 @@ def download(entry: dict, dest: str) -> str | None:
 
 
 def measure(path: str, entry: dict) -> dict:
-    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     lookup = asnmod.load(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
     result = analyze.analyze_capture(path, popular_domains=popular, asn_lookup=lookup, min_score=0)
 

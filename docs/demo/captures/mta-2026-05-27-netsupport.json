@@ -10,7 +10,7 @@
  "start_ts": 1779914751.588,
  "end_ts": 1779919217.051,
  "duration_s": 4465.5,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.4,
  "monitored_hosts": [
   "10.5.27.101"
  ],
@@ -753,7 +753,7 @@
    "reasons": [
     "16 events over 68 min, median gap 2.5s",
     "jitter 0.9% of the interval",
-    "SNI assets.msn.com is popular web infrastructure (Tranco rank 115)",
+    "SNI assets.msn.com is popular web infrastructure (Tranco rank 119)",
     "destination address is Akamai (AS20940) but the name assets.msn.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -1938,7 +1938,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

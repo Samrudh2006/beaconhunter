@@ -30,7 +30,7 @@ def data_dir() -> str:
     return os.path.join(os.path.expanduser("~"), ".cache", "beaconhunter", "data")
 
 
-DEFAULT_POPULAR = os.path.join(data_dir(), "popular-domains-top100k.csv")
+DEFAULT_POPULAR = os.path.join(data_dir(), "popular-domains-top1m.csv.gz")
 DEFAULT_ASN = os.path.join(data_dir(), "ip2asn-v4.tsv.gz")
 
 

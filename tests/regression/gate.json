@@ -54,10 +54,46 @@
         "session_recall": 0.842
       },
       "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+    },
+    {
+      "date": "2026-12-24",
+      "change": "the committed popularity table became the full 1M-row Tranco list instead of the top 100k, and the loader stopped silently capping the list at 200,000 rows",
+      "why": "measured on the three CIC working-hours captures, the larger list takes their beacon findings from 20, 18, 0 to 10, 13, 0 and clears both publisher-control false positives; every score in the project was re-measured with it",
+      "before": {
+        "beacon_precision": 0.184,
+        "combined_precision": 0.31,
+        "held_out_combined_precision": 0.34,
+        "held_out_combined_f1": 0.485
+      },
+      "after": {
+        "beacon_precision": 0.265,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, docs/FALSE-POSITIVES.md, hub figures",
+      "combined": {
+        "in_sample": {
+          "tp": 18,
+          "fp": 25,
+          "fn": 1,
+          "precision": 0.419,
+          "recall": 0.947
+        },
+        "held_out": {
+          "tp": 16,
+          "fp": 25,
+          "fn": 3,
+          "precision": 0.39,
+          "recall": 0.842,
+          "f1": 0.533
+        },
+        "note": "not a gated minimum yet: gate.py computes per-detector counts only"
+      }
     }
   ],
   "minimum": {
-    "beacon_precision": 0.184,
+    "beacon_precision": 0.265,
     "beacon_recall": 0.421,
     "session_precision": 1.0,
     "session_recall": 0.842,

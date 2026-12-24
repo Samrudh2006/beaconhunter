@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import gzip
 import os
 import time
 from collections import Counter, defaultdict
@@ -223,14 +224,20 @@ def load_ja3_blocklist(path: Optional[str]) -> dict[str, str]:
     return out
 
 
-def load_popular_domains(path: Optional[str], limit: int = 200000) -> dict[str, int]:
-    """Return {registered_domain: best_rank} from a Tranco/Umbrella style CSV."""
+def load_popular_domains(path: Optional[str], limit: Optional[int] = None) -> dict[str, int]:
+    """Return {registered_domain: best_rank} from a Tranco/Umbrella style CSV.
+
+    Reads a plain CSV or a .gz one, and by default keeps every row: a cap here
+    silently truncated the list the numbers were measured with (the top-1M file
+    was read as its first 200,000 rows) without anything saying so.
+    """
     if not path or not os.path.exists(path):
         return {}
     out: dict[str, int] = {}
-    with open(path, "r", errors="ignore") as fh:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", errors="ignore") as fh:
         for i, line in enumerate(fh):
-            if i >= limit:
+            if limit is not None and i >= limit:
                 break
             parts = line.strip().split(",")
             if len(parts) < 2:

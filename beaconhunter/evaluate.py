@@ -78,7 +78,7 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         raise SystemExit(
             "beaconhunter eval: missing intel: %s\n"
             "Run `python -m beaconhunter fetch-intel` (the committed defaults are\n"
-            "data/popular-domains-top100k.csv and data/ip2asn-v4.tsv.gz), or pass\n"
+            "data/popular-domains-top1m.csv.gz and data/ip2asn-v4.tsv.gz), or pass\n"
             "--no-intel to score without it; those numbers are not comparable with\n"
             "the published ones." % "; ".join(missing))
     intel = intel_block(popular_path, popular, ja3_path, blocklist, asn_path, asn_lookup)

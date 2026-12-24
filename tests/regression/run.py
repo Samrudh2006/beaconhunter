@@ -38,7 +38,7 @@ def run(captures_dir: str, expected_path: str, manifest_path: str, verbose: bool
     fetch.captures(manifest_path, captures_dir, only=[c["id"] for c in expected["checks"]])
     # The same intel the published numbers were measured with, so a check
     # threshold means the same thing here as in results/eval.json.
-    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     asn_lookup = asn.load(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
 
     failures = 0

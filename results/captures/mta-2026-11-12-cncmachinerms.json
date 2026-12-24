@@ -10,7 +10,7 @@
  "start_ts": 1794515286.079,
  "end_ts": 1794518288.483,
  "duration_s": 3002.4,
- "elapsed_s": 0.7,
+ "elapsed_s": 1.3,
  "monitored_hosts": [
   "10.11.12.57"
  ],
@@ -238,7 +238,7 @@
     "43 events over 84s, median gap 1.0s",
     "jitter 0.3% of the interval",
     "destination is rarely contacted by this host",
-    "SNI ws.hotjar.com is popular web infrastructure (Tranco rank 649)",
+    "SNI ws.hotjar.com is popular web infrastructure (Tranco rank 659)",
     "destination address is Amazon (AS16509) but the name ws.hotjar.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -1353,7 +1353,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

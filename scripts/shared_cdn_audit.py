@@ -37,10 +37,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def audit(captures_dir: str, manifest_path: str) -> dict:
-    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     lookup = asnmod.load(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
     if not popular or lookup is None:
-        raise SystemExit("shared_cdn_audit: needs data/popular-domains-top100k.csv and data/ip2asn-v4.tsv.gz")
+        raise SystemExit("shared_cdn_audit: needs data/popular-domains-top1m.csv.gz and data/ip2asn-v4.tsv.gz")
     with open(manifest_path) as fh:
         manifest = json.load(fh)
 

@@ -10,7 +10,7 @@
  "start_ts": 1794866261.34,
  "end_ts": 1794885393.017,
  "duration_s": 19131.7,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.5,
  "monitored_hosts": [
   "10.11.16.128"
  ],
@@ -770,7 +770,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
-    "SNI p-ring-fallback.msedge.net is popular web infrastructure (Tranco rank 215)",
+    "SNI p-ring-fallback.msedge.net is popular web infrastructure (Tranco rank 216)",
     "destination is Microsoft (AS8075) and the name p-ring-fallback.msedge.net belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1158,7 +1158,7 @@
     "98% of gaps land on a multiple of the median",
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
-    "SNI 6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com is popular web infrastructure (Tranco rank 490)",
+    "SNI 6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com is popular web infrastructure (Tranco rank 488)",
     "destination is Microsoft (AS8075) and the name 6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1314,7 +1314,7 @@
     "96% of gaps land on a multiple of the median",
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
-    "SNI lamr-prod-t-tunicast.msedge.net is popular web infrastructure (Tranco rank 215)",
+    "SNI lamr-prod-t-tunicast.msedge.net is popular web infrastructure (Tranco rank 216)",
     "destination is Microsoft (AS8075) and the name lamr-prod-t-tunicast.msedge.net belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1495,7 +1495,7 @@
    "reasons": [
     "130 events over 5.2 h, median gap 244.9s",
     "jitter 0.1% of the interval",
-    "SNI client.wns.windows.com is popular web infrastructure (Tranco rank 159)",
+    "SNI client.wns.windows.com is popular web infrastructure (Tranco rank 160)",
     "destination is Microsoft (AS8075) and the name client.wns.windows.com belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1557,7 +1557,7 @@
    "reasons": [
     "15 events over 4.1 h, median gap 300.3s",
     "jitter 0.0% of the interval",
-    "SNI ecs.office.com is popular web infrastructure (Tranco rank 41)",
+    "SNI ecs.office.com is popular web infrastructure (Tranco rank 43)",
     "destination is Microsoft (AS8075) and the name ecs.office.com belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -2591,7 +2591,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

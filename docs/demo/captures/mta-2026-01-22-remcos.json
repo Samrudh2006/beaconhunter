@@ -10,7 +10,7 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.8,
  "monitored_hosts": [
   "10.1.22.101"
  ],
@@ -76,7 +76,7 @@
     "16 events over 3 min, median gap 22.5s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI cdn.jsdelivr.net is popular web infrastructure (Tranco rank 316)",
+    "SNI cdn.jsdelivr.net is popular web infrastructure (Tranco rank 315)",
     "destination address is Cloudflare (AS13335) but the name cdn.jsdelivr.net does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -226,7 +226,7 @@
    "reasons": [
     "27 events over 3 min, median gap 45.0s",
     "jitter 0.0% of the interval",
-    "SNI code.jquery.com is popular web infrastructure (Tranco rank 597)",
+    "SNI code.jquery.com is popular web infrastructure (Tranco rank 608)",
     "destination address is Fastly (AS54113) but the name code.jquery.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -2030,7 +2030,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

@@ -34,7 +34,7 @@ def main() -> int:
     ap.add_argument("--manifest", default=os.path.join(ROOT, "data", "manifest.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "export.json"))
     ap.add_argument("--sample", help="write the first Sigma rule and STIX bundle here, for inspection")
-    ap.add_argument("--popular", default=os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    ap.add_argument("--popular", default=os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     ap.add_argument("--asn", default=os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
     args = ap.parse_args()
 

@@ -104,7 +104,7 @@ def main() -> int:
     ap.add_argument("--captures", default="captures")
     ap.add_argument("--manifest", default=os.path.join(ROOT, "data", "manifest.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "live.json"))
-    ap.add_argument("--popular", default=os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    ap.add_argument("--popular", default=os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     ap.add_argument("--asn", default=os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
     ap.add_argument("--limit", type=int, default=None,
                     help="skip captures larger than this many bytes")

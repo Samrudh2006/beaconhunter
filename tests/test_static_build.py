@@ -89,7 +89,7 @@ class DemoBundleTests(unittest.TestCase):
         package = os.path.join(ROOT, "beaconhunter")
         expected = {"beaconhunter/" + name for name in os.listdir(package) if name.endswith(".py")}
         self.assertTrue(expected.issubset(names), sorted(expected - names))
-        self.assertIn("data/popular-domains-top100k.csv", names)
+        self.assertIn("data/popular-domains-top1m.csv.gz", names)
 
     def test_the_bundle_entries_have_fixed_timestamps(self):
         import zipfile

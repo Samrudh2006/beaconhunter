@@ -9,6 +9,7 @@ from their publishers, byte for byte.
 from __future__ import annotations
 
 import json
+import gzip
 import os
 import subprocess
 import sys
@@ -36,14 +37,11 @@ def intel(dest: str = "data") -> None:
                 out.write(line)
     with zipfile.ZipFile(tmp) as zf:
         name = zf.namelist()[0]
-        with zf.open(name) as src, open(os.path.join(dest, "popular-domains-top100k.csv"), "wb") as out:
-            for i, line in enumerate(src):
-                if i >= 100000:
-                    break
-                out.write(line)
+        with zf.open(name) as src, gzip.open(os.path.join(dest, "popular-domains-top1m.csv.gz"), "wb") as out:
+            out.write(src.read())
     os.remove(tmp)
-    print("  data/tranco-top1m.csv (all 1,000,000 rows)")
-    print("  data/popular-domains-top100k.csv (top 100,000 rows, the committed default)")
+    print("  data/tranco-top1m.csv (all 1,000,000 rows, plain)")
+    print("  data/popular-domains-top1m.csv.gz (all 1,000,000 rows, the committed default)")
 
     print("abuse.ch JA3 blocklist ...")
     _get("https://sslbl.abuse.ch/blacklist/ja3_fingerprints.csv", os.path.join(dest, "ja3-blocklist.csv"))

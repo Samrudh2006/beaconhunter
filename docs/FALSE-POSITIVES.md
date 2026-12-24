@@ -1,8 +1,8 @@
 # The false positives, and what removing them would cost
 
 The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
-endpoints with 40 false positives: precision 0.310, recall 0.947. Almost all of them
-are on three real benign captures, described at the end of this page. The three false
+endpoints with 25 false positives: precision 0.419, recall 0.947. Every one of them
+is on a real benign capture, described at the end of this page. The three false
 positives and the one miss all come from the same capture, added on 24 December
 2026 to test the telemetry discount, and that capture is described at the end of
 this page. This page is
@@ -160,7 +160,7 @@ shipped cutoff to 20. The other two remain, both Windows telemetry endpoints wit
 no name anywhere in their captures, and they are the discount-strength defect
 described above.
 
-## The benign captures, and the 40 false positives
+## The benign captures, and the 25 false positives
 
 Three captures from CSE-CIC-IDS2017 joined the corpus on 24 December 2026: Monday,
 Tuesday and Wednesday working hours, each the first 200 MB of the publisher's own
@@ -170,26 +170,29 @@ false-positive rate below means.
 
 | capture | beacon findings at the cutoff of 55 |
 | --- | ---: |
-| Monday working hours, first 200 MB | 20 |
-| Tuesday working hours, first 200 MB | 18 |
+| Monday working hours, first 200 MB | 10 |
+| Tuesday working hours, first 200 MB | 13 |
 | Wednesday working hours, first 200 MB | 0 |
-| the three publisher benign captures already in the corpus | 2 |
+| the three publisher benign captures already in the corpus | 0 |
 
-So precision falls from 0.818 to 0.184 for the beacon detector, and the combined
-row from 0.900 to 0.310. That is the honest number for a working network, and it
+So precision falls from 0.818 to 0.265 for the beacon detector, and the combined
+row from 0.900 to 0.419. That is the honest number for a working network, and it
 is what this page is for: the publisher captures are malware-host traffic, so they
 never showed it.
 
-What the 40 are, from the findings themselves: ordinary HTTP and TLS connections
-to ad-tech and analytics hosts - `p.adsymptotic.com`, `prebid.districtm.ca`,
-`js.brealtime.com` - plus unnamed port-80 destinations, most of which now carry a
-name from the HTTP Host header and still repeat on a fixed interval. None is
-malware.
+What the 25 are, from the findings themselves: ordinary HTTP and TLS connections
+to ad-tech, analytics and CDN hosts - `p.adsymptotic.com`, `p.mmsho.com`,
+`72.21.91.29`, `52.84.26.228` - plus unnamed port-80 destinations that repeat on a
+fixed interval. None is malware.
 
-The next honest fix is name reputation over a larger list, and it is measured:
-scoring the same three captures with the 1M-row Tranco list instead of the
-committed 100k one takes them from 20, 18 and 0 findings to 15, 17 and 0 - six of
-the 38 go, a sixth of the noise, and the 32 that remain are mostly unnamed port-80
-destinations and ad-tech hosts that are not in either list. Not shipped yet: the
-intel table is committed and swapping it moves every score in the project, so it
-needs a full regeneration, not an edit.
+The first fix was name reputation, and it is shipped: the committed intel table is
+now the full 1M-row Tranco list instead of the top 100k, and on these captures that
+change takes Monday from 20 findings to 10 and Tuesday from 18 to 13, Wednesday
+staying at 0. It also removed both false positives the publisher benign captures
+carried. Every number on this page and in the README was re-measured with it.
+
+The 25 that remain are mostly destinations no list of that size names - `72.21.91.29`,
+`23.208.92.71`, `64.34.226.94` - which makes the rest a detector question rather
+than a list question: a beacon score that accepts timing regularity alone will keep
+firing on them. The next change has to make the score require a second signal, and
+this page carries the number it has to beat.

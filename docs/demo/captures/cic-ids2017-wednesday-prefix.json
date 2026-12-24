@@ -10,7 +10,7 @@
  "start_ts": 1499254962.084,
  "end_ts": 1499255166.049,
  "duration_s": 204.0,
- "elapsed_s": 1.2,
+ "elapsed_s": 6.6,
  "monitored_hosts": [
   "192.168.10.12",
   "192.168.10.14",
@@ -33,69 +33,6 @@
   "fe80::f470:cd16:3cf6:bd7b"
  ],
  "beacons": [
-  {
-   "client": "192.168.10.14",
-   "server": "198.41.215.182",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255083.397,
-   "last_seen": 1499255129.872,
-   "packets": 16,
-   "bytes": 5928,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 13335,
-    "org": "CLOUDFLARENET - Cloudflare, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.03,
-    0.44,
-    0.46,
-    46.46,
-    46.46
-   ],
-   "score": 37.3,
-   "tier": "none",
-   "interval_median": 23.21,
-   "jitter_pct": 0.0,
-   "events": 8,
-   "span_seconds": 46.5,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.2,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "8 events over 46s, median gap 23.2s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "destination address is Cloudflare (AS13335) but the name ocsp.msocsp.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 1
-    },
-    {
-     "beats": 2,
-     "count": 1
-    }
-   ]
-  },
   {
    "client": "192.168.10.9",
    "server": "2.16.4.144",
@@ -160,7 +97,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
-    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)",
     "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -294,12 +231,76 @@
     "15 events over 2 min, median gap 10.0s",
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
-    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 102)"
    ],
    "histogram": [
     {
      "beats": 1,
      "count": 12
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "198.41.215.182",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255083.397,
+   "last_seen": 1499255129.872,
+   "packets": 16,
+   "bytes": 5928,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.35,
+   "asn": {
+    "asn": 13335,
+    "org": "CLOUDFLARENET - Cloudflare, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.03,
+    0.44,
+    0.46,
+    46.46,
+    46.46
+   ],
+   "score": 30.1,
+   "tier": "none",
+   "interval_median": 23.21,
+   "jitter_pct": 0.0,
+   "events": 8,
+   "span_seconds": 46.5,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.2,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 46s, median gap 23.2s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI ocsp.msocsp.com is popular web infrastructure (Tranco rank 406557)",
+    "destination address is Cloudflare (AS13335) but the name ocsp.msocsp.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 1
+    },
+    {
+     "beats": 2,
+     "count": 1
     }
    ]
   },
@@ -362,7 +363,7 @@
     "17 events over 2 min, median gap 10.2s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)",
     "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -423,7 +424,7 @@
     "jitter 0.4% of the interval",
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
-    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)",
     "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -486,7 +487,7 @@
     "14 events over 2 min, median gap 10.2s",
     "83% of gaps land on a multiple of the median",
     "jitter 0.0% of the interval",
-    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 102)"
    ],
    "histogram": [
     {
@@ -555,7 +556,7 @@
     "15 events over 61s, median gap 5.2s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 549)",
+    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 550)",
     "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -683,7 +684,7 @@
     "8 events over 40s, median gap 10.0s",
     "jitter 0.4% of the interval",
     "client payload sizes are near-constant",
-    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 102)"
    ],
    "histogram": [
     {
@@ -1017,7 +1018,7 @@
     "17 events over 61s, median gap 5.0s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 549)",
+    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 550)",
     "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -1153,7 +1154,7 @@
     "15 events over 81s, median gap 2.6s",
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
-    "SNI img-s-msn-com.akamaized.net is popular web infrastructure (Tranco rank 152)",
+    "SNI img-s-msn-com.akamaized.net is popular web infrastructure (Tranco rank 153)",
     "destination is Akamai (AS20940) and the name img-s-msn-com.akamaized.net belongs to it, so this is telemetry"
    ],
    "histogram": [
@@ -1227,7 +1228,7 @@
    "reasons": [
     "12 events over 40s, median gap 5.0s",
     "jitter 0.0% of the interval",
-    "SNI tiles-cloudfront.cdn.mozilla.net is popular web infrastructure (Tranco rank 1954)",
+    "SNI tiles-cloudfront.cdn.mozilla.net is popular web infrastructure (Tranco rank 1986)",
     "destination address is Amazon (AS16509) but the name tiles-cloudfront.cdn.mozilla.net does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
@@ -2363,7 +2364,7 @@
    "host": "192.168.10.14",
    "flows": 150,
    "beacons": 7,
-   "max_score": 37.3,
+   "max_score": 30.1,
    "dns_tunnels": 5
   },
   {
@@ -2508,7 +2509,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
  },
  "linktypes": [
   1

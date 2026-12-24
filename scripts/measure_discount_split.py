@@ -102,7 +102,7 @@ def main() -> int:
         return 0
 
     manifest = json.load(open(os.path.join(ROOT, "data", "manifest.json")))
-    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top100k.csv"))
+    popular = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
     blocklist = analyze.load_ja3_blocklist(None)
     asn_lookup = asn.load(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"))
     root = captures_dir()

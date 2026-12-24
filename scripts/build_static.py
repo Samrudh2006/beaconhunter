@@ -152,8 +152,8 @@ def main() -> None:
         for name in sorted(os.listdir(pkg)):
             if name.endswith(".py"):
                 add(zf, os.path.join(pkg, name), "beaconhunter/" + name)
-        add(zf, os.path.join(ROOT, "data", "popular-domains-top100k.csv"),
-            "data/popular-domains-top100k.csv")
+        add(zf, os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"),
+            "data/popular-domains-top1m.csv.gz")
 
     with open(os.path.join(ROOT, "results", "eval.json")) as fh:
         evaluated = json.load(fh)
