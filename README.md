@@ -162,7 +162,9 @@ written-against number and the held-out number are never read separately.
 
 ## The console is a view over the same engine
 
-**Live console:** https://samrudh2006.github.io/beaconhunter/ - drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere. The console reads the same engine and the same result files the command line writes; it is a view over the detector, not the detector.
+**Site:** <https://samrudh2006.github.io/beaconhunter/> - the measured tables, the leave-one-capture-out check and the limits, with one button to the console.
+
+**Live console:** <https://samrudh2006.github.io/beaconhunter/demo/> - drop a pcap on it and the real engine runs in that tab through Pyodide, in a Web Worker. The file is never uploaded anywhere. The console reads the same engine and the same result files the command line writes; it is a view over the detector, not the detector.
 
 **Walkthrough film (1:47):** <https://samrudh2006.github.io/beaconhunter/video/beaconhunter-walkthrough.mp4> - the console running over the corpus, with the measured numbers on screen.
 
