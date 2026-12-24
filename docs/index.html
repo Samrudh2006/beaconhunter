@@ -7,6 +7,7 @@
 <meta name="description" content="BeaconHunter reads packet captures, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control. Measured on 18 public captures; runs in the browser.">
 <meta name="theme-color" content="#fbf1de">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://samrudh2006.github.io/beaconhunter/">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -269,7 +270,6 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
  }
 }
 </script>
-<link rel="canonical" href="./demo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeaconHunter - C2 detection over packet captures">
 <meta property="og:description" content="C2 beacon detector over packet captures: parses pcap and pcapng, scores periodic check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the flows that behave like command and control.">
@@ -321,7 +321,7 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
 </div></section>
 <section id="interop"><div class="wrap">
   <div class="shead"><div><p class="k">interoperability, measured</p><h2>Other people's output, read correctly</h2></div>
-    <div><div class="grid3"><div class="cell"><h4>Zeek conn.log</h4><p>Zeek's own btest baseline, 5 connections and 95 packets, expected ports and totals committed in <span class="mono">interop/zeek/manifest.json</span>.</p></div><div class="cell"><h4>Suricata EVE</h4><p>A 301-line slice of the WRCCDC 2018 <span class="mono">eve.json</span>, with the original line numbers, so the parser is checked against real Suricata output.</p></div><div class="cell"><h4>Not a sensor</h4><p>It does not replace Zeek or Suricata. It reads what they write, and ranks the flows that behave like command and control.</p></div></div>
+    <div><div class="grid3"><div class="cell"><h3>Zeek conn.log</h3><p>Zeek's own btest baseline, 5 connections and 95 packets, expected ports and totals committed in <span class="mono">interop/zeek/manifest.json</span>.</p></div><div class="cell"><h3>Suricata EVE</h3><p>A 301-line slice of the WRCCDC 2018 <span class="mono">eve.json</span>, with the original line numbers, so the parser is checked against real Suricata output.</p></div><div class="cell"><h3>Not a sensor</h3><p>It does not replace Zeek or Suricata. It reads what they write, and ranks the flows that behave like command and control.</p></div></div>
     <p class="note">Both fixtures are committed with their sha256 and re-checked in CI by
       <span class="mono">scripts/check_zeek_fixture.py</span> and
       <span class="mono">scripts/check_eve_slice.py</span>, so a reader that stops working fails the build.</p></div></div>
