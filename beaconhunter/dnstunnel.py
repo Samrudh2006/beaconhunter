@@ -60,12 +60,27 @@ class DomainStats:
         return asdict(self)
 
 
+# Zones that exist to look things up, never to carry data.  Reverse DNS
+# (`in-addr.arpa`, `ip6.arpa`) resolves an address to a name and a tunnel cannot
+# hide there: the labels are fixed by the address.  `.local` is mDNS on the LAN.
+# A real benign capture (CIC-IDS2017 Monday) produced 40 DNS findings, and the
+# second and third of them were reverse lookups - 30 queries for 30 fresh names
+# under `ip6.arpa`, which is what a PTR sweep looks like, not a tunnel.
+INFRASTRUCTURE_ZONES = ("arpa", "local", "localhost")
+
+
+def _infrastructure_zone(domain: str) -> bool:
+    return domain.rsplit(".", 1)[-1] in INFRASTRUCTURE_ZONES
+
+
 def analyse(queries: list[dict], responses: list[dict]) -> list[DomainStats]:
     """queries: [{ts, client, qname, qtype}], responses: [{ts, client, qname, size, answers}]."""
     groups: dict[tuple[str, str], list[dict]] = {}
     for q in queries:
         dom = dnsq.registered_domain(q["qname"])
         if not dom:
+            continue
+        if _infrastructure_zone(dom):
             continue
         groups.setdefault((q["client"], dom), []).append(q)
 
