@@ -31,6 +31,9 @@ import sys
 from collections import defaultdict
 
 THRESHOLDS = list(range(40, 95, 5))
+# How close a missed endpoint has to score to its threshold to count as a near
+# miss rather than a candidate the engine ranked as something else.
+MISS_MARGIN = 10
 DETECTORS = ("beacons", "sessions")
 
 
@@ -69,6 +72,40 @@ def predict(capture: dict, labelled: list[tuple[str, int | None]], detector: str
     fp = sum(1 for c in flagged if not hit(c, labelled))
     missed = {ip for ip, _p in labelled} - found
     return len(found), fp, len(missed)
+
+
+def misses(capture: dict, labelled: list[tuple[str, int | None]], detector: str, threshold: float) -> list[dict]:
+    """Every labelled endpoint this fold missed, with how close the detector came.
+
+    A miss is one of three kinds, and they mean different things:
+      no_candidate  nothing in this capture named the endpoint at all
+      near_miss     a candidate named it, but scored below the threshold by
+                    MISS_MARGIN points or less
+      far_miss      a candidate named it and scored well below the threshold
+    The first is a detector that does not see the traffic; the second is a
+    scoring or threshold problem; the third is a candidate the engine ranked as
+    something else entirely.
+    """
+    flagged = [c for c in candidates(capture, detector) if c["score"] >= threshold]
+    found = {ip for ip, p in labelled
+             if any(c["server"] == ip and (p is None or p == c.get("port")) for c in flagged)}
+    out = []
+    for ip, port in labelled:
+        if ip in found:
+            continue
+        scored = [c for c in candidates(capture, detector)
+                  if c["server"] == ip and (port is None or port == c.get("port"))]
+        if not scored:
+            out.append({"capture": capture["id"], "server": ip, "port": port,
+                        "kind": "no_candidate", "best_score": None,
+                        "threshold": threshold, "margin": None})
+            continue
+        best = max(c["score"] for c in scored)
+        margin = threshold - best
+        out.append({"capture": capture["id"], "server": ip, "port": port,
+                    "kind": "near_miss" if margin <= MISS_MARGIN else "far_miss",
+                    "best_score": best, "threshold": threshold, "margin": round(margin, 1)})
+    return out
 
 
 def combined_predict(capture: dict, labelled: list[tuple[str, int | None]]) -> tuple[int, int, int]:
@@ -117,7 +154,9 @@ def cross_validate(captures: list[dict], label_map: dict, detector: str) -> dict
         fp += b
         fn += c
         folds.append({"held_out": held["id"], "threshold": pick["threshold"],
-                      "train_f1": pick["f1"], "tp": a, "fp": b, "fn": c})
+                      "train_f1": pick["f1"], "tp": a, "fp": b, "fn": c,
+                      "misses": misses(held, label_map.get(held["id"], []), detector,
+                                       pick["threshold"])})
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
