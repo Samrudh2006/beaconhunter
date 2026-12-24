@@ -71,7 +71,7 @@ def main() -> int:
     # Assets the page references must exist beside it.
     for match in re.finditer(r'(?:href|src)="([^"#][^"]*)"', page):
         ref = match.group(1)
-        if ref.startswith(("http://", "https://", "mailto:")):
+        if ref.startswith(("http://", "https://", "mailto:", "data:")):
             continue
         target = os.path.join(os.path.dirname(PAGE), ref.split("#")[0])
         if not os.path.exists(target):
