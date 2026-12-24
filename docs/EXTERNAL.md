@@ -331,3 +331,21 @@ split-half fit is the next measurement. No true positive is lost at any of the t
 and no other published row moves. The cost is named: a hyperscaler-hosted C2 that
 names itself inside the platform's own domains would be discounted at 0.55, and
 this corpus has no such case.
+
+### The split says the corpus cannot choose
+
+`scripts/measure_discount_split.py` fixes the discount on one half of the captures
+and scores the other half untouched, then swaps the halves. Halves are the
+manifest order, so a side holds 7 malware captures, 1 or 2 benign ones and 10 or 9
+labelled endpoints. At the published cutoffs of beacon 55 and session 50, all four
+candidates (0.45, 0.51, 0.55, 0.60) score identically on both fitting halves and
+on both test halves: 13 TP / 0 FP on one side, 12 TP / 0 FP on the other.
+
+So the split does not select 0.55, and it does not contradict it either: at the
+shipped cutoffs the discount changes nothing measurable on this corpus. The two
+false positives that motivated the change exist only inside the
+leave-one-capture-out folds, where the cutoff falls to 45 or 50. That makes 0.55 a
+value justified against the fold-level cutoffs, not against the configuration the
+tool ships, and 18 captures cannot separate it from 0.45. The honest options are
+recorded in `results/discount_split.json`: keep 0.55 with that label, or revert to
+0.45 and name the two findings again.

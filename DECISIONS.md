@@ -917,3 +917,27 @@ is the same reason the hard telemetry gate stays unshipped. The held-out row is
 now 18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000, F1 1.000, and the sweep
 now finds 45 as good as 55 in sample, which makes the published threshold the next
 thing due for re-measurement.
+
+## BH-42 - The discount split says the corpus cannot choose, and that is on the page
+
+**Decision.** `results/discount_split.json` records a split-half fit of
+`BENIGN_DISCOUNT`: the value is chosen on one half of the captures and scored on
+the other, then the halves swap. Every candidate (0.45, 0.51, 0.55, 0.60) scores
+identically on both fitting halves and both test halves at the published cutoffs -
+13 TP / 0 FP one way, 12 TP / 0 FP the other - so the split neither selects nor
+contradicts 0.55. The pages that carry the number say that, next to the number.
+
+**Alternatives.** Report the split's tie-break as a selection, which would have put
+a confident-looking number on a choice made by tie-breaking; or drop the caveat now
+that a split exists.
+
+**Why this one.** At the shipped cutoffs the discount changes nothing measurable on
+this corpus: the two false positives that motivated 0.55 exist only inside the
+leave-one-capture-out folds, where the cutoff falls to 45 or 50. A parameter whose
+effect is invisible at the shipped configuration cannot be validated by splitting
+the corpus that produced it, and saying so is worth more than a number that looks
+held out and is not.
+
+**Cost.** 0.55 stands on the fold-level evidence only, and a reader is entitled to
+prefer reverting to 0.45 and naming the two findings again. That alternative is
+recorded in the result file and on the page rather than argued away.

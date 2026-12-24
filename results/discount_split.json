@@ -1,0 +1,226 @@
+{
+ "measured_on": "the 18 committed captures, halves by manifest order (odd to A, even to B)",
+ "cutoffs": {
+  "beacon": 55.0,
+  "session": 50.0
+ },
+ "candidates": [
+  "0.45",
+  "0.51",
+  "0.55",
+  "0.60"
+ ],
+ "halves": {
+  "A": {
+   "captures": [
+    "mta-2026-01-29-njrat",
+    "mta-2026-03-12-remcos",
+    "mta-2026-05-27-netsupport",
+    "mta-2026-08-12-two-rats",
+    "mta-2026-09-15-meshagent",
+    "mta-2026-11-12-cncmachinerms",
+    "mta-2026-12-01-downthedrain",
+    "mta-2026-11-25-web-server",
+    "elastic-dns-tunnel-iodine"
+   ],
+   "kinds": {
+    "malware": 7,
+    "benign": 1,
+    "dnstunnel": 1
+   },
+   "labelled_endpoints": 10
+  },
+  "B": {
+   "captures": [
+    "mta-2026-01-22-remcos",
+    "mta-2026-02-02-ghostweaver",
+    "mta-2026-05-22-netsupport",
+    "mta-2026-08-06-remcos",
+    "mta-2026-09-08-xworm",
+    "mta-2026-09-30-cncmachinerms",
+    "mta-2026-11-16-netsupport",
+    "mta-2026-08-06-initial-download",
+    "mta-2026-12-04-web-server"
+   ],
+   "kinds": {
+    "malware": 7,
+    "benign": 2
+   },
+   "labelled_endpoints": 9
+  }
+ },
+ "fit_on_A_test_on_B": {
+  "chosen": "0.45",
+  "candidates": {
+   "0.45": {
+    "fit": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.51": {
+    "fit": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.55": {
+    "fit": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.60": {
+    "fit": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   }
+  }
+ },
+ "fit_on_B_test_on_A": {
+  "chosen": "0.45",
+  "candidates": {
+   "0.45": {
+    "fit": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.51": {
+    "fit": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.55": {
+    "fit": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   },
+   "0.60": {
+    "fit": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    },
+    "test": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "captures": 9
+    }
+   }
+  }
+ },
+ "halves_agree": true,
+ "distinguishable": false,
+ "chosen": null,
+ "reading": "every candidate scores identically on both fitting halves, so this corpus cannot tell the candidates apart at the published cutoffs; the chosen value above is the tie-break, not a measurement, and the discount can only be justified against the fold-level cutoffs"
+}
