@@ -10,7 +10,7 @@
  "start_ts": 1499169212.364,
  "end_ts": 1499170160.981,
  "duration_s": 948.6,
- "elapsed_s": 7.3,
+ "elapsed_s": 1.6,
  "monitored_hosts": [
   "192.168.10.12",
   "192.168.10.14",
@@ -38,313 +38,6 @@
   "fe80::f470:cd16:3cf6:bd7b"
  ],
  "beacons": [
-  {
-   "client": "192.168.10.9",
-   "server": "104.88.41.68",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169719.556,
-   "last_seen": 1499169835.829,
-   "packets": 45,
-   "bytes": 8410,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "p.mmsho.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.03,
-    0.05,
-    0.06,
-    0.3,
-    0.31,
-    0.57,
-    10.33,
-    20.36,
-    30.39,
-    40.42,
-    50.45,
-    60.48,
-    70.52,
-    80.55,
-    90.58,
-    100.61,
-    110.64,
-    116.24,
-    116.24,
-    116.27
-   ],
-   "score": 71.4,
-   "tier": "medium",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 22,
-   "span_seconds": 116.3,
-   "beat_coverage": 0.647,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.859,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "destination address is Akamai (AS20940) but the name p.mmsho.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 17
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "104.16.67.157",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169697.836,
-   "last_seen": 1499169814.613,
-   "packets": 57,
-   "bytes": 22902,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2ec8c5397ece4b1d6977162d987cc6d7",
-   "quic": false,
-   "sni": "36cc248b.mpstat.us",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 13335,
-    "org": "CLOUDFLARENET - Cloudflare, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.03,
-    0.06,
-    0.29,
-    0.7,
-    0.7,
-    0.71,
-    0.71,
-    0.73,
-    0.73,
-    0.73,
-    1.09,
-    1.09,
-    10.92,
-    20.93,
-    30.96,
-    40.99,
-    51.02,
-    61.05,
-    71.08,
-    81.11,
-    91.14,
-    101.16,
-    111.19,
-    116.76,
-    116.76,
-    116.78
-   ],
-   "score": 69.5,
-   "tier": "medium",
-   "interval_median": 10.02,
-   "jitter_pct": 0.1,
-   "events": 29,
-   "span_seconds": 116.8,
-   "beat_coverage": 0.688,
-   "payload_consistency": 0.524,
-   "components": {
-    "regularity": 0.874,
-    "volume": 1.0,
-    "payload": 0.524,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "29 events over 2 min, median gap 10.0s",
-    "jitter 0.1% of the interval",
-    "destination is rarely contacted by this host",
-    "destination address is Cloudflare (AS13335) but the name 36cc248b.mpstat.us does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 16
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "64.94.190.52",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169710.74,
-   "last_seen": 1499169776.49,
-   "packets": 33,
-   "bytes": 9029,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "e35df3e00ca4ef31d42b34bebaa2f86e",
-   "quic": false,
-   "sni": "srv4j.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 13789,
-    "org": "INTERNAP-BLK3 - Unitas Global"
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.19,
-    0.22,
-    0.23,
-    0.48,
-    0.7,
-    0.96,
-    10.72,
-    20.75,
-    30.78,
-    40.82,
-    50.85,
-    60.88,
-    65.73,
-    65.73
-   ],
-   "score": 69.0,
-   "tier": "medium",
-   "interval_median": 4.85,
-   "jitter_pct": 0.0,
-   "events": 16,
-   "span_seconds": 65.7,
-   "beat_coverage": 0.538,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.815,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "16 events over 66s, median gap 4.8s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 7
-    },
-    {
-     "beats": 2,
-     "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "54.192.37.189",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169713.004,
-   "last_seen": 1499169828.762,
-   "packets": 43,
-   "bytes": 8983,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
-   "quic": false,
-   "sni": "c.conversionlogic.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.07,
-    0.08,
-    0.12,
-    0.39,
-    0.39,
-    10.18,
-    20.22,
-    30.25,
-    40.28,
-    50.31,
-    60.34,
-    70.39,
-    80.42,
-    90.45,
-    100.48,
-    110.51,
-    115.73,
-    115.73,
-    115.76
-   ],
-   "score": 66.1,
-   "tier": "medium",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 22,
-   "span_seconds": 115.8,
-   "beat_coverage": 0.647,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.859,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination address is Amazon (AS16509) but the name c.conversionlogic.net does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 17
-    }
-   ]
-  },
   {
    "client": "192.168.10.14",
    "server": "104.28.6.120",
@@ -408,297 +101,6 @@
    "histogram": [
     {
      "beats": 1,
-     "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "40.113.120.215",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169711.449,
-   "last_seen": 1499169827.835,
-   "packets": 41,
-   "bytes": 8251,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "4fd467dd264720762ffe286277c00f57",
-   "quic": false,
-   "sni": "www.entitytag.co.uk",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.12,
-    0.21,
-    0.34,
-    0.37,
-    0.49,
-    0.85,
-    10.62,
-    20.75,
-    30.87,
-    41.01,
-    51.14,
-    61.26,
-    71.38,
-    81.51,
-    91.63,
-    101.76,
-    111.88,
-    116.27,
-    116.27,
-    116.39
-   ],
-   "score": 65.1,
-   "tier": "medium",
-   "interval_median": 10.12,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 116.4,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.832,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 2 min, median gap 10.1s",
-    "jitter 0.0% of the interval",
-    "destination address is Microsoft (AS8075) but the name www.entitytag.co.uk does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.23.187.141",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169752.391,
-   "last_seen": 1499169812.764,
-   "packets": 27,
-   "bytes": 5615,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "magicapi.photoccino.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.06,
-    0.11,
-    0.12,
-    0.12,
-    0.19,
-    10.19,
-    20.26,
-    30.3,
-    40.35,
-    50.41,
-    60.32,
-    60.37
-   ],
-   "score": 64.8,
-   "tier": "medium",
-   "interval_median": 9.96,
-   "jitter_pct": 0.9,
-   "events": 14,
-   "span_seconds": 60.4,
-   "beat_coverage": 0.6,
-   "payload_consistency": 0.625,
-   "components": {
-    "regularity": 0.828,
-    "volume": 0.758,
-    "payload": 0.625,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "14 events over 60s, median gap 10.0s",
-    "jitter 0.9% of the interval",
-    "destination is rarely contacted by this host",
-    "destination address is Amazon (AS14618) but the name magicapi.photoccino.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 10
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "74.205.98.206",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169715.936,
-   "last_seen": 1499169834.023,
-   "packets": 43,
-   "bytes": 7816,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "573a9f3f80037fb40d481e2054def5bb",
-   "quic": false,
-   "sni": "sync.telogical.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 33070,
-    "org": "RMH-14 - Rackspace Hosting"
-   },
-   "timeline": [
-    0.0,
-    0.07,
-    0.08,
-    0.14,
-    0.21,
-    0.23,
-    0.5,
-    1.01,
-    1.28,
-    11.08,
-    21.16,
-    31.22,
-    41.3,
-    51.37,
-    61.44,
-    71.5,
-    81.58,
-    91.64,
-    101.72,
-    111.78,
-    116.82,
-    116.82,
-    118.09
-   ],
-   "score": 63.9,
-   "tier": "medium",
-   "interval_median": 9.93,
-   "jitter_pct": 1.3,
-   "events": 23,
-   "span_seconds": 118.1,
-   "beat_coverage": 0.55,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.802,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "23 events over 2 min, median gap 9.9s",
-    "jitter 1.3% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 20
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "52.4.24.89",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169714.905,
-   "last_seen": 1499169780.465,
-   "packets": 35,
-   "bytes": 9044,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "389ed42c02ebecc32e73aa31def07e14",
-   "quic": false,
-   "sni": "tag.clrstm.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.2,
-    0.25,
-    0.25,
-    0.27,
-    0.46,
-    0.74,
-    0.77,
-    10.52,
-    20.58,
-    30.64,
-    40.71,
-    50.77,
-    60.83,
-    65.51,
-    65.51
-   ],
-   "score": 63.7,
-   "tier": "medium",
-   "interval_median": 4.68,
-   "jitter_pct": 0.0,
-   "events": 17,
-   "span_seconds": 65.5,
-   "beat_coverage": 0.538,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.815,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "17 events over 66s, median gap 4.7s",
-    "jitter 0.0% of the interval",
-    "destination address is Amazon (AS14618) but the name tag.clrstm.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 7
-    },
-    {
-     "beats": 2,
      "count": 6
     }
    ]
@@ -812,150 +214,6 @@
    ]
   },
   {
-   "client": "192.168.10.9",
-   "server": "69.192.31.2",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169699.48,
-   "last_seen": 1499169815.634,
-   "packets": 46,
-   "bytes": 9420,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "ak1s.abmr.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 16625,
-    "org": "AKAMAI-AS - Akamai Technologies, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.05,
-    0.07,
-    0.32,
-    0.7,
-    0.97,
-    10.77,
-    20.88,
-    30.91,
-    40.94,
-    50.97,
-    61.0,
-    71.03,
-    81.06,
-    91.09,
-    101.12,
-    111.15,
-    116.13,
-    116.13,
-    116.15
-   ],
-   "score": 57.2,
-   "tier": "low",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 22,
-   "span_seconds": 116.2,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.844,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI ak1s.abmr.net is popular web infrastructure (Tranco rank 211852)",
-    "destination address is Akamai (AS16625) but the name ak1s.abmr.net does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "52.192.219.100",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169721.152,
-   "last_seen": 1499169782.457,
-   "packets": 29,
-   "bytes": 8327,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "573a9f3f80037fb40d481e2054def5bb",
-   "quic": false,
-   "sni": "s.acxiomapac.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.19,
-    0.19,
-    0.38,
-    0.38,
-    0.57,
-    0.97,
-    10.78,
-    20.97,
-    31.15,
-    41.34,
-    51.54,
-    61.12,
-    61.31
-   ],
-   "score": 56.5,
-   "tier": "low",
-   "interval_median": 9.58,
-   "jitter_pct": 6.4,
-   "events": 14,
-   "span_seconds": 61.3,
-   "beat_coverage": 0.545,
-   "payload_consistency": 0.625,
-   "components": {
-    "regularity": 0.731,
-    "volume": 0.8,
-    "payload": 0.625,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "14 events over 61s, median gap 9.6s",
-    "jitter 6.4% of the interval",
-    "destination address is Amazon (AS16509) but the name s.acxiomapac.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 11
-    }
-   ]
-  },
-  {
    "client": "192.168.10.14",
    "server": "104.28.12.116",
    "server_port": 80,
@@ -1037,538 +295,6 @@
     {
      "beats": 6,
      "count": 4
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "54.210.27.11",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169713.014,
-   "last_seen": 1499169773.666,
-   "packets": 30,
-   "bytes": 6053,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "cmi.netseer.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.1,
-    0.15,
-    0.16,
-    0.25,
-    0.45,
-    10.31,
-    20.37,
-    30.43,
-    40.49,
-    50.55,
-    60.6,
-    60.6,
-    60.65
-   ],
-   "score": 53.6,
-   "tier": "low",
-   "interval_median": 5.03,
-   "jitter_pct": 0.0,
-   "events": 15,
-   "span_seconds": 60.7,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "15 events over 61s, median gap 5.0s",
-    "jitter 0.0% of the interval",
-    "destination address is Amazon (AS14618) but the name cmi.netseer.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "52.86.68.253",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169713.9,
-   "last_seen": 1499169779.053,
-   "packets": 33,
-   "bytes": 7682,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "sp.adbrn.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.1,
-    0.15,
-    0.17,
-    0.48,
-    4.57,
-    4.83,
-    14.63,
-    24.69,
-    34.75,
-    44.82,
-    54.86,
-    64.92,
-    65.1,
-    65.15
-   ],
-   "score": 53.6,
-   "tier": "low",
-   "interval_median": 2.2,
-   "jitter_pct": 0.0,
-   "events": 16,
-   "span_seconds": 65.2,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "16 events over 65s, median gap 2.2s",
-    "jitter 0.0% of the interval",
-    "destination address is Amazon (AS14618) but the name sp.adbrn.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 7
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 4,
-     "count": 1
-    },
-    {
-     "beats": 5,
-     "count": 5
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.20.247.15",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169720.988,
-   "last_seen": 1499169781.62,
-   "packets": 28,
-   "bytes": 6231,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "rudy.adsnative.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.07,
-    0.12,
-    0.16,
-    0.32,
-    0.64,
-    10.38,
-    20.44,
-    30.5,
-    40.57,
-    50.61,
-    60.58,
-    60.63
-   ],
-   "score": 53.1,
-   "tier": "low",
-   "interval_median": 5.03,
-   "jitter_pct": 0.0,
-   "events": 14,
-   "span_seconds": 60.6,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.625,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.625,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "14 events over 61s, median gap 5.0s",
-    "jitter 0.0% of the interval",
-    "destination address is Amazon (AS14618) but the name rudy.adsnative.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.65.237.248",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169708.986,
-   "last_seen": 1499169824.697,
-   "packets": 43,
-   "bytes": 8197,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "dt-secure.videohub.tv",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.16,
-    0.19,
-    0.21,
-    0.39,
-    0.67,
-    10.5,
-    20.53,
-    30.56,
-    40.59,
-    50.62,
-    60.65,
-    70.68,
-    80.73,
-    90.76,
-    100.79,
-    110.82,
-    115.69,
-    115.69,
-    115.71
-   ],
-   "score": 52.6,
-   "tier": "low",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 115.7,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.832,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "SNI dt-secure.videohub.tv is popular web infrastructure (Tranco rank 402662)",
-    "destination address is Akamai (AS20940) but the name dt-secure.videohub.tv does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "207.186.149.230",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169710.145,
-   "last_seen": 1499169827.793,
-   "packets": 46,
-   "bytes": 6896,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "d90fa179c9daf35598ed8341272118f7",
-   "quic": false,
-   "sni": "dps.admission.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 40443,
-    "org": "CDK-GLOBAL - CDK Global, LLC"
-   },
-   "timeline": [
-    0.0,
-    0.09,
-    0.13,
-    0.23,
-    0.25,
-    0.55,
-    0.65,
-    0.95,
-    10.77,
-    20.86,
-    30.96,
-    41.05,
-    51.14,
-    61.24,
-    71.33,
-    81.42,
-    91.52,
-    101.61,
-    111.72,
-    116.56,
-    116.56,
-    117.65
-   ],
-   "score": 52.6,
-   "tier": "low",
-   "interval_median": 10.09,
-   "jitter_pct": 0.0,
-   "events": 22,
-   "span_seconds": 117.6,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.832,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.1s",
-    "jitter 0.0% of the interval",
-    "SNI dps.admission.net is popular web infrastructure (Tranco rank 527967)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "207.171.14.249",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169712.388,
-   "last_seen": 1499169828.807,
-   "packets": 47,
-   "bytes": 10091,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "7b6819ed58e8d8415604b7dfcef92d55",
-   "quic": false,
-   "sni": "lrcm.amgdgt.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 17340,
-    "org": "EO-1 - EmailOversight, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.08,
-    0.1,
-    0.18,
-    0.18,
-    0.23,
-    0.45,
-    0.6,
-    0.89,
-    10.68,
-    20.76,
-    30.84,
-    40.93,
-    51.01,
-    61.09,
-    71.18,
-    81.26,
-    91.35,
-    101.43,
-    111.5,
-    116.34,
-    116.34,
-    116.42
-   ],
-   "score": 51.1,
-   "tier": "low",
-   "interval_median": 9.93,
-   "jitter_pct": 1.5,
-   "events": 23,
-   "span_seconds": 116.4,
-   "beat_coverage": 0.55,
-   "payload_consistency": 0.688,
-   "components": {
-    "regularity": 0.8,
-    "volume": 1.0,
-    "payload": 0.688,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "23 events over 2 min, median gap 9.9s",
-    "jitter 1.5% of the interval",
-    "SNI lrcm.amgdgt.com is popular web infrastructure (Tranco rank 292819)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 20
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "152.163.56.2",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169700.122,
-   "last_seen": 1499169816.653,
-   "packets": 52,
-   "bytes": 10457,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "a0c84c80bb9205435f119767f2fe9320",
-   "quic": false,
-   "sni": "ums.adtechus.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 395954,
-    "org": "LEASEWEB-USA-LAX - Leaseweb USA, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.37,
-    0.4,
-    0.44,
-    0.67,
-    0.76,
-    0.93,
-    1.17,
-    1.24,
-    1.47,
-    11.28,
-    21.33,
-    31.36,
-    41.39,
-    51.42,
-    61.45,
-    71.48,
-    81.53,
-    91.56,
-    101.59,
-    111.62,
-    116.5,
-    116.5,
-    116.53
-   ],
-   "score": 49.5,
-   "tier": "low",
-   "interval_median": 4.88,
-   "jitter_pct": 0.0,
-   "events": 25,
-   "span_seconds": 116.5,
-   "beat_coverage": 0.522,
-   "payload_consistency": 0.611,
-   "components": {
-    "regularity": 0.809,
-    "volume": 1.0,
-    "payload": 0.611,
-    "rarity": 0.477,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "25 events over 2 min, median gap 4.9s",
-    "jitter 0.0% of the interval",
-    "SNI ums.adtechus.com is popular web infrastructure (Tranco rank 266544)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 12
-    },
-    {
-     "beats": 2,
-     "count": 11
     }
    ]
   },
@@ -1885,307 +611,6 @@
    ]
   },
   {
-   "client": "192.168.10.9",
-   "server": "54.192.37.132",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169692.42,
-   "last_seen": 1499169809.556,
-   "packets": 47,
-   "bytes": 14054,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
-   "quic": false,
-   "sni": "cdn.brcdn.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.06,
-    0.07,
-    0.32,
-    1.73,
-    1.77,
-    1.77,
-    11.78,
-    21.87,
-    31.9,
-    41.93,
-    51.96,
-    61.99,
-    72.04,
-    82.07,
-    92.11,
-    102.14,
-    112.18,
-    117.11,
-    117.11,
-    117.14
-   ],
-   "score": 43.6,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 23,
-   "span_seconds": 117.1,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.844,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "23 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI cdn.brcdn.com is popular web infrastructure (Tranco rank 31545)",
-    "destination address is Amazon (AS16509) but the name cdn.brcdn.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "64.12.245.38",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169707.746,
-   "last_seen": 1499169823.689,
-   "packets": 42,
-   "bytes": 6716,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "879022a5083c012ae45f3ecd3d2e55ad",
-   "quic": false,
-   "sni": "pixel.advertising.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.03,
-    0.16,
-    0.18,
-    0.2,
-    0.36,
-    0.61,
-    10.44,
-    20.47,
-    30.5,
-    40.53,
-    50.56,
-    60.6,
-    70.64,
-    80.67,
-    90.7,
-    100.73,
-    110.76,
-    115.91,
-    115.91,
-    115.94
-   ],
-   "score": 43.6,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 115.9,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.844,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI pixel.advertising.com is popular web infrastructure (Tranco rank 15484)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "52.86.69.211",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169709.844,
-   "last_seen": 1499169770.883,
-   "packets": 31,
-   "bytes": 6154,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "track.eyeviewads.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.06,
-    0.11,
-    0.12,
-    0.25,
-    0.56,
-    0.57,
-    10.31,
-    20.37,
-    30.42,
-    40.48,
-    50.54,
-    60.59,
-    60.99,
-    61.04
-   ],
-   "score": 43.3,
-   "tier": "none",
-   "interval_median": 5.07,
-   "jitter_pct": 0.0,
-   "events": 16,
-   "span_seconds": 61.0,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "16 events over 61s, median gap 5.1s",
-    "jitter 0.0% of the interval",
-    "SNI track.eyeviewads.com is popular web infrastructure (Tranco rank 563488)",
-    "destination address is Amazon (AS14618) but the name track.eyeviewads.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "152.163.50.2",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169696.389,
-   "last_seen": 1499169812.597,
-   "packets": 46,
-   "bytes": 8080,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "5056f21ee5577dd41062f39458435859",
-   "quic": false,
-   "sni": "secure.leadback.advertising.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 19148,
-    "org": "LEASEWEB-USA-PHX - Leaseweb USA, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.04,
-    0.07,
-    0.07,
-    0.3,
-    0.53,
-    0.96,
-    1.23,
-    11.07,
-    21.1,
-    31.13,
-    41.16,
-    51.19,
-    61.22,
-    71.25,
-    81.28,
-    91.31,
-    101.36,
-    111.39,
-    116.18,
-    116.18,
-    116.21
-   ],
-   "score": 43.0,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 23,
-   "span_seconds": 116.2,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.688,
-   "components": {
-    "regularity": 0.831,
-    "volume": 1.0,
-    "payload": 0.688,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "23 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI secure.leadback.advertising.com is popular web infrastructure (Tranco rank 15484)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
    "client": "192.168.10.14",
    "server": "129.146.14.98",
    "server_port": 80,
@@ -2246,701 +671,6 @@
     {
      "beats": 1,
      "count": 10
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "34.194.227.0",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169719.063,
-   "last_seen": 1499169784.564,
-   "packets": 31,
-   "bytes": 6522,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "ccc514751b175866924439bdbb5bba34",
-   "quic": false,
-   "sni": "s.thebrighttag.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.35,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.13,
-    0.18,
-    0.19,
-    0.4,
-    0.67,
-    10.47,
-    20.51,
-    30.57,
-    40.64,
-    50.7,
-    60.76,
-    65.45,
-    65.45
-   ],
-   "score": 40.4,
-   "tier": "none",
-   "interval_median": 7.24,
-   "jitter_pct": 0.0,
-   "events": 15,
-   "span_seconds": 65.4,
-   "beat_coverage": 0.0,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.456,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "15 events over 65s, median gap 7.2s",
-    "jitter 0.0% of the interval",
-    "SNI s.thebrighttag.com is popular web infrastructure (Tranco rank 228760)",
-    "destination address is Amazon (AS14618) but the name s.thebrighttag.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 12
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.23.215.55",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169695.375,
-   "last_seen": 1499169811.605,
-   "packets": 49,
-   "bytes": 9667,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "p.brsrvr.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 14618,
-    "org": "AMAZON-AES - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.06,
-    0.11,
-    0.12,
-    0.13,
-    0.43,
-    0.48,
-    0.78,
-    0.78,
-    10.58,
-    20.64,
-    30.69,
-    40.75,
-    50.81,
-    60.88,
-    70.94,
-    81.0,
-    91.06,
-    101.11,
-    111.15,
-    116.18,
-    116.18,
-    116.23
-   ],
-   "score": 40.3,
-   "tier": "none",
-   "interval_median": 10.05,
-   "jitter_pct": 0.2,
-   "events": 24,
-   "span_seconds": 116.2,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.842,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "24 events over 2 min, median gap 10.0s",
-    "jitter 0.2% of the interval",
-    "SNI p.brsrvr.com is popular web infrastructure (Tranco rank 18583)",
-    "destination address is Amazon (AS14618) but the name p.brsrvr.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.203.70.142",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169720.859,
-   "last_seen": 1499169836.844,
-   "packets": 45,
-   "bytes": 9116,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "www.nextinsure.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 16625,
-    "org": "AKAMAI-AS - Akamai Technologies, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.05,
-    0.08,
-    0.1,
-    0.29,
-    0.7,
-    0.7,
-    10.4,
-    20.43,
-    30.46,
-    40.49,
-    50.52,
-    60.55,
-    70.59,
-    80.62,
-    90.65,
-    100.68,
-    110.71,
-    115.95,
-    115.95,
-    115.98
-   ],
-   "score": 40.3,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 22,
-   "span_seconds": 116.0,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.844,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "SNI www.nextinsure.com is popular web infrastructure (Tranco rank 71163)",
-    "destination address is Akamai (AS16625) but the name www.nextinsure.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "192.138.218.96",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169714.039,
-   "last_seen": 1499169829.828,
-   "packets": 42,
-   "bytes": 8481,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "a9e3ed16ee3208291487c8d2aa2ad924",
-   "quic": false,
-   "sni": "blip.bizrate.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.08,
-    0.11,
-    0.21,
-    0.24,
-    0.32,
-    0.41,
-    10.42,
-    20.5,
-    30.59,
-    40.68,
-    50.76,
-    60.84,
-    70.92,
-    80.99,
-    91.09,
-    101.18,
-    111.26,
-    115.71,
-    115.71,
-    115.79
-   ],
-   "score": 40.0,
-   "tier": "none",
-   "interval_median": 10.08,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 115.8,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.832,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 2 min, median gap 10.1s",
-    "jitter 0.0% of the interval",
-    "SNI blip.bizrate.com is popular web infrastructure (Tranco rank 14633)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "192.33.252.6",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169720.616,
-   "last_seen": 1499169836.848,
-   "packets": 47,
-   "bytes": 8511,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "959bfcf87532cbff1253e80a4ee81308",
-   "quic": false,
-   "sni": "l2.visiblemeasures.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 17177,
-    "org": "RIVER-VALLEY-INTERNET - Greater Vision Microwave Networks LLC"
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.05,
-    0.09,
-    0.14,
-    0.18,
-    0.32,
-    0.64,
-    10.36,
-    20.41,
-    30.46,
-    40.5,
-    50.55,
-    60.59,
-    70.63,
-    80.67,
-    90.72,
-    100.76,
-    110.81,
-    116.19,
-    116.19,
-    116.23
-   ],
-   "score": 40.0,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.2,
-   "events": 22,
-   "span_seconds": 116.2,
-   "beat_coverage": 0.579,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.829,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 10.0s",
-    "jitter 0.2% of the interval",
-    "SNI l2.visiblemeasures.com is popular web infrastructure (Tranco rank 25801)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 19
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "69.169.85.6",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169707.697,
-   "last_seen": 1499169824.683,
-   "packets": 44,
-   "bytes": 5289,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "db8185c4eafa7114cadaf05965b09ef0",
-   "quic": false,
-   "sni": "global.ib-ibi.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 29838,
-    "org": "AMC - Atlantic Metro Communications II, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.08,
-    0.1,
-    0.16,
-    0.19,
-    0.31,
-    0.56,
-    10.4,
-    20.43,
-    30.46,
-    40.49,
-    50.52,
-    60.55,
-    70.58,
-    80.61,
-    90.64,
-    100.67,
-    110.7,
-    115.96,
-    115.96,
-    116.99
-   ],
-   "score": 39.4,
-   "tier": "none",
-   "interval_median": 9.94,
-   "jitter_pct": 1.0,
-   "events": 22,
-   "span_seconds": 117.0,
-   "beat_coverage": 0.55,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.807,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "22 events over 2 min, median gap 9.9s",
-    "jitter 1.0% of the interval",
-    "SNI global.ib-ibi.com is popular web infrastructure (Tranco rank 14819)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 20
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.194.140.87",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169694.184,
-   "last_seen": 1499169813.605,
-   "packets": 92,
-   "bytes": 70636,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "secure-cdn.mplxtms.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 16625,
-    "org": "AKAMAI-AS - Akamai Technologies, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.05,
-    0.06,
-    0.31,
-    0.44,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.48,
-    0.48,
-    0.48,
-    0.48,
-    0.48,
-    0.49,
-    0.49,
-    0.49,
-    0.49,
-    0.49,
-    0.49,
-    0.49,
-    3.65,
-    3.67,
-    13.67,
-    23.71,
-    33.74,
-    43.77,
-    53.8,
-    63.83,
-    73.86,
-    83.89,
-    93.91,
-    103.94,
-    113.97,
-    119.4,
-    119.4,
-    119.42
-   ],
-   "score": 39.1,
-   "tier": "none",
-   "interval_median": 10.0,
-   "jitter_pct": 0.4,
-   "events": 42,
-   "span_seconds": 119.4,
-   "beat_coverage": 0.524,
-   "payload_consistency": 0.688,
-   "components": {
-    "regularity": 0.805,
-    "volume": 1.0,
-    "payload": 0.688,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "42 events over 2 min, median gap 10.0s",
-    "jitter 0.4% of the interval",
-    "SNI secure-cdn.mplxtms.com is popular web infrastructure (Tranco rank 90608)",
-    "destination address is Akamai (AS16625) but the name secure-cdn.mplxtms.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 21
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "23.203.29.206",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169692.454,
-   "last_seen": 1499169810.577,
-   "packets": 47,
-   "bytes": 11807,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "2b33c1374db4ddf06942f92373c0b54b",
-   "quic": false,
-   "sni": "secure.img-cdn.mediaplex.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.05,
-    0.05,
-    0.06,
-    0.28,
-    2.16,
-    2.18,
-    12.18,
-    22.28,
-    32.32,
-    42.35,
-    52.38,
-    62.41,
-    72.44,
-    82.47,
-    92.5,
-    102.53,
-    112.58,
-    118.1,
-    118.1,
-    118.12
-   ],
-   "score": 39.0,
-   "tier": "none",
-   "interval_median": 10.03,
-   "jitter_pct": 0.0,
-   "events": 23,
-   "span_seconds": 118.1,
-   "beat_coverage": 0.611,
-   "payload_consistency": 0.733,
-   "components": {
-    "regularity": 0.844,
-    "volume": 1.0,
-    "payload": 0.733,
-    "rarity": 0.419,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "23 events over 2 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "SNI secure.img-cdn.mediaplex.com is popular web infrastructure (Tranco rank 11198)",
-    "destination address is Akamai (AS20940) but the name secure.img-cdn.mediaplex.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 18
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "8.18.45.80",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499169695.515,
-   "last_seen": 1499169812.608,
-   "packets": 49,
-   "bytes": 8747,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "66a6571ef756b3c9e82b3fd802bbcac2",
-   "quic": false,
-   "sni": "adfarm.mediaplex.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.7,
-   "asn": {
-    "asn": 26762,
-    "org": "CNVR-US-EAST - Conversant, LLC"
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.08,
-    0.09,
-    0.39,
-    0.64,
-    0.83,
-    1.15,
-    1.16,
-    1.45,
-    11.25,
-    21.3,
-    31.35,
-    41.38,
-    51.42,
-    61.47,
-    71.52,
-    81.56,
-    91.61,
-    101.65,
-    111.7,
-    117.05,
-    117.05,
-    117.09
-   ],
-   "score": 38.7,
-   "tier": "none",
-   "interval_median": 9.92,
-   "jitter_pct": 1.3,
-   "events": 25,
-   "span_seconds": 117.1,
-   "beat_coverage": 0.55,
-   "payload_consistency": 0.647,
-   "components": {
-    "regularity": 0.802,
-    "volume": 1.0,
-    "payload": 0.647,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "25 events over 2 min, median gap 9.9s",
-    "jitter 1.3% of the interval",
-    "SNI adfarm.mediaplex.com is popular web infrastructure (Tranco rank 11198)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 20
     }
    ]
   },
@@ -3157,8 +887,2370 @@
      "count": 17
     }
    ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "184.84.243.218",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169591.065,
+   "last_seen": 1499169706.714,
+   "packets": 36,
+   "bytes": 4367,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.7,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.13,
+    0.13,
+    0.13,
+    10.13,
+    20.17,
+    30.22,
+    40.26,
+    50.31,
+    60.36,
+    70.41,
+    80.46,
+    90.5,
+    100.55,
+    110.6,
+    115.63,
+    115.65
+   ],
+   "score": 35.1,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 19,
+   "span_seconds": 115.6,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.893,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 0.477,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "19 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "SNI ocsp.startssl.com is popular web infrastructure (Tranco rank 34762)",
+    "destination address is Akamai (AS20940) but the name ocsp.startssl.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "23.210.202.42",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169974.271,
+   "last_seen": 1499170150.295,
+   "packets": 46,
+   "bytes": 3412,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16625,
+    "org": "AKAMAI-AS - Akamai Technologies, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.2,
+    0.2,
+    0.45,
+    10.52,
+    20.83,
+    31.13,
+    41.33,
+    51.56,
+    59.76,
+    60.09,
+    69.99,
+    80.28,
+    90.49,
+    100.69,
+    110.89,
+    121.09,
+    131.36,
+    141.67,
+    151.97,
+    162.17,
+    172.37,
+    175.82,
+    176.02
+   ],
+   "score": 33.7,
+   "tier": "none",
+   "interval_median": 10.2,
+   "jitter_pct": 0.6,
+   "events": 24,
+   "span_seconds": 176.0,
+   "beat_coverage": 0.773,
+   "payload_consistency": 0.889,
+   "components": {
+    "regularity": 0.901,
+    "volume": 1.0,
+    "payload": 0.889,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "24 events over 3 min, median gap 10.2s",
+    "jitter 0.6% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)",
+    "destination address is Akamai (AS16625) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 22
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "52.94.234.174",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169981.082,
+   "last_seen": 1499170097.085,
+   "packets": 31,
+   "bytes": 1846,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.05,
+    0.05,
+    0.32,
+    10.21,
+    20.41,
+    30.51,
+    40.56,
+    50.61,
+    60.67,
+    70.78,
+    80.87,
+    91.08,
+    101.13,
+    111.19,
+    115.95,
+    116.0
+   ],
+   "score": 33.6,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.4,
+   "events": 17,
+   "span_seconds": 116.0,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.888,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.1s",
+    "jitter 0.4% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI cloudfront-labs.amazonaws.com is popular web infrastructure (Tranco rank 4)",
+    "destination is Amazon (AS16509) and the name cloudfront-labs.amazonaws.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "66.61.168.121",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169679.327,
+   "last_seen": 1499169796.493,
+   "packets": 35,
+   "bytes": 2919,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 7843,
+    "org": "TWC-7843-BB - Charter Communications Inc"
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.26,
+    1.61,
+    1.83,
+    11.63,
+    21.67,
+    31.77,
+    41.82,
+    51.85,
+    61.89,
+    71.92,
+    81.95,
+    91.98,
+    102.01,
+    112.04,
+    117.14,
+    117.17
+   ],
+   "score": 32.8,
+   "tier": "none",
+   "interval_median": 10.03,
+   "jitter_pct": 0.0,
+   "events": 19,
+   "span_seconds": 117.2,
+   "beat_coverage": 0.647,
+   "payload_consistency": 0.846,
+   "components": {
+    "regularity": 0.859,
+    "volume": 1.0,
+    "payload": 0.846,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "19 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 17
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "208.84.244.103",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169915.337,
+   "last_seen": 1499169991.736,
+   "packets": 38,
+   "bytes": 8048,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "561f6f4eb311a85575d2d0a0a8232333",
+   "quic": false,
+   "sni": "coletor.terra.com",
+   "alpn": [],
+   "benign_evidence": 0.7,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.08,
+    0.25,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.46,
+    0.76,
+    0.85,
+    1.21,
+    1.31,
+    11.31,
+    21.4,
+    31.51,
+    41.62,
+    51.73,
+    61.85,
+    71.96,
+    76.32,
+    76.32
+   ],
+   "score": 32.8,
+   "tier": "none",
+   "interval_median": 2.36,
+   "jitter_pct": 0.0,
+   "events": 21,
+   "span_seconds": 76.3,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.2,
+   "components": {
+    "regularity": 0.55,
+    "volume": 1.0,
+    "payload": 0.2,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "21 events over 76s, median gap 2.4s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI coletor.terra.com is popular web infrastructure (Tranco rank 39431)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 8
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 4,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.12.202",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169984.048,
+   "last_seen": 1499170100.102,
+   "packets": 65,
+   "bytes": 37167,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.07,
+    0.11,
+    0.11,
+    0.11,
+    0.11,
+    0.11,
+    0.15,
+    0.15,
+    0.15,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    10.24,
+    20.44,
+    30.55,
+    40.59,
+    50.81,
+    60.91,
+    71.01,
+    72.01,
+    82.11,
+    92.15,
+    102.19,
+    112.24,
+    116.02,
+    116.05
+   ],
+   "score": 32.8,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.5,
+   "events": 29,
+   "span_seconds": 116.1,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.923,
+   "components": {
+    "regularity": 0.837,
+    "volume": 1.0,
+    "payload": 0.923,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "29 events over 2 min, median gap 10.0s",
+    "jitter 0.5% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI ajax.googleapis.com is popular web infrastructure (Tranco rank 8)",
+    "destination is Google (AS15169) and the name ajax.googleapis.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "23.210.202.27",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169981.166,
+   "last_seen": 1499170097.677,
+   "packets": 32,
+   "bytes": 2123,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16625,
+    "org": "AKAMAI-AS - Akamai Technologies, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.19,
+    0.19,
+    0.57,
+    10.38,
+    20.56,
+    30.75,
+    40.94,
+    51.12,
+    61.3,
+    71.48,
+    81.67,
+    91.86,
+    102.05,
+    112.24,
+    116.32,
+    116.51
+   ],
+   "score": 31.3,
+   "tier": "none",
+   "interval_median": 10.18,
+   "jitter_pct": 0.0,
+   "events": 17,
+   "span_seconds": 116.5,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.893,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.2s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 539)",
+    "destination address is Akamai (AS16625) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.10.130",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169997.012,
+   "last_seen": 1499170113.118,
+   "packets": 32,
+   "bytes": 2877,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.23,
+    10.13,
+    20.23,
+    30.28,
+    40.36,
+    50.46,
+    60.5,
+    70.62,
+    80.66,
+    90.7,
+    100.74,
+    110.79,
+    116.07,
+    116.11
+   ],
+   "score": 31.3,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.2,
+   "events": 17,
+   "span_seconds": 116.1,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.891,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.2% of the interval",
+    "client payload sizes are near-constant",
+    "SNI cm.g.doubleclick.net is popular web infrastructure (Tranco rank 53)",
+    "destination is Google (AS15169) and the name cm.g.doubleclick.net belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.7.228",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169911.228,
+   "last_seen": 1499170131.489,
+   "packets": 69,
+   "bytes": 13153,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "www.google.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.56,
+    0.61,
+    0.61,
+    0.67,
+    0.69,
+    0.71,
+    0.74,
+    4.39,
+    4.44,
+    5.39,
+    5.44,
+    15.44,
+    25.51,
+    35.55,
+    45.6,
+    55.65,
+    65.7,
+    75.75,
+    85.79,
+    95.84,
+    104.86,
+    104.92,
+    114.95,
+    124.99,
+    135.04,
+    145.09,
+    155.14,
+    165.19,
+    175.23,
+    185.28,
+    195.33,
+    205.38,
+    215.43,
+    220.22,
+    220.22,
+    220.26
+   ],
+   "score": 31.1,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 38,
+   "span_seconds": 220.3,
+   "beat_coverage": 0.618,
+   "payload_consistency": 0.571,
+   "components": {
+    "regularity": 0.847,
+    "volume": 1.0,
+    "payload": 0.571,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "38 events over 4 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI www.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name www.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 34
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.12.170",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169982.398,
+   "last_seen": 1499170098.086,
+   "packets": 33,
+   "bytes": 2776,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.37,
+    0.42,
+    10.44,
+    20.54,
+    30.64,
+    40.68,
+    50.72,
+    60.77,
+    70.81,
+    80.94,
+    90.98,
+    101.01,
+    111.06,
+    115.65,
+    115.69
+   ],
+   "score": 31.0,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.1,
+   "events": 17,
+   "span_seconds": 115.7,
+   "beat_coverage": 0.688,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.874,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.1% of the interval",
+    "client payload sizes are near-constant",
+    "SNI fonts.googleapis.com is popular web infrastructure (Tranco rank 8)",
+    "destination is Google (AS15169) and the name fonts.googleapis.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 16
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "54.192.37.5",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169919.512,
+   "last_seen": 1499170034.852,
+   "packets": 51,
+   "bytes": 21189,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "9168bbacb9fd42f7f7cf95dc89c9d30c",
+   "quic": false,
+   "sni": "tap-secure.rubiconproject.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.03,
+    0.03,
+    0.07,
+    0.07,
+    0.08,
+    0.08,
+    0.12,
+    0.12,
+    0.12,
+    0.15,
+    10.11,
+    20.17,
+    30.21,
+    40.26,
+    50.31,
+    60.36,
+    70.41,
+    80.45,
+    90.5,
+    100.55,
+    110.6,
+    115.31,
+    115.31,
+    115.34
+   ],
+   "score": 30.9,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 25,
+   "span_seconds": 115.3,
+   "beat_coverage": 0.647,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.859,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "25 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI tap-secure.rubiconproject.com is popular web infrastructure (Tranco rank 355)",
+    "destination address is Amazon (AS16509) but the name tap-secure.rubiconproject.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 17
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.10.3",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169984.37,
+   "last_seen": 1499170100.102,
+   "packets": 45,
+   "bytes": 17483,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.22,
+    10.23,
+    20.44,
+    30.62,
+    40.66,
+    50.81,
+    60.99,
+    71.09,
+    81.17,
+    91.22,
+    101.25,
+    111.3,
+    115.7,
+    115.73
+   ],
+   "score": 30.9,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.4,
+   "events": 22,
+   "span_seconds": 115.7,
+   "beat_coverage": 0.688,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.87,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "22 events over 2 min, median gap 10.0s",
+    "jitter 0.4% of the interval",
+    "client payload sizes are near-constant",
+    "SNI fonts.gstatic.com is popular web infrastructure (Tranco rank 15)",
+    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 16
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.12.206",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169716.16,
+   "last_seen": 1499170023.784,
+   "packets": 81,
+   "bytes": 11314,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.1,
+    0.63,
+    0.69,
+    10.68,
+    20.74,
+    30.78,
+    40.2,
+    40.26,
+    50.27,
+    60.32,
+    70.37,
+    80.42,
+    90.46,
+    100.51,
+    110.56,
+    120.61,
+    128.86,
+    128.92,
+    138.94,
+    148.99,
+    159.04,
+    169.09,
+    179.13,
+    189.18,
+    191.45,
+    191.5,
+    191.5,
+    191.6,
+    201.57,
+    211.61,
+    221.66,
+    231.71,
+    241.76,
+    251.81,
+    261.85,
+    271.9,
+    281.95,
+    292.0,
+    302.05,
+    307.59,
+    307.62
+   ],
+   "score": 30.8,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 44,
+   "span_seconds": 307.6,
+   "beat_coverage": 0.732,
+   "payload_consistency": 1.0,
+   "components": {
+    "regularity": 0.893,
+    "volume": 1.0,
+    "payload": 1.0,
+    "rarity": 0.419,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "44 events over 5 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 41
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "35.157.188.223",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169994.996,
+   "last_seen": 1499170056.428,
+   "packets": 21,
+   "bytes": 1763,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.11,
+    0.43,
+    0.61,
+    10.6,
+    20.72,
+    30.83,
+    41.06,
+    51.37,
+    61.32,
+    61.32
+   ],
+   "score": 30.8,
+   "tier": "none",
+   "interval_median": 9.99,
+   "jitter_pct": 1.2,
+   "events": 11,
+   "span_seconds": 61.3,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.833,
+   "components": {
+    "regularity": 0.85,
+    "volume": 0.767,
+    "payload": 0.833,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "11 events over 61s, median gap 10.0s",
+    "jitter 1.2% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI mt.rtmark.net is popular web infrastructure (Tranco rank 4379)",
+    "destination address is Amazon (AS16509) but the name mt.rtmark.net does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 9
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.9.234",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169715.951,
+   "last_seen": 1499169832.402,
+   "packets": 44,
+   "bytes": 8081,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "fonts.googleapis.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.08,
+    0.08,
+    0.08,
+    0.16,
+    0.41,
+    0.47,
+    0.47,
+    10.47,
+    20.53,
+    30.58,
+    40.62,
+    50.67,
+    60.72,
+    70.77,
+    80.82,
+    90.86,
+    100.91,
+    110.96,
+    116.41,
+    116.41,
+    116.45
+   ],
+   "score": 30.6,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 24,
+   "span_seconds": 116.5,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.844,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "24 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI fonts.googleapis.com is popular web infrastructure (Tranco rank 8)",
+    "destination is Google (AS15169) and the name fonts.googleapis.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "104.88.89.135",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169909.689,
+   "last_seen": 1499170026.792,
+   "packets": 45,
+   "bytes": 8821,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "30e7675adab2c5b915e4bb356e9e1cc1",
+   "quic": false,
+   "sni": "sb.scorecardresearch.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.03,
+    0.05,
+    0.05,
+    0.05,
+    0.06,
+    0.13,
+    1.09,
+    1.11,
+    11.11,
+    21.16,
+    31.21,
+    41.25,
+    51.3,
+    61.35,
+    71.4,
+    81.44,
+    91.49,
+    101.54,
+    111.59,
+    117.08,
+    117.08,
+    117.1
+   ],
+   "score": 30.6,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 24,
+   "span_seconds": 117.1,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.844,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "24 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI sb.scorecardresearch.com is popular web infrastructure (Tranco rank 221)",
+    "destination address is Akamai (AS20940) but the name sb.scorecardresearch.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "216.58.219.226",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169914.769,
+   "last_seen": 1499170030.851,
+   "packets": 53,
+   "bytes": 16628,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "securepubads.g.doubleclick.net",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.08,
+    0.08,
+    0.09,
+    0.17,
+    0.27,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    10.35,
+    20.4,
+    30.45,
+    40.49,
+    50.54,
+    60.59,
+    70.64,
+    80.68,
+    90.73,
+    100.78,
+    110.83,
+    116.04,
+    116.04,
+    116.08
+   ],
+   "score": 30.6,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 28,
+   "span_seconds": 116.1,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.844,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "28 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI securepubads.g.doubleclick.net is popular web infrastructure (Tranco rank 53)",
+    "destination is Google (AS15169) and the name securepubads.g.doubleclick.net belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "23.194.142.60",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169917.582,
+   "last_seen": 1499170033.842,
+   "packets": 67,
+   "bytes": 32172,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "30e7675adab2c5b915e4bb356e9e1cc1",
+   "quic": false,
+   "sni": "widgets.outbrain.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16625,
+    "org": "AKAMAI-AS - Akamai Technologies, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.03,
+    0.05,
+    0.05,
+    0.05,
+    0.06,
+    0.12,
+    0.75,
+    0.77,
+    0.77,
+    0.77,
+    0.77,
+    0.77,
+    0.78,
+    0.78,
+    0.78,
+    0.78,
+    0.78,
+    10.77,
+    20.82,
+    30.86,
+    40.91,
+    50.96,
+    61.01,
+    71.06,
+    81.1,
+    91.15,
+    101.2,
+    111.25,
+    116.24,
+    116.24,
+    116.26,
+    116.26
+   ],
+   "score": 30.6,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 34,
+   "span_seconds": 116.3,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.844,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "34 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI widgets.outbrain.com is popular web infrastructure (Tranco rank 733)",
+    "destination address is Akamai (AS16625) but the name widgets.outbrain.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "52.11.164.190",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169941.694,
+   "last_seen": 1499170057.644,
+   "packets": 52,
+   "bytes": 10750,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "quic": false,
+   "sni": "services.addons.mozilla.org",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.09,
+    0.17,
+    0.17,
+    0.18,
+    0.3,
+    0.32,
+    0.42,
+    0.42,
+    0.42,
+    10.42,
+    20.51,
+    30.62,
+    40.74,
+    50.85,
+    60.96,
+    71.07,
+    81.18,
+    91.3,
+    101.41,
+    111.52,
+    115.53,
+    115.53,
+    115.62,
+    115.62,
+    115.62,
+    115.95
+   ],
+   "score": 30.6,
+   "tier": "none",
+   "interval_median": 10.1,
+   "jitter_pct": 0.1,
+   "events": 28,
+   "span_seconds": 115.9,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.843,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "28 events over 2 min, median gap 10.1s",
+    "jitter 0.1% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI services.addons.mozilla.org is popular web infrastructure (Tranco rank 96)",
+    "destination address is Amazon (AS16509) but the name services.addons.mozilla.org does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.6.230",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169907.238,
+   "last_seen": 1499170158.111,
+   "packets": 89,
+   "bytes": 25915,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "ad.doubleclick.net",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.08,
+    0.08,
+    0.09,
+    0.16,
+    0.96,
+    1.03,
+    11.02,
+    20.81,
+    20.86,
+    30.83,
+    30.88,
+    35.37,
+    35.43,
+    45.45,
+    55.51,
+    60.82,
+    60.87,
+    70.27,
+    70.52,
+    70.57,
+    80.6,
+    90.65,
+    100.7,
+    105.37,
+    105.43,
+    115.45,
+    125.5,
+    130.82,
+    130.87,
+    140.36,
+    140.43,
+    150.46,
+    160.5,
+    170.55,
+    175.26,
+    175.32,
+    185.32,
+    195.38,
+    205.43,
+    210.29,
+    210.36,
+    220.36,
+    230.42,
+    240.5,
+    245.25,
+    245.32,
+    250.82,
+    250.87
+   ],
+   "score": 30.5,
+   "tier": "none",
+   "interval_median": 5.31,
+   "jitter_pct": 9.4,
+   "events": 51,
+   "span_seconds": 250.9,
+   "beat_coverage": 0.617,
+   "payload_consistency": 0.875,
+   "components": {
+    "regularity": 0.717,
+    "volume": 1.0,
+    "payload": 0.875,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "51 events over 4 min, median gap 5.3s",
+    "jitter 9.4% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI ad.doubleclick.net is popular web infrastructure (Tranco rank 53)",
+    "destination is Google (AS15169) and the name ad.doubleclick.net belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 26
+    },
+    {
+     "beats": 2,
+     "count": 21
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "87.240.165.80",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169596.263,
+   "last_seen": 1499169712.846,
+   "packets": 74,
+   "bytes": 36725,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "cce0dc5be5e6dc9988a7f15dac222208",
+   "quic": false,
+   "sni": "vk.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 47541,
+    "org": "VKONTAKTE-SPB-AS LLC VK"
+   },
+   "timeline": [
+    0.0,
+    0.14,
+    0.14,
+    0.29,
+    0.29,
+    0.29,
+    0.3,
+    0.48,
+    0.59,
+    0.74,
+    0.74,
+    0.74,
+    0.74,
+    0.74,
+    0.74,
+    0.74,
+    0.88,
+    0.88,
+    0.88,
+    0.88,
+    0.88,
+    0.88,
+    10.88,
+    21.05,
+    31.19,
+    41.34,
+    51.48,
+    61.63,
+    71.77,
+    81.91,
+    92.09,
+    102.27,
+    112.41,
+    116.44,
+    116.44,
+    116.58
+   ],
+   "score": 30.4,
+   "tier": "none",
+   "interval_median": 10.14,
+   "jitter_pct": 0.0,
+   "events": 36,
+   "span_seconds": 116.6,
+   "beat_coverage": 0.579,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.832,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "36 events over 2 min, median gap 10.1s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI vk.com is popular web infrastructure (Tranco rank 166)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 19
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.11.10",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169907.246,
+   "last_seen": 1499170023.784,
+   "packets": 90,
+   "bytes": 44616,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "ajax.googleapis.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.09,
+    0.09,
+    0.1,
+    0.18,
+    0.95,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.03,
+    1.03,
+    1.03,
+    1.03,
+    1.03,
+    1.03,
+    1.03,
+    11.03,
+    21.07,
+    31.12,
+    41.17,
+    51.22,
+    61.26,
+    71.31,
+    81.36,
+    91.41,
+    101.46,
+    111.5,
+    116.5,
+    116.5,
+    116.54
+   ],
+   "score": 30.4,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.1,
+   "events": 47,
+   "span_seconds": 116.5,
+   "beat_coverage": 0.579,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.83,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "47 events over 2 min, median gap 10.0s",
+    "jitter 0.1% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI ajax.googleapis.com is popular web infrastructure (Tranco rank 8)",
+    "destination is Google (AS15169) and the name ajax.googleapis.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 19
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "151.101.208.68",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169919.573,
+   "last_seen": 1499170035.847,
+   "packets": 51,
+   "bytes": 13702,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "cb101004a95f86e96902c2919db762c7",
+   "quic": false,
+   "sni": "odb.outbrain.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 54113,
+    "org": "FASTLY - Fastly, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.03,
+    0.05,
+    0.05,
+    0.05,
+    0.09,
+    0.11,
+    0.16,
+    0.3,
+    0.3,
+    10.29,
+    20.33,
+    30.38,
+    40.43,
+    50.47,
+    60.52,
+    70.57,
+    80.62,
+    90.66,
+    100.71,
+    110.76,
+    116.25,
+    116.25,
+    116.27,
+    116.27
+   ],
+   "score": 30.4,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.1,
+   "events": 26,
+   "span_seconds": 116.3,
+   "beat_coverage": 0.579,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.83,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "26 events over 2 min, median gap 10.0s",
+    "jitter 0.1% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI odb.outbrain.com is popular web infrastructure (Tranco rank 733)",
+    "destination address is Fastly (AS54113) but the name odb.outbrain.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 19
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "54.192.233.88",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169981.408,
+   "last_seen": 1499170056.988,
+   "packets": 25,
+   "bytes": 1883,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.19,
+    0.19,
+    0.5,
+    10.49,
+    20.78,
+    30.98,
+    41.18,
+    51.38,
+    61.65,
+    71.85,
+    75.39,
+    75.39
+   ],
+   "score": 30.3,
+   "tier": "none",
+   "interval_median": 10.2,
+   "jitter_pct": 0.0,
+   "events": 13,
+   "span_seconds": 75.4,
+   "beat_coverage": 0.7,
+   "payload_consistency": 0.875,
+   "components": {
+    "regularity": 0.879,
+    "volume": 0.924,
+    "payload": 0.875,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "13 events over 75s, median gap 10.2s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "SNI afe5187f6a178a63904ebf967fdfda970.profile.nrt12.cloudfront.net is popular web infrastructure (Tranco rank 26)",
+    "destination is Amazon (AS16509) and the name afe5187f6a178a63904ebf967fdfda970.profile.nrt12.cloudfront.net belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 10
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "23.203.93.172",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169910.918,
+   "last_seen": 1499170027.807,
+   "packets": 67,
+   "bytes": 36999,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "30e7675adab2c5b915e4bb356e9e1cc1",
+   "quic": false,
+   "sni": "ads.rubiconproject.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16625,
+    "org": "AKAMAI-AS - Akamai Technologies, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.03,
+    0.05,
+    0.05,
+    0.13,
+    0.16,
+    0.99,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.04,
+    1.04,
+    11.04,
+    21.08,
+    31.13,
+    41.18,
+    51.22,
+    61.27,
+    71.32,
+    81.37,
+    91.42,
+    101.46,
+    111.51,
+    116.86,
+    116.86,
+    116.89
+   ],
+   "score": 30.2,
+   "tier": "none",
+   "interval_median": 10.02,
+   "jitter_pct": 0.3,
+   "events": 34,
+   "span_seconds": 116.9,
+   "beat_coverage": 0.55,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.816,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "34 events over 2 min, median gap 10.0s",
+    "jitter 0.3% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI ads.rubiconproject.com is popular web infrastructure (Tranco rank 355)",
+    "destination address is Akamai (AS16625) but the name ads.rubiconproject.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 20
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "192.229.163.25",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169983.313,
+   "last_seen": 1499170112.089,
+   "packets": 75,
+   "bytes": 50749,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.02,
+    0.96,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    11.09,
+    12.94,
+    12.96,
+    12.96,
+    12.96,
+    12.96,
+    12.96,
+    22.98,
+    33.0,
+    43.11,
+    53.25,
+    63.34,
+    73.45,
+    83.54,
+    93.57,
+    103.59,
+    113.63,
+    123.81,
+    128.75,
+    128.78
+   ],
+   "score": 30.1,
+   "tier": "none",
+   "interval_median": 10.02,
+   "jitter_pct": 0.7,
+   "events": 35,
+   "span_seconds": 128.8,
+   "beat_coverage": 0.632,
+   "payload_consistency": 0.857,
+   "components": {
+    "regularity": 0.843,
+    "volume": 1.0,
+    "payload": 0.857,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "35 events over 2 min, median gap 10.0s",
+    "jitter 0.7% of the interval",
+    "client payload sizes are near-constant",
+    "SNI platform.twitter.com is popular web infrastructure (Tranco rank 20)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 19
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "91.236.51.134",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169594.831,
+   "last_seen": 1499169710.845,
+   "packets": 52,
+   "bytes": 12967,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "cce0dc5be5e6dc9988a7f15dac222208",
+   "quic": false,
+   "sni": "online-whatsnew.api.2gis.ru",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 197482,
+    "org": "DGIS DoubleGIS LLC"
+   },
+   "timeline": [
+    0.0,
+    0.15,
+    0.18,
+    0.34,
+    0.34,
+    0.34,
+    0.37,
+    0.45,
+    0.55,
+    0.61,
+    0.61,
+    0.61,
+    0.61,
+    0.61,
+    10.61,
+    20.79,
+    30.96,
+    41.14,
+    51.31,
+    61.49,
+    71.67,
+    81.84,
+    92.02,
+    102.19,
+    112.37,
+    115.87,
+    115.87,
+    116.01
+   ],
+   "score": 30.0,
+   "tier": "none",
+   "interval_median": 10.09,
+   "jitter_pct": 0.9,
+   "events": 28,
+   "span_seconds": 116.0,
+   "beat_coverage": 0.55,
+   "payload_consistency": 0.5,
+   "components": {
+    "regularity": 0.808,
+    "volume": 1.0,
+    "payload": 0.5,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "28 events over 2 min, median gap 10.1s",
+    "jitter 0.9% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI online-whatsnew.api.2gis.ru is popular web infrastructure (Tranco rank 2670)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 20
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.51",
+   "server": "172.217.7.196",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169755.844,
+   "last_seen": 1499169911.268,
+   "packets": 53,
+   "bytes": 9729,
+   "ja3": "ce694315cbb81ce95e6ae4ae8cbafde6",
+   "ja3s": "d5a45771c559be3c1303a873748f761a",
+   "quic": false,
+   "sni": "www.google.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.07,
+    0.12,
+    0.12,
+    0.31,
+    0.35,
+    0.6,
+    0.81,
+    10.81,
+    20.86,
+    30.91,
+    40.12,
+    40.18,
+    50.2,
+    60.25,
+    70.3,
+    80.35,
+    90.4,
+    100.44,
+    110.49,
+    120.54,
+    130.59,
+    140.64,
+    150.68,
+    155.38,
+    155.38,
+    155.42
+   ],
+   "score": 30.0,
+   "tier": "none",
+   "interval_median": 10.03,
+   "jitter_pct": 0.2,
+   "events": 28,
+   "span_seconds": 155.4,
+   "beat_coverage": 0.6,
+   "payload_consistency": 0.4,
+   "components": {
+    "regularity": 0.837,
+    "volume": 1.0,
+    "payload": 0.4,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "28 events over 3 min, median gap 10.0s",
+    "jitter 0.2% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI www.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name www.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 25
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.11.14",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169984.382,
+   "last_seen": 1499170100.102,
+   "packets": 32,
+   "bytes": 2620,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.21,
+    10.22,
+    20.42,
+    30.61,
+    40.65,
+    50.8,
+    60.97,
+    71.07,
+    81.16,
+    91.21,
+    101.24,
+    111.29,
+    115.68,
+    115.72
+   ],
+   "score": 29.9,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.4,
+   "events": 17,
+   "span_seconds": 115.7,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.888,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.358,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.4% of the interval",
+    "client payload sizes are near-constant",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "172.217.12.206",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499169689.352,
+   "last_seen": 1499169804.524,
+   "packets": 32,
+   "bytes": 2626,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.3,
+    10.17,
+    20.2,
+    30.24,
+    40.29,
+    50.33,
+    60.38,
+    70.41,
+    80.44,
+    90.47,
+    100.52,
+    110.56,
+    115.14,
+    115.17
+   ],
+   "score": 29.8,
+   "tier": "none",
+   "interval_median": 10.03,
+   "jitter_pct": 0.2,
+   "events": 17,
+   "span_seconds": 115.2,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.891,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.339,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.2% of the interval",
+    "client payload sizes are near-constant",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
   }
  ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 49
+  }
+ },
  "sessions": [],
  "flagged_sessions": 0,
  "dns_tunnels": [
@@ -5612,25 +5704,25 @@
  },
  "hosts": [
   {
-   "host": "192.168.10.9",
-   "flows": 2092,
-   "beacons": 33,
-   "max_score": 71.4,
-   "dns_tunnels": 60
+   "host": "192.168.10.51",
+   "flows": 578,
+   "beacons": 20,
+   "max_score": 49.4,
+   "dns_tunnels": 21
   },
   {
    "host": "192.168.10.14",
    "flows": 718,
-   "beacons": 3,
+   "beacons": 13,
    "max_score": 65.2,
    "dns_tunnels": 20
   },
   {
-   "host": "192.168.10.51",
-   "flows": 578,
-   "beacons": 3,
-   "max_score": 49.4,
-   "dns_tunnels": 21
+   "host": "192.168.10.9",
+   "flows": 2092,
+   "beacons": 6,
+   "max_score": 59.4,
+   "dns_tunnels": 60
   },
   {
    "host": "192.168.10.25",
@@ -5781,7 +5873,7 @@
   }
  ],
  "dns_queries": 8020,
- "flagged_beacons": 13,
+ "flagged_beacons": 3,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -5795,7 +5887,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "linktypes": [
   1

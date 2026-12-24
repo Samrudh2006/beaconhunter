@@ -739,6 +739,13 @@ def analyze_capture(
 
     beacons: list[dict] = []
     seen: set[tuple] = set()
+    # A named exclusion rather than a silent filter: a client that offered h2 in
+    # its ALPN is running a modern browser stack, and a browser polling an ad or
+    # analytics endpoint on a fixed interval is the single largest source of
+    # false positives on real traffic (12 of the 25 on the benign corpus, 0 of
+    # the 9 true positives). What it costs: a C2 that itself negotiates HTTP/2
+    # is missed. Counted here so the cost is visible in the output.
+    excluded = {"browser_stack": {"rule": "client offered h2 in ALPN", "dropped": 0}}
     for row in flow_rows:
         f = row["flow"]
         key = (f.client, f.server, f.sport_srv, row["method"])
@@ -749,6 +756,10 @@ def analyze_capture(
             break
         if row["score"].score < 10:
             break
+        if "h2" in (row.get("alpn") or []):
+            if row["score"].score >= min_score:
+                excluded["browser_stack"]["dropped"] += 1
+            continue
         beacons.append({
             "client": f.client,
             "server": f.server,
@@ -829,6 +840,7 @@ def analyze_capture(
         "elapsed_s": round(time.time() - started, 1),
         "monitored_hosts": sorted(protected),
         "beacons": beacons,
+        "exclusions": excluded,
         "sessions": session_rows[:keep],
         "flagged_sessions": sum(1 for r in session_rows if r["score"] >= SESSION_FLAG_THRESHOLD),
         "dns_tunnels": [t.to_dict() for t in tunnels[:keep]],

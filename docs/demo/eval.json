@@ -6,11 +6,11 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "combined": {
   "tp": 18,
-  "fp": 25,
+  "fp": 13,
   "fn": 1,
   "captures_detected": 14,
   "malware_captures": 15,
@@ -202,7 +202,7 @@
   ],
   "endpoints_matched": 18,
   "endpoints_total": 19,
-  "precision": 0.419,
+  "precision": 0.581,
   "recall": 0.947
  },
  "dns": {
@@ -240,11 +240,11 @@
   {
    "threshold": 40,
    "tp": 10,
-   "fp": 73,
+   "fp": 32,
    "fn": 10,
    "endpoints_matched": 9,
    "endpoints_total": 19,
-   "precision": 0.12,
+   "precision": 0.238,
    "recall": 0.474,
    "captures_detected": 8,
    "malware_captures": 15
@@ -252,11 +252,11 @@
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 53,
+   "fp": 26,
    "fn": 10,
    "endpoints_matched": 9,
    "endpoints_total": 19,
-   "precision": 0.159,
+   "precision": 0.278,
    "recall": 0.474,
    "captures_detected": 8,
    "malware_captures": 15
@@ -264,11 +264,11 @@
   {
    "threshold": 50,
    "tp": 9,
-   "fp": 41,
+   "fp": 17,
    "fn": 11,
    "endpoints_matched": 8,
    "endpoints_total": 19,
-   "precision": 0.18,
+   "precision": 0.346,
    "recall": 0.421,
    "captures_detected": 7,
    "malware_captures": 15
@@ -276,11 +276,11 @@
   {
    "threshold": 55,
    "tp": 9,
-   "fp": 25,
+   "fp": 13,
    "fn": 11,
    "endpoints_matched": 8,
    "endpoints_total": 19,
-   "precision": 0.265,
+   "precision": 0.409,
    "recall": 0.421,
    "captures_detected": 7,
    "malware_captures": 15
@@ -288,11 +288,11 @@
   {
    "threshold": 60,
    "tp": 7,
-   "fp": 16,
+   "fp": 6,
    "fn": 13,
    "endpoints_matched": 6,
    "endpoints_total": 19,
-   "precision": 0.304,
+   "precision": 0.538,
    "recall": 0.316,
    "captures_detected": 6,
    "malware_captures": 15
@@ -300,11 +300,11 @@
   {
    "threshold": 65,
    "tp": 6,
-   "fp": 11,
+   "fp": 5,
    "fn": 13,
    "endpoints_matched": 6,
    "endpoints_total": 19,
-   "precision": 0.353,
+   "precision": 0.545,
    "recall": 0.316,
    "captures_detected": 6,
    "malware_captures": 15
@@ -312,11 +312,11 @@
   {
    "threshold": 70,
    "tp": 4,
-   "fp": 4,
+   "fp": 2,
    "fn": 15,
    "endpoints_matched": 4,
    "endpoints_total": 19,
-   "precision": 0.5,
+   "precision": 0.667,
    "recall": 0.211,
    "captures_detected": 4,
    "malware_captures": 15
@@ -379,61 +379,6 @@
    "duration_s": 236.8,
    "flows": 172,
    "beacons": [
-    {
-     "server": "104.16.174.226",
-     "port": 443,
-     "score": 22.9,
-     "interval": 22.54,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "cdn.jsdelivr.net",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.115.94",
-     "port": 443,
-     "score": 22.9,
-     "interval": 45.01,
-     "events": 11,
-     "method": "single-flow",
-     "sni": "fonts.gstatic.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "151.101.2.137",
-     "port": 443,
-     "score": 22.4,
-     "interval": 45.01,
-     "events": 27,
-     "method": "single-flow",
-     "sni": "code.jquery.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.115.95",
-     "port": 443,
-     "score": 20.0,
-     "interval": 22.54,
-     "events": 17,
-     "method": "single-flow",
-     "sni": "ajax.googleapis.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "142.250.115.94",
-     "port": 443,
-     "score": 15.6,
-     "interval": 1.15,
-     "events": 8,
-     "method": "reconnect",
-     "sni": "fonts.gstatic.com",
-     "tier": "none",
-     "is_c2": false
-    },
     {
      "server": "142.250.113.157",
      "port": 443,
@@ -999,61 +944,6 @@
      "is_c2": false
     },
     {
-     "server": "184.29.90.9",
-     "port": 443,
-     "score": 31.9,
-     "interval": 45.0,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "images-eds-ssl.xboxlive.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.194.131.55",
-     "port": 443,
-     "score": 29.5,
-     "interval": 45.0,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "aefd.nelreports.net",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.219.89.34",
-     "port": 443,
-     "score": 28.3,
-     "interval": 45.0,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "www.bing.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.219.89.25",
-     "port": 443,
-     "score": 27.2,
-     "interval": 9.99,
-     "events": 12,
-     "method": "single-flow",
-     "sni": "www.bing.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.219.89.33",
-     "port": 443,
-     "score": 23.6,
-     "interval": 11.0,
-     "events": 11,
-     "method": "single-flow",
-     "sni": "www.bing.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "178.156.199.54",
      "port": 80,
      "score": 11.6,
@@ -1248,17 +1138,6 @@
      "sni": null,
      "tier": "none",
      "is_c2": true
-    },
-    {
-     "server": "2.20.178.238",
-     "port": 443,
-     "score": 18.3,
-     "interval": 2.52,
-     "events": 16,
-     "method": "reconnect",
-     "sni": "assets.msn.com",
-     "tier": "none",
-     "is_c2": false
     },
     {
      "server": "199.232.214.172",
@@ -1775,39 +1654,6 @@
      "is_c2": true
     },
     {
-     "server": "150.171.87.254",
-     "port": 443,
-     "score": 35.8,
-     "interval": 45.0,
-     "events": 332,
-     "method": "single-flow",
-     "sni": "p-ring-fallback.msedge.net",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "40.90.67.15",
-     "port": 443,
-     "score": 33.4,
-     "interval": 45.0,
-     "events": 332,
-     "method": "single-flow",
-     "sni": "6eca35741fe2ecd778c4f56091ff83e4.azr.footprintdns.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "150.171.110.177",
-     "port": 443,
-     "score": 31.1,
-     "interval": 45.01,
-     "events": 100,
-     "method": "single-flow",
-     "sni": "lamr-prod-t-tunicast.msedge.net",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "104.208.203.89",
      "port": 443,
      "score": 29.3,
@@ -1826,17 +1672,6 @@
      "events": 15,
      "method": "reconnect",
      "sni": "ecs.office.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.219.89.37",
-     "port": 443,
-     "score": 27.2,
-     "interval": 38.2,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "www.bing.com",
      "tier": "none",
      "is_c2": false
     },
@@ -2551,17 +2386,6 @@
    "flows": 6434,
    "beacons": [
     {
-     "server": "34.193.176.145",
-     "port": 443,
-     "score": 70.2,
-     "interval": 9.99,
-     "events": 18,
-     "method": "single-flow",
-     "sni": "p.adsymptotic.com",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
      "server": "52.84.26.228",
      "port": 80,
      "score": 67.3,
@@ -2591,17 +2415,6 @@
      "events": 18,
      "method": "single-flow",
      "sni": null,
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "52.84.26.228",
-     "port": 443,
-     "score": 61.9,
-     "interval": 9.99,
-     "events": 28,
-     "method": "single-flow",
-     "sni": "www.iloveoldschoolmusic.com",
      "tier": "medium",
      "is_c2": false
     },
@@ -2661,39 +2474,6 @@
      "is_c2": false
     },
     {
-     "server": "104.20.15.243",
-     "port": 443,
-     "score": 54.9,
-     "interval": 10.02,
-     "events": 24,
-     "method": "single-flow",
-     "sni": "prebid.districtm.ca",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "104.24.247.16",
-     "port": 443,
-     "score": 54.5,
-     "interval": 10.03,
-     "events": 39,
-     "method": "single-flow",
-     "sni": "js.brealtime.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "104.20.16.243",
-     "port": 443,
-     "score": 54.1,
-     "interval": 10.02,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "adx.districtm.ca",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "65.39.197.206",
      "port": 80,
      "score": 54.1,
@@ -2712,17 +2492,6 @@
      "events": 11,
      "method": "single-flow",
      "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "23.194.141.52",
-     "port": 443,
-     "score": 52.8,
-     "interval": 10.06,
-     "events": 26,
-     "method": "single-flow",
-     "sni": "www.bkrtx.com",
      "tier": "low",
      "is_c2": false
     },
@@ -2749,39 +2518,6 @@
      "is_c2": false
     },
     {
-     "server": "211.234.117.242",
-     "port": 443,
-     "score": 51.1,
-     "interval": 10.0,
-     "events": 19,
-     "method": "single-flow",
-     "sni": "data.artistchai.co.kr",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "23.203.86.149",
-     "port": 443,
-     "score": 50.6,
-     "interval": 10.02,
-     "events": 26,
-     "method": "single-flow",
-     "sni": "static-mh.content.disney.io",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "23.194.140.38",
-     "port": 443,
-     "score": 49.0,
-     "interval": 6.93,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "cdn.spotxcdn.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "72.21.91.29",
      "port": 80,
      "score": 48.8,
@@ -2789,17 +2525,6 @@
      "events": 9,
      "method": "reconnect",
      "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "152.163.66.131",
-     "port": 443,
-     "score": 47.6,
-     "interval": 9.87,
-     "events": 25,
-     "method": "single-flow",
-     "sni": "adserver.adtechus.com",
      "tier": "low",
      "is_c2": false
     },
@@ -2870,50 +2595,6 @@
      "is_c2": false
     },
     {
-     "server": "34.205.22.5",
-     "port": 443,
-     "score": 42.9,
-     "interval": 5.18,
-     "events": 15,
-     "method": "single-flow",
-     "sni": "magnetic.t.domdex.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "34.197.66.126",
-     "port": 443,
-     "score": 42.9,
-     "interval": 5.1,
-     "events": 14,
-     "method": "single-flow",
-     "sni": "r.nexac.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.194.182.39",
-     "port": 443,
-     "score": 42.7,
-     "interval": 10.07,
-     "events": 45,
-     "method": "single-flow",
-     "sni": "s.ntv.io",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "192.35.249.120",
-     "port": 443,
-     "score": 42.5,
-     "interval": 10.03,
-     "events": 24,
-     "method": "single-flow",
-     "sni": "sync.search.spotxchange.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "72.21.91.29",
      "port": 80,
      "score": 41.3,
@@ -2921,17 +2602,6 @@
      "events": 20,
      "method": "reconnect",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "54.192.37.131",
-     "port": 443,
-     "score": 40.4,
-     "interval": 10.03,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "px.surveywall-api.survata.com",
      "tier": "none",
      "is_c2": false
     },
@@ -2947,43 +2617,208 @@
      "is_c2": false
     },
     {
-     "server": "23.194.181.54",
-     "port": 443,
-     "score": 39.8,
-     "interval": 10.02,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "c.betrad.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.208.155.211",
-     "port": 443,
-     "score": 39.3,
-     "interval": 10.24,
-     "events": 28,
-     "method": "single-flow",
-     "sni": "jgl.microad.net",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "69.169.86.38",
-     "port": 443,
-     "score": 39.0,
-     "interval": 10.02,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "global.ib-ibi.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "192.35.249.127",
      "port": 80,
      "score": 38.9,
      "interval": 10.24,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.61.187.27",
+     "port": 80,
+     "score": 34.2,
+     "interval": 10.04,
+     "events": 13,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "204.237.173.17",
+     "port": 80,
+     "score": 33.7,
+     "interval": 10.04,
+     "events": 24,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "54.192.37.28",
+     "port": 80,
+     "score": 33.3,
+     "interval": 10.06,
+     "events": 41,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.210.202.27",
+     "port": 80,
+     "score": 33.1,
+     "interval": 10.19,
+     "events": 26,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "139.104.188.6",
+     "port": 80,
+     "score": 33.1,
+     "interval": 10.06,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.9.225",
+     "port": 80,
+     "score": 32.7,
+     "interval": 10.08,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.194.108.218",
+     "port": 80,
+     "score": 32.7,
+     "interval": 10.02,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "52.44.176.49",
+     "port": 80,
+     "score": 32.5,
+     "interval": 10.18,
+     "events": 10,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.6.226",
+     "port": 80,
+     "score": 32.1,
+     "interval": 10.04,
+     "events": 16,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "34.195.103.229",
+     "port": 80,
+     "score": 31.6,
+     "interval": 10.05,
+     "events": 12,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "63.144.176.33",
+     "port": 80,
+     "score": 31.5,
+     "interval": 9.91,
+     "events": 22,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "38.93.140.72",
+     "port": 80,
+     "score": 31.3,
+     "interval": 10.1,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.203.96.169",
+     "port": 80,
+     "score": 31.3,
+     "interval": 10.02,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "208.185.118.98",
+     "port": 80,
+     "score": 30.9,
+     "interval": 10.06,
+     "events": 44,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.10.46",
+     "port": 80,
+     "score": 30.7,
+     "interval": 10.04,
+     "events": 16,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.206",
+     "port": 80,
+     "score": 30.2,
+     "interval": 10.03,
+     "events": 11,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "104.16.24.216",
+     "port": 80,
+     "score": 30.2,
+     "interval": 10.03,
+     "events": 10,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "38.69.238.8",
+     "port": 80,
+     "score": 30.2,
+     "interval": 10.07,
      "events": 17,
      "method": "single-flow",
      "sni": null,
@@ -3121,50 +2956,6 @@
    "flows": 6116,
    "beacons": [
     {
-     "server": "104.88.41.68",
-     "port": 443,
-     "score": 71.4,
-     "interval": 10.03,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "p.mmsho.com",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "104.16.67.157",
-     "port": 443,
-     "score": 69.5,
-     "interval": 10.02,
-     "events": 29,
-     "method": "single-flow",
-     "sni": "36cc248b.mpstat.us",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "64.94.190.52",
-     "port": 443,
-     "score": 69.0,
-     "interval": 4.85,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "srv4j.net",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "54.192.37.189",
-     "port": 443,
-     "score": 66.1,
-     "interval": 10.03,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "c.conversionlogic.net",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
      "server": "104.28.6.120",
      "port": 80,
      "score": 65.2,
@@ -3172,50 +2963,6 @@
      "events": 15,
      "method": "single-flow",
      "sni": null,
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "40.113.120.215",
-     "port": 443,
-     "score": 65.1,
-     "interval": 10.12,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "www.entitytag.co.uk",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "23.23.187.141",
-     "port": 443,
-     "score": 64.8,
-     "interval": 9.96,
-     "events": 14,
-     "method": "single-flow",
-     "sni": "magicapi.photoccino.com",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "74.205.98.206",
-     "port": 443,
-     "score": 63.9,
-     "interval": 9.93,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "sync.telogical.com",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "52.4.24.89",
-     "port": 443,
-     "score": 63.7,
-     "interval": 4.68,
-     "events": 17,
-     "method": "single-flow",
-     "sni": "tag.clrstm.com",
      "tier": "medium",
      "is_c2": false
     },
@@ -3231,28 +2978,6 @@
      "is_c2": false
     },
     {
-     "server": "69.192.31.2",
-     "port": 443,
-     "score": 57.2,
-     "interval": 10.03,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "ak1s.abmr.net",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "52.192.219.100",
-     "port": 443,
-     "score": 56.5,
-     "interval": 9.58,
-     "events": 14,
-     "method": "single-flow",
-     "sni": "s.acxiomapac.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "104.28.12.116",
      "port": 80,
      "score": 56.5,
@@ -3260,83 +2985,6 @@
      "events": 27,
      "method": "single-flow",
      "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "54.210.27.11",
-     "port": 443,
-     "score": 53.6,
-     "interval": 5.03,
-     "events": 15,
-     "method": "single-flow",
-     "sni": "cmi.netseer.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "52.86.68.253",
-     "port": 443,
-     "score": 53.6,
-     "interval": 2.2,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "sp.adbrn.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "23.20.247.15",
-     "port": 443,
-     "score": 53.1,
-     "interval": 5.03,
-     "events": 14,
-     "method": "single-flow",
-     "sni": "rudy.adsnative.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "23.65.237.248",
-     "port": 443,
-     "score": 52.6,
-     "interval": 10.03,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "dt-secure.videohub.tv",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "207.186.149.230",
-     "port": 443,
-     "score": 52.6,
-     "interval": 10.09,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "dps.admission.net",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "207.171.14.249",
-     "port": 443,
-     "score": 51.1,
-     "interval": 9.93,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "lrcm.amgdgt.com",
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "152.163.56.2",
-     "port": 443,
-     "score": 49.5,
-     "interval": 4.88,
-     "events": 25,
-     "method": "single-flow",
-     "sni": "ums.adtechus.com",
      "tier": "low",
      "is_c2": false
     },
@@ -3374,50 +3022,6 @@
      "is_c2": false
     },
     {
-     "server": "54.192.37.132",
-     "port": 443,
-     "score": 43.6,
-     "interval": 10.03,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "cdn.brcdn.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "64.12.245.38",
-     "port": 443,
-     "score": 43.6,
-     "interval": 10.03,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "pixel.advertising.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "52.86.69.211",
-     "port": 443,
-     "score": 43.3,
-     "interval": 5.07,
-     "events": 16,
-     "method": "single-flow",
-     "sni": "track.eyeviewads.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "152.163.50.2",
-     "port": 443,
-     "score": 43.0,
-     "interval": 10.03,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "secure.leadback.advertising.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "129.146.14.98",
      "port": 80,
      "score": 41.5,
@@ -3425,105 +3029,6 @@
      "events": 13,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "34.194.227.0",
-     "port": 443,
-     "score": 40.4,
-     "interval": 7.24,
-     "events": 15,
-     "method": "single-flow",
-     "sni": "s.thebrighttag.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.23.215.55",
-     "port": 443,
-     "score": 40.3,
-     "interval": 10.05,
-     "events": 24,
-     "method": "single-flow",
-     "sni": "p.brsrvr.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.203.70.142",
-     "port": 443,
-     "score": 40.3,
-     "interval": 10.03,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "www.nextinsure.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "192.138.218.96",
-     "port": 443,
-     "score": 40.0,
-     "interval": 10.08,
-     "events": 21,
-     "method": "single-flow",
-     "sni": "blip.bizrate.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "192.33.252.6",
-     "port": 443,
-     "score": 40.0,
-     "interval": 10.03,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "l2.visiblemeasures.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "69.169.85.6",
-     "port": 443,
-     "score": 39.4,
-     "interval": 9.94,
-     "events": 22,
-     "method": "single-flow",
-     "sni": "global.ib-ibi.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.194.140.87",
-     "port": 443,
-     "score": 39.1,
-     "interval": 10.0,
-     "events": 42,
-     "method": "single-flow",
-     "sni": "secure-cdn.mplxtms.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "23.203.29.206",
-     "port": 443,
-     "score": 39.0,
-     "interval": 10.03,
-     "events": 23,
-     "method": "single-flow",
-     "sni": "secure.img-cdn.mediaplex.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "8.18.45.80",
-     "port": 443,
-     "score": 38.7,
-     "interval": 9.92,
-     "events": 25,
-     "method": "single-flow",
-     "sni": "adfarm.mediaplex.com",
      "tier": "none",
      "is_c2": false
     },
@@ -3557,6 +3062,336 @@
      "events": 23,
      "method": "single-flow",
      "sni": "gs.trrsf.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "184.84.243.218",
+     "port": 80,
+     "score": 35.1,
+     "interval": 10.05,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.210.202.42",
+     "port": 80,
+     "score": 33.7,
+     "interval": 10.2,
+     "events": 24,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "52.94.234.174",
+     "port": 80,
+     "score": 33.6,
+     "interval": 10.05,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "66.61.168.121",
+     "port": 80,
+     "score": 32.8,
+     "interval": 10.03,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "208.84.244.103",
+     "port": 443,
+     "score": 32.8,
+     "interval": 2.36,
+     "events": 21,
+     "method": "single-flow",
+     "sni": "coletor.terra.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.202",
+     "port": 80,
+     "score": 32.8,
+     "interval": 10.04,
+     "events": 29,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.210.202.27",
+     "port": 80,
+     "score": 31.3,
+     "interval": 10.18,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.10.130",
+     "port": 80,
+     "score": 31.3,
+     "interval": 10.04,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.7.228",
+     "port": 443,
+     "score": 31.1,
+     "interval": 10.05,
+     "events": 38,
+     "method": "single-flow",
+     "sni": "www.google.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.170",
+     "port": 80,
+     "score": 31.0,
+     "interval": 10.04,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "54.192.37.5",
+     "port": 443,
+     "score": 30.9,
+     "interval": 10.05,
+     "events": 25,
+     "method": "single-flow",
+     "sni": "tap-secure.rubiconproject.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.10.3",
+     "port": 80,
+     "score": 30.9,
+     "interval": 10.04,
+     "events": 22,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.206",
+     "port": 80,
+     "score": 30.8,
+     "interval": 10.05,
+     "events": 44,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "35.157.188.223",
+     "port": 80,
+     "score": 30.8,
+     "interval": 9.99,
+     "events": 11,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.9.234",
+     "port": 443,
+     "score": 30.6,
+     "interval": 10.05,
+     "events": 24,
+     "method": "single-flow",
+     "sni": "fonts.googleapis.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "104.88.89.135",
+     "port": 443,
+     "score": 30.6,
+     "interval": 10.05,
+     "events": 24,
+     "method": "single-flow",
+     "sni": "sb.scorecardresearch.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "216.58.219.226",
+     "port": 443,
+     "score": 30.6,
+     "interval": 10.05,
+     "events": 28,
+     "method": "single-flow",
+     "sni": "securepubads.g.doubleclick.net",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.194.142.60",
+     "port": 443,
+     "score": 30.6,
+     "interval": 10.05,
+     "events": 34,
+     "method": "single-flow",
+     "sni": "widgets.outbrain.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "52.11.164.190",
+     "port": 443,
+     "score": 30.6,
+     "interval": 10.1,
+     "events": 28,
+     "method": "single-flow",
+     "sni": "services.addons.mozilla.org",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.6.230",
+     "port": 443,
+     "score": 30.5,
+     "interval": 5.31,
+     "events": 51,
+     "method": "single-flow",
+     "sni": "ad.doubleclick.net",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "87.240.165.80",
+     "port": 443,
+     "score": 30.4,
+     "interval": 10.14,
+     "events": 36,
+     "method": "single-flow",
+     "sni": "vk.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.11.10",
+     "port": 443,
+     "score": 30.4,
+     "interval": 10.04,
+     "events": 47,
+     "method": "single-flow",
+     "sni": "ajax.googleapis.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "151.101.208.68",
+     "port": 443,
+     "score": 30.4,
+     "interval": 10.04,
+     "events": 26,
+     "method": "single-flow",
+     "sni": "odb.outbrain.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "54.192.233.88",
+     "port": 80,
+     "score": 30.3,
+     "interval": 10.2,
+     "events": 13,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.203.93.172",
+     "port": 443,
+     "score": 30.2,
+     "interval": 10.02,
+     "events": 34,
+     "method": "single-flow",
+     "sni": "ads.rubiconproject.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "192.229.163.25",
+     "port": 80,
+     "score": 30.1,
+     "interval": 10.02,
+     "events": 35,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "91.236.51.134",
+     "port": 443,
+     "score": 30.0,
+     "interval": 10.09,
+     "events": 28,
+     "method": "single-flow",
+     "sni": "online-whatsnew.api.2gis.ru",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.7.196",
+     "port": 443,
+     "score": 30.0,
+     "interval": 10.03,
+     "events": 28,
+     "method": "single-flow",
+     "sni": "www.google.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.11.14",
+     "port": 80,
+     "score": 29.9,
+     "interval": 10.05,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.206",
+     "port": 80,
+     "score": 29.8,
+     "interval": 10.03,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
      "tier": "none",
      "is_c2": false
     }
@@ -3760,17 +3595,6 @@
      "is_c2": false
     },
     {
-     "server": "52.33.209.128",
-     "port": 443,
-     "score": 26.5,
-     "interval": 5.19,
-     "events": 15,
-     "method": "single-flow",
-     "sni": "shavar.services.mozilla.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "172.217.11.46",
      "port": 80,
      "score": 26.3,
@@ -3793,28 +3617,6 @@
      "is_c2": false
     },
     {
-     "server": "34.211.94.203",
-     "port": 443,
-     "score": 24.3,
-     "interval": 10.02,
-     "events": 13,
-     "method": "single-flow",
-     "sni": "aus5.mozilla.org",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "35.167.220.41",
-     "port": 443,
-     "score": 24.2,
-     "interval": 10.0,
-     "events": 15,
-     "method": "single-flow",
-     "sni": "incoming.telemetry.mozilla.org",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "134.170.51.247",
      "port": 443,
      "score": 23.3,
@@ -3822,17 +3624,6 @@
      "events": 9,
      "method": "reconnect",
      "sni": "fe2.update.microsoft.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "54.200.60.113",
-     "port": 443,
-     "score": 22.9,
-     "interval": 5.04,
-     "events": 17,
-     "method": "single-flow",
-     "sni": "shavar.services.mozilla.com",
      "tier": "none",
      "is_c2": false
     },
@@ -3855,17 +3646,6 @@
      "events": 15,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "52.84.64.19",
-     "port": 443,
-     "score": 21.1,
-     "interval": 5.01,
-     "events": 12,
-     "method": "single-flow",
-     "sni": "tiles-cloudfront.cdn.mozilla.net",
      "tier": "none",
      "is_c2": false
     }

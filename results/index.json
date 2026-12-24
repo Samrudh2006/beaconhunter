@@ -11,7 +11,7 @@
    "flagged_beacons": 0,
    "flagged_sessions": 1,
    "flagged_dns": 0,
-   "top_score": 22.9,
+   "top_score": 14.8,
    "monitored_hosts": [
     "10.1.22.101"
    ]
@@ -316,10 +316,10 @@
    "duration_s": 1101.4,
    "flows": 6434,
    "packets": 227932,
-   "flagged_beacons": 10,
+   "flagged_beacons": 8,
    "flagged_sessions": 0,
    "flagged_dns": 1,
-   "top_score": 70.2,
+   "top_score": 67.3,
    "monitored_hosts": [
     "192.168.10.12",
     "192.168.10.14",
@@ -350,10 +350,10 @@
    "duration_s": 948.6,
    "flows": 6116,
    "packets": 231321,
-   "flagged_beacons": 13,
+   "flagged_beacons": 3,
    "flagged_sessions": 0,
    "flagged_dns": 1,
-   "top_score": 71.4,
+   "top_score": 65.2,
    "monitored_hosts": [
     "192.168.10.12",
     "192.168.10.14",

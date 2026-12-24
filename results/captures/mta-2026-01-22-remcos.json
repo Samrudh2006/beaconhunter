@@ -10,376 +10,11 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.8,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.1.22.101"
  ],
  "beacons": [
-  {
-   "client": "10.1.22.101",
-   "server": "104.16.174.226",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1769097860.741,
-   "last_seen": 1769098041.055,
-   "packets": 43,
-   "bytes": 22382,
-   "ja3": "12d7713a1b59ef52bf590aac486ab231",
-   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
-   "quic": false,
-   "sni": "cdn.jsdelivr.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 13335,
-    "org": "CLOUDFLARENET - Cloudflare, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.03,
-    0.1,
-    0.11,
-    0.11,
-    0.11,
-    0.14,
-    0.19,
-    0.19,
-    0.19,
-    45.26,
-    90.29,
-    135.3,
-    180.31
-   ],
-   "score": 22.9,
-   "tier": "none",
-   "interval_median": 22.54,
-   "jitter_pct": 0.0,
-   "events": 16,
-   "span_seconds": 180.3,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "16 events over 3 min, median gap 22.5s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI cdn.jsdelivr.net is popular web infrastructure (Tranco rank 315)",
-    "destination address is Cloudflare (AS13335) but the name cdn.jsdelivr.net does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    },
-    {
-     "beats": 2,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "142.250.115.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1769097862.881,
-   "last_seen": 1769098043.143,
-   "packets": 22,
-   "bytes": 7814,
-   "ja3": "6af465881a9612a77f007f25194ba17e",
-   "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
-   "quic": false,
-   "sni": "fonts.gstatic.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.04,
-    0.04,
-    0.11,
-    0.11,
-    0.19,
-    45.21,
-    90.24,
-    135.25,
-    180.26
-   ],
-   "score": 22.9,
-   "tier": "none",
-   "interval_median": 45.01,
-   "jitter_pct": 0.0,
-   "events": 11,
-   "span_seconds": 180.3,
-   "beat_coverage": 0.571,
-   "payload_consistency": 0.571,
-   "components": {
-    "regularity": 0.828,
-    "volume": 0.501,
-    "payload": 0.571,
-    "rarity": 0.303,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "11 events over 3 min, median gap 45.0s",
-    "jitter 0.0% of the interval",
-    "SNI fonts.gstatic.com is popular web infrastructure (Tranco rank 15)",
-    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 7
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "151.101.2.137",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1769097860.644,
-   "last_seen": 1769098040.961,
-   "packets": 111,
-   "bytes": 102894,
-   "ja3": "d8109774b30431ccec4b3b4c4b800ec3",
-   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
-   "quic": false,
-   "sni": "code.jquery.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 54113,
-    "org": "FASTLY - Fastly, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.03,
-    0.09,
-    0.1,
-    0.1,
-    0.1,
-    0.1,
-    0.16,
-    0.16,
-    0.16,
-    0.17,
-    0.17,
-    0.17,
-    0.19,
-    0.19,
-    0.19,
-    0.19,
-    0.2,
-    0.2,
-    0.2,
-    0.2,
-    45.26,
-    90.29,
-    135.31,
-    180.32
-   ],
-   "score": 22.4,
-   "tier": "none",
-   "interval_median": 45.01,
-   "jitter_pct": 0.0,
-   "events": 27,
-   "span_seconds": 180.3,
-   "beat_coverage": 0.571,
-   "payload_consistency": 0.182,
-   "components": {
-    "regularity": 0.828,
-    "volume": 0.501,
-    "payload": 0.182,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "27 events over 3 min, median gap 45.0s",
-    "jitter 0.0% of the interval",
-    "SNI code.jquery.com is popular web infrastructure (Tranco rank 608)",
-    "destination address is Fastly (AS54113) but the name code.jquery.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 7
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "142.250.115.95",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1769097860.643,
-   "last_seen": 1769098040.961,
-   "packets": 42,
-   "bytes": 17176,
-   "ja3": "3e4af10e74a613216804ae88e25de696",
-   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
-   "quic": false,
-   "sni": "ajax.googleapis.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.04,
-    0.04,
-    0.11,
-    0.11,
-    0.12,
-    0.12,
-    0.12,
-    0.16,
-    0.19,
-    0.19,
-    0.2,
-    45.26,
-    90.29,
-    135.31,
-    180.32
-   ],
-   "score": 20.0,
-   "tier": "none",
-   "interval_median": 22.54,
-   "jitter_pct": 0.0,
-   "events": 17,
-   "span_seconds": 180.3,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.182,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.182,
-    "rarity": 0.339,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "17 events over 3 min, median gap 22.5s",
-    "jitter 0.0% of the interval",
-    "SNI ajax.googleapis.com is popular web infrastructure (Tranco rank 8)",
-    "destination is Google (AS15169) and the name ajax.googleapis.com belongs to it, so this is telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    },
-    {
-     "beats": 2,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "142.250.115.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 8,
-   "first_seen": 1769097861.067,
-   "last_seen": 1769097861.193,
-   "packets": 14,
-   "bytes": 6387,
-   "ja3": "0cf04b6ff0a6472d904c2394a7a2aab9",
-   "ja3s": null,
-   "quic": false,
-   "sni": "fonts.gstatic.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.04,
-    0.12,
-    0.13,
-    0.13
-   ],
-   "score": 15.6,
-   "tier": "none",
-   "interval_median": 1.15,
-   "jitter_pct": 0.0,
-   "events": 8,
-   "span_seconds": 33.1,
-   "beat_coverage": 0.4,
-   "payload_consistency": 0.5,
-   "components": {
-    "regularity": 0.76,
-    "volume": 0.442,
-    "payload": 0.5,
-    "rarity": 0.303,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "8 events over 33s, median gap 1.1s",
-    "jitter 0.0% of the interval",
-    "SNI fonts.gstatic.com is popular web infrastructure (Tranco rank 15)",
-    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
   {
    "client": "10.1.22.101",
    "server": "142.250.113.157",
@@ -1144,6 +779,12 @@
    ]
   }
  ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 5
+  }
+ },
  "sessions": [
   {
    "client": "10.1.22.101",
@@ -2010,8 +1651,8 @@
   {
    "host": "10.1.22.101",
    "flows": 172,
-   "beacons": 18,
-   "max_score": 22.9,
+   "beacons": 13,
+   "max_score": 14.8,
    "dns_tunnels": 1
   }
  ],
@@ -2030,7 +1671,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "linktypes": [
   1

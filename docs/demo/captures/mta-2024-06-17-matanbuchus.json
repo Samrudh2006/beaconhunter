@@ -10,7 +10,7 @@
  "start_ts": 1718663912.525,
  "end_ts": 1718665795.4,
  "duration_s": 1882.9,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.6.17.101"
  ],
@@ -762,6 +762,12 @@
    ]
   }
  ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 0
+  }
+ },
  "sessions": [],
  "flagged_sessions": 0,
  "dns_tunnels": [
@@ -1598,7 +1604,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "linktypes": [
   1

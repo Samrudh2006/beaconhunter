@@ -10,7 +10,7 @@
  "start_ts": 1499254962.084,
  "end_ts": 1499255166.049,
  "duration_s": 204.0,
- "elapsed_s": 6.6,
+ "elapsed_s": 1.0,
  "monitored_hosts": [
   "192.168.10.12",
   "192.168.10.14",
@@ -497,80 +497,6 @@
    ]
   },
   {
-   "client": "192.168.10.9",
-   "server": "52.33.209.128",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255022.048,
-   "last_seen": 1499255083.309,
-   "packets": 29,
-   "bytes": 5504,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "shavar.services.mozilla.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.08,
-    0.08,
-    0.17,
-    0.18,
-    0.26,
-    0.34,
-    10.35,
-    20.44,
-    30.52,
-    40.61,
-    50.7,
-    60.8,
-    61.18,
-    61.26
-   ],
-   "score": 26.5,
-   "tier": "none",
-   "interval_median": 5.19,
-   "jitter_pct": 0.0,
-   "events": 15,
-   "span_seconds": 61.3,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.667,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.667,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "15 events over 61s, median gap 5.2s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 550)",
-    "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 6
-    }
-   ]
-  },
-  {
    "client": "192.168.10.12",
    "server": "172.217.11.46",
    "server_port": 80,
@@ -690,144 +616,6 @@
     {
      "beats": 1,
      "count": 6
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.12",
-   "server": "34.211.94.203",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255112.11,
-   "last_seen": 1499255163.461,
-   "packets": 24,
-   "bytes": 5915,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "aus5.mozilla.org",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.08,
-    0.08,
-    0.17,
-    0.17,
-    0.17,
-    0.2,
-    0.29,
-    10.31,
-    20.55,
-    30.79,
-    41.03,
-    51.27
-   ],
-   "score": 24.3,
-   "tier": "none",
-   "interval_median": 10.02,
-   "jitter_pct": 2.2,
-   "events": 13,
-   "span_seconds": 51.3,
-   "beat_coverage": 0.556,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.792,
-    "volume": 0.64,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "13 events over 51s, median gap 10.0s",
-    "jitter 2.2% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI aus5.mozilla.org is popular web infrastructure (Tranco rank 96)",
-    "destination address is Amazon (AS16509) but the name aus5.mozilla.org does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 9
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.12",
-   "server": "35.167.220.41",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255108.914,
-   "last_seen": 1499255160.133,
-   "packets": 27,
-   "bytes": 8184,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "incoming.telemetry.mozilla.org",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.08,
-    0.09,
-    0.17,
-    0.17,
-    0.18,
-    0.23,
-    0.23,
-    0.3,
-    0.32,
-    10.32,
-    20.42,
-    30.66,
-    40.9,
-    51.14
-   ],
-   "score": 24.2,
-   "tier": "none",
-   "interval_median": 10.0,
-   "jitter_pct": 2.4,
-   "events": 15,
-   "span_seconds": 51.1,
-   "beat_coverage": 0.556,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.79,
-    "volume": 0.639,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "15 events over 51s, median gap 10.0s",
-    "jitter 2.4% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI incoming.telemetry.mozilla.org is popular web infrastructure (Tranco rank 96)",
-    "destination address is Amazon (AS16509) but the name incoming.telemetry.mozilla.org does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 9
     }
    ]
   },
@@ -953,82 +741,6 @@
     {
      "beats": 6,
      "count": 1
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.12",
-   "server": "54.200.60.113",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255057.537,
-   "last_seen": 1499255118.962,
-   "packets": 30,
-   "bytes": 5902,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "303951d4c50efb2e991652225a6f02b1",
-   "quic": false,
-   "sni": "shavar.services.mozilla.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.08,
-    0.08,
-    0.17,
-    0.17,
-    0.18,
-    0.26,
-    0.3,
-    0.35,
-    10.35,
-    20.59,
-    30.83,
-    41.07,
-    51.31,
-    61.34,
-    61.34,
-    61.43
-   ],
-   "score": 22.9,
-   "tier": "none",
-   "interval_median": 5.04,
-   "jitter_pct": 0.0,
-   "events": 17,
-   "span_seconds": 61.4,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "17 events over 61s, median gap 5.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 550)",
-    "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 6
     }
    ]
   },
@@ -1171,78 +883,14 @@
      "count": 1
     }
    ]
-  },
-  {
-   "client": "192.168.10.14",
-   "server": "52.84.64.19",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1499255117.409,
-   "last_seen": 1499255157.718,
-   "packets": 24,
-   "bytes": 8313,
-   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
-   "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
-   "quic": false,
-   "sni": "tiles-cloudfront.cdn.mozilla.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16509,
-    "org": "AMAZON-02 - Amazon.com, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.07,
-    0.08,
-    0.08,
-    0.12,
-    0.18,
-    10.13,
-    20.18,
-    30.23,
-    40.27
-   ],
-   "score": 21.1,
-   "tier": "none",
-   "interval_median": 5.01,
-   "jitter_pct": 0.0,
-   "events": 12,
-   "span_seconds": 40.3,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.571,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.671,
-    "payload": 0.571,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "12 events over 40s, median gap 5.0s",
-    "jitter 0.0% of the interval",
-    "SNI tiles-cloudfront.cdn.mozilla.net is popular web infrastructure (Tranco rank 1986)",
-    "destination address is Amazon (AS16509) but the name tiles-cloudfront.cdn.mozilla.net does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    },
-    {
-     "beats": 2,
-     "count": 4
-    }
-   ]
   }
  ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 5
+  }
+ },
  "sessions": [],
  "flagged_sessions": 0,
  "dns_tunnels": [
@@ -2363,23 +2011,23 @@
   {
    "host": "192.168.10.14",
    "flows": 150,
-   "beacons": 7,
+   "beacons": 6,
    "max_score": 30.1,
    "dns_tunnels": 5
   },
   {
-   "host": "192.168.10.12",
-   "flows": 192,
-   "beacons": 6,
-   "max_score": 28.8,
-   "dns_tunnels": 6
-  },
-  {
    "host": "192.168.10.9",
    "flows": 63,
-   "beacons": 4,
+   "beacons": 3,
    "max_score": 34.2,
    "dns_tunnels": 3
+  },
+  {
+   "host": "192.168.10.12",
+   "flows": 192,
+   "beacons": 3,
+   "max_score": 28.8,
+   "dns_tunnels": 6
   },
   {
    "host": "192.168.10.15",
@@ -2509,7 +2157,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "linktypes": [
   1

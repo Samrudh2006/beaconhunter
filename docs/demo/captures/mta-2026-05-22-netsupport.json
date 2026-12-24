@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 1.2,
+ "elapsed_s": 0.3,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -203,366 +203,6 @@
   },
   {
    "client": "10.5.22.101",
-   "server": "184.29.90.9",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779481042.539,
-   "last_seen": 1779481497.218,
-   "packets": 44,
-   "bytes": 12135,
-   "ja3": "baaea5a8a169d44e97c782271126d7e2",
-   "ja3s": "15af977ce25de452b96affa2addb1036",
-   "quic": false,
-   "sni": "images-eds-ssl.xboxlive.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 16625,
-    "org": "AKAMAI-AS - Akamai Technologies, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.04,
-    0.1,
-    0.1,
-    0.15,
-    0.15,
-    0.18,
-    0.22,
-    45.23,
-    90.24,
-    135.24,
-    180.25,
-    225.26,
-    270.27,
-    315.27,
-    360.28,
-    405.28,
-    450.29,
-    454.68
-   ],
-   "score": 31.9,
-   "tier": "none",
-   "interval_median": 45.0,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 454.7,
-   "beat_coverage": 0.625,
-   "payload_consistency": 0.714,
-   "components": {
-    "regularity": 0.85,
-    "volume": 1.0,
-    "payload": 0.714,
-    "rarity": 1.0,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 8 min, median gap 45.0s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host",
-    "SNI images-eds-ssl.xboxlive.com is popular web infrastructure (Tranco rank 358)",
-    "destination address is Akamai (AS16625) but the name images-eds-ssl.xboxlive.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 16
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "23.194.131.55",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779481046.766,
-   "last_seen": 1779481497.217,
-   "packets": 41,
-   "bytes": 10213,
-   "ja3": "9816b750888d71259f1f9703c0ac5b41",
-   "ja3s": "15af977ce25de452b96affa2addb1036",
-   "quic": false,
-   "sni": "aefd.nelreports.net",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.03,
-    0.11,
-    0.15,
-    0.16,
-    0.16,
-    0.24,
-    0.3,
-    45.25,
-    90.25,
-    135.27,
-    180.27,
-    225.27,
-    270.27,
-    315.28,
-    360.29,
-    405.3,
-    450.31,
-    450.45
-   ],
-   "score": 29.5,
-   "tier": "none",
-   "interval_median": 45.0,
-   "jitter_pct": 0.0,
-   "events": 21,
-   "span_seconds": 450.5,
-   "beat_coverage": 0.625,
-   "payload_consistency": 0.714,
-   "components": {
-    "regularity": 0.85,
-    "volume": 1.0,
-    "payload": 0.714,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "21 events over 8 min, median gap 45.0s",
-    "jitter 0.0% of the interval",
-    "SNI aefd.nelreports.net is popular web infrastructure (Tranco rank 2205)",
-    "destination address is Akamai (AS20940) but the name aefd.nelreports.net does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 16
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "23.219.89.34",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779481100.527,
-   "last_seen": 1779481497.216,
-   "packets": 30,
-   "bytes": 4007,
-   "ja3": "74733683c64783252746599faa8d3880",
-   "ja3s": "2253c82f03b621c5144709b393fde2c9",
-   "quic": false,
-   "sni": "www.bing.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.04,
-    0.15,
-    0.34,
-    10.34,
-    55.34,
-    100.34,
-    145.36,
-    190.37,
-    235.37,
-    280.38,
-    325.38,
-    370.39,
-    396.69
-   ],
-   "score": 28.3,
-   "tier": "none",
-   "interval_median": 45.0,
-   "jitter_pct": 0.0,
-   "events": 16,
-   "span_seconds": 396.7,
-   "beat_coverage": 0.615,
-   "payload_consistency": 0.727,
-   "components": {
-    "regularity": 0.846,
-    "volume": 1.0,
-    "payload": 0.727,
-    "rarity": 0.383,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "16 events over 7 min, median gap 45.0s",
-    "jitter 0.0% of the interval",
-    "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 13
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "23.219.89.25",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779480843.825,
-   "last_seen": 1779481041.916,
-   "packets": 23,
-   "bytes": 3755,
-   "ja3": "0f2a712aabaddf669f27c9495d703705",
-   "ja3s": "2253c82f03b621c5144709b393fde2c9",
-   "quic": false,
-   "sni": "www.bing.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.02,
-    0.12,
-    0.22,
-    10.21,
-    55.22,
-    100.23,
-    145.24,
-    190.26,
-    198.09
-   ],
-   "score": 27.2,
-   "tier": "none",
-   "interval_median": 9.99,
-   "jitter_pct": 0.0,
-   "events": 12,
-   "span_seconds": 198.1,
-   "beat_coverage": 0.556,
-   "payload_consistency": 0.571,
-   "components": {
-    "regularity": 0.822,
-    "volume": 1.0,
-    "payload": 0.571,
-    "rarity": 0.419,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "12 events over 3 min, median gap 10.0s",
-    "jitter 0.0% of the interval",
-    "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 5
-    },
-    {
-     "beats": 5,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "23.219.89.33",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779480296.164,
-   "last_seen": 1779480453.453,
-   "packets": 21,
-   "bytes": 3706,
-   "ja3": "ca836749c2ec816eae767e0ac334cf19",
-   "ja3s": "2253c82f03b621c5144709b393fde2c9",
-   "quic": false,
-   "sni": "www.bing.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 1.0,
-   "asn": {
-    "asn": 20940,
-    "org": "AKAMAI-ASN1 Akamai International B.V."
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.05,
-    0.05,
-    0.2,
-    0.28,
-    10.34,
-    55.35,
-    100.35,
-    145.35,
-    157.29
-   ],
-   "score": 23.6,
-   "tier": "none",
-   "interval_median": 11.0,
-   "jitter_pct": 8.5,
-   "events": 11,
-   "span_seconds": 157.3,
-   "beat_coverage": 0.625,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.733,
-    "volume": 1.0,
-    "payload": 0.0,
-    "rarity": 0.591,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "11 events over 3 min, median gap 11.0s",
-    "jitter 8.5% of the interval",
-    "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 5
-    },
-    {
-     "beats": 4,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
    "server": "178.156.199.54",
    "server_port": 80,
    "proto": "TCP",
@@ -690,6 +330,12 @@
    ]
   }
  ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 5
+  }
+ },
  "sessions": [
   {
    "client": "10.5.22.101",
@@ -1704,7 +1350,7 @@
   {
    "host": "10.5.22.101",
    "flows": 190,
-   "beacons": 10,
+   "beacons": 5,
    "max_score": 74.2,
    "dns_tunnels": 3
   }
@@ -1724,7 +1370,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c98902e029affe57df373f91a6bb9f87acf8578"
+  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
  },
  "linktypes": [
   1

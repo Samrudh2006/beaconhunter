@@ -18,7 +18,7 @@
 <text x="464.8" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="middle" font-weight="400">70</text>
 <text x="604.4" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="middle" font-weight="400">80</text>
 <text x="744.0" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#93a4b8" text-anchor="middle" font-weight="400">90</text>
-<path d="M46.0,191.5 L115.8,185.5 L185.6,182.3 L255.4,169.2 L325.2,163.2 L395.0,155.6 L464.8,133.0 L534.6,107.3 L604.4,56.0 L674.2,56.0 L744.0,56.0" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+<path d="M46.0,173.3 L115.8,167.2 L185.6,156.7 L255.4,147.0 L325.2,127.1 L395.0,126.1 L464.8,107.3 L534.6,107.3 L604.4,56.0 L674.2,56.0 L744.0,56.0" fill="none" stroke="#2dd4bf" stroke-width="2"/>
 <path d="M46.0,137.0 L115.8,137.0 L185.6,145.2 L255.4,145.2 L325.2,161.3 L395.0,161.3 L464.8,177.5 L534.6,193.8 L604.4,193.8 L674.2,193.8 L744.0,201.8" fill="none" stroke="#fbbf24" stroke-width="2"/>
 <text x="54" y="60" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#2dd4bf" text-anchor="start" font-weight="400">precision</text>
 <text x="120" y="60" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="400">recall</text>

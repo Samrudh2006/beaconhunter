@@ -71,6 +71,16 @@ Penalties and discounts, applied after the sum:
 Tiers: high ≥ 75, medium ≥ 60, low ≥ 45. The CLI default flag threshold is 55,
 which is where the README's precision/recall pair was measured.
 
+**What is excluded, and why it is counted.** A finding whose client offered `h2`
+in its ALPN is dropped before it becomes a beacon and counted in
+`exclusions.browser_stack` in the capture result. The reason is measured rather
+than assumed: on the real benign captures, browser clients polling ad and
+analytics endpoints on a fixed interval were 12 of the 25 false positives, and
+none of the 9 true positives in the corpus offers `h2`. What it costs is a C2
+that itself negotiates HTTP/2, which this corpus contains none of; if one
+appears, the exclusion is where to look, and the count in the output says how
+much it is doing on any capture you point it at.
+
 **Reconnect beacons.** Flows that share `(client, server, port, proto)` are
 also scored on their start times, so a RAT that opens a new TCP connection for
 every check-in is detected even though each individual flow is short.

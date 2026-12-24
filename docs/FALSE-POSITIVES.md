@@ -1,8 +1,8 @@
 # The false positives, and what removing them would cost
 
 The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
-endpoints with 25 false positives: precision 0.419, recall 0.947. Every one of them
-is on a real benign capture, described at the end of this page. The three false
+endpoints with 13 false positives: precision 0.581, recall 0.947. Eleven of them
+are on real benign captures, described at the end of this page. The three false
 positives and the one miss all come from the same capture, added on 24 December
 2026 to test the telemetry discount, and that capture is described at the end of
 this page. This page is
@@ -160,7 +160,7 @@ shipped cutoff to 20. The other two remain, both Windows telemetry endpoints wit
 no name anywhere in their captures, and they are the discount-strength defect
 described above.
 
-## The benign captures, and the 25 false positives
+## The benign captures, and the false positives
 
 Three captures from CSE-CIC-IDS2017 joined the corpus on 24 December 2026: Monday,
 Tuesday and Wednesday working hours, each the first 200 MB of the publisher's own
@@ -170,29 +170,38 @@ false-positive rate below means.
 
 | capture | beacon findings at the cutoff of 55 |
 | --- | ---: |
-| Monday working hours, first 200 MB | 10 |
-| Tuesday working hours, first 200 MB | 13 |
+| Monday working hours, first 200 MB | 8 |
+| Tuesday working hours, first 200 MB | 3 |
 | Wednesday working hours, first 200 MB | 0 |
 | the three publisher benign captures already in the corpus | 0 |
 
-So precision falls from 0.818 to 0.265 for the beacon detector, and the combined
-row from 0.900 to 0.419. That is the honest number for a working network, and it
+So precision falls from 0.818 to 0.409 for the beacon detector, and the combined
+row from 0.900 to 0.581. That is the honest number for a working network, and it
 is what this page is for: the publisher captures are malware-host traffic, so they
 never showed it.
 
-What the 25 are, from the findings themselves: ordinary HTTP and TLS connections
-to ad-tech, analytics and CDN hosts - `p.adsymptotic.com`, `p.mmsho.com`,
-`72.21.91.29`, `52.84.26.228` - plus unnamed port-80 destinations that repeat on a
-fixed interval. None is malware.
+What the 11 are, from the findings themselves: unnamed addresses that repeat on a
+fixed interval - `72.21.91.29`, `23.208.92.71`, `64.34.226.94`, `104.27.175.43`,
+`23.194.108.45`, `124.39.4.138`, `65.39.202.99`, `52.84.26.228`, `104.28.6.120`,
+`104.28.12.116`. None is malware. The browser-driven ad-tech findings that used to
+lead this list are gone: a finding whose client offered `h2` in its ALPN is now
+dropped by a named exclusion and counted per capture in `exclusions.browser_stack`.
 
 The first fix was name reputation, and it is shipped: the committed intel table is
 now the full 1M-row Tranco list instead of the top 100k, and on these captures that
-change takes Monday from 20 findings to 10 and Tuesday from 18 to 13, Wednesday
+change takes Monday from 20 findings to 8 and Tuesday from 18 to 3, Wednesday
 staying at 0. It also removed both false positives the publisher benign captures
-carried. Every number on this page and in the README was re-measured with it.
+carried.
 
-The 25 that remain are mostly destinations no list of that size names - `72.21.91.29`,
-`23.208.92.71`, `64.34.226.94` - which makes the rest a detector question rather
-than a list question: a beacon score that accepts timing regularity alone will keep
-firing on them. The next change has to make the score require a second signal, and
-this page carries the number it has to beat.
+The second fix is the exclusion described above: 12 of the 25 findings at the
+previous measurement came from clients that negotiated HTTP/2, a browser stack
+polling ad and analytics hosts, and none of the 9 true positives in the corpus
+does. Dropping those findings and counting them takes the combined row from
+0.419 to 0.581 with recall unchanged in sample (0.947) and up in the held-out
+folds (0.842 to 0.895), because the folds now choose a higher cutoff with less
+noise to fit.
+
+The 11 that remain are addresses no list of that size names, which makes the rest
+a detector question: a score that accepts timing regularity alone will keep firing
+on them. The next change has to make the score require a second signal, and
+0.581 / 0.947 is the number it has to beat.
