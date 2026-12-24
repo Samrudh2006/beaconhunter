@@ -1,0 +1,117 @@
+{
+  "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
+  "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
+  "gated": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "dropped": [
+    {
+      "capture": "mta-2026-05-27-netsupport",
+      "server": "104.208.203.89",
+      "score": 48.9,
+      "asn": 8075,
+      "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation",
+      "was_a_labelled_endpoint": false
+    },
+    {
+      "capture": "mta-2026-11-12-cncmachinerms",
+      "server": "104.208.203.88",
+      "score": 51.5,
+      "asn": 8075,
+      "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation",
+      "was_a_labelled_endpoint": false
+    },
+    {
+      "capture": "mta-2026-11-16-netsupport",
+      "server": "52.123.128.14",
+      "score": 62.4,
+      "asn": 8075,
+      "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation",
+      "was_a_labelled_endpoint": false
+    }
+  ],
+  "labelled_endpoint_asns": {
+    "109.172.91.23": {
+      "asn": 48282,
+      "org": "VDSINA-AS Hosting technology LTD"
+    },
+    "104.248.130.195": {
+      "asn": 14061,
+      "org": "DIGITALOCEAN-ASN - DigitalOcean, LLC"
+    },
+    "173.232.146.62": {
+      "asn": 62904,
+      "org": "AS62904 - Eonix Corporation"
+    },
+    "85.137.253.64": {
+      "asn": 215428,
+      "org": "shinomiya Mykyta Skorobohatko"
+    },
+    "193.178.170.155": {
+      "asn": 48282,
+      "org": "VDSINA-AS Hosting technology LTD"
+    },
+    "89.110.110.119": {
+      "asn": 216071,
+      "org": "VDSINA SERVERS TECH FZCO"
+    },
+    "194.180.191.223": {
+      "asn": 39798,
+      "org": "MivoCloud MivoCloud SRL"
+    },
+    "185.163.47.217": {
+      "asn": 39798,
+      "org": "MivoCloud MivoCloud SRL"
+    },
+    "185.14.92.102": {
+      "asn": 58087,
+      "org": "FlorianKolb Florian Kolb"
+    },
+    "144.124.242.171": {
+      "asn": 216071,
+      "org": "VDSINA SERVERS TECH FZCO"
+    },
+    "5.252.177.69": {
+      "asn": 39798,
+      "org": "MivoCloud MivoCloud SRL"
+    },
+    "43.228.157.141": {
+      "asn": 403005,
+      "org": "BLATANTHOST - Blatant"
+    },
+    "195.63.128.106": {
+      "asn": 216071,
+      "org": "VDSINA SERVERS TECH FZCO"
+    },
+    "87.199.205.61": {
+      "asn": 216071,
+      "org": "VDSINA SERVERS TECH FZCO"
+    },
+    "93.152.209.36": {
+      "asn": 58215,
+      "org": "Omniline-net-as Omniline Investment s.r.o."
+    },
+    "83.141.88.113": {
+      "asn": 0,
+      "org": "Not routed"
+    }
+  },
+  "telemetry_asns": [
+    8068,
+    8075,
+    13335,
+    14618,
+    15169,
+    16509,
+    16625,
+    20940,
+    54113,
+    396982
+  ],
+  "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts telemetry destinations rather than dropping them",
+  "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk."
+}

@@ -1,0 +1,146 @@
+"""Where the held-out false positives come from, and what a telemetry gate would cost.
+
+All three false positives in the leave-one-capture-out run sit on one network:
+AS8075, Microsoft. None of the 19 labelled C2 endpoints sits on a telemetry ASN;
+they are on hosting providers (VDSINA, MivoCloud, DigitalOcean, Eonix and one
+unrouted address). This measures what a hard rule would do to the held-out run -
+drop any finding whose destination is on a telemetry ASN - and writes the result
+to results/telemetry_gate.json.
+
+It is a measurement of a rule, not a shipped rule. The engine already discounts
+telemetry destinations; this asks what a gate would buy and what it would risk.
+The risk is real and the file says so: on a corpus where a C2 is hosted on a
+hyperscaler, the gate would miss it.
+
+    python scripts/measure_telemetry_gate.py
+    python scripts/measure_telemetry_gate.py --check   # fail when the file is stale
+"""
+
+from __future__ import annotations
+
+import argparse
+import bisect
+import gzip
+import importlib.util
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from beaconhunter import asn as asnmod
+
+OUT = os.path.join(ROOT, "results", "telemetry_gate.json")
+
+
+def _holdout():
+    spec = importlib.util.spec_from_file_location("holdout", os.path.join(ROOT, "scripts", "holdout.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _asn_lookup():
+    rows = []
+    with gzip.open(os.path.join(ROOT, "data", "ip2asn-v4.tsv.gz"), "rt") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 5:
+                rows.append((int(parts[0]), int(parts[1]), int(parts[2]), parts[4]))
+    rows.sort()
+    starts = [row[0] for row in rows]
+
+    def lookup(ip: str) -> tuple[int, str]:
+        a, b, c, d = (int(part) for part in ip.split("."))
+        value = (a << 24) + (b << 16) + (c << 8) + d
+        index = bisect.bisect_right(starts, value) - 1
+        if index >= 0 and rows[index][1] >= value:
+            return rows[index][2], rows[index][3]
+        return 0, ""
+
+    return lookup
+
+
+def measure() -> dict:
+    holdout = _holdout()
+    lookup = _asn_lookup()
+    captures = json.load(open(os.path.join(ROOT, "results", "eval.json")))["captures"]
+    manifest = json.load(open(os.path.join(ROOT, "data", "manifest.json")))["captures"]
+    labels = {cap["id"]: [(row["ip"], row.get("port")) for row in (cap.get("c2") or [])]
+              for cap in manifest}
+
+    def hit(candidate, labelled):
+        port = candidate.get("port", candidate.get("server_port"))
+        return any(candidate["server"] == ip and (p is None or p == port) for ip, p in labelled)
+
+    tp = fp = fn = 0
+    dropped = []
+    labelled_asns = {}
+    for index, held in enumerate(captures):
+        train = captures[:index] + captures[index + 1:]
+        beacon = holdout.select(train, labels, "beacons")
+        session = holdout.select(train, labels, "sessions")
+        labelled = labels.get(held["id"], [])
+        for ip, _port in labelled:
+            number, org = lookup(ip)
+            labelled_asns[ip] = {"asn": number, "org": org}
+        flagged = ([c for c in holdout.candidates(held, "beacons") if c["score"] >= beacon["threshold"]]
+                   + [c for c in holdout.candidates(held, "sessions") if c["score"] >= session["threshold"]])
+        kept = []
+        for candidate in flagged:
+            number, org = lookup(candidate["server"])
+            if number in asnmod.TELEMETRY_ASNS:
+                dropped.append({"capture": held["id"], "server": candidate["server"], "score": candidate["score"],
+                                "asn": number, "org": org, "was_a_labelled_endpoint": hit(candidate, labelled)})
+            else:
+                kept.append(candidate)
+        found = {ip for ip, port in labelled
+                 if any(c["server"] == ip and (port is None or port == c.get("port", c.get("server_port")))
+                        for c in kept)}
+        tp += len(found)
+        fp += sum(1 for c in kept if not hit(c, labelled))
+        fn += len({ip for ip, _ in labelled}) - len(found)
+
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    return {
+        "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
+        "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
+        "gated": {"tp": tp, "fp": fp, "fn": fn, "precision": round(precision, 3), "recall": round(recall, 3)},
+        "dropped": dropped,
+        "labelled_endpoint_asns": labelled_asns,
+        "telemetry_asns": sorted(asnmod.TELEMETRY_ASNS),
+        "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts "
+                       "telemetry destinations rather than dropping them",
+        "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint "
+                    "in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk.",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    measured = measure()
+    if args.check:
+        if not os.path.exists(OUT):
+            print("results/telemetry_gate.json is missing; run scripts/measure_telemetry_gate.py")
+            return 1
+        committed = json.load(open(OUT, encoding="utf-8"))
+        if committed != measured:
+            print("results/telemetry_gate.json is stale; run scripts/measure_telemetry_gate.py")
+            return 1
+        print("results/telemetry_gate.json matches the measurement")
+        return 0
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump(measured, fh, indent=2)
+        fh.write("\n")
+    gated = measured["gated"]
+    print("gated held-out: tp %d fp %d fn %d precision %.3f recall %.3f, dropped %d finding(s)"
+          % (gated["tp"], gated["fp"], gated["fn"], gated["precision"], gated["recall"], len(measured["dropped"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
