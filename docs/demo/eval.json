@@ -6,11 +6,11 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "e342d6b85721738ef4af5dbc8bebba8d5975c571"
+  "commit": "8a63348d6cf6e4a7cb90a4ad5aa2f309c7e8d302"
  },
  "combined": {
   "tp": 18,
-  "fp": 3,
+  "fp": 2,
   "fn": 1,
   "captures_detected": 14,
   "malware_captures": 15,
@@ -202,7 +202,7 @@
   ],
   "endpoints_matched": 18,
   "endpoints_total": 19,
-  "precision": 0.857,
+  "precision": 0.9,
   "recall": 0.947
  },
  "dns": {
@@ -240,11 +240,11 @@
   {
    "threshold": 40,
    "tp": 10,
-   "fp": 6,
+   "fp": 4,
    "fn": 10,
    "endpoints_matched": 9,
    "endpoints_total": 19,
-   "precision": 0.625,
+   "precision": 0.714,
    "recall": 0.474,
    "captures_detected": 8,
    "malware_captures": 15
@@ -252,11 +252,11 @@
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 3,
+   "fp": 2,
    "fn": 10,
    "endpoints_matched": 9,
    "endpoints_total": 19,
-   "precision": 0.769,
+   "precision": 0.833,
    "recall": 0.474,
    "captures_detected": 8,
    "malware_captures": 15
@@ -264,11 +264,11 @@
   {
    "threshold": 50,
    "tp": 9,
-   "fp": 3,
+   "fp": 2,
    "fn": 11,
    "endpoints_matched": 8,
    "endpoints_total": 19,
-   "precision": 0.75,
+   "precision": 0.818,
    "recall": 0.421,
    "captures_detected": 7,
    "malware_captures": 15
@@ -276,11 +276,11 @@
   {
    "threshold": 55,
    "tp": 9,
-   "fp": 3,
+   "fp": 2,
    "fn": 11,
    "endpoints_matched": 8,
    "endpoints_total": 19,
-   "precision": 0.75,
+   "precision": 0.818,
    "recall": 0.421,
    "captures_detected": 7,
    "malware_captures": 15
@@ -615,7 +615,7 @@
     {
      "server": "132.226.8.169",
      "port": 80,
-     "score": 37.0,
+     "score": 16.7,
      "interval": 2.7,
      "events": 12,
      "method": "single-flow",
@@ -1932,7 +1932,7 @@
     {
      "server": "208.95.112.1",
      "port": 80,
-     "score": 44.1,
+     "score": 19.9,
      "interval": 15.0,
      "events": 8,
      "method": "single-flow",
@@ -2336,17 +2336,6 @@
      "is_c2": false
     },
     {
-     "server": "192.229.211.108",
-     "port": 80,
-     "score": 56.6,
-     "interval": 40.98,
-     "events": 9,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "34.130.217.52",
      "port": 443,
      "score": 36.2,
@@ -2356,6 +2345,17 @@
      "sni": null,
      "tier": "none",
      "is_c2": true
+    },
+    {
+     "server": "192.229.211.108",
+     "port": 80,
+     "score": 25.5,
+     "interval": 40.98,
+     "events": 9,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
     },
     {
      "server": "52.113.194.132",

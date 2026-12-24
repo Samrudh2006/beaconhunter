@@ -575,8 +575,18 @@ def analyze_capture(
                 quic_unparsed += 1
         anomaly_evidence = 0.0
         reasons: list[str] = []
+        # An HTTP check-in carries its name in the Host header, not in a TLS
+        # SNI.  Without this, every plain-HTTP connection on a working network
+        # is judged as an unnamed destination: a 200 MB prefix of real benign
+        # traffic produced 40 beacon findings at the shipped cutoff, led by
+        # unnamed port-80 connections to ad and telemetry hosts.
+        http_name = None
+        if not sni and f.client_payload:
+            request = httpmod.parse_request(f.client_payload)
+            if request and request.host and not request.host_is_ip:
+                http_name = request.host
         benign_evidence, benign_reasons = benign_evidence_for(
-            sni, f.server, popular, asn_lookup, ip_names.get(f.server))
+            sni or http_name, f.server, popular, asn_lookup, ip_names.get(f.server))
         if ja3 and ja3 in blocklist:
             anomaly_evidence = 1.0
             reasons.append("JA3 matches the abuse.ch blocklist")

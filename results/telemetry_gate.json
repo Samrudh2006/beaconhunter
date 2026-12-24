@@ -3,9 +3,9 @@
   "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
   "gated": {
     "tp": 18,
-    "fp": 3,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.857,
+    "precision": 0.9,
     "recall": 0.947
   },
   "dropped": [],

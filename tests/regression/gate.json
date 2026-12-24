@@ -18,10 +18,28 @@
         "session_recall": 0.842
       },
       "published": "README results table, docs/facts.html, docs/FALSE-POSITIVES.md, docs/CORPUS-PLAN.md, hub figures"
+    },
+    {
+      "date": "2026-12-24",
+      "change": "beacon scoring reads the HTTP Host header as a name",
+      "why": "a 200 MB prefix of real benign traffic (CIC-IDS2017 Monday) produced 40 beacon findings at the shipped cutoff, and plain HTTP carries its name in the Host header rather than a TLS SNI. Using it removed one corpus false positive and halved the benign findings; the misses are unchanged.",
+      "before": {
+        "beacon_precision": 0.75,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "after": {
+        "beacon_precision": 0.818,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
     }
   ],
   "minimum": {
-    "beacon_precision": 0.75,
+    "beacon_precision": 0.818,
     "beacon_recall": 0.421,
     "session_precision": 1.0,
     "session_recall": 0.842,

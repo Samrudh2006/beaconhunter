@@ -10,7 +10,7 @@
  "start_ts": 1796144040.653,
  "end_ts": 1796144781.779,
  "duration_s": 741.1,
- "elapsed_s": 0.6,
+ "elapsed_s": 0.2,
  "monitored_hosts": [
   "10.12.1.234"
  ],
@@ -99,7 +99,7 @@
    "quic": false,
    "sni": null,
    "alpn": [],
-   "benign_evidence": 0.0,
+   "benign_evidence": 1.0,
    "asn": {
     "asn": 53334,
     "org": "TUT-AS - Total Uptime Technologies, LLC"
@@ -114,7 +114,7 @@
     90.07,
     90.11
    ],
-   "score": 44.1,
+   "score": 19.9,
    "tier": "none",
    "interval_median": 15.0,
    "jitter_pct": 0.0,
@@ -132,7 +132,8 @@
    "reasons": [
     "8 events over 2 min, median gap 15.0s",
     "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host"
+    "destination is rarely contacted by this host",
+    "SNI ip-api.com is popular web infrastructure (Tranco rank 357)"
    ],
    "histogram": [
     {
@@ -422,7 +423,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "e342d6b85721738ef4af5dbc8bebba8d5975c571"
+  "commit": "8a63348d6cf6e4a7cb90a4ad5aa2f309c7e8d302"
  },
  "linktypes": [
   1

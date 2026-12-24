@@ -1,7 +1,7 @@
 # The false positives, and what removing them would cost
 
 The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
-endpoints with 3 false positives: precision 0.857, recall 0.947. The three false
+endpoints with 2 false positives: precision 0.900, recall 0.947. The three false
 positives and the one miss all come from the same capture, added on 24 December
 2026 to test the telemetry discount, and that capture is described at the end of
 this page. This page is
@@ -100,7 +100,7 @@ any held-out finding whose destination ASN is in `TELEMETRY_ASNS`:
 
 | rule | TP | FP | FN | precision | recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| either detector, as shipped | 18 | 2 | 0 | 0.900 | 1.000 |
+| either detector, as shipped | 18 | 2 | 1 | 0.900 | 0.947 |
 | with the telemetry gate | 18 | 0 | 0 | 1.000 | 1.000 |
 
 Two findings dropped, both false positives, neither a labelled endpoint. Every
@@ -148,3 +148,13 @@ three false positives and costs the one true positive, taking the held-out run t
 18 TP / 0 FP / 1 FN - precision 1.000, recall 0.947 - which is the honest price of
 the rule rather than the 1.000/1.000 it appeared to cost when the corpus contained
 no hyperscaler-hosted C2.
+
+## One of the three went, from a capture that is not in the corpus
+
+Reading the HTTP Host header as a name - the fix that came out of the first real
+benign capture - removed one of the three false positives this page used to
+describe: an unnamed port-80 destination whose name was in the request all along.
+It also halved the beacon findings on 200 MB of benign traffic, from 40 at the
+shipped cutoff to 20. The other two remain, both Windows telemetry endpoints with
+no name anywhere in their captures, and they are the discount-strength defect
+described above.

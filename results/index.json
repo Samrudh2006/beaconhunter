@@ -43,7 +43,7 @@
    "flagged_beacons": 0,
    "flagged_sessions": 2,
    "flagged_dns": 0,
-   "top_score": 37.0,
+   "top_score": 16.7,
    "monitored_hosts": [
     "10.2.2.37"
    ]
@@ -300,7 +300,7 @@
    "duration_s": 1882.9,
    "flows": 194,
    "packets": 31449,
-   "flagged_beacons": 3,
+   "flagged_beacons": 2,
    "flagged_sessions": 0,
    "flagged_dns": 0,
    "top_score": 78.1,

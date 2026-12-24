@@ -10,7 +10,7 @@
  "start_ts": 1770054562.348,
  "end_ts": 1770054876.303,
  "duration_s": 314.0,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.1,
  "monitored_hosts": [
   "10.2.2.37"
  ],
@@ -31,7 +31,7 @@
    "quic": false,
    "sni": null,
    "alpn": [],
-   "benign_evidence": 0.0,
+   "benign_evidence": 1.0,
    "asn": {
     "asn": 31898,
     "org": "ORACLE-BMC-31898 - Oracle Corporation"
@@ -50,7 +50,7 @@
     114.54,
     128.88
    ],
-   "score": 37.0,
+   "score": 16.7,
    "tier": "none",
    "interval_median": 2.7,
    "jitter_pct": 0.0,
@@ -68,7 +68,8 @@
    "reasons": [
     "12 events over 2 min, median gap 2.7s",
     "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host"
+    "destination is rarely contacted by this host",
+    "SNI checkip.dyndns.org is popular web infrastructure (Tranco rank 457)"
    ],
    "histogram": [
     {
@@ -1346,7 +1347,7 @@
    "host": "10.2.2.37",
    "flows": 124,
    "beacons": 10,
-   "max_score": 37.0,
+   "max_score": 16.7,
    "dns_tunnels": 3
   }
  ],
@@ -1365,7 +1366,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "e342d6b85721738ef4af5dbc8bebba8d5975c571"
+  "commit": "8a63348d6cf6e4a7cb90a4ad5aa2f309c7e8d302"
  },
  "linktypes": [
   1
