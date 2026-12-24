@@ -24,31 +24,6 @@ DESCRIPTION = ("C2 beacon detector over packet captures: parses pcap and pcapng,
                "check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the "
                "flows that behave like command and control.")
 
-INDEX_PAGE = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>BeaconHunter - live demo</title>
-<meta http-equiv="refresh" content="0; url=./demo/">
-<link rel="canonical" href="./demo/">
-<meta name="description" content="{description}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="BeaconHunter - C2 detection over packet captures">
-<meta property="og:description" content="{description}">
-<meta property="og:url" content="https://samrudh2006.github.io/beaconhunter/">
-<meta property="og:image" content="https://samrudh2006.github.io/beaconhunter/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BeaconHunter - C2 detection over packet captures">
-<meta name="twitter:description" content="{description}">
-<meta name="twitter:image" content="https://samrudh2006.github.io/beaconhunter/og.png">
-<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
-<style>body{{background:#0b0f14;color:#dbe4ee;font:14px system-ui;display:grid;place-items:center;height:100vh;margin:0}}a{{color:#2dd4bf}}</style>
-<script type="application/ld+json">
-{jsonld}
-</script>
-</head><body><p>Opening the BeaconHunter demo... <a href="./demo/">continue</a></p></body></html>
-"""
 
 
 def _external_property() -> dict | None:
@@ -125,13 +100,6 @@ def structured_data(evaluated: dict, bench: dict) -> dict:
     return block
 
 
-def write_index(block: dict) -> None:
-    page = INDEX_PAGE.format(description=DESCRIPTION,
-                             jsonld=json.dumps(block, indent=1))
-    with open(os.path.join(ROOT, "docs", "index.html"), "w") as fh:
-        fh.write(page)
-
-
 def write_facts_block(block: dict, path: str) -> None:
     with open(path) as fh:
         page = fh.read()
@@ -192,7 +160,12 @@ def main() -> None:
     with open(os.path.join(ROOT, "results", "bench.json")) as fh:
         bench = json.load(fh)
     block = structured_data(evaluated, bench)
-    write_index(block)
+    # docs/index.html is the design lane's landing page, built by its own
+    # generator. This script does not write that page: it rewrites the schema.org
+    # block inside it, the same way it treats the facts page and the two console
+    # pages. Two generators writing one file is what left the entry page a
+    # redirect stub with no block in it.
+    write_facts_block(block, os.path.join(ROOT, "docs", "index.html"))
     write_facts_block(block, os.path.join(ROOT, "docs", "facts.html"))
     # The console page carries the same block, in its own source and in the
     # copy the site serves, so neither can quote yesterday's numbers.

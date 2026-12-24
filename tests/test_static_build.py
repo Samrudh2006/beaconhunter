@@ -45,8 +45,16 @@ class StructuredDataTests(unittest.TestCase):
     def test_the_facts_page_matches_the_generator(self):
         self.assertEqual(self._committed("docs", "facts.html"), self.block)
 
-    def test_the_entry_page_matches_the_generator(self):
+    def test_the_entry_page_keeps_the_block_the_results_produce(self):
+        # The landing page itself belongs to the design lane and is built by its
+        # own generator. What this test owns is the invisible part: the block has
+        # to be there, and it has to say what the committed results say.
         self.assertEqual(self._committed("docs", "index.html"), self.block)
+
+    def test_the_entry_page_still_sends_people_to_the_demo(self):
+        with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as handle:
+            page = handle.read()
+        self.assertIn("./demo/", page)
 
     def test_the_console_page_matches_the_generator(self):
         self.assertEqual(self._committed("beaconhunter", "web", "index.html"), self.block)
