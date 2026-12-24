@@ -184,7 +184,12 @@ What the 40 are, from the findings themselves: ordinary HTTP and TLS connections
 to ad-tech and analytics hosts - `p.adsymptotic.com`, `prebid.districtm.ca`,
 `js.brealtime.com` - plus unnamed port-80 destinations, most of which now carry a
 name from the HTTP Host header and still repeat on a fixed interval. None is
-malware. The next honest fix is name reputation over a larger list: the 1M-row
-Tranco list instead of the committed 100k one takes Monday's findings from 20 to
-15, measured but not yet shipped because the intel table is committed and swapping
-it moves every score.
+malware.
+
+The next honest fix is name reputation over a larger list, and it is measured:
+scoring the same three captures with the 1M-row Tranco list instead of the
+committed 100k one takes them from 20, 18 and 0 findings to 15, 17 and 0 - six of
+the 38 go, a sixth of the noise, and the 32 that remain are mostly unnamed port-80
+destinations and ad-tech hosts that are not in either list. Not shipped yet: the
+intel table is committed and swapping it moves every score in the project, so it
+needs a full regeneration, not an edit.
