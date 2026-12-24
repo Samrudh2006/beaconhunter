@@ -1,10 +1,30 @@
 {
-  "note": "Minimum published metrics. Computed by tests/regression/gate.py from results/captures/*.json and data/manifest.json; CI fails below these.",
+  "note": "Minimum published metrics. Computed by tests/regression/gate.py from results/captures/*.json and data/manifest.json; CI fails below these, and tests/test_gate_history.py fails when the measured value stops equalling the minimum, so a number can only move by editing this file on purpose.",
+  "history": [
+    {
+      "date": "2026-12-24",
+      "change": "corpus grew from 18 captures to 19",
+      "why": "2024-06-17 was added because it carries the only labelled endpoint found on a telemetry ASN, which is what prices the telemetry discount. It brings 3 false positives (194.67.193.206 on two ports, 192.229.211.108) and 1 false negative (34.130.217.52, Google Cloud, scored 36.2 against the cutoff of 55 with the discount and 68.0 without it).",
+      "before": {
+        "beacon_precision": 1.0,
+        "beacon_recall": 0.444,
+        "session_precision": 1.0,
+        "session_recall": 0.889
+      },
+      "after": {
+        "beacon_precision": 0.75,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "published": "README results table, docs/facts.html, docs/FALSE-POSITIVES.md, docs/CORPUS-PLAN.md, hub figures"
+    }
+  ],
   "minimum": {
-    "beacon_precision": 0.889,
-    "beacon_recall": 0.389,
-    "session_precision": 0.889,
-    "session_recall": 0.889,
+    "beacon_precision": 0.75,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842,
     "dns_detected": 1
   }
 }
