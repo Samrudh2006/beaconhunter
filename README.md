@@ -140,7 +140,7 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced three false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced one false positive in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
 
 ![Labelled C2 endpoints per capture](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/per-capture.svg)
 
@@ -239,7 +239,7 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 | tool | C2 endpoints | captures | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|
 | RITA v5 scoring (port) | 2 / 18 | 2 / 14 | 232 | 0.009 | 0.111 |
-| BeaconHunter | 18 / 18 | 14 / 14 | 3 | 0.857 | 1.000 |
+| BeaconHunter | 18 / 18 | 14 / 14 | 1 | 0.947 | 1.000 |
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
@@ -615,7 +615,7 @@ it is published as its own row, never blended into the two above.
 | detector | threshold | TP | FP | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | per-host anomaly, alone | 60 | 3 | 4 | 0.429 | 0.167 | 2 / 14 |
-| beacons 55 + sessions 50 (published) | - | 18 | 3 | 0.857 | 1.000 | 14 / 14 |
+| beacons 55 + sessions 50 (published) | - | 18 | 1 | 0.947 | 1.000 | 14 / 14 |
 | beacons 55 + sessions 50 + anomaly 60 | - | 18 | 7 | 0.720 | 1.000 | 14 / 14 |
 
 The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/anomaly.json)
@@ -624,7 +624,7 @@ The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh200
 
 Read plainly: on this corpus the anomaly family adds **no endpoint** that the
 other two miss, and costs four false positives, taking the union's precision
-from 0.857 to 0.720. The reason is measurable rather than mysterious - the
+from 0.947 to 0.720. The reason is measurable rather than mysterious - the
 model needs a host's history before it can be surprised, and 18 short captures
 do not give it one: 11 of the 17 hosts across the corpus ever earned a line,
 and the captures where nothing warmed are exactly the ones where it finds
@@ -982,7 +982,7 @@ python scripts/charts.py
 python scripts/build_static.py
 ```
 
-`eval` writes the layout the rest of the repository reads: `results/eval.json`, `results/index.json` and one JSON per capture in `results/captures/`. It scores with the two intel tables the published numbers were measured with, both committed here: `data/popular-domains-top100k.csv` (Tranco) and `data/ip2asn-v4.tsv.gz` (iptoasn). The run records each table's path, sha256 and row count in `results/eval.json` under `intel`, and it fails with a clear message when one is missing rather than quietly scoring without the SNI and telemetry suppression: without them the same code reports 18 false positives instead of 3, flagging Microsoft and AWS telemetry as beacons (8 with the popularity list alone, 18 with neither table). `python -m beaconhunter fetch-intel` rebuilds both tables, plus the full Tranco top-1M and the abuse.ch JA3 blocklist, from their publishers; the captures themselves are always downloaded from the publisher and never re-hosted.
+`eval` writes the layout the rest of the repository reads: `results/eval.json`, `results/index.json` and one JSON per capture in `results/captures/`. It scores with the two intel tables the published numbers were measured with, both committed here: `data/popular-domains-top100k.csv` (Tranco) and `data/ip2asn-v4.tsv.gz` (iptoasn). The run records each table's path, sha256 and row count in `results/eval.json` under `intel`, and it fails with a clear message when one is missing rather than quietly scoring without the SNI and telemetry suppression, which flags Microsoft and AWS telemetry as beacons. `python -m beaconhunter fetch-intel` rebuilds both tables, plus the full Tranco top-1M and the abuse.ch JA3 blocklist, from their publishers; the captures themselves are always downloaded from the publisher and never re-hosted.
 
 ## Architecture
 

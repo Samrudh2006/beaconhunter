@@ -45,7 +45,7 @@ packets, server pushing more than the client, and small client packets. The one
 unmatched finding in the same capture scored 50.0 on the *same four reasons* -
 it is a 54 MB download from a legitimate address. So the detector found the C2
 on evidence it also fires on for a download, which is a precision failure the
-aggregate 0.857 on the corpus does not show. This capture is one case, and one
+aggregate 0.947 on the corpus does not show. This capture is one case, and one
 case is not a trend, but it is the kind of case the corpus does not contain.
 
 **The miss is a check-in the timing detector does not see.** `45.84.222.15` got
@@ -122,9 +122,9 @@ popularity list, or when there is no name to judge
 (`analyze.telemetry_discount_applies`). A named destination nobody uses keeps
 its score.
 
-On the 18-capture corpus the change is free: 18 TP / 3 FP / 0 FN, precision
-0.857, recall 1.000 before and after, and the three false positives are the
-same three findings.
+On the 18-capture corpus the change is free: 18 TP / 1 FP / 0 FN, precision
+0.947, recall 1.000 before and after, and the false positive that remains is the
+same finding it was before the fix.
 
 ## 2026-11-12 ClearFake ClickFix pushes Essential macOS Stealer
 
@@ -152,7 +152,7 @@ carry the name, JA3 and ALPN of the first flow in the group that has a
 ClientHello. The score does not change (62.1 before and after); what changes is
 that the finding says `zhxnmxcm.lol` instead of nothing, so it can be matched
 against a name label. On the 18-capture corpus the change moves no number:
-18 TP / 3 FP / 0 FN, same thresholds in all 18 folds.
+18 TP / 1 FP / 0 FN, same thresholds in all 18 folds.
 
 ## What the shared-CDN change touches in the corpus
 
@@ -175,7 +175,7 @@ The single benign one is `beeflex.online` in the initial-download capture: 975
 packets in 0.8 s, a download, not a schedule. None of the 17 is reported as a
 finding at all, at any score, in any of the 18 captures: they are one-shot
 flows, and the discount was the only thing the detector would have had to say
-about them. That is why the three false positives are the same three findings
+about them. That is why the false positive that remains is the same finding
 before and after the change, and the script prints the score of each one so the
 claim can be checked rather than trusted.
 

@@ -105,7 +105,7 @@ half of the second fact is what separates an implant from a download host: a
 host that fetches a file by address sends a few request bytes and receives
 megabytes, while a check-in or an upload session sends at least as much as it
 receives. Without that test two bare-IP download hosts in the corpus are
-flagged and combined precision falls from 0.857 to 0.783.
+flagged; with it they are not.
 
 The two detectors are reported separately because they measure different
 behaviours.
