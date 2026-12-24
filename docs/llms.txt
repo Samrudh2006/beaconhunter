@@ -14,7 +14,8 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 ## Measured results
 
 - Corpus: 18 public captures: 14 malware, 3 controls, 1 DNS tunnel; 1,803,589 packets, 491,025 flows. The corpus the cutoffs were tuned on.
-- Combined detectors at cutoffs beacon 55 / session 50: 18 labelled C2 endpoints across the 18 captures. 18 of 18 endpoints, 14 of 14 malware captures, precision 0.857, recall 1.000 (18 TP, 3 FP, 0 FN).
+- Combined detectors at cutoffs beacon 55 / session 50, on the 22 captures the tool ships against: 18 of 19 labelled C2 endpoints, precision 0.581, recall 0.947 (18 TP, 13 FP, 1 FN). Precision is 18 of 31 flagged, measured against real benign traffic at the shipped cutoffs; recall is 18 of 19 endpoints. The page states the same pair.
+- The same detectors, leave-one-capture-out on the 18 malware captures: precision 0.567, recall 0.895 (17 TP, 13 FP, 2 FN). A different corpus and a different question - held out, not shipped - so it is not interchangeable with the pair above.
 - Each detector alone: Same corpus. Beacon: 9 TP, 1 FP, precision 0.900, recall 0.444; session: 16 TP, 2 FP, precision 0.889, recall 0.889.
 - Leave-one-capture-out: 18 folds; the threshold is chosen on the other 17 captures and applied once. Beacon 8 TP, 1 FP, 10 FN (0.889 / 0.444); session 16 TP, 2 FP, 2 FN (0.889 / 0.889); cutoff 55 and 50 chosen in all 18 folds.
 - RITA v5 scoring port on the same corpus: Same labelled endpoints, different units and filtering. 2 of 18 endpoints, 232 unmatched flags, precision 0.009, recall 0.111.
