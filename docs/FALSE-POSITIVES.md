@@ -79,7 +79,12 @@ beacon.** It applies at 0.85 and the finding still crosses, because 245 s median
 gap with 0.1% jitter is a beacon shape whatever the destination, and a discount
 multiplies rather than caps. A discount of 0.51 would clear both.
 
-That is not changed here. A stronger discount moves every telemetry finding in the
+The discount has since been raised to 0.55 (BH-41), which clears both. It was
+fitted on all 18 captures, so the held-out row is in-sample for this one
+parameter; that is stated on the page and in the result rather than presented as
+a clean held-out number. A split-half fit is the next measurement.
+
+A stronger discount moves every telemetry finding in the
 corpus, and the honest way to price it is the same corpus with a
 hyperscaler-hosted C2 in it - which this page is the reason to build. The size of
 the change is recorded instead: 0.51 rather than 0.45, and the two findings it

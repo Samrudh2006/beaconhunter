@@ -906,7 +906,11 @@ above 0.55 changes any number, and no true positive is lost at any of them. 0.55
 is the smallest value that clears the measured defect, so it is the one that
 ships.
 
-**Cost.** A C2 hosted on a hyperscaler that also names itself in the platform's
+**Cost.** The value was chosen on all 18 captures, so the held-out rows are
+in-sample for this one parameter. That is a real weakening of the held-out claim
+and it is stated on every page that carries the number; a split-half fit, choosing
+the discount on one half and reporting the other untouched, is the next
+measurement. A C2 hosted on a hyperscaler that also names itself in the platform's
 own domains would now be discounted at 0.55 instead of 0.45. No labelled endpoint
 in this corpus is on a telemetry ASN, so the corpus cannot price that risk - which
 is the same reason the hard telemetry gate stays unshipped. The held-out row is

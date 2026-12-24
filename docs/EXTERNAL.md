@@ -324,7 +324,10 @@ and `scripts/measure_telemetry_gate.py` said what would clear them: a
 0.51 clears one of the two because the fold cutoffs move with the scores: with the
 finding at 47.2 the fold prefers 45, where it still crosses. 0.55 clears both, and
 0.60 buys nothing that 0.55 does not, so 0.55 ships as the smallest value that
-clears the measured defect. No true positive is lost at any of the three values
+clears the measured defect. This parameter was chosen on all 18 captures, which
+means the held-out rows in the table above are in-sample for it; they are
+reported with that caveat rather than as a clean held-out result, and a
+split-half fit is the next measurement. No true positive is lost at any of the three values
 and no other published row moves. The cost is named: a hyperscaler-hosted C2 that
 names itself inside the platform's own domains would be discounted at 0.55, and
 this corpus has no such case.
