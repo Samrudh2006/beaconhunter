@@ -119,6 +119,14 @@ def _apply_penalties(score, destination_ports: int) -> None:
 def _non_routable(ip: str) -> bool:
     if pkt.is_local(ip):
         return True
+    # IPv6 link-local and multicast.  A real benign capture (CIC-IDS2017
+    # Monday) put ff02::1 at the top of the ranking at 80.6, because every
+    # neighbour-discovery announcement is periodic and a link-local multicast
+    # group is not a peer at all.  is_local covers IPv4 only, so these were
+    # scored as if they were outbound C2.
+    low = ip.lower()
+    if low.startswith("ff") or low.startswith("fe80:") or low.startswith("::"):
+        return True
     if ip.startswith(("224.", "225.", "226.", "227.", "228.", "229.", "230.",
                       "231.", "232.", "233.", "234.", "235.", "236.", "237.",
                       "238.", "239.", "255.")):
@@ -481,6 +489,8 @@ def analyze_capture(
     for f in table.flows():
         if f.proto == 17 and (f.cport == 53 or f.sport_srv == 53):
             continue  # DNS is scored by the tunnel module
+        if f.proto == 17 and (f.cport == 123 or f.sport_srv == 123):
+            continue  # NTP is periodic by design; a poll interval is not a check-in
         if f.client not in protected:
             continue
         if not include_internal and _non_routable(f.server):
