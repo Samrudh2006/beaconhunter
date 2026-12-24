@@ -78,9 +78,12 @@ parsing, if the alert or app-layer counts move, or if the ETERNALBLUE record
 stops being reported as carrying no app-layer object. The slice cannot reproduce
 386,782 and does not claim to; it proves the reader still reads real Suricata
 output the same way.
-Zeek input is already read by `live.ZeekConnSource` (TSV with a `#fields` header,
-or JSON lines, with `--follow`), checked against Zeek's own `conn.log` from its
-btest baselines rather than a file written here.
+Zeek input is read by `live.ZeekConnSource` (TSV with a `#fields` header, or JSON
+lines, with `--follow`). `interop/zeek/conn.log` is Zeek's own `conn.log` from its
+btest baselines, committed with its sha256, and `scripts/check_zeek_fixture.py`
+re-reads it on every push: 5 connections, ports 21/33582/37835/56666/56667, 95
+packets, and the check fails if any of those move. Five connections is format
+coverage, not volume, and the manifest says exactly that.
 
 **What it is not.** Not a SIEM. Not a live network sensor: it does not tap an
 interface, and it does not ingest telemetry at scale. It reads capture files -

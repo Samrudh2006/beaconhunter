@@ -1,0 +1,17 @@
+{
+  "source": "Zeek's own btest baseline: testing/btest/Files/zeek-cut-logs/conn.log from the zeek/zeek repository",
+  "fixture": "interop/zeek/conn.log",
+  "sha256": "f22bbc26028a2e6db41071f7e9d4738402b08b441f6fc5770baaa8cb80e04ad1",
+  "expected": {
+    "connections": 5,
+    "ports": [
+      21,
+      33582,
+      37835,
+      56666,
+      56667
+    ],
+    "total_packets": 95
+  },
+  "not_volume": "5 connections: this proves the reader reads Zeek's own output, not that it scales."
+}
