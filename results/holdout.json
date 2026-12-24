@@ -541,6 +541,162 @@
    ]
   }
  },
+ "held_out_combined": {
+  "detector": "beacons or sessions",
+  "folds": 18,
+  "tp": 18,
+  "fp": 3,
+  "fn": 0,
+  "precision": 0.857,
+  "recall": 1.0,
+  "f1": 0.923,
+  "per_fold": [
+   {
+    "held_out": "mta-2026-01-22-remcos",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-01-29-njrat",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-02-02-ghostweaver",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-03-12-remcos",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-05-22-netsupport",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-05-27-netsupport",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 2,
+    "fp": 1,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-08-06-remcos",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-08-12-two-rats",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-09-08-xworm",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-09-15-meshagent",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-09-30-cncmachinerms",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-11-12-cncmachinerms",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 1,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-11-16-netsupport",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 1,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-12-01-downthedrain",
+    "beacon_threshold": 55,
+    "session_threshold": 50,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-08-06-initial-download",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-11-25-web-server",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-12-04-web-server",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "elastic-dns-tunnel-iodine",
+    "beacon_threshold": 45,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  ]
+ },
  "families": [
   {
    "family": "CNCmachineRMS RAT",

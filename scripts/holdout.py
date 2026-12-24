@@ -108,6 +108,43 @@ def misses(capture: dict, labelled: list[tuple[str, int | None]], detector: str,
     return out
 
 
+def cross_validate_combined(captures: list[dict], label_map: dict) -> dict:
+    """Leave-one-capture-out for the rule the tool actually ships: either detector counts.
+
+    Each fold picks both thresholds on the other 17 captures, by the same rule as
+    the single-detector folds (best F1, ties to the higher threshold), then applies
+    them to the held-out capture and counts an endpoint found if either detector
+    flags it. This is the number that matches the product claim; the per-detector
+    folds say how each half does alone.
+    """
+    tp = fp = fn = 0
+    folds = []
+    for i, held in enumerate(captures):
+        train = captures[:i] + captures[i + 1:]
+        picked_beacon = select(train, label_map, "beacons")
+        picked_session = select(train, label_map, "sessions")
+        labelled = label_map.get(held["id"], [])
+        flagged = ([c for c in candidates(held, "beacons") if c["score"] >= picked_beacon["threshold"]]
+                   + [c for c in candidates(held, "sessions") if c["score"] >= picked_session["threshold"]])
+        found = {ip for ip, port in labelled
+                 if any(c["server"] == ip and (port is None or port == c.get("port", c.get("server_port")))
+                        for c in flagged)}
+        misses_fp = sum(1 for c in flagged if not hit(c, labelled))
+        a, b, c = len(found), misses_fp, len({ip for ip, _ in labelled}) - len(found)
+        tp += a
+        fp += b
+        fn += c
+        folds.append({"held_out": held["id"], "beacon_threshold": picked_beacon["threshold"],
+                      "session_threshold": picked_session["threshold"],
+                      "tp": a, "fp": b, "fn": c})
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    return {"detector": "beacons or sessions", "folds": len(folds), "tp": tp, "fp": fp, "fn": fn,
+            "precision": round(precision, 3), "recall": round(recall, 3),
+            "f1": round(2 * precision * recall / (precision + recall), 3) if precision + recall else 0.0,
+            "per_fold": folds}
+
+
 def combined_predict(capture: dict, labelled: list[tuple[str, int | None]]) -> tuple[int, int, int]:
     """Either detector counts: beacons at 55 or sessions at 50."""
     flagged = ([c for c in candidates(capture, "beacons") if c["score"] >= 55]
@@ -277,6 +314,9 @@ def main() -> int:
         "selection_rule": "max F1 on the training captures, ties to the higher threshold",
         "published": published,
         "held_out": {d: cross_validate(captures, label_map, d) for d in DETECTORS},
+        # The rule the tool ships is "either detector counts", so the held-out
+        # number for that rule is the one to read next to the per-detector ones.
+        "held_out_combined": cross_validate_combined(captures, label_map),
         "families": by_family(captures, label_map, "beacons", published_thresholds["beacons"]),
     }
 

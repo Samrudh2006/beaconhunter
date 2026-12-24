@@ -34,6 +34,17 @@ class FactsPageTests(unittest.TestCase):
                                sessions["precision"], sessions["recall"]))
         self.assertIn(expected_session, self.page)
 
+    def test_the_combined_row_matches_the_committed_result(self):
+        # This is the row a reader should use, because the tool fires when either
+        # detector does. It is checked like the per-detector rows so it cannot
+        # drift into being better than the measurement.
+        with open(os.path.join(ROOT, "results", "holdout.json"), encoding="utf-8") as fh:
+            combined = json.load(fh)["held_out_combined"]
+        expected = ("%d TP, %d FP, %d FN: precision %.3f, recall %.3f, F1 %.3f"
+                    % (combined["tp"], combined["fp"], combined["fn"],
+                       combined["precision"], combined["recall"], combined["f1"]))
+        self.assertIn(expected, self.page)
+
     def test_the_fold_cutoffs_are_the_ones_the_result_records(self):
         counts = self.holdout["beacons"]["threshold_counts"]
         top = max(counts, key=lambda key: counts[key])

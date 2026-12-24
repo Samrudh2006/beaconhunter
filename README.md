@@ -101,7 +101,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**327 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**328 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -237,10 +237,11 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| periodic beacons | 45 in 17 folds, 55 in 1 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 3 FP / 10 FN, precision 0.727, recall 0.444 |
+| **either detector, which is what the tool ships** | beacon 45 in 17 folds and 55 in 1, session 50 in all 18 | 18 TP / 1 FP / 0 FN, precision 0.947, recall 1.000 | **18 TP / 3 FP / 0 FN, precision 0.857, recall 1.000, F1 0.923** |
+| periodic beacons, alone | 45 in 17 folds, 55 in 1 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 3 FP / 10 FN, precision 0.727, recall 0.444 |
 | sustained sessions | 50 in all 18 folds | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 |
 
-These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 17 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 3 FP against 8 TP / 1 FP at the published 55 - precision 0.727 instead of 0.889 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
+The first row is the one to read: BeaconHunter fires when either detector does, so the number that matches what it claims is the combined one, and every one of the 18 labelled endpoints is found on a capture the thresholds never saw. The two rows under it say how each half does alone - and they are why the combined row exists, because each detector misses endpoints the other one names. These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 17 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 3 FP against 8 TP / 1 FP at the published 55 - precision 0.727 instead of 0.889 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
 
 Each miss now says what kind of miss it is, because the three kinds point at different work. Of the 10 beacon endpoints no fold found, **8 are captures where nothing named the endpoint at all** - a detector that does not see the traffic, not a scoring problem - 1 is a candidate scored 16.6 against a 45 cutoff, and 1 is a candidate scored 45.7 against a 55 cutoff, which is a threshold artefact rather than a detection failure. Both session misses are the first kind. That breakdown is in `results/holdout.json` under each fold's `misses`, and the facts page carries it as a row.
 

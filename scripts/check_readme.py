@@ -141,9 +141,22 @@ def main() -> int:
                 "%.0f" % (totals["packets_per_second"] / 1000))
         c.equal("peak memory", m.group(4), "%.0f" % totals["peak_memory_mb"])
 
+    # --- held-out table, the combined row first -----------------------------
+    combined = hold["held_out_combined"]
+    m = c.find(r"\| (?:\*\*)?either detector(?:, which is what the tool ships)?(?:\*\*)? \| .*? \| "
+               r"\d+ TP / \d+ FP / \d+ FN, precision [\d.]+, recall [\d.]+ \| "
+               r"(?:\*\*)?(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+)",
+               "combined held-out row")
+    if m:
+        c.equal("combined held-out TP", m.group(1), str(combined["tp"]))
+        c.equal("combined held-out FP", m.group(2), str(combined["fp"]))
+        c.equal("combined held-out FN", m.group(3), str(combined["fn"]))
+        c.equal("combined held-out precision", m.group(4), "%.3f" % combined["precision"])
+        c.equal("combined held-out recall", m.group(5), "%.3f" % combined["recall"])
+
     # --- held-out table ----------------------------------------------------
     held = hold["held_out"]["beacons"]
-    m = c.find(r"\| periodic beacons \| (\d+) in (?:all )?(\d+) folds(?:, (\d+) in (\d+))? \| "
+    m = c.find(r"\| periodic beacons(?:, alone)? \| (\d+) in (?:all )?(\d+) folds(?:, (\d+) in (\d+))? \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \|",
                "held-out beacon row")
