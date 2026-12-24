@@ -184,233 +184,6 @@
   },
   {
    "client": "10.2.2.37",
-   "server": "142.250.114.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 4,
-   "first_seen": 1770054563.227,
-   "last_seen": 1770054657.28,
-   "packets": 483,
-   "bytes": 431658,
-   "ja3": "9e56d55263e7a66b0a6c501c7bacccb5",
-   "ja3s": null,
-   "quic": false,
-   "sni": "www.gstatic.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.04,
-    0.04,
-    0.16,
-    0.16,
-    0.16,
-    0.16,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.22,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.26,
-    0.27,
-    0.27,
-    0.27,
-    0.27,
-    0.28,
-    0.28,
-    0.28,
-    0.28,
-    0.28,
-    0.28,
-    0.29,
-    0.29,
-    0.29,
-    0.3,
-    0.3,
-    0.3,
-    0.3,
-    0.3,
-    0.3,
-    0.3,
-    0.31,
-    0.31,
-    0.31,
-    0.31,
-    0.37,
-    0.37,
-    0.37,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.38,
-    0.39,
-    0.4,
-    0.4,
-    0.4,
-    0.4,
-    0.4,
-    0.4,
-    0.4,
-    0.41,
-    0.41,
-    0.42,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.43,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.44,
-    0.45,
-    0.45,
-    0.45,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.46,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.47,
-    0.54,
-    0.54,
-    0.54,
-    0.54,
-    0.55,
-    0.55,
-    0.55,
-    0.55,
-    0.55,
-    0.55,
-    0.55,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    0.56,
-    45.61,
-    90.67,
-    93.99,
-    94.05
-   ],
-   "score": 14.0,
-   "tier": "none",
-   "interval_median": 2.02,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 14.0,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.093,
-    "payload": 0.0,
-    "rarity": 0.419,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "4 events over 14s, median gap 2.0s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 5,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.2.2.37",
    "server": "142.250.114.154",
    "server_port": 443,
    "proto": "TCP",
@@ -456,7 +229,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -516,7 +289,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -576,7 +349,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -635,7 +408,7 @@
     "4 events over 61s, median gap 16.1s",
     "jitter 0.0% of the interval",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name www.googletagmanager.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -694,7 +467,7 @@
     "4 events over 60s, median gap 14.9s",
     "jitter 0.0% of the interval",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -754,7 +527,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -810,7 +583,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -866,7 +639,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -921,7 +694,7 @@
     "4 events over 85s, median gap 40.4s",
     "jitter 5.8% of the interval",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -976,7 +749,7 @@
     "4 events over 82s, median gap 37.0s",
     "jitter 0.0% of the interval",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name www.gstatic.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -1682,7 +1455,7 @@
   {
    "host": "10.2.2.37",
    "flows": 124,
-   "beacons": 13,
+   "beacons": 12,
    "max_score": 37.0,
    "dns_tunnels": 3
   }
@@ -1702,7 +1475,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "linktypes": [
   1

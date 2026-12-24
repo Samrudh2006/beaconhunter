@@ -121,7 +121,7 @@ result is reported as a test rather than as tuning.
 The corpus numbers in the first row are the published ones at the time of writing
 (16 TP / 2 FP / 2 FN); the payload fix removes both false positives, so the
 committed eval now reads 16 TP / 0 FP / 2 FN, precision 1.000, and combined
-precision 0.947.
+precision 1.000.
 
 ## The ASN feature: computed with a real category source, and it still does not separate
 

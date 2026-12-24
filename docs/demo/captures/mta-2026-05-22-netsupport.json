@@ -10,7 +10,7 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.3,
  "monitored_hosts": [
   "10.5.22.101"
  ],
@@ -188,7 +188,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Microsoft (AS8075), a large telemetry network"
+    "destination is Microsoft (AS8075) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -268,7 +268,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "SNI images-eds-ssl.xboxlive.com is popular web infrastructure (Tranco rank 352)",
-    "destination is Akamai (AS16625), a large telemetry network"
+    "destination address is Akamai (AS16625) but the name images-eds-ssl.xboxlive.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -343,7 +343,7 @@
     "21 events over 8 min, median gap 45.0s",
     "jitter 0.0% of the interval",
     "SNI aefd.nelreports.net is popular web infrastructure (Tranco rank 2246)",
-    "destination is Akamai (AS20940), a large telemetry network"
+    "destination address is Akamai (AS20940) but the name aefd.nelreports.net does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -413,7 +413,7 @@
     "16 events over 7 min, median gap 45.0s",
     "jitter 0.0% of the interval",
     "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination is Akamai (AS20940), a large telemetry network"
+    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -479,7 +479,7 @@
     "12 events over 3 min, median gap 10.0s",
     "jitter 0.0% of the interval",
     "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination is Akamai (AS20940), a large telemetry network"
+    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -548,7 +548,7 @@
     "11 events over 3 min, median gap 11.0s",
     "jitter 8.5% of the interval",
     "SNI www.bing.com is popular web infrastructure (Tranco rank 48)",
-    "destination is Akamai (AS20940), a large telemetry network"
+    "destination address is Akamai (AS20940) but the name www.bing.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -558,65 +558,6 @@
     {
      "beats": 4,
      "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "142.250.113.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 5,
-   "first_seen": 1779480188.454,
-   "last_seen": 1779480323.474,
-   "packets": 20,
-   "bytes": 6043,
-   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
-   "ja3s": null,
-   "quic": false,
-   "sni": "www.gstatic.com",
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.05,
-    0.08,
-    0.08,
-    0.1,
-    0.14,
-    134.95,
-    135.02
-   ],
-   "score": 18.3,
-   "tier": "none",
-   "interval_median": 1.67,
-   "jitter_pct": 0.0,
-   "events": 5,
-   "span_seconds": 1.7,
-   "beat_coverage": 1.0,
-   "payload_consistency": 0.75,
-   "components": {
-    "regularity": 1.0,
-    "volume": 0.014,
-    "payload": 0.75,
-    "rarity": 0.383,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "5 events over 2s, median gap 1.7s",
-    "100% of gaps land on a multiple of the median",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 1
     }
    ]
   },
@@ -744,6 +685,67 @@
     },
     {
      "beats": 6,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "10.5.22.101",
+   "server": "142.250.113.94",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 5,
+   "first_seen": 1779480188.454,
+   "last_seen": 1779480323.474,
+   "packets": 20,
+   "bytes": 6043,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja3s": null,
+   "quic": false,
+   "sni": "www.gstatic.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.03,
+    0.05,
+    0.08,
+    0.08,
+    0.1,
+    0.14,
+    134.95,
+    135.02
+   ],
+   "score": 10.1,
+   "tier": "none",
+   "interval_median": 1.67,
+   "jitter_pct": 0.0,
+   "events": 5,
+   "span_seconds": 1.7,
+   "beat_coverage": 1.0,
+   "payload_consistency": 0.75,
+   "components": {
+    "regularity": 1.0,
+    "volume": 0.014,
+    "payload": 0.75,
+    "rarity": 0.383,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "5 events over 2s, median gap 1.7s",
+    "100% of gaps land on a multiple of the median",
+    "jitter 0.0% of the interval",
+    "SNI www.gstatic.com is popular web infrastructure (Tranco rank 15)",
+    "destination is Google (AS15169) and the name www.gstatic.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
      "count": 1
     }
    ]
@@ -1783,7 +1785,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "linktypes": [
   1

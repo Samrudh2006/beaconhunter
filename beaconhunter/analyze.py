@@ -126,19 +126,76 @@ def _non_routable(ip: str) -> bool:
     return ip.endswith(".255")
 
 
-def telemetry_discount_applies(sni: Optional[str], popular: dict[str, int]) -> bool:
-    """Is a hyperscaler address evidence that this destination is telemetry?
+def telemetry_discount_applies(sni: Optional[str], provider: str) -> bool:
+    """Does the name the client asked for belong to the platform that owns the address?
 
-    A hyperscaler address is shared by thousands of names, so on its own it
-    says nothing about the peer.  The discount is only honest when the client
-    named the destination and that name is the platform's own (it is in the
-    popularity list), or when there is no name to judge.  A named destination
-    nobody uses keeps its score, which is how a C2 behind a shared CDN address
-    stops being discounted as if it were Microsoft's telemetry.
+    A hyperscaler or CDN address is shared by thousands of names, so on its
+    own it says only "a big network".  The name is what says whose traffic
+    this is: a name registered to the platform is evidence of its telemetry,
+    and a name registered to someone else - or no name at all - is not.  That
+    is how a C2 behind a shared CDN address stops being discounted as if it
+    were the platform's telemetry, while a telemetry endpoint that does name
+    itself keeps the discount.
     """
-    if not sni or not popular:
-        return True
-    return dnsq.registered_domain(sni) in popular
+    if not sni:
+        return False
+    return dnsq.registered_domain(sni) in asnmod.TELEMETRY_DOMAINS.get(provider, ())
+
+
+def benign_evidence_for(sni: Optional[str], server: str, popular: dict[str, int],
+                        asn_lookup, names: Optional[list[str]] = None) -> tuple[float, list[str]]:
+    """How much the destination's own name says it is ordinary infrastructure.
+
+    The name is what identifies a peer behind a shared address, so it decides:
+    a popularity rank counts on its own, and a telemetry ASN raises the floor
+    only when the name belongs to that platform.  A flow that carries no SNI
+    is judged on the names the capture's own DNS answers gave the address,
+    because a ClientHello that was not captured is not the same thing as a
+    destination nobody named.  An address with no name anywhere earns nothing.
+    Every detector path that scores a destination uses this, so a reconnect is
+    judged on the same evidence as a single flow.
+    """
+    value = 0.0
+    reasons: list[str] = []
+    if sni:
+        rank = popular.get(dnsq.registered_domain(sni))
+        if rank is not None:
+            if rank <= 10000:
+                value = 1.0
+            elif rank <= 100000:
+                value = 0.7
+            else:
+                value = 0.35
+            reasons.append(
+                "SNI %s is popular web infrastructure (Tranco rank %d)" % (sni, rank))
+    if asn_lookup is not None:
+        asn_num, _org = asn_lookup(server)
+        if asn_num in asnmod.TELEMETRY_ASNS:
+            provider = asnmod.TELEMETRY_ASNS[asn_num]
+            candidates = [sni] if sni else list(names or [])[:5]
+            named = next((n for n in candidates if telemetry_discount_applies(n, provider)), None)
+            if named:
+                value = max(value, 0.85)
+                reasons.append(
+                    "destination is %s (AS%d) and the name %s belongs to it, so this is "
+                    "telemetry" % (provider, asn_num, named))
+            elif not candidates:
+                # No name at all: the ClientHello was not in the capture, so
+                # there is no name to judge.  Measured, not assumed - refusing
+                # the discount here turns three Windows telemetry endpoints
+                # (104.208.203.88/.89/.90) into 70-83 point false positives at
+                # the shipped threshold.  A name that belongs to someone else
+                # is a different case and is refused below.
+                value = max(value, 0.85)
+                reasons.append(
+                    "destination is %s (AS%d) and no name for it was captured, so the "
+                    "address alone is the evidence" % (provider, asn_num))
+            else:
+                reasons.append(
+                    "destination address is %s (AS%d) but the name %s does not belong to the "
+                    "platform, so the shared address is not treated as telemetry"
+                    % (provider, asn_num, candidates[0]))
+    return value, reasons
 
 
 def load_ja3_blocklist(path: Optional[str]) -> dict[str, str]:
@@ -508,31 +565,8 @@ def analyze_capture(
                 quic_unparsed += 1
         anomaly_evidence = 0.0
         reasons: list[str] = []
-        benign_evidence = 0.0
-        benign_reasons: list[str] = []
-        if sni:
-            rank = popular.get(dnsq.registered_domain(sni))
-            if rank is not None:
-                if rank <= 10000:
-                    benign_evidence = 1.0
-                elif rank <= 100000:
-                    benign_evidence = 0.7
-                else:
-                    benign_evidence = 0.35
-                benign_reasons.append(
-                    "SNI %s is popular web infrastructure (Tranco rank %d)" % (sni, rank))
-        if asn_lookup is not None:
-            asn_num, org = asn_lookup(f.server)
-            if asn_num in asnmod.TELEMETRY_ASNS:
-                if telemetry_discount_applies(sni, popular):
-                    benign_evidence = max(benign_evidence, 0.85)
-                    benign_reasons.append(
-                        "destination is %s (AS%d), a large telemetry network" % (asnmod.TELEMETRY_ASNS[asn_num], asn_num))
-                else:
-                    benign_reasons.append(
-                        "destination address is %s (AS%d) but the name %s is not in the popularity "
-                        "list, so the shared address is not treated as telemetry"
-                        % (asnmod.TELEMETRY_ASNS[asn_num], asn_num, sni))
+        benign_evidence, benign_reasons = benign_evidence_for(
+            sni, f.server, popular, asn_lookup, ip_names.get(f.server))
         if ja3 and ja3 in blocklist:
             anomaly_evidence = 1.0
             reasons.append("JA3 matches the abuse.ch blocklist")
@@ -632,19 +666,11 @@ def analyze_capture(
         if key[2] not in COMMON_SERVER_PORTS:
             anomaly_evidence = 0.55
             reasons.append("non-standard destination port %d" % key[2])
-        score = beacon.score_events(
-            starts, sizes,
-            destination_flow_count=dest_flows[(key[0], key[1])],
-            anomaly=anomaly_evidence,
-            anomaly_reasons=reasons,
-        )
-        _apply_penalties(score, len(dest_ports[(key[0], key[1])]))
-        if score.score <= 0:
-            continue
         rep = members[0]
         # The name the client asked for is the only part of a shared address
         # that identifies the peer, so a reconnect row carries it too: without
-        # it a C2 behind a CDN is flagged but cannot be attributed to a domain.
+        # it a C2 behind a CDN is flagged but cannot be attributed to a domain,
+        # and a telemetry endpoint cannot be recognised as one.
         hello = None
         for m in members:
             if m.client_payload:
@@ -652,6 +678,24 @@ def analyze_capture(
                 if hello:
                     rep = m
                     break
+        # A reconnect is scored on the same evidence as a single flow.  This
+        # path used to score without any benign evidence, so a periodic
+        # check-in to a Microsoft telemetry endpoint was judged as if the
+        # address were unidentified - the one class where a beacon and a
+        # telemetry client look alike.
+        benign_evidence, benign_reasons = benign_evidence_for(
+            hello.sni if hello else None, key[1], popular, asn_lookup, ip_names.get(key[1]))
+        score = beacon.score_events(
+            starts, sizes,
+            destination_flow_count=dest_flows[(key[0], key[1])],
+            anomaly=anomaly_evidence,
+            anomaly_reasons=reasons,
+            benign_evidence=benign_evidence,
+            benign_reasons=benign_reasons,
+        )
+        _apply_penalties(score, len(dest_ports[(key[0], key[1])]))
+        if score.score <= 0:
+            continue
         flow_rows.append({
             "flow": rep,
             "ja3": hello.ja3 if hello else None,
@@ -661,6 +705,7 @@ def analyze_capture(
             "score": score,
             "method": "reconnect",
             "sessions": len(members),
+            "benign": benign_evidence,
         })
 
     flow_rows.sort(key=lambda r: r["score"].score, reverse=True)

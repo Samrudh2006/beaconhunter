@@ -10,7 +10,7 @@
  "start_ts": 1794515286.079,
  "end_ts": 1794518288.483,
  "duration_s": 3002.4,
- "elapsed_s": 0.5,
+ "elapsed_s": 0.6,
  "monitored_hosts": [
   "10.11.12.57"
  ],
@@ -73,7 +73,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
-    "destination is Microsoft (AS8075), a large telemetry network"
+    "destination is Microsoft (AS8075) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -134,7 +134,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Microsoft (AS8075), a large telemetry network"
+    "destination is Microsoft (AS8075) and the name edge.microsoft.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -239,7 +239,7 @@
     "jitter 0.3% of the interval",
     "destination is rarely contacted by this host",
     "SNI ws.hotjar.com is popular web infrastructure (Tranco rank 649)",
-    "destination is Amazon (AS16509), a large telemetry network"
+    "destination address is Amazon (AS16509) but the name ws.hotjar.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -261,70 +261,6 @@
     {
      "beats": 6,
      "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "52.123.129.14",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 4,
-   "first_seen": 1794517443.712,
-   "last_seen": 1794517516.074,
-   "packets": 32,
-   "bytes": 14423,
-   "ja3": "6634ba84945fce7cc2d7864edc49b103",
-   "ja3s": null,
-   "quic": false,
-   "sni": "ecs.office.com",
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.03,
-    0.06,
-    0.06,
-    0.06,
-    0.07,
-    0.09,
-    0.09,
-    0.12,
-    0.2,
-    8.21,
-    8.32,
-    72.33,
-    72.36
-   ],
-   "score": 16.2,
-   "tier": "none",
-   "interval_median": 300.17,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 672.8,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.5,
-   "components": {
-    "regularity": 0.866,
-    "volume": 0.112,
-    "payload": 0.5,
-    "rarity": 0.419,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "4 events over 11 min, median gap 300.2s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
     }
    ]
   },
@@ -375,81 +311,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
-   "server": "150.171.28.11",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 5,
-   "first_seen": 1794515287.963,
-   "last_seen": 1794515371.861,
-   "packets": 42,
-   "bytes": 13953,
-   "ja3": "b6d2e0cc2388a02cb83d0ad90e6dd9be",
-   "ja3s": null,
-   "quic": false,
-   "sni": "edge.microsoft.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.05,
-    0.05,
-    0.05,
-    0.08,
-    0.08,
-    0.08,
-    0.08,
-    0.08,
-    0.08,
-    0.18,
-    0.19,
-    0.24,
-    0.53,
-    0.67,
-    45.68,
-    83.86,
-    83.9
-   ],
-   "score": 13.4,
-   "tier": "none",
-   "interval_median": 6.3,
-   "jitter_pct": 0.0,
-   "events": 5,
-   "span_seconds": 637.4,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.4,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.5,
-    "payload": 0.4,
-    "rarity": 0.358,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "5 events over 11 min, median gap 6.3s",
-    "jitter 0.0% of the interval"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -509,7 +371,8 @@
    },
    "reasons": [
     "5 events over 36 min, median gap 895.5s",
-    "jitter 0.0% of the interval"
+    "jitter 0.0% of the interval",
+    "destination address is Fastly (AS54113) but the name msedge.b.tlu.dl.delivery.mp.microsoft.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -565,7 +428,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -625,7 +488,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name www.gstatic.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -685,7 +548,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -745,7 +608,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -805,7 +668,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -865,7 +728,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -925,7 +788,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -1890,7 +1753,7 @@
   {
    "host": "10.11.12.57",
    "flows": 165,
-   "beacons": 14,
+   "beacons": 12,
    "max_score": 51.5,
    "dns_tunnels": 4
   }
@@ -1910,7 +1773,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "linktypes": [
   1

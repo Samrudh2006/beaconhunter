@@ -45,7 +45,7 @@ packets, server pushing more than the client, and small client packets. The one
 unmatched finding in the same capture scored 50.0 on the *same four reasons* -
 it is a 54 MB download from a legitimate address. So the detector found the C2
 on evidence it also fires on for a download, which is a precision failure the
-aggregate 0.947 on the corpus does not show. This capture is one case, and one
+aggregate 1.000 on the corpus does not show. This capture is one case, and one
 case is not a trend, but it is the kind of case the corpus does not contain.
 
 **The miss is a check-in the timing detector does not see.** `45.84.222.15` got
@@ -122,9 +122,10 @@ popularity list, or when there is no name to judge
 (`analyze.telemetry_discount_applies`). A named destination nobody uses keeps
 its score.
 
-On the 18-capture corpus the change is free: 18 TP / 1 FP / 0 FN, precision
-0.947, recall 1.000 before and after, and the false positive that remains is the
-same finding it was before the fix.
+On the 18-capture corpus the change was free: 18 TP / 1 FP / 0 FN, precision
+0.947, recall 1.000 before and after at the time of that measurement. The
+committed row has since moved to 18 TP / 0 FP in sample and 18 TP / 2 FP held
+out, because of the reconnect fix at the end of this section.
 
 ## 2026-11-12 ClearFake ClickFix pushes Essential macOS Stealer
 
@@ -152,7 +153,7 @@ carry the name, JA3 and ALPN of the first flow in the group that has a
 ClientHello. The score does not change (62.1 before and after); what changes is
 that the finding says `zhxnmxcm.lol` instead of nothing, so it can be matched
 against a name label. On the 18-capture corpus the change moves no number:
-18 TP / 1 FP / 0 FN, same thresholds in all 18 folds.
+18 TP / 1 FP / 0 FN at the time, same thresholds in all 18 folds.
 
 ## What the shared-CDN change touches in the corpus
 
@@ -279,3 +280,29 @@ it does show is the shape of the remaining gap: a family that fetches its
 payloads over clean TLS from one-shot names on shared CDN addresses is invisible
 to a timing and session detector, and catching it needs a reputation or payload
 signal that this tool does not have.
+
+## 2026-12-24: the reconnect path was scoring without benign evidence
+
+The attribution fix above gave a reconnect finding its name but not its
+consequence. The single-flow path computed benign evidence from the SNI and the
+destination ASN and passed it to the scorer; the reconnect path passed nothing, so
+a periodic check-in to a named telemetry endpoint was scored as if the address
+were unidentified. On this corpus that produced one held-out false positive:
+`52.123.128.14:443`, SNI `ecs.office.com`, score 62.4 against a cutoff of 50.
+
+Both paths now call one function, `analyze.benign_evidence_for`, and the guard
+behind it asks whether the name belongs to the platform that owns the address
+(`asn.TELEMETRY_DOMAINS`) rather than whether the name is popular. Measured over
+the 18 captures:
+
+| row | before | after |
+| --- | --- | --- |
+| combined, in sample | 18 TP / 1 FP, precision 0.947 | 18 TP / 0 FP, precision 1.000 |
+| combined, held out | 18 TP / 3 FP, precision 0.857 | 18 TP / 2 FP, precision 0.900 |
+| beacons alone, held out | 8 TP / 3 FP, precision 0.727 | 8 TP / 2 FP, precision 0.800 |
+
+Seventeen beacon rows changed, all reconnect rows, and no labelled endpoint lost
+its finding. A nameless destination on a telemetry ASN keeps the discount because
+refusing it was measured first: it turns three Windows telemetry endpoints into
+70-to-83-point false positives. The remaining two false positives are a discount
+*strength* defect, recorded in `docs/FALSE-POSITIVES.md`, not a guard defect.

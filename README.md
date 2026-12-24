@@ -101,7 +101,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**334 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**340 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -182,14 +182,14 @@ Measured on 18 public captures: 14 malware-traffic infections (each with its own
 
 | detector | threshold | true positives | false positives | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
-| periodic beacons | 55 | 9 | 1 | **0.900** | 0.444 | 7 / 14 |
+| periodic beacons | 55 | 9 | 0 | **1.000** | 0.444 | 7 / 14 |
 | sustained sessions | 50 | 16 | 0 | **1.000** | 0.889 | 13 / 14 |
-| both detectors | – | 18 | 1 | **0.947** | **1.000** | 14 / 14 |
+| both detectors | – | 18 | 0 | **1.000** | **1.000** | 14 / 14 |
 | DNS tunnelling | 50 | 1 | 0 | **1.000** | 1.000 | 1 / 1 |
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
 
-What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced one false positive in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
+What exactly is counted: precision is per flagged finding; recall is per labelled C2 endpoint, so all 18 of the 18 endpoints were flagged across all 14 of the 14 malware captures. The three benign captures (a file download and two week-long web-server scan captures with 489 k flows between them) produced no false positives in total. Every row is reproducible from the committed per-capture JSON in [`results/captures`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/captures) and the labels in [`data/manifest.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/data/manifest.json).
 
 ![Labelled C2 endpoints per capture](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/per-capture.svg)
 
@@ -237,26 +237,32 @@ The threshold was picked by looking at all 18 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 18 captures | held out |
 |---|---|---|---|
-| **either detector, which is what the tool ships** | beacon 45 in 17 folds and 55 in 1, session 50 in all 18 | 18 TP / 1 FP / 0 FN, precision 0.947, recall 1.000 | **18 TP / 3 FP / 0 FN, precision 0.857, recall 1.000, F1 0.923** |
-| periodic beacons, alone | 45 in 17 folds, 55 in 1 | 8 TP / 1 FP / 10 FN, precision 0.889, recall 0.444 | 8 TP / 3 FP / 10 FN, precision 0.727, recall 0.444 |
+| **either detector, which is what the tool ships** | beacon 45 in 15 folds and 55 in 3, session 50 in all 18 | 18 TP / 0 FP / 0 FN, precision 1.000, recall 1.000 | **18 TP / 2 FP / 0 FN, precision 0.900, recall 1.000, F1 0.947** |
+| periodic beacons, alone | 45 in 15 folds, 55 in 3 | 8 TP / 0 FP / 10 FN, precision 1.000, recall 0.444 | 8 TP / 2 FP / 10 FN, precision 0.800, recall 0.444 |
 | sustained sessions | 50 in all 18 folds | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 | 16 TP / 0 FP / 2 FN, precision 1.000, recall 0.889 |
 
-The first row is the one to read: BeaconHunter fires when either detector does, so the number that matches what it claims is the combined one, and every one of the 18 labelled endpoints is found on a capture the thresholds never saw. The two rows under it say how each half does alone - and they are why the combined row exists, because each detector misses endpoints the other one names. These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 17 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 3 FP against 8 TP / 1 FP at the published 55 - precision 0.727 instead of 0.889 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
+The first row is the one to read: BeaconHunter fires when either detector does, so the number that matches what it claims is the combined one, and every one of the 18 labelled endpoints is found on a capture the thresholds never saw. The two rows under it say how each half does alone - and they are why the combined row exists, because each detector misses endpoints the other one names. These rows count endpoints, and the session detector now keeps one row per endpoint, so its findings and its endpoints are the same number here and in the table above. The session detector chooses 50 in all 18 folds and its held-out row is identical to the published one, so for it the tuning costs nothing measurable. The beacon detector does not: with the payload fix in place it now prefers 45 in 15 of the 18 folds, and scoring the held-out capture at that threshold gives 8 TP / 2 FP against 8 TP / 0 FP at the published 55 - precision 0.800 instead of 1.000 at the same recall. The published 55 is kept because it is the threshold the sweep chose over the whole corpus, and the held-out row is published next to it rather than replaced by it. Full per-fold output is in [`results/holdout.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/holdout.json).
 
 Each miss now says what kind of miss it is, because the three kinds point at different work. Of the 10 beacon endpoints no fold found, **8 are captures where nothing named the endpoint at all** - a detector that does not see the traffic, not a scoring problem - 1 is a candidate scored 16.6 against a 45 cutoff, and 1 is a candidate scored 45.7 against a 55 cutoff, which is a threshold artefact rather than a detection failure. Both session misses are the first kind. That breakdown is in `results/holdout.json` under each fold's `misses`, and the facts page carries it as a row.
 
 ### The false positives, named
 
-All three held-out false positives are on one network: AS8075, Microsoft (two on
-the same /24, the third with `ecs.office.com` as its SNI). Dropping any finding
+Two held-out false positives remain, both on one network: AS8075, Microsoft, and
+both on the same /24 (`104.208.203.88` and `104.208.203.89`, Windows telemetry
+endpoints whose names never appear in the capture). They are a discount-strength
+defect, not a detection one: the 0.45 telemetry discount applies to both and is
+too weak, and clearing them needs 0.51 and 0.47. The third false positive this
+page used to report, `52.123.128.14` with `ecs.office.com` as its SNI, is gone:
+it was a *reconnect* beacon, and the reconnect path scored its findings without
+any benign evidence at all, so a named telemetry endpoint was judged as if its
+address were unidentified. Both detector paths now compute that evidence with
+the same function, which is measured, not asserted: the held-out row moved from
+18 TP / 3 FP to 18 TP / 2 FP with recall unchanged at 1.000. Dropping any finding
 whose destination is on a telemetry ASN would take the held-out run to 18 TP / 0
-FP / 0 FN, and that is measured, not assumed - but it is not shipped, because a
-C2 hosted on a hyperscaler would be dropped by the same rule and this corpus
-contains no such case. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md)
-names the three findings, the evidence behind each, and what the gate would cost. It also measures why the
-existing telemetry discount did not hold them: two are discounted and still cross the line (it would need to be
-0.51 rather than 0.45), and the third is never discounted at all because `ecs.office.com` is not in the popularity
-list the guard checks.
+FP / 0 FN, and that is measured too - but it is not shipped, because a C2 hosted
+on a hyperscaler would be dropped by the same rule and this corpus contains no
+such case. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md)
+names the findings, the evidence behind each, and what the gate would cost.
 
 ### External check: a capture that is not in the corpus
 
@@ -293,7 +299,7 @@ The corpus carries two kinds of traffic a TCP-only reader would have reported no
 
 ![Beacon threshold sweep](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/threshold-sweep.svg)
 
-The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 8 endpoints with 1 false positive. Dropping to 50 keeps the same 8 endpoints and adds two more false positives; dropping to 45 buys one extra endpoint for five more false positives. Going up to 60 loses two true positives without removing a false positive, and above 65 precision is perfect but recall keeps falling. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/charts.py), so a number cannot change in the table without changing in the picture.
+The sweep is the reason the beacon threshold sits at 55. At 55 the beacon detector flags 9 findings with no false positive. Dropping to 50 keeps those 9 and adds one false positive; dropping to 45 buys one extra endpoint for two; dropping to 40 adds five more for nothing. Going up to 60 loses two true positives, and above 65 recall keeps falling while precision is already perfect. The charts on this page and the pipeline diagram are drawn from the same `results/eval.json` and `results/index.json` the console loads, by [`scripts/charts.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/charts.py), so a number cannot change in the table without changing in the picture.
 
 ## Comparison with RITA
 
@@ -304,7 +310,7 @@ On the same 18 captures, at RITA's `base` threshold of 50:
 | tool | C2 endpoints | captures | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|
 | RITA v5 scoring (port) | 2 / 18 | 2 / 14 | 232 | 0.009 | 0.111 |
-| BeaconHunter | 18 / 18 | 14 / 14 | 1 | 0.947 | 1.000 |
+| BeaconHunter | 18 / 18 | 14 / 14 | 0 | 1.000 | 1.000 |
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 
@@ -478,8 +484,8 @@ so in its output, since comparing a subset's numbers against the whole corpus's
 would be a false alarm or a false pass.
 
 Run by hand, a fresh evaluation of the corpus reproduces the committed numbers
-exactly: beacons 9 TP / 1 FP at 55, sessions 16 TP / 0 FP at 50, combined
-18 TP / 1 FP, 0.900 / 0.444, 1.000 / 0.889 and 0.947 / 1.000 before and after.
+exactly: beacons 9 TP / 0 FP at 55, sessions 16 TP / 0 FP at 50, combined
+18 TP / 0 FP, 1.000 / 0.444, 1.000 / 0.889 and 1.000 / 1.000 before and after.
 
 What is not claimed: the workflow has not been executed by GitHub from here. Its
 shape matches the tests workflow and the script it calls is exercised locally,
@@ -680,7 +686,7 @@ it is published as its own row, never blended into the two above.
 | detector | threshold | TP | FP | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|---:|
 | per-host anomaly, alone | 60 | 3 | 4 | 0.429 | 0.167 | 2 / 14 |
-| beacons 55 + sessions 50 (published) | - | 18 | 1 | 0.947 | 1.000 | 14 / 14 |
+| beacons 55 + sessions 50 (published) | - | 18 | 0 | 1.000 | 1.000 | 14 / 14 |
 | beacons 55 + sessions 50 + anomaly 60 | - | 18 | 7 | 0.720 | 1.000 | 14 / 14 |
 
 The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/anomaly.json)
@@ -689,7 +695,7 @@ The threshold sweep is in [`results/anomaly.json`](https://github.com/Samrudh200
 
 Read plainly: on this corpus the anomaly family adds **no endpoint** that the
 other two miss, and costs four false positives, taking the union's precision
-from 0.947 to 0.720. The reason is measurable rather than mysterious - the
+from 1.000 to 0.720. The reason is measurable rather than mysterious - the
 model needs a host's history before it can be surprised, and 18 short captures
 do not give it one: 11 of the 17 hosts across the corpus ever earned a line,
 and the captures where nothing warmed are exactly the ones where it finds

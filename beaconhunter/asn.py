@@ -33,6 +33,43 @@ TELEMETRY_ASNS = {
     54113: "Fastly",
 }
 
+# The registered domains each platform uses for its own telemetry and service
+# endpoints.  An address in one of the networks above is shared by thousands of
+# names, so the address alone says only "a big network"; the name the client
+# asked for is what says whose traffic this is.  A name registered to the
+# platform qualifies, and a name registered to anyone else - or no name at all -
+# does not, which is what keeps a C2 behind a shared CDN address from being
+# discounted as if it were the platform's own telemetry.
+TELEMETRY_DOMAINS = {
+    "Microsoft": (
+        "microsoft.com", "office.com", "office.net", "microsoft365.com",
+        "msedge.net", "live.com", "windows.com", "windows.net", "msn.com",
+        "microsoftonline.com", "bing.com", "windowsupdate.com",
+        "sharepoint.com", "azure.com", "azurewebsites.net", "cloudapp.net",
+        "footprintdns.com", "msftncsi.com", "msecnd.net", "svc.ms",
+        "skype.com", "xboxlive.com", "visualstudio.com",
+    ),
+    "Google": (
+        "google.com", "googleapis.com", "gstatic.com", "google-analytics.com",
+        "googletagmanager.com", "googleusercontent.com", "googlesyndication.com",
+        "doubleclick.net", "gvt1.com", "gvt2.com", "1e100.net", "youtube.com",
+        "ggpht.com", "android.com", "withgoogle.com",
+    ),
+    "Amazon": (
+        "amazonaws.com", "amazon.com", "cloudfront.net", "media-amazon.com",
+    ),
+    "Cloudflare": (
+        "cloudflare.com", "cloudflare.net", "cloudflare-dns.com",
+    ),
+    "Akamai": (
+        "akamai.net", "akamaized.net", "akamaihd.net", "akamaiedge.net",
+        "edgesuite.net", "edgekey.net",
+    ),
+    "Fastly": (
+        "fastly.net", "fastlylb.net", "global.ssl.fastly.net",
+    ),
+}
+
 
 def load(path: Optional[str]) -> Optional[Callable[[str], tuple[int, str]]]:
     """Return a lookup(ip) -> (asn, org) built from an ip2asn TSV(.gz)."""

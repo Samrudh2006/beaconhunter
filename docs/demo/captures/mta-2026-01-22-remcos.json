@@ -17,73 +17,6 @@
  "beacons": [
   {
    "client": "10.1.22.101",
-   "server": "142.250.115.94",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 8,
-   "first_seen": 1769097861.067,
-   "last_seen": 1769097861.193,
-   "packets": 14,
-   "bytes": 6387,
-   "ja3": "0cf04b6ff0a6472d904c2394a7a2aab9",
-   "ja3s": null,
-   "quic": false,
-   "sni": "fonts.gstatic.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 15169,
-    "org": "GOOGLE - Google LLC"
-   },
-   "timeline": [
-    0.0,
-    0.04,
-    0.04,
-    0.04,
-    0.12,
-    0.13,
-    0.13
-   ],
-   "score": 34.7,
-   "tier": "none",
-   "interval_median": 1.15,
-   "jitter_pct": 0.0,
-   "events": 8,
-   "span_seconds": 33.1,
-   "beat_coverage": 0.4,
-   "payload_consistency": 0.5,
-   "components": {
-    "regularity": 0.76,
-    "volume": 0.442,
-    "payload": 0.5,
-    "rarity": 0.303,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "8 events over 33s, median gap 1.1s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
    "server": "104.16.174.226",
    "server_port": 443,
    "proto": "TCP",
@@ -144,7 +77,7 @@
     "jitter 0.0% of the interval",
     "destination is rarely contacted by this host",
     "SNI cdn.jsdelivr.net is popular web infrastructure (Tranco rank 316)",
-    "destination is Cloudflare (AS13335), a large telemetry network"
+    "destination address is Cloudflare (AS13335) but the name cdn.jsdelivr.net does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -213,7 +146,7 @@
     "11 events over 3 min, median gap 45.0s",
     "jitter 0.0% of the interval",
     "SNI fonts.gstatic.com is popular web infrastructure (Tranco rank 15)",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -294,7 +227,7 @@
     "27 events over 3 min, median gap 45.0s",
     "jitter 0.0% of the interval",
     "SNI code.jquery.com is popular web infrastructure (Tranco rank 597)",
-    "destination is Fastly (AS54113), a large telemetry network"
+    "destination address is Fastly (AS54113) but the name code.jquery.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -365,7 +298,7 @@
     "17 events over 3 min, median gap 22.5s",
     "jitter 0.0% of the interval",
     "SNI ajax.googleapis.com is popular web infrastructure (Tranco rank 8)",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name ajax.googleapis.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -380,86 +313,70 @@
   },
   {
    "client": "10.1.22.101",
-   "server": "52.184.222.228",
+   "server": "142.250.115.94",
    "server_port": 443,
    "proto": "TCP",
    "method": "reconnect",
-   "sessions": 5,
-   "first_seen": 1769097865.656,
-   "last_seen": 1769097866.254,
-   "packets": 69,
-   "bytes": 43780,
-   "ja3": "dff23d7e5e3cd0b4c91174f812b203e3",
+   "sessions": 8,
+   "first_seen": 1769097861.067,
+   "last_seen": 1769097861.193,
+   "packets": 14,
+   "bytes": 6387,
+   "ja3": "0cf04b6ff0a6472d904c2394a7a2aab9",
    "ja3s": null,
    "quic": false,
-   "sni": "z.clarity.ms",
+   "sni": "fonts.gstatic.com",
    "alpn": [
     "h2",
     "http/1.1"
    ],
-   "benign_evidence": 0.0,
+   "benign_evidence": 1.0,
    "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
    },
    "timeline": [
     0.0,
-    0.07,
-    0.07,
-    0.07,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.24,
-    0.46,
-    0.52,
-    0.6
+    0.04,
+    0.04,
+    0.04,
+    0.12,
+    0.13,
+    0.13
    ],
-   "score": 17.4,
+   "score": 19.1,
    "tier": "none",
-   "interval_median": 62.0,
+   "interval_median": 1.15,
    "jitter_pct": 0.0,
-   "events": 5,
-   "span_seconds": 199.1,
-   "beat_coverage": 0.75,
-   "payload_consistency": 0.6,
+   "events": 8,
+   "span_seconds": 33.1,
+   "beat_coverage": 0.4,
+   "payload_consistency": 0.5,
    "components": {
-    "regularity": 0.9,
-    "volume": 0.201,
-    "payload": 0.6,
-    "rarity": 0.383,
+    "regularity": 0.76,
+    "volume": 0.442,
+    "payload": 0.5,
+    "rarity": 0.303,
     "anomaly": 0.0
    },
    "reasons": [
-    "5 events over 3 min, median gap 62.0s",
-    "jitter 0.0% of the interval"
+    "8 events over 33s, median gap 1.1s",
+    "jitter 0.0% of the interval",
+    "SNI fonts.gstatic.com is popular web infrastructure (Tranco rank 15)",
+    "destination is Google (AS15169) and the name fonts.gstatic.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
      "beats": 1,
-     "count": 4
+     "count": 3
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 1
     }
    ]
   },
@@ -513,7 +430,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -572,7 +489,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -631,7 +548,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -690,7 +607,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -749,7 +666,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -808,7 +725,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -866,7 +783,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -925,7 +842,7 @@
     "client payload sizes are near-constant",
     "destination is rarely contacted by this host",
     "payload on port 443 is not TLS",
-    "destination is Amazon (AS16509), a large telemetry network"
+    "destination is Amazon (AS16509) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -983,7 +900,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -1041,7 +958,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -1099,7 +1016,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and the name www.googletagmanager.com belongs to it, so this is telemetry"
    ],
    "histogram": [
     {
@@ -1157,7 +1074,7 @@
     "jitter 0.0% of the interval",
     "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
-    "destination is Google (AS15169), a large telemetry network"
+    "destination is Google (AS15169) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -1223,72 +1140,6 @@
     {
      "beats": 6,
      "count": 2
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "13.107.213.66",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 4,
-   "first_seen": 1769097864.091,
-   "last_seen": 1769097864.687,
-   "packets": 25,
-   "bytes": 11648,
-   "ja3": "1cfbd1cbcd26dcc1c376024d264cab10",
-   "ja3s": null,
-   "quic": false,
-   "sni": "c.msn.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.03,
-    0.1,
-    0.12,
-    0.13,
-    0.2,
-    0.55,
-    0.6
-   ],
-   "score": 11.1,
-   "tier": "none",
-   "interval_median": 1.17,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 34.7,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.231,
-    "payload": 0.0,
-    "rarity": 0.419,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "4 events over 35s, median gap 1.2s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
     }
    ]
   }
@@ -2159,8 +2010,8 @@
   {
    "host": "10.1.22.101",
    "flows": 172,
-   "beacons": 20,
-   "max_score": 34.7,
+   "beacons": 18,
+   "max_score": 28.0,
    "dns_tunnels": 1
   }
  ],
@@ -2179,7 +2030,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "linktypes": [
   1

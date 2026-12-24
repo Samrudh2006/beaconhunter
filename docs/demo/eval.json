@@ -6,11 +6,11 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "combined": {
   "tp": 18,
-  "fp": 1,
+  "fp": 0,
   "fn": 0,
   "captures_detected": 14,
   "malware_captures": 14,
@@ -195,7 +195,7 @@
   ],
   "endpoints_matched": 18,
   "endpoints_total": 18,
-  "precision": 0.947,
+  "precision": 1.0,
   "recall": 1.0
  },
  "dns": {
@@ -233,11 +233,11 @@
   {
    "threshold": 40,
    "tp": 10,
-   "fp": 9,
+   "fp": 7,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.526,
+   "precision": 0.588,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
@@ -245,29 +245,17 @@
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 3,
+   "fp": 2,
    "fn": 9,
    "endpoints_matched": 9,
    "endpoints_total": 18,
-   "precision": 0.769,
+   "precision": 0.833,
    "recall": 0.5,
    "captures_detected": 8,
    "malware_captures": 14
   },
   {
    "threshold": 50,
-   "tp": 9,
-   "fp": 2,
-   "fn": 10,
-   "endpoints_matched": 8,
-   "endpoints_total": 18,
-   "precision": 0.818,
-   "recall": 0.444,
-   "captures_detected": 7,
-   "malware_captures": 14
-  },
-  {
-   "threshold": 55,
    "tp": 9,
    "fp": 1,
    "fn": 10,
@@ -279,13 +267,25 @@
    "malware_captures": 14
   },
   {
+   "threshold": 55,
+   "tp": 9,
+   "fp": 0,
+   "fn": 10,
+   "endpoints_matched": 8,
+   "endpoints_total": 18,
+   "precision": 1.0,
+   "recall": 0.444,
+   "captures_detected": 7,
+   "malware_captures": 14
+  },
+  {
    "threshold": 60,
    "tp": 7,
-   "fp": 1,
+   "fp": 0,
    "fn": 12,
    "endpoints_matched": 6,
    "endpoints_total": 18,
-   "precision": 0.875,
+   "precision": 1.0,
    "recall": 0.333,
    "captures_detected": 6,
    "malware_captures": 14
@@ -373,17 +373,6 @@
    "flows": 172,
    "beacons": [
     {
-     "server": "142.250.115.94",
-     "port": 443,
-     "score": 34.7,
-     "interval": 1.15,
-     "events": 8,
-     "method": "reconnect",
-     "sni": "fonts.gstatic.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "104.16.174.226",
      "port": 443,
      "score": 28.0,
@@ -428,13 +417,13 @@
      "is_c2": false
     },
     {
-     "server": "52.184.222.228",
+     "server": "142.250.115.94",
      "port": 443,
-     "score": 17.4,
-     "interval": 62.0,
-     "events": 5,
+     "score": 19.1,
+     "interval": 1.15,
+     "events": 8,
      "method": "reconnect",
-     "sni": "z.clarity.ms",
+     "sni": "fonts.gstatic.com",
      "tier": "none",
      "is_c2": false
     },
@@ -499,6 +488,17 @@
      "score": 17.1,
      "interval": 45.02,
      "events": 5,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "142.250.113.149",
+     "port": 443,
+     "score": 16.8,
+     "interval": 45.01,
+     "events": 4,
      "method": "single-flow",
      "sni": null,
      "tier": "none",
@@ -628,17 +628,6 @@
      "is_c2": true
     },
     {
-     "server": "142.250.114.94",
-     "port": 443,
-     "score": 14.0,
-     "interval": 2.02,
-     "events": 4,
-     "method": "reconnect",
-     "sni": "www.gstatic.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "142.250.114.154",
      "port": 443,
      "score": 13.2,
@@ -731,6 +720,17 @@
      "port": 443,
      "score": 10.8,
      "interval": 40.35,
+     "events": 4,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "142.250.114.94",
+     "port": 443,
+     "score": 10.2,
+     "interval": 36.98,
      "events": 4,
      "method": "single-flow",
      "sni": null,
@@ -1003,17 +1003,6 @@
      "is_c2": false
     },
     {
-     "server": "142.250.113.94",
-     "port": 443,
-     "score": 18.3,
-     "interval": 1.67,
-     "events": 5,
-     "method": "reconnect",
-     "sni": "www.gstatic.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "178.156.199.54",
      "port": 80,
      "score": 11.6,
@@ -1032,6 +1021,17 @@
      "events": 6,
      "method": "single-flow",
      "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "142.250.113.94",
+     "port": 443,
+     "score": 10.1,
+     "interval": 1.67,
+     "events": 5,
+     "method": "reconnect",
+     "sni": "www.gstatic.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1201,7 +1201,7 @@
     {
      "server": "2.20.178.238",
      "port": 443,
-     "score": 40.6,
+     "score": 22.3,
      "interval": 2.52,
      "events": 16,
      "method": "reconnect",
@@ -1228,17 +1228,6 @@
      "events": 4,
      "method": "reconnect",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "150.171.28.11",
-     "port": 443,
-     "score": 10.7,
-     "interval": 10.79,
-     "events": 7,
-     "method": "reconnect",
-     "sni": "edge.microsoft.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1411,22 +1400,11 @@
     {
      "server": "4.150.223.98",
      "port": 443,
-     "score": 19.0,
+     "score": 10.5,
      "interval": 8.19,
      "events": 4,
      "method": "reconnect",
      "sni": "v10.events.data.microsoft.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "20.190.157.14",
-     "port": 443,
-     "score": 13.0,
-     "interval": 53.4,
-     "events": 4,
-     "method": "reconnect",
-     "sni": "login.live.com",
      "tier": "none",
      "is_c2": false
     }
@@ -1611,17 +1589,6 @@
      "is_c2": false
     },
     {
-     "server": "52.123.129.14",
-     "port": 443,
-     "score": 16.2,
-     "interval": 300.17,
-     "events": 4,
-     "method": "reconnect",
-     "sni": "ecs.office.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "172.253.156.102",
      "port": 443,
      "score": 13.8,
@@ -1629,17 +1596,6 @@
      "events": 4,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "150.171.28.11",
-     "port": 443,
-     "score": 13.4,
-     "interval": 6.3,
-     "events": 5,
-     "method": "reconnect",
-     "sni": "edge.microsoft.com",
      "tier": "none",
      "is_c2": false
     },
@@ -1703,6 +1659,28 @@
      "port": 443,
      "score": 10.3,
      "interval": 2.93,
+     "events": 4,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "142.251.151.7",
+     "port": 443,
+     "score": 10.3,
+     "interval": 2.61,
+     "events": 4,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "173.194.208.157",
+     "port": 443,
+     "score": 10.3,
+     "interval": 2.41,
      "events": 4,
      "method": "single-flow",
      "sni": null,
@@ -1846,17 +1824,6 @@
      "is_c2": true
     },
     {
-     "server": "52.123.128.14",
-     "port": 443,
-     "score": 62.4,
-     "interval": 300.32,
-     "events": 15,
-     "method": "reconnect",
-     "sni": "ecs.office.com",
-     "tier": "medium",
-     "is_c2": false
-    },
-    {
      "server": "150.171.87.254",
      "port": 443,
      "score": 43.8,
@@ -1901,6 +1868,17 @@
      "is_c2": false
     },
     {
+     "server": "52.123.128.14",
+     "port": 443,
+     "score": 34.3,
+     "interval": 300.32,
+     "events": 15,
+     "method": "reconnect",
+     "sni": "ecs.office.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
      "server": "23.219.89.37",
      "port": 443,
      "score": 33.2,
@@ -1912,9 +1890,20 @@
      "is_c2": false
     },
     {
+     "server": "184.29.91.124",
+     "port": 80,
+     "score": 11.3,
+     "interval": 4146.75,
+     "events": 5,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
      "server": "74.151.238.134",
      "port": 443,
-     "score": 19.0,
+     "score": 10.5,
      "interval": 7.2,
      "events": 4,
      "method": "reconnect",
@@ -1925,33 +1914,11 @@
     {
      "server": "52.123.250.31",
      "port": 443,
-     "score": 18.3,
+     "score": 10.1,
      "interval": 300.27,
      "events": 5,
      "method": "reconnect",
      "sni": "ecs.office.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "172.253.156.100",
-     "port": 443,
-     "score": 13.9,
-     "interval": 934.57,
-     "events": 6,
-     "method": "reconnect",
-     "sni": "www.google-analytics.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "184.29.91.124",
-     "port": 80,
-     "score": 11.3,
-     "interval": 4146.75,
-     "events": 5,
-     "method": "reconnect",
-     "sni": null,
      "tier": "none",
      "is_c2": false
     }

@@ -164,7 +164,7 @@
     "25 events over 73 min, median gap 245.0s",
     "jitter 0.1% of the interval",
     "payload on port 443 is not TLS",
-    "destination is Microsoft (AS8075), a large telemetry network"
+    "destination is Microsoft (AS8075) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
@@ -192,7 +192,7 @@
     "h2",
     "http/1.1"
    ],
-   "benign_evidence": 0.0,
+   "benign_evidence": 1.0,
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -284,7 +284,7 @@
     110.05,
     110.06
    ],
-   "score": 40.6,
+   "score": 22.3,
    "tier": "none",
    "interval_median": 2.52,
    "jitter_pct": 0.9,
@@ -301,7 +301,9 @@
    },
    "reasons": [
     "16 events over 68 min, median gap 2.5s",
-    "jitter 0.9% of the interval"
+    "jitter 0.9% of the interval",
+    "SNI assets.msn.com is popular web infrastructure (Tranco rank 115)",
+    "destination address is Akamai (AS20940) but the name assets.msn.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
@@ -822,98 +824,12 @@
    },
    "reasons": [
     "4 events over 32 min, median gap 3.5s",
-    "jitter 0.0% of the interval"
+    "jitter 0.0% of the interval",
+    "destination address is Fastly (AS54113) but the name download.windowsupdate.com does not belong to the platform, so the shared address is not treated as telemetry"
    ],
    "histogram": [
     {
      "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.5.27.101",
-   "server": "150.171.28.11",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 7,
-   "first_seen": 1779915112.496,
-   "last_seen": 1779915152.508,
-   "packets": 56,
-   "bytes": 24131,
-   "ja3": "26f423e43cf45527b4a065535ed75239",
-   "ja3s": null,
-   "quic": false,
-   "sni": "edge.microsoft.com",
-   "alpn": [
-    "h2",
-    "http/1.1"
-   ],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 8075,
-    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.02,
-    0.06,
-    0.06,
-    0.06,
-    0.07,
-    0.07,
-    0.07,
-    0.07,
-    0.07,
-    0.07,
-    0.07,
-    0.1,
-    0.11,
-    0.16,
-    0.26,
-    0.26,
-    20.85,
-    20.85,
-    20.85,
-    20.93,
-    21.01,
-    21.01,
-    39.98,
-    40.01
-   ],
-   "score": 10.7,
-   "tier": "none",
-   "interval_median": 10.79,
-   "jitter_pct": 0.0,
-   "events": 7,
-   "span_seconds": 3072.1,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.286,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.7,
-    "payload": 0.286,
-    "rarity": 0.339,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "7 events over 51 min, median gap 10.8s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 2,
      "count": 2
     },
     {
@@ -2002,7 +1918,7 @@
   {
    "host": "10.5.27.101",
    "flows": 245,
-   "beacons": 6,
+   "beacons": 5,
    "max_score": 72.4,
    "dns_tunnels": 3
   }
@@ -2022,7 +1938,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c9fb9239c5ae46a96dde8c9beda5e9622584d446"
+  "commit": "bb1c3a1a8c434ccf1e92c4e173aa108a93a16538"
  },
  "linktypes": [
   1

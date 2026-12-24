@@ -120,14 +120,19 @@ def measure() -> dict:
 
 
 def discount_analysis() -> dict:
-    """Why the existing telemetry discount did not hold the three false positives.
+    """Why the telemetry discount did or did not hold each false positive.
 
     The score is 100 * (weighted evidence), multiplied by
     (1 - BENIGN_DISCOUNT * benign_evidence) when the engine decided the
     destination is telemetry. Both halves of that are checkable from the
     committed per-candidate JSON, so this reports, per finding: the raw evidence
-    before the discount, the discount the engine applied, and the discount that
-    would have been needed to put it under the cutoff it crossed.
+    before the discount, the discount the engine applied, whether the result
+    still crosses the cutoff it crossed before, and the discount that would have
+    been needed to put it under.
+
+    The notes are derived from the committed numbers rather than written by
+    hand: when the engine changed, a hand-written note said "still crosses"
+    about a finding that no longer did.
     """
     rows = []
     for capture, server, cutoff in (("mta-2026-05-27-netsupport", "104.208.203.89", 45),
@@ -145,6 +150,17 @@ def discount_analysis() -> dict:
         benign = finding.get("benign_evidence") or 0.0
         applied = 1.0 - BENIGN_DISCOUNT * min(1.0, benign)
         needed_factor = cutoff / raw
+        crossed = finding["score"] >= cutoff
+        if not crossed:
+            note = ("the discount puts it under the cutoff it used to cross "
+                    "(%.1f against %.0f), so this finding is no longer a false positive"
+                    % (finding["score"], cutoff))
+        elif benign == 0.0:
+            note = ("the discount never applied: no name for this address belongs to the "
+                    "platform, so the guard that stops a C2 on a shared CDN being excused "
+                    "also blocks the platform's own traffic")
+        else:
+            note = "the discount applied and was not strong enough"
         rows.append({
             "capture": capture,
             "server": server,
@@ -154,23 +170,33 @@ def discount_analysis() -> dict:
             "benign_evidence": benign,
             "applied_factor": round(applied, 3),
             "score": finding["score"],
+            "crosses_cutoff": crossed,
             "factor_needed_to_clear": round(needed_factor, 3),
             "discount_needed": (round((1.0 - needed_factor) / benign, 3) if benign else None),
-            "note": ("the discount never applied: the name is not in the popularity list, so the "
-                     "guard that stops a C2 on a shared CDN being excused also blocks the platform's own name"
-                     if benign == 0.0 else
-                     "the discount applied and was not strong enough"),
+            "note": note,
         })
-    needed = [row["discount_needed"] for row in rows if row["discount_needed"]]
+    crossing = [r for r in rows if r["crosses_cutoff"]]
+    needed = [r["discount_needed"] for r in crossing if r["discount_needed"]]
+    if crossing:
+        finding_text = (
+            "%d of the %d findings still cross their cutoff with the discount applied, so for a "
+            "genuinely periodic telemetry beacon the discount is too weak; the weakest of them "
+            "would need %.3f instead of the shipped %.2f"
+            % (len(crossing), len(rows), max(needed) if needed else 0.0, BENIGN_DISCOUNT))
+    else:
+        finding_text = ("none of the %d findings crosses its cutoff with the discount applied"
+                        % len(rows))
     return {
         "benign_discount_shipped": BENIGN_DISCOUNT,
         "rows": rows,
+        "findings_that_still_cross": len(crossing),
         "discount_that_would_clear_the_periodic_ones": max(needed) if needed else None,
-        "finding": "two of the three are discounted and still cross the line, so the discount is too weak "
-                   "for a genuinely periodic telemetry beacon; the third is never discounted at all, because "
-                   "its name is not in the popularity list",
-        "not_shipped": "changing BENIGN_DISCOUNT or the name guard changes scores, which needs a full "
-                       "18-capture re-eval that cannot run here (the captures are not committed)",
+        "finding": finding_text,
+        "not_shipped": "this is a measurement of a rule, not a detector change; the engine "
+                       "discounts telemetry destinations rather than dropping them",
+        "the_risk": ("a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled "
+                     "endpoint in this corpus is on a telemetry ASN, which is why the rule looks "
+                     "free here and is still not shipped"),
     }
 
 

@@ -857,3 +857,35 @@ the popularity discount is not the score the README publishes.
 `fetch-intel` away from the published numbers rather than equal to them on
 install; and `serve` still needs a results directory, which the wheel does not
 carry. Both are stated in the README rather than papered over.
+
+## BH-40 - Every detector path judges a destination on the same benign evidence
+
+**Decision.** `analyze.benign_evidence_for` computes the name-based benign
+evidence once, and both scoring paths call it. The telemetry guard inside it asks
+whether the SNI's registered domain belongs to the platform that owns the
+destination ASN (`asn.TELEMETRY_DOMAINS`), and refuses a name that belongs to
+anyone else.
+
+**Alternatives.** Keep the per-loop copy, which is how the reconnect loop came to
+pass no benign evidence at all; loosen the guard to "any popular name on a
+telemetry ASN", which would excuse a C2 behind a shared CDN address the moment it
+picked a popular name; or refuse the discount whenever a destination has no name,
+which is how the instruction was first read.
+
+**Why this one.** The reconnect path scored findings with no benign evidence, so
+a periodic check-in to a named telemetry endpoint was judged as if the address
+were unidentified - one false positive, `52.123.128.14` with `ecs.office.com`,
+at 62.4 against a cutoff of 50. One function for both paths removes the class of
+bug rather than the instance. The guard's test is a name that belongs to the
+platform, which keeps the ClearFake refusal (a named C2 on Cloudflare) while
+letting the platform's own names through.
+
+**Cost.** A destination whose ClientHello was never captured still gets the
+discount, and that is a deliberate, measured exception: refusing it turned three
+Windows telemetry endpoints (104.208.203.88, .89, .90) into 70-to-83-point false
+positives at the shipped cutoff. The exception is recorded in the finding's
+`benign_reasons`, so an analyst can see the discount rested on the address alone.
+The two remaining false positives are a discount-strength defect - 0.51 and 0.47
+would clear them against the shipped 0.45 - and are left measured rather than
+fixed, because a stronger discount moves every telemetry finding and needs a
+corpus with a hyperscaler-hosted C2 in it.
