@@ -1,0 +1,79 @@
+{
+  "file": "eve.json",
+  "lines": 386784,
+  "alerts": 386782,
+  "alerts_without_app_layer": 66843,
+  "distinct_signatures": 112,
+  "top_signatures": [
+    {
+      "signature": "ET WEB_SERVER Possible CVE-2014-6271 Attempt",
+      "alerts": 92648
+    },
+    {
+      "signature": "ET EXPLOIT NETGEAR WNR2000v5 hidden_lang_avi Stack Overflow (CVE-2016-10174)",
+      "alerts": 82755
+    },
+    {
+      "signature": "ET WEB_SERVER Possible CVE-2014-6271 Attempt in Headers",
+      "alerts": 55857
+    },
+    {
+      "signature": "ET WEB_SERVER Possible CVE-2014-6271 Attempt in HTTP Cookie",
+      "alerts": 27843
+    },
+    {
+      "signature": "SURICATA TLS invalid record/traffic",
+      "alerts": 24880
+    },
+    {
+      "signature": "SURICATA TLS invalid record version",
+      "alerts": 24673
+    },
+    {
+      "signature": "ET SCAN Possible Nmap User-Agent Observed",
+      "alerts": 24202
+    },
+    {
+      "signature": "ET SCAN Non-Allowed Host Tried to Connect to MySQL Server",
+      "alerts": 20038
+    },
+    {
+      "signature": "ET POLICY SMB2 NT Create AndX Request For a DLL File - Possible Lateral Movement",
+      "alerts": 7206
+    },
+    {
+      "signature": "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+      "alerts": 6218
+    }
+  ],
+  "app_protocols": {
+    "http": 268267,
+    "TCP": 62603,
+    "tls": 50208,
+    "ftp": 1907,
+    "smb": 1661,
+    "smtp": 1627,
+    "dns": 379,
+    "failed": 130
+  },
+  "skipped_lines": 0,
+  "example": {
+    "timestamp": "2018-03-23T13:58:55.797812-0600",
+    "signature": "ET EXPLOIT ETERNALBLUE Exploit M2 MS17-010",
+    "signature_id": 2024297,
+    "category": "Attempted Administrator Privilege Gain",
+    "severity": 1,
+    "action": "allowed",
+    "src_ip": "10.128.0.210",
+    "src_port": 33025,
+    "dest_ip": "10.47.3.218",
+    "dest_port": 445,
+    "proto": "TCP",
+    "app_proto": "smb",
+    "flow_id": 1009514286775911,
+    "pcap_cnt": 72681,
+    "has_app_layer": false
+  },
+  "source": "WRCCDC 2018 capture, published as FrankHassanabad/suricata-sample-data v1.0.0 eve-alerts-only-wrccdc.zip (14.6 MB zip, 278 MB extracted)",
+  "bytes": 291463802
+}

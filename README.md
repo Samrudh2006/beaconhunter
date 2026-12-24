@@ -38,6 +38,42 @@ exported 2 finding(s) that crossed a published line, 0 with validation problems
 wrote ticket.json, ticket.pdf
 ```
 
+## What the sensor saw that the packets cannot
+
+A capture is not the only thing a network produces. Where Suricata already runs,
+its `eve.json` holds the alerts it made, and some of those alerts are on
+protocols this engine's packet path never parses. Reading the sensor's output is
+the only way to see them, and the difference is concrete rather than a claim.
+
+The file: the WRCCDC 2018 capture as published in
+[FrankHassanabad/suricata-sample-data](https://github.com/FrankHassanabad/suricata-sample-data)
+v1.0.0 (`eve-alerts-only-wrccdc.zip`, 14.6 MB zipped, 278 MB extracted).
+
+| | |
+| --- | --- |
+| Alerts in the file | 386,782 over 386,784 lines, 0 lines skipped |
+| Distinct signatures | 112 |
+| **Alerts carrying no app-layer object** | **66,843** |
+
+**The named event.** `ET EXPLOIT ETERNALBLUE Exploit M2 MS17-010` (signature id
+2024297, severity 1, action allowed), TCP 10.128.0.210:33025 to
+10.47.3.218:445, `app_proto` smb, flow 1009514286775911, packet 72681,
+2018-03-23T13:58:55.797812-0600. This engine parses packet, http, tls, quic, dns
+and ja4, and it has no SMB parser. Run on that capture, its packet path produces
+nothing for this traffic: there is no detector to produce anything from.
+Suricata saw the exploit attempt because a signature matched bytes this engine
+never looks at.
+
+One event proves the gap exists; the 66,843 is how wide it is. Every one of those
+alerts is a detection on traffic with no app-layer object in the record, which is
+the same reason the packet path cannot reach it.
+
+Measured by `scripts/measure_sensor_input.py` into `results/sensor_input.json`,
+which records the file and where it came from; the file itself is not committed.
+Zeek input is already read by `live.ZeekConnSource` (TSV with a `#fields` header,
+or JSON lines, with `--follow`), checked against Zeek's own `conn.log` from its
+btest baselines rather than a file written here.
+
 **What it is not.** Not a SIEM. Not a live network sensor: it does not tap an
 interface, and it does not ingest telemetry at scale. It reads capture files -
 one, a directory, or a directory it follows - scores them, and writes findings
@@ -54,7 +90,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**315 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**319 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
