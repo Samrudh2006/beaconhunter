@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from beaconhunter import asn as asnmod
+from beaconhunter.beacon import BENIGN_DISCOUNT, SCORE_WEIGHTS
 
 OUT = os.path.join(ROOT, "results", "telemetry_gate.json")
 
@@ -118,11 +119,67 @@ def measure() -> dict:
     }
 
 
+def discount_analysis() -> dict:
+    """Why the existing telemetry discount did not hold the three false positives.
+
+    The score is 100 * (weighted evidence), multiplied by
+    (1 - BENIGN_DISCOUNT * benign_evidence) when the engine decided the
+    destination is telemetry. Both halves of that are checkable from the
+    committed per-candidate JSON, so this reports, per finding: the raw evidence
+    before the discount, the discount the engine applied, and the discount that
+    would have been needed to put it under the cutoff it crossed.
+    """
+    rows = []
+    for capture, server, cutoff in (("mta-2026-05-27-netsupport", "104.208.203.89", 45),
+                                    ("mta-2026-11-12-cncmachinerms", "104.208.203.88", 50),
+                                    ("mta-2026-11-16-netsupport", "52.123.128.14", 50)):
+        data = json.load(open(os.path.join(ROOT, "results", "captures", capture + ".json")))
+        finding = [f for f in data["beacons"] if f["server"] == server][0]
+        parts = finding["components"]
+        raw = 100.0 * sum(SCORE_WEIGHTS[k] * parts[k]
+                          for k in ("regularity", "volume", "payload", "rarity", "anomaly"))
+        if finding["events"] < 8:
+            raw *= 0.35
+        if finding.get("beat_coverage", 1.0) < 0.3:
+            raw *= 0.75
+        benign = finding.get("benign_evidence") or 0.0
+        applied = 1.0 - BENIGN_DISCOUNT * min(1.0, benign)
+        needed_factor = cutoff / raw
+        rows.append({
+            "capture": capture,
+            "server": server,
+            "sni": finding.get("sni"),
+            "cutoff": cutoff,
+            "raw_evidence": round(raw, 1),
+            "benign_evidence": benign,
+            "applied_factor": round(applied, 3),
+            "score": finding["score"],
+            "factor_needed_to_clear": round(needed_factor, 3),
+            "discount_needed": (round((1.0 - needed_factor) / benign, 3) if benign else None),
+            "note": ("the discount never applied: the name is not in the popularity list, so the "
+                     "guard that stops a C2 on a shared CDN being excused also blocks the platform's own name"
+                     if benign == 0.0 else
+                     "the discount applied and was not strong enough"),
+        })
+    needed = [row["discount_needed"] for row in rows if row["discount_needed"]]
+    return {
+        "benign_discount_shipped": BENIGN_DISCOUNT,
+        "rows": rows,
+        "discount_that_would_clear_the_periodic_ones": max(needed) if needed else None,
+        "finding": "two of the three are discounted and still cross the line, so the discount is too weak "
+                   "for a genuinely periodic telemetry beacon; the third is never discounted at all, because "
+                   "its name is not in the popularity list",
+        "not_shipped": "changing BENIGN_DISCOUNT or the name guard changes scores, which needs a full "
+                       "18-capture re-eval that cannot run here (the captures are not committed)",
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     measured = measure()
+    measured["discount_analysis"] = discount_analysis()
     if args.check:
         if not os.path.exists(OUT):
             print("results/telemetry_gate.json is missing; run scripts/measure_telemetry_gate.py")

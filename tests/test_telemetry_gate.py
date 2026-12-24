@@ -29,6 +29,16 @@ class TelemetryGateTests(unittest.TestCase):
         self.assertEqual(gated["recall"], 1.0)
         self.assertEqual(gated["fn"], 0)
 
+    def test_the_discount_analysis_says_why_each_one_crossed(self):
+        rows = self.measured["discount_analysis"]["rows"]
+        self.assertEqual(len(rows), 3)
+        applied = [r for r in rows if r["benign_evidence"] > 0]
+        never = [r for r in rows if r["benign_evidence"] == 0]
+        self.assertEqual(len(applied), 2, "two of the three should have been discounted")
+        self.assertEqual(len(never), 1, "one should have been blocked by the name guard")
+        for row in applied:
+            self.assertGreater(row["discount_needed"], self.measured["discount_analysis"]["benign_discount_shipped"])
+
     def test_the_file_says_it_is_not_shipped(self):
         self.assertIn("not a detector change", self.measured["not_shipped"])
         self.assertIn("hyperscaler", self.measured["the_risk"])

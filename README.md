@@ -101,7 +101,7 @@ One recorded terminal session, seven seconds, nothing edited:
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
 
-**333 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**334 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 [![tests](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg)](https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-2dd4bf)](https://github.com/Samrudh2006/beaconhunter/blob/main/LICENSE)
@@ -253,7 +253,10 @@ whose destination is on a telemetry ASN would take the held-out run to 18 TP / 0
 FP / 0 FN, and that is measured, not assumed - but it is not shipped, because a
 C2 hosted on a hyperscaler would be dropped by the same rule and this corpus
 contains no such case. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md)
-names the three findings, the evidence behind each, and what the gate would cost.
+names the three findings, the evidence behind each, and what the gate would cost. It also measures why the
+existing telemetry discount did not hold them: two are discounted and still cross the line (it would need to be
+0.51 rather than 0.45), and the third is never discounted at all because `ecs.office.com` is not in the popularity
+list the guard checks.
 
 ### External check: a capture that is not in the corpus
 

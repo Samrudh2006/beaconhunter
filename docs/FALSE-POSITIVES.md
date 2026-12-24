@@ -28,6 +28,35 @@ The discount is applied here and the findings still cross the cutoff, because th
 periodicity evidence is genuinely strong: 245 s median gap with 0.1% jitter is a
 beacon shape whatever the destination. A discount multiplies; it does not cap.
 
+## Why the existing discount did not hold them
+
+The score is `100 x (weighted evidence)` multiplied by
+`(1 - BENIGN_DISCOUNT x benign_evidence)` when the engine decides the destination
+is telemetry. `BENIGN_DISCOUNT` is 0.45. Measured from the committed per-candidate
+JSON (`results/telemetry_gate.json` -> `discount_analysis`):
+
+| finding | raw evidence | discount applied | score | cutoff | discount that would clear it |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 104.208.203.89 | 79.2 | 0.85 | 48.9 | 45 | **0.508** |
+| 104.208.203.88 | 83.4 | 0.85 | 51.5 | 50 | **0.471** |
+| 52.123.128.14 (ecs.office.com) | 62.4 | **0.00** | 62.4 | 50 | never applied |
+
+Two different defects, not one:
+
+1. **The discount is too weak for a genuinely periodic telemetry beacon.** It
+   applies (0.85) and the finding still crosses: the evidence is strong enough
+   that 45% of it is not enough. A discount of 0.51 would clear both.
+2. **The name guard blocks the platform's own name.** `telemetry_discount_applies`
+   refuses the discount when the client named a destination and that name is not
+   in the popularity list - a deliberate guard so a C2 behind a shared CDN address
+   is not excused as Microsoft's telemetry. `ecs.office.com` is Microsoft's own
+   service and is not in the list, so the guard fires against the case it was
+   meant to allow.
+
+Neither is fixed here, because both change scores and a score change needs a full
+18-capture re-eval, and the captures are not committed. What is recorded is the
+size of each fix: one number for the discount, one condition for the guard.
+
 ## What a hard rule would buy
 
 Measured by `scripts/measure_telemetry_gate.py`, over the same 18 folds, dropping

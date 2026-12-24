@@ -113,5 +113,52 @@
     396982
   ],
   "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts telemetry destinations rather than dropping them",
-  "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk."
+  "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk.",
+  "discount_analysis": {
+    "benign_discount_shipped": 0.45,
+    "rows": [
+      {
+        "capture": "mta-2026-05-27-netsupport",
+        "server": "104.208.203.89",
+        "sni": null,
+        "cutoff": 45,
+        "raw_evidence": 79.2,
+        "benign_evidence": 0.85,
+        "applied_factor": 0.617,
+        "score": 48.9,
+        "factor_needed_to_clear": 0.568,
+        "discount_needed": 0.508,
+        "note": "the discount applied and was not strong enough"
+      },
+      {
+        "capture": "mta-2026-11-12-cncmachinerms",
+        "server": "104.208.203.88",
+        "sni": null,
+        "cutoff": 50,
+        "raw_evidence": 83.4,
+        "benign_evidence": 0.85,
+        "applied_factor": 0.617,
+        "score": 51.5,
+        "factor_needed_to_clear": 0.599,
+        "discount_needed": 0.471,
+        "note": "the discount applied and was not strong enough"
+      },
+      {
+        "capture": "mta-2026-11-16-netsupport",
+        "server": "52.123.128.14",
+        "sni": "ecs.office.com",
+        "cutoff": 50,
+        "raw_evidence": 62.4,
+        "benign_evidence": 0.0,
+        "applied_factor": 1.0,
+        "score": 62.4,
+        "factor_needed_to_clear": 0.801,
+        "discount_needed": null,
+        "note": "the discount never applied: the name is not in the popularity list, so the guard that stops a C2 on a shared CDN being excused also blocks the platform's own name"
+      }
+    ],
+    "discount_that_would_clear_the_periodic_ones": 0.508,
+    "finding": "two of the three are discounted and still cross the line, so the discount is too weak for a genuinely periodic telemetry beacon; the third is never discounted at all, because its name is not in the popularity list",
+    "not_shipped": "changing BENIGN_DISCOUNT or the name guard changes scores, which needs a full 18-capture re-eval that cannot run here (the captures are not committed)"
+  }
 }
