@@ -1,7 +1,8 @@
 # The false positives, and what removing them would cost
 
 The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
-endpoints with 2 false positives: precision 0.900, recall 0.947. The three false
+endpoints with 40 false positives: precision 0.310, recall 0.947. Almost all of them
+are on three real benign captures, described at the end of this page. The three false
 positives and the one miss all come from the same capture, added on 24 December
 2026 to test the telemetry discount, and that capture is described at the end of
 this page. This page is
@@ -158,3 +159,32 @@ It also halved the beacon findings on 200 MB of benign traffic, from 40 at the
 shipped cutoff to 20. The other two remain, both Windows telemetry endpoints with
 no name anywhere in their captures, and they are the discount-strength defect
 described above.
+
+## The benign captures, and the 40 false positives
+
+Three captures from CSE-CIC-IDS2017 joined the corpus on 24 December 2026: Monday,
+Tuesday and Wednesday working hours, each the first 200 MB of the publisher's own
+pcap, fetched by HTTP range request, labelled `benign` and marked `publisher` for
+the label. They are 2017 corporate traffic, and that is a real limit on what the
+false-positive rate below means.
+
+| capture | beacon findings at the cutoff of 55 |
+| --- | ---: |
+| Monday working hours, first 200 MB | 20 |
+| Tuesday working hours, first 200 MB | 18 |
+| Wednesday working hours, first 200 MB | 0 |
+| the three publisher benign captures already in the corpus | 2 |
+
+So precision falls from 0.818 to 0.184 for the beacon detector, and the combined
+row from 0.900 to 0.310. That is the honest number for a working network, and it
+is what this page is for: the publisher captures are malware-host traffic, so they
+never showed it.
+
+What the 40 are, from the findings themselves: ordinary HTTP and TLS connections
+to ad-tech and analytics hosts - `p.adsymptotic.com`, `prebid.districtm.ca`,
+`js.brealtime.com` - plus unnamed port-80 destinations, most of which now carry a
+name from the HTTP Host header and still repeat on a fixed interval. None is
+malware. The next honest fix is name reputation over a larger list: the 1M-row
+Tranco list instead of the committed 100k one takes Monday's findings from 20 to
+15, measured but not yet shipped because the intel table is committed and swapping
+it moves every score.

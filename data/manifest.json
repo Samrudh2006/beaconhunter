@@ -278,6 +278,39 @@
     }
    ],
    "tunnel_domain": null
+  },
+  {
+   "id": "cic-ids2017-monday-prefix",
+   "file": "monday-prefix.pcap",
+   "kind": "benign",
+   "family": "",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "label_source": "publisher",
+   "note": "the first 200 MB of Monday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
+   "c2": [],
+   "tunnel_domain": null
+  },
+  {
+   "id": "cic-ids2017-tuesday-prefix",
+   "file": "tuesday-prefix.pcap",
+   "kind": "benign",
+   "family": "",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "label_source": "publisher",
+   "note": "the first 200 MB of Tuesday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
+   "c2": [],
+   "tunnel_domain": null
+  },
+  {
+   "id": "cic-ids2017-wednesday-prefix",
+   "file": "wednesday-prefix.pcap",
+   "kind": "benign",
+   "family": "",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "label_source": "publisher",
+   "note": "the first 200 MB of Wednesday-workingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
+   "c2": [],
+   "tunnel_domain": null
   }
  ]
 }

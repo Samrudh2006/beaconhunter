@@ -298,14 +298,14 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                         "is_c2": any(b["server"] == c["ip"] and c.get("port") in (None, b["server_port"])
                                      for c in cap.get("c2", [])),
                     }
-                    for b in cap.get("result", {}).get("beacons", [])[:12]
+                    for b in cap.get("result", {}).get("beacons", [])[:40]
                 ],
                 "sessions": [
                     {"server": x["server"], "port": x["server_port"], "score": x["score"],
                      "packets": x["packets"], "duration_s": x["duration_s"],
                      "is_c2": any(x["server"] == c["ip"] and c.get("port") in (None, x["server_port"])
                                   for c in cap.get("c2", []))}
-                    for x in cap.get("result", {}).get("sessions", [])[:6]
+                    for x in cap.get("result", {}).get("sessions", [])[:12]
                 ],
                 "dns_top": cap.get("result", {}).get("dns_tunnels", [])[:3],
                 "tunnel_domain": cap.get("tunnel_domain"),

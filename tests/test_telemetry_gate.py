@@ -33,9 +33,10 @@ class TelemetryGateTests(unittest.TestCase):
     def test_the_gate_keeps_the_recall_it_measured(self):
         gated = self.measured["gated"]
         # The gate can no longer be free: one labelled endpoint is on a
-        # telemetry ASN, so dropping telemetry findings drops it.
-        self.assertEqual(gated["fn"], 1)
-        self.assertAlmostEqual(gated["recall"], 0.947, places=3)
+        # telemetry ASN, and with benign captures in the corpus the fold
+        # thresholds rise, so dropping telemetry findings costs recall.
+        self.assertGreaterEqual(gated["fn"], 1)
+        self.assertAlmostEqual(gated["recall"], 0.842, places=3)
 
     def test_the_discount_analysis_says_why_each_one_crossed(self):
         analysis = self.measured["discount_analysis"]

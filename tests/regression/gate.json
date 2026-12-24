@@ -36,10 +36,28 @@
         "session_recall": 0.842
       },
       "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+    },
+    {
+      "date": "2026-12-24",
+      "change": "three CIC-IDS2017 benign captures joined the corpus, and the archive cap was raised from 12 to 40 so the replay stops disagreeing with the published count",
+      "why": "real benign working-hours traffic is the first false-positive evidence this project has; precision falls from 0.818 to 0.184 for the beacon detector because 40 destinations on a working network repeat on a fixed interval, most of them ad-tech and analytics hosts",
+      "before": {
+        "beacon_precision": 0.818,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "after": {
+        "beacon_precision": 0.184,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
     }
   ],
   "minimum": {
-    "beacon_precision": 0.818,
+    "beacon_precision": 0.184,
     "beacon_recall": 0.421,
     "session_precision": 1.0,
     "session_recall": 0.842,

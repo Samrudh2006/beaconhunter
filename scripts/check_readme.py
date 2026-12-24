@@ -156,31 +156,34 @@ def main() -> int:
 
     # --- held-out table ----------------------------------------------------
     held = hold["held_out"]["beacons"]
-    m = c.find(r"\| periodic beacons(?:, alone)? \| (\d+) in (?:all )?(\d+) folds(?:, (\d+) in (\d+))? \| "
+    m = c.find(r"\| periodic beacons(?:, alone)? \| ([^|]+) \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \| "
                r"(\d+) TP / (\d+) FP / (\d+) FN, precision ([\d.]+), recall ([\d.]+) \|",
                "held-out beacon row")
     if m:
         counts = held["threshold_counts"]
-        top = max(counts, key=lambda k: counts[k])
-        c.equal("beacon threshold mode", m.group(1), top)
-        c.equal("folds at the mode threshold", m.group(2), str(counts[top]))
-        other = [k for k in counts if k != top]
-        c.equal("folds at the other threshold", m.group(4) or "0",
-                str(counts[other[0]]) if other else "0")
-        c.equal("beacon folds", str(int(m.group(2)) + int(m.group(4) or 0)),
-                str(sum(counts.values())))
+        # The fold distribution can hold more than two thresholds once the corpus
+        # has benign captures in it: the tuner pushes the cutoff up to keep them
+        # out. Compare the whole distribution stated in the row against the one
+        # the result records, instead of assuming a mode and one other value.
+        stated = {}
+        for thr, folds in re.findall(r"(\d+) in (\d+)", m.group(1)):
+            stated[int(folds)] = int(thr)
+        recorded = {int(v): int(k) for k, v in counts.items()}
+        c.equal("beacon threshold distribution", json.dumps(stated, sort_keys=True),
+                json.dumps(recorded, sort_keys=True))
+        c.equal("beacon folds", str(sum(stated.values())), str(sum(recorded.values())))
         pub = hold["published"]["beacons"]
-        c.equal("tuned tp", m.group(5), str(pub["tp"]))
-        c.equal("tuned fp", m.group(6), str(pub["fp"]))
-        c.equal("tuned fn", m.group(7), str(pub["fn"]))
-        c.equal("tuned precision", m.group(8), "%.3f" % pub["precision"])
-        c.equal("tuned recall", m.group(9), "%.3f" % pub["recall"])
-        c.equal("held-out tp", m.group(10), str(held["tp"]))
-        c.equal("held-out fp", m.group(11), str(held["fp"]))
-        c.equal("held-out fn", m.group(12), str(held["fn"]))
-        c.equal("held-out precision", m.group(13), "%.3f" % held["precision"])
-        c.equal("held-out recall", m.group(14), "%.3f" % held["recall"])
+        c.equal("tuned tp", m.group(2), str(pub["tp"]))
+        c.equal("tuned fp", m.group(3), str(pub["fp"]))
+        c.equal("tuned fn", m.group(4), str(pub["fn"]))
+        c.equal("tuned precision", m.group(5), "%.3f" % pub["precision"])
+        c.equal("tuned recall", m.group(6), "%.3f" % pub["recall"])
+        c.equal("held-out tp", m.group(7), str(held["tp"]))
+        c.equal("held-out fp", m.group(8), str(held["fp"]))
+        c.equal("held-out fn", m.group(9), str(held["fn"]))
+        c.equal("held-out precision", m.group(10), "%.3f" % held["precision"])
+        c.equal("held-out recall", m.group(11), "%.3f" % held["recall"])
 
     # --- per-capture table -------------------------------------------------
     caps = {cap["id"]: cap for cap in ev["captures"]}

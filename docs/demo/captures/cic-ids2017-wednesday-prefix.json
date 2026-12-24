@@ -1,0 +1,2526 @@
+{
+ "file": "wednesday-prefix.pcap",
+ "path": "/tmp/bh-corpus/wednesday-prefix.pcap",
+ "sha256": "35769e2bf545c4a6df6ee5f2ee2f6843821d10d9e070ec1fc55639eb0de6d23e",
+ "size_bytes": 209715200,
+ "linktype": 1,
+ "packets_total": 167094,
+ "packets_parsed": 166496,
+ "flows": 770,
+ "start_ts": 1499254962.084,
+ "end_ts": 1499255166.049,
+ "duration_s": 204.0,
+ "elapsed_s": 1.2,
+ "monitored_hosts": [
+  "192.168.10.12",
+  "192.168.10.14",
+  "192.168.10.15",
+  "192.168.10.16",
+  "192.168.10.17",
+  "192.168.10.19",
+  "192.168.10.25",
+  "192.168.10.3",
+  "192.168.10.5",
+  "192.168.10.50",
+  "192.168.10.8",
+  "192.168.10.9",
+  "fe80::223:aeff:fe9b:9567",
+  "fe80::223:aeff:fe9b:adb3",
+  "fe80::266e:96ff:fe4a:377a",
+  "fe80::6d07:ea13:6f73:ed41",
+  "fe80::8cc1:7756:5ffc:823f",
+  "fe80::cd08:22a7:a40f:3d73",
+  "fe80::f470:cd16:3cf6:bd7b"
+ ],
+ "beacons": [
+  {
+   "client": "192.168.10.14",
+   "server": "198.41.215.182",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255083.397,
+   "last_seen": 1499255129.872,
+   "packets": 16,
+   "bytes": 5928,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 13335,
+    "org": "CLOUDFLARENET - Cloudflare, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.03,
+    0.44,
+    0.46,
+    46.46,
+    46.46
+   ],
+   "score": 37.3,
+   "tier": "none",
+   "interval_median": 23.21,
+   "jitter_pct": 0.0,
+   "events": 8,
+   "span_seconds": 46.5,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.2,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 46s, median gap 23.2s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "destination address is Cloudflare (AS13335) but the name ocsp.msocsp.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 1
+    },
+    {
+     "beats": 2,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "2.16.4.144",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255013.187,
+   "last_seen": 1499255164.454,
+   "packets": 39,
+   "bytes": 3118,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.1,
+    0.1,
+    0.41,
+    10.21,
+    20.32,
+    30.42,
+    40.52,
+    50.63,
+    60.21,
+    60.52,
+    70.31,
+    80.42,
+    90.53,
+    100.64,
+    110.75,
+    120.86,
+    130.97,
+    141.07,
+    151.17
+   ],
+   "score": 34.2,
+   "tier": "none",
+   "interval_median": 10.11,
+   "jitter_pct": 0.0,
+   "events": 20,
+   "span_seconds": 151.2,
+   "beat_coverage": 0.833,
+   "payload_consistency": 0.875,
+   "components": {
+    "regularity": 0.933,
+    "volume": 1.0,
+    "payload": 0.875,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "20 events over 3 min, median gap 10.1s",
+    "83% of gaps land on a multiple of the median",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "172.217.11.46",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255018.223,
+   "last_seen": 1499255133.941,
+   "packets": 32,
+   "bytes": 2626,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.3,
+    10.1,
+    20.15,
+    30.19,
+    40.24,
+    50.29,
+    60.33,
+    70.36,
+    80.41,
+    90.46,
+    100.5,
+    110.55,
+    115.68,
+    115.72
+   ],
+   "score": 33.7,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 17,
+   "span_seconds": 115.7,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.893,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "72.21.91.29",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255072.966,
+   "last_seen": 1499255164.316,
+   "packets": 28,
+   "bytes": 3301,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.25,
+    0.27,
+    10.07,
+    20.1,
+    30.13,
+    40.16,
+    50.19,
+    60.22,
+    70.25,
+    80.28,
+    90.31,
+    91.33
+   ],
+   "score": 30.4,
+   "tier": "none",
+   "interval_median": 10.03,
+   "jitter_pct": 0.0,
+   "events": 15,
+   "span_seconds": 91.3,
+   "beat_coverage": 0.75,
+   "payload_consistency": 0.909,
+   "components": {
+    "regularity": 0.9,
+    "volume": 1.0,
+    "payload": 0.909,
+    "rarity": 0.419,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "15 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 12
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "184.84.243.199",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255049.685,
+   "last_seen": 1499255164.173,
+   "packets": 32,
+   "bytes": 3040,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.04,
+    2.12,
+    2.15,
+    12.16,
+    22.3,
+    32.54,
+    42.78,
+    53.02,
+    63.26,
+    73.5,
+    83.74,
+    93.98,
+    104.22,
+    114.46
+   ],
+   "score": 28.8,
+   "tier": "none",
+   "interval_median": 10.24,
+   "jitter_pct": 0.0,
+   "events": 17,
+   "span_seconds": 114.5,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.893,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.2s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "184.84.243.199",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255116.28,
+   "last_seen": 1499255156.456,
+   "packets": 15,
+   "bytes": 1346,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.11,
+    10.06,
+    20.09,
+    30.12,
+    40.15
+   ],
+   "score": 28.0,
+   "tier": "none",
+   "interval_median": 9.99,
+   "jitter_pct": 0.4,
+   "events": 8,
+   "span_seconds": 40.2,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.8,
+   "components": {
+    "regularity": 0.861,
+    "volume": 0.402,
+    "payload": 0.8,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 40s, median gap 10.0s",
+    "jitter 0.4% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI detectportal.firefox.com is popular web infrastructure (Tranco rank 535)",
+    "destination address is Akamai (AS20940) but the name detectportal.firefox.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "72.21.91.29",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255057.746,
+   "last_seen": 1499255160.08,
+   "packets": 27,
+   "bytes": 2655,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.05,
+    10.14,
+    20.38,
+    30.62,
+    40.86,
+    51.1,
+    61.34,
+    71.58,
+    81.82,
+    92.06,
+    102.3
+   ],
+   "score": 27.1,
+   "tier": "none",
+   "interval_median": 10.24,
+   "jitter_pct": 0.0,
+   "events": 14,
+   "span_seconds": 102.3,
+   "beat_coverage": 0.833,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.933,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "14 events over 2 min, median gap 10.2s",
+    "83% of gaps land on a multiple of the median",
+    "jitter 0.0% of the interval",
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 12
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "52.33.209.128",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255022.048,
+   "last_seen": 1499255083.309,
+   "packets": 29,
+   "bytes": 5504,
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "quic": false,
+   "sni": "shavar.services.mozilla.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.08,
+    0.17,
+    0.18,
+    0.26,
+    0.34,
+    10.35,
+    20.44,
+    30.52,
+    40.61,
+    50.7,
+    60.8,
+    61.18,
+    61.26
+   ],
+   "score": 26.5,
+   "tier": "none",
+   "interval_median": 5.19,
+   "jitter_pct": 0.0,
+   "events": 15,
+   "span_seconds": 61.3,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.667,
+   "components": {
+    "regularity": 0.55,
+    "volume": 1.0,
+    "payload": 0.667,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "15 events over 61s, median gap 5.2s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 549)",
+    "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 6
+    },
+    {
+     "beats": 2,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "172.217.11.46",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255054.871,
+   "last_seen": 1499255157.526,
+   "packets": 30,
+   "bytes": 3942,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.1,
+    0.36,
+    0.41,
+    10.42,
+    20.7,
+    30.94,
+    41.18,
+    51.42,
+    61.66,
+    71.9,
+    82.14,
+    92.38,
+    102.62
+   ],
+   "score": 26.3,
+   "tier": "none",
+   "interval_median": 10.24,
+   "jitter_pct": 0.0,
+   "events": 16,
+   "span_seconds": 102.6,
+   "beat_coverage": 0.714,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.886,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "16 events over 2 min, median gap 10.2s",
+    "jitter 0.0% of the interval",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 14
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "72.21.91.29",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255117.221,
+   "last_seen": 1499255157.394,
+   "packets": 15,
+   "bytes": 1901,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.1,
+    10.06,
+    20.09,
+    30.12,
+    40.15
+   ],
+   "score": 24.4,
+   "tier": "none",
+   "interval_median": 9.99,
+   "jitter_pct": 0.4,
+   "events": 8,
+   "span_seconds": 40.1,
+   "beat_coverage": 0.667,
+   "payload_consistency": 0.8,
+   "components": {
+    "regularity": 0.861,
+    "volume": 0.402,
+    "payload": 0.8,
+    "rarity": 0.383,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 40s, median gap 10.0s",
+    "jitter 0.4% of the interval",
+    "client payload sizes are near-constant",
+    "SNI ocsp.digicert.com is popular web infrastructure (Tranco rank 97)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "34.211.94.203",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255112.11,
+   "last_seen": 1499255163.461,
+   "packets": 24,
+   "bytes": 5915,
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "quic": false,
+   "sni": "aus5.mozilla.org",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.08,
+    0.17,
+    0.17,
+    0.17,
+    0.2,
+    0.29,
+    10.31,
+    20.55,
+    30.79,
+    41.03,
+    51.27
+   ],
+   "score": 24.3,
+   "tier": "none",
+   "interval_median": 10.02,
+   "jitter_pct": 2.2,
+   "events": 13,
+   "span_seconds": 51.3,
+   "beat_coverage": 0.556,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.792,
+    "volume": 0.64,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "13 events over 51s, median gap 10.0s",
+    "jitter 2.2% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI aus5.mozilla.org is popular web infrastructure (Tranco rank 96)",
+    "destination address is Amazon (AS16509) but the name aus5.mozilla.org does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 9
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "35.167.220.41",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255108.914,
+   "last_seen": 1499255160.133,
+   "packets": 27,
+   "bytes": 8184,
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "quic": false,
+   "sni": "incoming.telemetry.mozilla.org",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.09,
+    0.17,
+    0.17,
+    0.18,
+    0.23,
+    0.23,
+    0.3,
+    0.32,
+    10.32,
+    20.42,
+    30.66,
+    40.9,
+    51.14
+   ],
+   "score": 24.2,
+   "tier": "none",
+   "interval_median": 10.0,
+   "jitter_pct": 2.4,
+   "events": 15,
+   "span_seconds": 51.1,
+   "beat_coverage": 0.556,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.79,
+    "volume": 0.639,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "15 events over 51s, median gap 10.0s",
+    "jitter 2.4% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI incoming.telemetry.mozilla.org is popular web infrastructure (Tranco rank 96)",
+    "destination address is Amazon (AS16509) but the name incoming.telemetry.mozilla.org does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 9
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "134.170.51.247",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 9,
+   "first_seen": 1499254993.7,
+   "last_seen": 1499255002.105,
+   "packets": 156,
+   "bytes": 224755,
+   "ja3": "dd755af715117e3882c5365690ce7bd2",
+   "ja3s": null,
+   "quic": false,
+   "sni": "fe2.update.microsoft.com",
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 8075,
+    "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
+   },
+   "timeline": [
+    0.0,
+    0.05,
+    0.05,
+    0.1,
+    0.12,
+    0.17,
+    0.17,
+    0.24,
+    1.46,
+    1.46,
+    1.46,
+    1.51,
+    1.51,
+    1.54,
+    1.56,
+    1.56,
+    1.56,
+    1.56,
+    1.56,
+    1.59,
+    1.59,
+    1.67,
+    1.67,
+    1.67,
+    1.72,
+    1.72,
+    1.72,
+    1.72,
+    1.74,
+    1.74,
+    1.79,
+    2.19,
+    2.19,
+    2.19,
+    2.19,
+    2.19,
+    2.19,
+    2.28,
+    2.43,
+    2.43,
+    2.43,
+    2.43,
+    2.43,
+    2.43,
+    2.43,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.48,
+    2.57,
+    8.12,
+    8.12,
+    8.17,
+    8.36,
+    8.41
+   ],
+   "score": 23.3,
+   "tier": "none",
+   "interval_median": 7.47,
+   "jitter_pct": 12.6,
+   "events": 9,
+   "span_seconds": 122.9,
+   "beat_coverage": 0.625,
+   "payload_consistency": 0.556,
+   "components": {
+    "regularity": 0.678,
+    "volume": 0.9,
+    "payload": 0.556,
+    "rarity": 0.313,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "9 events over 2 min, median gap 7.5s",
+    "SNI fe2.update.microsoft.com is popular web infrastructure (Tranco rank 13)",
+    "destination is Microsoft (AS8075) and the name fe2.update.microsoft.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 5
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 5,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.12",
+   "server": "54.200.60.113",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255057.537,
+   "last_seen": 1499255118.962,
+   "packets": 30,
+   "bytes": 5902,
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "quic": false,
+   "sni": "shavar.services.mozilla.com",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.08,
+    0.17,
+    0.17,
+    0.18,
+    0.26,
+    0.3,
+    0.35,
+    10.35,
+    20.59,
+    30.83,
+    41.07,
+    51.31,
+    61.34,
+    61.34,
+    61.43
+   ],
+   "score": 22.9,
+   "tier": "none",
+   "interval_median": 5.04,
+   "jitter_pct": 0.0,
+   "events": 17,
+   "span_seconds": 61.4,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "17 events over 61s, median gap 5.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI shavar.services.mozilla.com is popular web infrastructure (Tranco rank 549)",
+    "destination address is Amazon (AS16509) but the name shavar.services.mozilla.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 6
+    },
+    {
+     "beats": 2,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.11.46",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255119.025,
+   "last_seen": 1499255159.745,
+   "packets": 18,
+   "bytes": 3142,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.16,
+    0.48,
+    0.59,
+    10.55,
+    20.59,
+    30.64,
+    40.68
+   ],
+   "score": 21.6,
+   "tier": "none",
+   "interval_median": 5.14,
+   "jitter_pct": 0.0,
+   "events": 10,
+   "span_seconds": 40.7,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.667,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.678,
+    "payload": 0.667,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "10 events over 41s, median gap 5.1s",
+    "jitter 0.0% of the interval",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 2,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "23.15.4.24",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255069.043,
+   "last_seen": 1499255149.604,
+   "packets": 32,
+   "bytes": 25048,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 20940,
+    "org": "AKAMAI-ASN1 Akamai International B.V."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.03,
+    0.09,
+    4.19,
+    4.2,
+    4.2,
+    4.2,
+    4.2,
+    5.24,
+    5.26,
+    5.26,
+    80.55,
+    80.56
+   ],
+   "score": 21.2,
+   "tier": "none",
+   "interval_median": 2.56,
+   "jitter_pct": 0.0,
+   "events": 15,
+   "span_seconds": 80.6,
+   "beat_coverage": 0.25,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.45,
+    "volume": 1.0,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "15 events over 81s, median gap 2.6s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI img-s-msn-com.akamaized.net is popular web infrastructure (Tranco rank 152)",
+    "destination is Akamai (AS20940) and the name img-s-msn-com.akamaized.net belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "52.84.64.19",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499255117.409,
+   "last_seen": 1499255157.718,
+   "packets": 24,
+   "bytes": 8313,
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
+   "quic": false,
+   "sni": "tiles-cloudfront.cdn.mozilla.net",
+   "alpn": [
+    "h2",
+    "http/1.1"
+   ],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16509,
+    "org": "AMAZON-02 - Amazon.com, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.07,
+    0.08,
+    0.08,
+    0.12,
+    0.18,
+    10.13,
+    20.18,
+    30.23,
+    40.27
+   ],
+   "score": 21.1,
+   "tier": "none",
+   "interval_median": 5.01,
+   "jitter_pct": 0.0,
+   "events": 12,
+   "span_seconds": 40.3,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.571,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.671,
+    "payload": 0.571,
+    "rarity": 0.591,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "12 events over 40s, median gap 5.0s",
+    "jitter 0.0% of the interval",
+    "SNI tiles-cloudfront.cdn.mozilla.net is popular web infrastructure (Tranco rank 1954)",
+    "destination address is Amazon (AS16509) but the name tiles-cloudfront.cdn.mozilla.net does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 2,
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "sessions": [],
+ "flagged_sessions": 0,
+ "dns_tunnels": [
+  {
+   "client": "192.168.10.9",
+   "domain": "amazonaws.com",
+   "queries": 12,
+   "unique_names": 2,
+   "mean_subdomain_len": 46,
+   "max_subdomain_len": 46,
+   "mean_entropy": 4.18,
+   "max_qname_len": 60,
+   "txt_share": 0.0,
+   "queries_per_minute": 4.9,
+   "response_bytes": 0,
+   "first_seen": 1499255014.782,
+   "last_seen": 1499255163.07,
+   "score": 29.3,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 2 unique names in 2 min",
+    "mean subdomain length 46 characters",
+    "mean label entropy 4.2 bits"
+   ],
+   "sample_names": [
+    "prod-tkz-www-elb-1336322477.ap-northeast-1.elb.amazonaws.com",
+    "prod-tkz-www-elb-1336322477.ap-northeast-1.elb.amazonaws.com",
+    "prod-tkz-www-elb-1336322477.ap-northeast-1.elb.amazonaws.com"
+   ],
+   "components": {
+    "unique_ratio": 0.16666666666666666,
+    "name_length": 1.0,
+    "entropy": 0.7866666666666665,
+    "rate": 0.24500000000000002,
+    "record_types": 0.0,
+    "qname_length": 0.3333333333333333
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.14",
+   "domain": "mozilla.com",
+   "queries": 22,
+   "unique_names": 6,
+   "mean_subdomain_len": 18.1,
+   "max_subdomain_len": 22,
+   "mean_entropy": 3.22,
+   "max_qname_len": 34,
+   "txt_share": 0.0,
+   "queries_per_minute": 52.9,
+   "response_bytes": 0,
+   "first_seen": 1499255116.84,
+   "last_seen": 1499255141.779,
+   "score": 27.7,
+   "tier": "none",
+   "reasons": [
+    "22 queries for 6 unique names in 25s"
+   ],
+   "sample_names": [
+    "search.services.mozilla.com",
+    "search.services.mozilla.com",
+    "tiles.services.mozilla.com"
+   ],
+   "components": {
+    "unique_ratio": 0.2727272727272727,
+    "name_length": 0.21785714285714292,
+    "entropy": 0.1466666666666668,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "google.com",
+   "queries": 24,
+   "unique_names": 3,
+   "mean_subdomain_len": 15.3,
+   "max_subdomain_len": 18,
+   "mean_entropy": 3.55,
+   "max_qname_len": 29,
+   "txt_share": 0.0,
+   "queries_per_minute": 1440.0,
+   "response_bytes": 0,
+   "first_seen": 1499255054.684,
+   "last_seen": 1499255055.342,
+   "score": 26.7,
+   "tier": "none",
+   "reasons": [
+    "24 queries for 3 unique names in 1s"
+   ],
+   "sample_names": [
+    "safebrowsing.google.com",
+    "safebrowsing.google.com",
+    "safebrowsing.google.com"
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.11785714285714288,
+    "entropy": 0.36666666666666653,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.14",
+   "domain": "microsoft.com",
+   "queries": 36,
+   "unique_names": 13,
+   "mean_subdomain_len": 16.2,
+   "max_subdomain_len": 25,
+   "mean_entropy": 3.01,
+   "max_qname_len": 39,
+   "txt_share": 0.0,
+   "queries_per_minute": 17.2,
+   "response_bytes": 0,
+   "first_seen": 1499254990.822,
+   "last_seen": 1499255116.474,
+   "score": 23.4,
+   "tier": "none",
+   "reasons": [
+    "36 queries for 13 unique names in 2 min"
+   ],
+   "sample_names": [
+    "go.microsoft.com",
+    "go.microsoft.com",
+    "settings.data.microsoft.com"
+   ],
+   "components": {
+    "unique_ratio": 0.3611111111111111,
+    "name_length": 0.14999999999999997,
+    "entropy": 0.006666666666666525,
+    "rate": 0.86,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.9",
+   "domain": "google.com",
+   "queries": 18,
+   "unique_names": 6,
+   "mean_subdomain_len": 11.6,
+   "max_subdomain_len": 20,
+   "mean_entropy": 2.92,
+   "max_qname_len": 31,
+   "txt_share": 0.0,
+   "queries_per_minute": 1080.0,
+   "response_bytes": 0,
+   "first_seen": 1499255018.073,
+   "last_seen": 1499255018.569,
+   "score": 21.3,
+   "tier": "none",
+   "reasons": [
+    "18 queries for 6 unique names in 1s"
+   ],
+   "sample_names": [
+    "safebrowsing.google.com",
+    "safebrowsing.google.com",
+    "sb.l.google.com"
+   ],
+   "components": {
+    "unique_ratio": 0.3333333333333333,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.14",
+   "domain": "google.com",
+   "queries": 18,
+   "unique_names": 6,
+   "mean_subdomain_len": 11.6,
+   "max_subdomain_len": 20,
+   "mean_entropy": 2.92,
+   "max_qname_len": 31,
+   "txt_share": 0.0,
+   "queries_per_minute": 1080.0,
+   "response_bytes": 0,
+   "first_seen": 1499255118.939,
+   "last_seen": 1499255119.385,
+   "score": 21.3,
+   "tier": "none",
+   "reasons": [
+    "18 queries for 6 unique names in 1s"
+   ],
+   "sample_names": [
+    "safebrowsing.google.com",
+    "safebrowsing.google.com",
+    "sb.l.google.com"
+   ],
+   "components": {
+    "unique_ratio": 0.3333333333333333,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.17",
+   "domain": "ntp.org",
+   "queries": 16,
+   "unique_names": 4,
+   "mean_subdomain_len": 13,
+   "max_subdomain_len": 13,
+   "mean_entropy": 2.85,
+   "max_qname_len": 21,
+   "txt_share": 0.0,
+   "queries_per_minute": 960.0,
+   "response_bytes": 0,
+   "first_seen": 1499254968.989,
+   "last_seen": 1499254969.089,
+   "score": 20.3,
+   "tier": "none",
+   "reasons": [
+    "16 queries for 4 unique names in 1s"
+   ],
+   "sample_names": [
+    "0.ubuntu.pool.ntp.org",
+    "0.ubuntu.pool.ntp.org",
+    "0.ubuntu.pool.ntp.org"
+   ],
+   "components": {
+    "unique_ratio": 0.25,
+    "name_length": 0.03571428571428571,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.25",
+   "domain": "testbed1.ca",
+   "queries": 30,
+   "unique_names": 8,
+   "mean_subdomain_len": 10.4,
+   "max_subdomain_len": 24,
+   "mean_entropy": 2.44,
+   "max_qname_len": 36,
+   "txt_share": 0.0,
+   "queries_per_minute": 56.7,
+   "response_bytes": 0,
+   "first_seen": 1499255097.72,
+   "last_seen": 1499255129.451,
+   "score": 19.9,
+   "tier": "none",
+   "reasons": [
+    "30 queries for 8 unique names in 32s"
+   ],
+   "sample_names": [
+    "_ldap._tcp.testbed1.ca",
+    "_ldap._tcp.testbed1.ca",
+    "dc.testbed1.ca"
+   ],
+   "components": {
+    "unique_ratio": 0.26666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.17",
+   "domain": "testbed1.ca",
+   "queries": 114,
+   "unique_names": 9,
+   "mean_subdomain_len": 10.6,
+   "max_subdomain_len": 41,
+   "mean_entropy": 2.33,
+   "max_qname_len": 53,
+   "txt_share": 0.0,
+   "queries_per_minute": 6840.0,
+   "response_bytes": 0,
+   "first_seen": 1499254968.57,
+   "last_seen": 1499254969.128,
+   "score": 18.3,
+   "tier": "none",
+   "reasons": [
+    "114 queries for 9 unique names in 1s"
+   ],
+   "sample_names": [
+    "_ldap._tcp.testbed1.ca",
+    "_ldap._tcp.testbed1.ca",
+    "_ldap._tcp.default-first-site-name._sites.testbed1.ca"
+   ],
+   "components": {
+    "unique_ratio": 0.07894736842105263,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.21666666666666667
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.3",
+   "domain": "mozilla.com",
+   "queries": 11,
+   "unique_names": 7,
+   "mean_subdomain_len": 18.2,
+   "max_subdomain_len": 26,
+   "mean_entropy": 3.23,
+   "max_qname_len": 38,
+   "txt_share": 0.0,
+   "queries_per_minute": 5.5,
+   "response_bytes": 3820,
+   "first_seen": 1499255022.016,
+   "last_seen": 1499255141.779,
+   "score": 15.5,
+   "tier": "none",
+   "reasons": [
+    "11 queries for 7 unique names in 120s"
+   ],
+   "sample_names": [
+    "shavar.services.mozilla.com",
+    "sumo.external.zlb.scl3.mozilla.com",
+    "shavar.services.mozilla.com"
+   ],
+   "components": {
+    "unique_ratio": 0.6363636363636364,
+    "name_length": 0.2214285714285714,
+    "entropy": 0.15333333333333332,
+    "rate": 0.275,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.50",
+   "domain": "ubuntu64a",
+   "queries": 16,
+   "unique_names": 1,
+   "mean_subdomain_len": 0.0,
+   "max_subdomain_len": 0,
+   "mean_entropy": 0.0,
+   "max_qname_len": 9,
+   "txt_share": 0.0,
+   "queries_per_minute": 960.0,
+   "response_bytes": 0,
+   "first_seen": 1499255007.141,
+   "last_seen": 1499255007.142,
+   "score": 15.4,
+   "tier": "none",
+   "reasons": [
+    "16 queries for 1 unique names in 1s"
+   ],
+   "sample_names": [
+    "ubuntu64a",
+    "ubuntu64a",
+    "ubuntu64a"
+   ],
+   "components": {
+    "unique_ratio": 0.0625,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "testbed1.ca",
+   "queries": 158,
+   "unique_names": 5,
+   "mean_subdomain_len": 10.3,
+   "max_subdomain_len": 21,
+   "mean_entropy": 2.35,
+   "max_qname_len": 33,
+   "txt_share": 0.0,
+   "queries_per_minute": 179.9,
+   "response_bytes": 0,
+   "first_seen": 1499254988.829,
+   "last_seen": 1499255041.532,
+   "score": 14.7,
+   "tier": "none",
+   "reasons": [
+    "158 queries for 5 unique names in 53s"
+   ],
+   "sample_names": [
+    "_kerberos._udp.testbed1.ca",
+    "_kerberos._udp.testbed1.ca",
+    "_kerberos._tcp.testbed1.ca"
+   ],
+   "components": {
+    "unique_ratio": 0.03164556962025317,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "ubuntu.com",
+   "queries": 12,
+   "unique_names": 4,
+   "mean_subdomain_len": 12.7,
+   "max_subdomain_len": 21,
+   "mean_entropy": 2.99,
+   "max_qname_len": 32,
+   "txt_share": 0.0,
+   "queries_per_minute": 720.0,
+   "response_bytes": 0,
+   "first_seen": 1499255057.726,
+   "last_seen": 1499255057.751,
+   "score": 13.1,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 4 unique names in 1s"
+   ],
+   "sample_names": [
+    "_http._tcp.security.ubuntu.com",
+    "_http._tcp.security.ubuntu.com",
+    "_http._tcp.ca.archive.ubuntu.com"
+   ],
+   "components": {
+    "unique_ratio": 0.3333333333333333,
+    "name_length": 0.024999999999999974,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "mozilla.org",
+   "queries": 12,
+   "unique_names": 3,
+   "mean_subdomain_len": 9.7,
+   "max_subdomain_len": 18,
+   "mean_entropy": 2.62,
+   "max_qname_len": 30,
+   "txt_share": 0.0,
+   "queries_per_minute": 18.8,
+   "response_bytes": 0,
+   "first_seen": 1499255108.857,
+   "last_seen": 1499255147.201,
+   "score": 11.2,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 3 unique names in 38s"
+   ],
+   "sample_names": [
+    "incoming.telemetry.mozilla.org",
+    "incoming.telemetry.mozilla.org",
+    "incoming.telemetry.mozilla.org"
+   ],
+   "components": {
+    "unique_ratio": 0.25,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.9400000000000001,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.25",
+   "domain": "apple.com",
+   "queries": 10,
+   "unique_names": 2,
+   "mean_subdomain_len": 8,
+   "max_subdomain_len": 14,
+   "mean_entropy": 2.43,
+   "max_qname_len": 24,
+   "txt_share": 0.0,
+   "queries_per_minute": 600.0,
+   "response_bytes": 0,
+   "first_seen": 1499255098.687,
+   "last_seen": 1499255098.779,
+   "score": 11.0,
+   "tier": "none",
+   "reasons": [
+    "10 queries for 2 unique names in 1s"
+   ],
+   "sample_names": [
+    "time.apple.com",
+    "time.apple.com",
+    "_ntp._udp.time.apple.com"
+   ],
+   "components": {
+    "unique_ratio": 0.2,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.17",
+   "domain": "ubuntu.com",
+   "queries": 12,
+   "unique_names": 2,
+   "mean_subdomain_len": 4.3,
+   "max_subdomain_len": 5,
+   "mean_entropy": 2.08,
+   "max_qname_len": 16,
+   "txt_share": 0.0,
+   "queries_per_minute": 120.3,
+   "response_bytes": 0,
+   "first_seen": 1499254963.102,
+   "last_seen": 1499254969.089,
+   "score": 10.6,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 2 unique names in 6s"
+   ],
+   "sample_names": [
+    "daisy.ubuntu.com",
+    "daisy.ubuntu.com",
+    "daisy.ubuntu.com"
+   ],
+   "components": {
+    "unique_ratio": 0.16666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "firefox.com",
+   "queries": 8,
+   "unique_names": 1,
+   "mean_subdomain_len": 12,
+   "max_subdomain_len": 12,
+   "mean_entropy": 3.02,
+   "max_qname_len": 24,
+   "txt_share": 0.0,
+   "queries_per_minute": 219.8,
+   "response_bytes": 0,
+   "first_seen": 1499255049.624,
+   "last_seen": 1499255051.808,
+   "score": 10.2,
+   "tier": "none",
+   "reasons": [
+    "8 queries for 1 unique names in 2s"
+   ],
+   "sample_names": [
+    "detectportal.firefox.com",
+    "detectportal.firefox.com",
+    "detectportal.firefox.com"
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.0,
+    "entropy": 0.013333333333333345,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.17",
+   "domain": "source",
+   "queries": 8,
+   "unique_names": 1,
+   "mean_subdomain_len": 0.0,
+   "max_subdomain_len": 0,
+   "mean_entropy": 0.0,
+   "max_qname_len": 6,
+   "txt_share": 0.0,
+   "queries_per_minute": 480.0,
+   "response_bytes": 0,
+   "first_seen": 1499254968.988,
+   "last_seen": 1499254968.989,
+   "score": 10.0,
+   "tier": "none",
+   "reasons": [
+    "8 queries for 1 unique names in 1s"
+   ],
+   "sample_names": [
+    "source",
+    "source",
+    "source"
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.12",
+   "domain": "cic-webserver",
+   "queries": 8,
+   "unique_names": 1,
+   "mean_subdomain_len": 0.0,
+   "max_subdomain_len": 0,
+   "mean_entropy": 0.0,
+   "max_qname_len": 13,
+   "txt_share": 0.0,
+   "queries_per_minute": 480.0,
+   "response_bytes": 0,
+   "first_seen": 1499255006.877,
+   "last_seen": 1499255006.877,
+   "score": 10.0,
+   "tier": "none",
+   "reasons": [
+    "8 queries for 1 unique names in 1s"
+   ],
+   "sample_names": [
+    "cic-webserver",
+    "cic-webserver",
+    "cic-webserver"
+   ],
+   "components": {
+    "unique_ratio": 0.125,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.14",
+   "domain": "dangdang.com",
+   "queries": 10,
+   "unique_names": 1,
+   "mean_subdomain_len": 3,
+   "max_subdomain_len": 3,
+   "mean_entropy": 0.0,
+   "max_qname_len": 16,
+   "txt_share": 0.0,
+   "queries_per_minute": 600.0,
+   "response_bytes": 0,
+   "first_seen": 1499255116.844,
+   "last_seen": 1499255117.745,
+   "score": 9.7,
+   "tier": "none",
+   "reasons": [
+    "10 queries for 1 unique names in 1s"
+   ],
+   "sample_names": [
+    "www.dangdang.com",
+    "www.dangdang.com",
+    "www.dangdang.com"
+   ],
+   "components": {
+    "unique_ratio": 0.1,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 1.0,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.9",
+   "domain": "mozilla.org",
+   "queries": 12,
+   "unique_names": 2,
+   "mean_subdomain_len": 16.2,
+   "max_subdomain_len": 18,
+   "mean_entropy": 3.2,
+   "max_qname_len": 30,
+   "txt_share": 0.0,
+   "queries_per_minute": 5.1,
+   "response_bytes": 0,
+   "first_seen": 1499255023.207,
+   "last_seen": 1499255163.069,
+   "score": 7.9,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 2 unique names in 2 min"
+   ],
+   "sample_names": [
+    "support.mozilla.org",
+    "support.mozilla.org",
+    "incoming.telemetry.mozilla.org"
+   ],
+   "components": {
+    "unique_ratio": 0.16666666666666666,
+    "name_length": 0.14999999999999997,
+    "entropy": 0.13333333333333344,
+    "rate": 0.255,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.14",
+   "domain": "windowsupdate.com",
+   "queries": 10,
+   "unique_names": 3,
+   "mean_subdomain_len": 11.6,
+   "max_subdomain_len": 14,
+   "mean_entropy": 2.82,
+   "max_qname_len": 32,
+   "txt_share": 0.0,
+   "queries_per_minute": 4.9,
+   "response_bytes": 0,
+   "first_seen": 1499254995.496,
+   "last_seen": 1499255117.152,
+   "score": 6.0,
+   "tier": "none",
+   "reasons": [
+    "10 queries for 3 unique names in 2 min"
+   ],
+   "sample_names": [
+    "download.windowsupdate.com",
+    "download.windowsupdate.com",
+    "au.download.windowsupdate.com"
+   ],
+   "components": {
+    "unique_ratio": 0.3,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.24500000000000002,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  },
+  {
+   "client": "192.168.10.3",
+   "domain": "mozilla.org",
+   "queries": 10,
+   "unique_names": 3,
+   "mean_subdomain_len": 10.8,
+   "max_subdomain_len": 18,
+   "mean_entropy": 2.74,
+   "max_qname_len": 30,
+   "txt_share": 0.0,
+   "queries_per_minute": 4.3,
+   "response_bytes": 5710,
+   "first_seen": 1499255023.208,
+   "last_seen": 1499255162.998,
+   "score": 5.8,
+   "tier": "none",
+   "reasons": [
+    "10 queries for 3 unique names in 2 min"
+   ],
+   "sample_names": [
+    "support.mozilla.org",
+    "incoming.telemetry.mozilla.org",
+    "incoming.telemetry.mozilla.org"
+   ],
+   "components": {
+    "unique_ratio": 0.3,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.215,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "dd755af715117e3882c5365690ce7bd2",
+   "ja4": "t12d280800_bbd4f008d9b2_16bbda4055b2",
+   "count": 39,
+   "snis": [
+    "sls.update.microsoft.com",
+    "settings.data.microsoft.com",
+    "v10.vortex-win.data.microsoft.com",
+    "fe2.update.microsoft.com",
+    "login.live.com"
+   ],
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.15"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "ja4": "t12d1509h2_073e58a039a6_e70312a1ce2c",
+   "count": 20,
+   "snis": [
+    "safebrowsing.google.com",
+    "safebrowsing-cache.google.com",
+    "shavar.services.mozilla.com",
+    "incoming.telemetry.mozilla.org",
+    "aus5.mozilla.org"
+   ],
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "396c221948b18ac469cece2277e08168",
+   "ja4": "t12d2809h2_bbd4f008d9b2_16bbda4055b2",
+   "count": 2,
+   "snis": [
+    "www.bing.com"
+   ],
+   "clients": [
+    "192.168.10.14"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "8e3f1bf87bc652a20de63bfd4952b16a",
+   "ja4": "t10d150300_64718be38fd9_33a13ba74d1c",
+   "count": 1,
+   "snis": [
+    "smtp.gmail.com"
+   ],
+   "clients": [
+    "192.168.10.9"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "403c97e40001a216ed720aad8830fcaf",
+   "ja4": "t10d220300_8f3dcbce23eb_33a13ba74d1c",
+   "count": 1,
+   "snis": [
+    "smtp.gmail.com"
+   ],
+   "clients": [
+    "192.168.10.12"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2b8aaa95a836171ffc6466237edc9dee",
+   "ja4": "t12d540700_a499d9840d02_10551b21ac36",
+   "count": 1,
+   "snis": [
+    "s3.amazonaws.com"
+   ],
+   "clients": [
+    "192.168.10.12"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t12d280800_bbd4f008d9b2_16bbda4055b2",
+   "ja3": "dd755af715117e3882c5365690ce7bd2",
+   "count": 39,
+   "snis": [
+    "sls.update.microsoft.com",
+    "settings.data.microsoft.com",
+    "v10.vortex-win.data.microsoft.com",
+    "fe2.update.microsoft.com",
+    "login.live.com"
+   ],
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.15"
+   ]
+  },
+  {
+   "ja4": "t12d1509h2_073e58a039a6_e70312a1ce2c",
+   "ja3": "0ffee3ba8e615ad22535e7f771690a28",
+   "count": 20,
+   "snis": [
+    "safebrowsing.google.com",
+    "safebrowsing-cache.google.com",
+    "shavar.services.mozilla.com",
+    "incoming.telemetry.mozilla.org",
+    "aus5.mozilla.org"
+   ],
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja4": "t12d2809h2_bbd4f008d9b2_16bbda4055b2",
+   "ja3": "396c221948b18ac469cece2277e08168",
+   "count": 2,
+   "snis": [
+    "www.bing.com"
+   ],
+   "clients": [
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja4": "t10d150300_64718be38fd9_33a13ba74d1c",
+   "ja3": "8e3f1bf87bc652a20de63bfd4952b16a",
+   "count": 1,
+   "snis": [
+    "smtp.gmail.com"
+   ],
+   "clients": [
+    "192.168.10.9"
+   ]
+  },
+  {
+   "ja4": "t10d220300_8f3dcbce23eb_33a13ba74d1c",
+   "ja3": "403c97e40001a216ed720aad8830fcaf",
+   "count": 1,
+   "snis": [
+    "smtp.gmail.com"
+   ],
+   "clients": [
+    "192.168.10.12"
+   ]
+  },
+  {
+   "ja4": "t12d540700_a499d9840d02_10551b21ac36",
+   "ja3": "2b8aaa95a836171ffc6466237edc9dee",
+   "count": 1,
+   "snis": [
+    "s3.amazonaws.com"
+   ],
+   "clients": [
+    "192.168.10.12"
+   ]
+  }
+ ],
+ "ja3s": [
+  {
+   "ja3s": "649d6810e8392f63dc311eecb6b7098b",
+   "version": 771,
+   "cipher": 49192,
+   "count": 17,
+   "servers": [
+    "65.55.138.111",
+    "134.170.51.247",
+    "65.55.252.202",
+    "131.253.14.195",
+    "40.83.143.209"
+   ],
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.15"
+   ]
+  },
+  {
+   "ja3s": "15381d64ba148f31a70eb87b53085230",
+   "version": 771,
+   "cipher": 49192,
+   "count": 14,
+   "servers": [
+    "40.70.221.249",
+    "131.253.61.82",
+    "40.77.226.220",
+    "137.116.74.190",
+    "131.253.61.66"
+   ],
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.15"
+   ]
+  },
+  {
+   "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "version": 771,
+   "cipher": 49199,
+   "count": 12,
+   "servers": [
+    "52.33.209.128",
+    "54.200.60.113",
+    "52.40.81.184",
+    "35.167.220.41",
+    "34.211.94.203"
+   ],
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "84480cf8cf0e732666092640e581e1a5",
+   "version": 771,
+   "cipher": 49195,
+   "count": 6,
+   "servers": [
+    "172.217.10.238",
+    "172.217.12.174",
+    "172.217.11.46"
+   ],
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "e35df3e00ca4ef31d42b34bebaa2f86e",
+   "version": 771,
+   "cipher": 49200,
+   "count": 5,
+   "servers": [
+    "104.88.33.160",
+    "23.217.36.24",
+    "23.194.142.4",
+    "104.97.95.20",
+    "104.88.7.7"
+   ],
+   "clients": [
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "d26ba888ffd53c3914cfbd00cf174690",
+   "version": 771,
+   "cipher": 49192,
+   "count": 3,
+   "servers": [
+    "65.55.44.109",
+    "40.70.221.249"
+   ],
+   "clients": [
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "184d532a16876b78846ae6a03f654890",
+   "version": 769,
+   "cipher": 49171,
+   "count": 2,
+   "servers": [
+    "173.194.206.108",
+    "173.194.206.109"
+   ],
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12"
+   ]
+  },
+  {
+   "ja3s": "5136dab1dccc3355c7b75aab8de09126",
+   "version": 771,
+   "cipher": 60,
+   "count": 2,
+   "servers": [
+    "65.52.98.233"
+   ],
+   "clients": [
+    "192.168.10.15",
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
+   "version": 771,
+   "cipher": 49199,
+   "count": 2,
+   "servers": [
+    "52.84.64.19"
+   ],
+   "clients": [
+    "192.168.10.14"
+   ]
+  },
+  {
+   "ja3s": "ea615e28cb25adfb2f261151eab3314f",
+   "version": 771,
+   "cipher": 49199,
+   "count": 1,
+   "servers": [
+    "54.231.112.171"
+   ],
+   "clients": [
+    "192.168.10.12"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
+ "hosts": [
+  {
+   "host": "192.168.10.14",
+   "flows": 150,
+   "beacons": 7,
+   "max_score": 37.3,
+   "dns_tunnels": 5
+  },
+  {
+   "host": "192.168.10.12",
+   "flows": 192,
+   "beacons": 6,
+   "max_score": 28.8,
+   "dns_tunnels": 6
+  },
+  {
+   "host": "192.168.10.9",
+   "flows": 63,
+   "beacons": 4,
+   "max_score": 34.2,
+   "dns_tunnels": 3
+  },
+  {
+   "host": "192.168.10.15",
+   "flows": 25,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.17",
+   "flows": 114,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 4
+  },
+  {
+   "host": "fe80::223:aeff:fe9b:adb3",
+   "flows": 1,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.19",
+   "flows": 22,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.16",
+   "flows": 21,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.50",
+   "flows": 14,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 1
+  },
+  {
+   "host": "fe80::223:aeff:fe9b:9567",
+   "flows": 1,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.3",
+   "flows": 94,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 2
+  },
+  {
+   "host": "192.168.10.8",
+   "flows": 3,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "fe80::cd08:22a7:a40f:3d73",
+   "flows": 3,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.5",
+   "flows": 2,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "fe80::6d07:ea13:6f73:ed41",
+   "flows": 1,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "fe80::f470:cd16:3cf6:bd7b",
+   "flows": 1,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "fe80::8cc1:7756:5ffc:823f",
+   "flows": 1,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "fe80::266e:96ff:fe4a:377a",
+   "flows": 3,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 0
+  },
+  {
+   "host": "192.168.10.25",
+   "flows": 59,
+   "beacons": 0,
+   "max_score": 0.0,
+   "dns_tunnels": 2
+  }
+ ],
+ "dns_queries": 798,
+ "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
+ "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "1cf2300167b9249ff8e0e9c9dc66c8aba0e7161d"
+ },
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [
+  "the capture ends inside a packet record, so the last frame was ignored"
+ ],
+ "id": "cic-ids2017-wednesday-prefix",
+ "kind": "benign",
+ "family": "",
+ "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+ "label_source": "publisher",
+ "c2": [],
+ "tunnel_domain": null
+}
