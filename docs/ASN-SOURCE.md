@@ -60,3 +60,26 @@ four ways, before any weight changes.
 
 If it fails 3 or 4, it is recorded here as a rejected term with its numbers,
 the way `SESSION-SHAPE.md` records the rejected download-shape fix.
+
+## Measured, 24 Dec 2026: rejected
+
+Run against both corpora, joining this table to the shipped ip2asn table. Of the
+35 sessions the detector scores at 40 or above, 33 get a category:
+
+| Category | Labelled C2 rows | Unlabelled rows |
+| --- | ---: | ---: |
+| hosting | 14 of 18 | 14 of 17 |
+| business | 1 of 18 | 2 of 17 |
+| isp | 2 of 18 | 0 of 17 |
+| unresolved | 1 of 18 | 1 of 17 |
+
+Test 4 fails first and decides it: the category is not doing discriminating work,
+because hosting is as common among the false positives as among the true ones.
+Test 1 fails too - the benign 54 MB download's address is not in the ip2asn table
+at all, so it has no category to score. The isp asymmetry is two rows and points
+the wrong way. The term is not shipped, and `SESSION-SHAPE.md` carries the
+result next to the rejected download-shape fix.
+
+The source itself is good and stays documented: what it does not answer is
+"is this network disposable", which is a reputation question, not a
+classification one.

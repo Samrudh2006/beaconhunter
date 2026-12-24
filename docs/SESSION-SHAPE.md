@@ -123,22 +123,33 @@ The corpus numbers in the first row are the published ones at the time of writin
 committed eval now reads 16 TP / 0 FP / 2 FN, precision 1.000, and combined
 precision 0.947.
 
-## The ASN feature: cannot be computed, so not built
+## The ASN feature: computed with a real category source, and it still does not separate
 
-The other proposed feature was destination ASN reputation. It is not shipped
-because the data does not support it, and approximating it would be a hand list
-dressed up as a feature:
+The data dependency this section used to name has since been found: OpenASN
+publishes a CC0 per-ASN category table (see `ASN-SOURCE.md`). So the feature was
+measured instead of argued, by joining that table to the shipped ip2asn table and
+putting a category on every session the detector scores at 40 or above.
 
-- The benign download's address, 51.194.112.216, resolves to ASN 0 in the shipped
-  `data/ip2asn-v4.tsv.gz`. That is the table saying it has no route for the
-  address, not a reputation.
-- Range counts per ASN do not separate hosting from eyeball networks: Cloudflare
-  announces 707 ranges, M247 2,250, DigitalOcean 104, Hetzner Cloud 5, and the
-  labelled C2's network 10.
-- The org string is the only other field, and matching on it ("CLOUDFLARENET",
-  "DIGITALOCEAN") is exactly the hand-maintained list this project already has
-  for telemetry ASNs - a constant, not a measurement.
+| Category | Labelled C2 rows | Unlabelled rows |
+| --- | ---: | ---: |
+| hosting | 14 of 18 | 14 of 17 |
+| business | 1 of 18 | 2 of 17 |
+| isp | 2 of 18 | 0 of 17 |
+| unresolved | 1 of 18 | 1 of 17 |
 
-A real version of this feature needs an ASN-to-category source (whois or a
-provider classification), which is a new data dependency rather than a change to
-the flow table.
+Hosting carries almost exactly the same share of each class, so a term that
+scores it hands its points to the false positives as fast as to the true
+positives: 14 of 18 labelled rows and 14 of 17 unlabelled ones. The only
+asymmetry is `isp`, which is two rows and points the wrong way - both are
+labelled C2, so penalising it would lower their scores.
+
+The pair that started the question ends the same way. The benign 54 MB
+download's address, 51.194.112.216, still resolves to ASN 0 and therefore has no
+category, and the labelled C2, 92.118.234.152, resolves to `business` - the most
+common category in the table, 63,005 of its 120,576 ASNs. A category term would
+either flag the benign download as unknown or flag the C2 as ordinary.
+
+Not shipped, then, and now for a measured reason rather than an unavailable one.
+What would change the answer is a category that means "this network exists to
+host throwaway infrastructure", which is a reputation feed with a curator behind
+it, not a classification of what kind of business an ASN belongs to.
