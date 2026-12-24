@@ -69,7 +69,15 @@ alerts is a detection on traffic with no app-layer object in the record, which i
 the same reason the packet path cannot reach it.
 
 Measured by `scripts/measure_sensor_input.py` into `results/sensor_input.json`,
-which records the file and where it came from; the file itself is not committed.
+which records the file and where it came from; the 278 MB file itself is not
+committed. What CI can check, it checks: `interop/eve/eve-slice.jsonl` is a real
+301-line slice of that file (the first 300 lines plus the ETERNALBLUE record),
+its sha256 and expected counts are in `interop/eve/manifest.json`, and
+`scripts/check_eve_slice.py` re-parses it on every push and fails if a line stops
+parsing, if the alert or app-layer counts move, or if the ETERNALBLUE record
+stops being reported as carrying no app-layer object. The slice cannot reproduce
+386,782 and does not claim to; it proves the reader still reads real Suricata
+output the same way.
 Zeek input is already read by `live.ZeekConnSource` (TSV with a `#fields` header,
 or JSON lines, with `--follow`), checked against Zeek's own `conn.log` from its
 btest baselines rather than a file written here.
