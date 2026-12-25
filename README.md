@@ -358,6 +358,14 @@ the batch table above is still produced by the same code with the same line.
 | corpus-wide line (published) | 9 | 1 | 0.900 | 0.444 | 7 / 14 |
 | per-host line | 10 | 0 | 1.000 | 0.389 | 7 / 14 |
 
+**When the first finding appears** (`results/live.json`, the same 16 captures replayed through the live
+path): nine of the sixteen produce a finding - eight of the twelve malware captures and two of the three
+benign ones. On the malware captures the first finding lands between **67 seconds** and **1,849 seconds**
+into the capture; on the two week-long benign server captures it lands at **6,144** and **8,842 seconds**
+(1.7 and 2.5 hours), which is the false-positive cost measured as time rather than as a count. A score
+computed over a finished dataset has no equivalent of this number, because it is a property of the
+stream and not of the file.
+
 Both rows come from one pass over all 18 captures, in
 [`results/baseline.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/baseline.json) via
 [`scripts/baseline_eval.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/baseline_eval.py). The per-host line trades
