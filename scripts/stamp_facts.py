@@ -1,13 +1,17 @@
 """Keep the facts page's provenance line honest.
 
-The page states which commit its numbers came from, and that line used to be
+The page states what its numbers were derived from, and that line used to be
 typed by hand. It drifted: the page cited a commit several pushes old while the
 numbers on it were current, so a reader who checks the citation finds the page
 wrong even when every figure is right.
 
-The line is derived from git now - the newest commit that touched the result
-files this page quotes - so it cannot go stale, and ``--check`` fails in CI
-when it does.
+It is derived from the content of the result files now, not from a commit. A
+commit sha names history, and history moves under the page: a squash-merge
+rewrites the results in a new commit, which makes any commit citation one
+behind the moment it lands. A digest of the files under results/ changes
+exactly when those bytes change and for no other reason, so the citation stays
+true through merges, rebases and history rewrites, and ``--check`` fails in CI
+when the page and the files disagree.
 
     python3 scripts/stamp_facts.py --write
     python3 scripts/stamp_facts.py --check
@@ -28,25 +32,34 @@ RESULTS = ["results"]
 SENTENCE = re.compile(
     r"(?:Facts last checked [^.<]*against commit <code>[0-9a-f]+</code>"
     r"|Numbers come from the result files committed at <code>[0-9a-f]+</code> on \d{4}-\d{2}-\d{2}"
-    r")\.", re.S)
+    r"|Numbers come from the result files under <code>results/</code> at content <code>res-[0-9a-f]+</code>"
+    r" \(\d+ files\); <code>scripts/stamp_facts\.py --check</code> recomputes it"
+    r")\.")
 
 
-def results_commit() -> tuple[str, str]:
-    shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
-                             capture_output=True, text=True).stdout.strip()
-    if shallow == "true":
-        raise SystemExit("this clone has no history; the check needs a full checkout "
-                         "(actions/checkout with fetch-depth: 0)")
-    out = subprocess.run(
-        ["git", "-C", ROOT, "log", "-1", "--format=%h %ad", "--date=short", "--", *RESULTS],
-        capture_output=True, text=True, check=True).stdout.split()
-    if len(out) != 2:
-        raise SystemExit("cannot resolve the commit that last touched %s" % ", ".join(RESULTS))
-    return out[0], out[1]
+def results_digest() -> tuple[str, int]:
+    """A digest of the bytes under results/, independent of history.
+
+    Sorted "path:blob-sha" lines, hashed. Content-only, so a squash-merge that
+    rewrites the same bytes in a new commit leaves it unchanged.
+    """
+    files = subprocess.run(["git", "-C", ROOT, "ls-files", "results"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    if not files:
+        raise SystemExit("no tracked files under results/ to digest")
+    import hashlib
+
+    lines = []
+    for rel in sorted(files):
+        with open(os.path.join(ROOT, rel), "rb") as fh:
+            lines.append("%s:%s" % (rel, hashlib.sha1(fh.read()).hexdigest()))
+    digest = hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()[:12]
+    return digest, len(files)
 
 
-def stamp(text: str, sha: str, day: str) -> str:
-    replacement = ("Numbers come from the result files committed at <code>%s</code> on %s." % (sha, day))
+def stamp(text: str, digest: str, count: int) -> str:
+    replacement = ("Numbers come from the result files under <code>results/</code> at content "
+                   "<code>res-%s</code> (%d files); <code>scripts/stamp_facts.py --check</code> recomputes it." % (digest, count))
     new, count = SENTENCE.subn(replacement, text)
     if count != 1:
         raise SystemExit("expected exactly one provenance sentence in the page, found %d" % count)
@@ -61,20 +74,20 @@ def main() -> int:
     if not (args.write or args.check):
         parser.error("pass --write or --check")
 
-    sha, day = results_commit()
+    digest, count = results_digest()
     with open(PAGE, encoding="utf-8") as fh:
         text = fh.read()
-    expected = stamp(text, sha, day)
+    expected = stamp(text, digest, count)
     if args.write:
         if expected != text:
             with open(PAGE, "w", encoding="utf-8") as fh:
                 fh.write(expected)
-        print("facts page stamped from results at %s (%s)" % (sha, day))
+        print("facts page stamped from %d result files at content %s" % (count, digest))
         return 0
     if expected != text:
-        print("facts page cites a stale commit; run scripts/stamp_facts.py --write")
+        print("facts page cites stale result content; run scripts/stamp_facts.py --write")
         return 1
-    print("facts page cites the commit its numbers came from (%s)" % sha)
+    print("facts page cites the result content it was derived from (%s)" % digest)
     return 0
 
 
