@@ -7,6 +7,20 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+
+def _measure():
+    """Run the same measurement the check script runs, in this process."""
+    import importlib.util
+
+    path = os.path.join(ROOT, "scripts", "measure_telemetry_gate.py")
+    spec = importlib.util.spec_from_file_location("measure_telemetry_gate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    measured = module.measure()
+    measured["discount_analysis"] = module.discount_analysis()
+    return measured
+
+
 class TelemetryGateTests(unittest.TestCase):
     def setUp(self):
         with open(os.path.join(ROOT, "results", "telemetry_gate.json"), encoding="utf-8") as fh:
@@ -41,7 +55,15 @@ class TelemetryGateTests(unittest.TestCase):
         # download joined after this file was first written). The gate drops
         # five findings, all of them telemetry hosts in the CIC captures and
         # none of them a labelled endpoint, so recall rose to 17 of 19.
-        self.assertAlmostEqual(gated["recall"], 0.895, places=3)
+        #
+        # Recompute rather than pin. This calls the measurement script own
+        # measure(), the function --check runs, and compares what it returns
+        # with the committed file. A number typed here stays right while the
+        # engine moves under it, which is how the three-false-positive
+        # reading outlived a change that had already made it false.
+        measured = _measure()
+        self.assertEqual(measured["gated"], gated)
+        self.assertEqual(measured["dropped"], self.measured["dropped"])
 
     def test_the_discount_analysis_says_why_each_one_crossed(self):
         analysis = self.measured["discount_analysis"]
