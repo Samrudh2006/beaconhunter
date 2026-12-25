@@ -13,6 +13,18 @@ exactly when those bytes change and for no other reason, so the citation stays
 true through merges, rebases and history rewrites, and ``--check`` fails in CI
 when the page and the files disagree.
 
+What the digest covers, and what it cannot. It is taken over tracked content
+only, from git ls-files results, so an untracked file left in the working
+tree does not move it, and a commit that changes no bytes under results/ does
+not either. --check is a recompute rather than a comparison against a recorded
+sha: it re-reads the files, rebuilds the digest and re-renders the sentence the
+page should carry, so it fails on a wrong number as well as on a stale one. A
+commit sha cannot do this job at all. A squash-merge rewrites the tree the sha
+names, so a citation to the pre-merge commit goes stale on every PR while not
+one byte of the results has changed, and a citation to the post-merge commit
+can only be written after the merge, which would put a bot commit in the
+history on every merge.
+
     python3 scripts/stamp_facts.py --write
     python3 scripts/stamp_facts.py --check
 """
