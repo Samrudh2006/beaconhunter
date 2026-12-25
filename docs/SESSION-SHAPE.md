@@ -119,7 +119,7 @@ corpus and then tested blind on the unseen capture, which is why the unseen
 result is reported as a test rather than as tuning.
 
 The corpus numbers in the first row are the published ones at the time of writing
-(16 TP / 2 FP / 2 FN); the payload fix removes both false positives, so the
+(2026-12-23; 16 TP / 2 FP / 2 FN); the payload fix removes both false positives, so the
 committed eval now reads 16 TP / 0 FP / 2 FN, precision 1.000, and combined
 precision 1.000.
 
