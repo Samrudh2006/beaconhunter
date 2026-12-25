@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
-LINE = re.compile(r"\*\*(\d+) tests\*\*, CI green")
+LINE = re.compile(r"\*\*(\d+) tests\*\*")
 COLLECTED = re.compile(r"(\d+) tests? collected")
 
 

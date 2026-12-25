@@ -36,7 +36,12 @@ class TelemetryGateTests(unittest.TestCase):
         # telemetry ASN, and with benign captures in the corpus the fold
         # thresholds rise, so dropping telemetry findings costs recall.
         self.assertGreaterEqual(gated["fn"], 1)
-        self.assertAlmostEqual(gated["recall"], 0.842, places=3)
+        # Re-measured on 2026-12-25 over the 22 captures the repository carries
+        # now (the three CIC-IDS2017 working-hours captures and the plain
+        # download joined after this file was first written). The gate drops
+        # five findings, all of them telemetry hosts in the CIC captures and
+        # none of them a labelled endpoint, so recall rose to 17 of 19.
+        self.assertAlmostEqual(gated["recall"], 0.895, places=3)
 
     def test_the_discount_analysis_says_why_each_one_crossed(self):
         analysis = self.measured["discount_analysis"]
