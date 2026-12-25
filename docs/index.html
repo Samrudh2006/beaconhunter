@@ -129,7 +129,25 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
  }
 }
 </script>
-</head>
+<style>
+/* Two faults of the same kind on this page.
+
+   1. The hero was display:block with the claim, its summary and its provenance line
+      stacked in a narrow left column, so on a 1440 screen the band's painted content
+      stopped at 756 and the right half was empty. The claim takes the left column and
+      the summary sits beside it. The claim stays first in the DOM and in reading order.
+   2. section.stats outranks .stats and sets display:block, so the four figures stacked
+      in a column instead of the row the stylesheet asks for. */
+section.stats{display:flex;flex-wrap:wrap}
+@media(min-width:901px){
+  section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,516px);gap:44px;
+    align-items:start;padding:44px 0 30px}
+  .hero h1{grid-column:1;grid-row:1/span 2}
+  .hero p{grid-column:2;max-width:58ch}
+  .hero p:first-of-type{grid-row:1}
+  .hero p:last-of-type{grid-row:2}
+}
+</style></head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap sys-wrap">
