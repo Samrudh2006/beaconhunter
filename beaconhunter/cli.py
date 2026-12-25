@@ -11,7 +11,7 @@ import re
 import sys
 import time
 
-from . import aggregate as aggregatemod
+from . import ingest, aggregate as aggregatemod
 from . import detector as detectormod
 from . import __version__
 from . import analyze, explain, asn, enrich as enrichmod, evaluate, export as exportmod, ionout, pcap, ticket as ticketmod, triage, watch as watchmod
@@ -268,6 +268,33 @@ def cmd_analyze(args) -> int:
             return 2
         written = ionout.write(payload, args.ion)
         print("wrote %s (%d bytes of Ion)" % (args.ion, written), file=sys.stderr)
+    post_url = getattr(args, "post", "") or ""
+    if post_url and results:
+        # Off unless asked. One capture is one alert, so a run over three captures posts
+        # three alerts, each with its own id, and a refusal stops the run with its reason.
+        try:
+            revision = ingest.engine_revision(getattr(args, "post_revision", ""))
+        except ValueError as exc:
+            print("beaconhunter: %s" % exc, file=sys.stderr)
+            return 2
+        # A result names its capture by file name, so the path it was read from is looked
+        # up here: the alert id has to be a hash of the bytes that were scored.
+        by_name = {}
+        for candidate in args.pcaps:
+            by_name.setdefault(os.path.basename(candidate), candidate)
+        for result in results:
+            name = result.get("file") or ""
+            path = by_name.get(name, name)
+            try:
+                alert_id = getattr(args, "post_alert_id", "") or ingest.capture_alert_id(path)
+            except OSError as exc:
+                print("beaconhunter: %s" % exc, file=sys.stderr)
+                return 2
+            code = ingest.deliver(post_url, result, alert_id=alert_id, revision=revision,
+                                  title=("BeaconHunter: %s" % os.path.basename(name or path))[:200],
+                                  token_var=getattr(args, "post_token_env", ingest.TOKEN_VAR))
+            if code:
+                return code
     if unreadable and unreadable == len(args.pcaps):
         return 2
     if results and not any(r["packets_parsed"] for r in results):
@@ -743,6 +770,13 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
                    help="ip2asn TSV table (optionally .gz)")
     a.add_argument("--suppress", help="cases.json from `beaconhunter case`; suppressed findings are held back")
+    a.add_argument("--post", default="", metavar="URL",
+                   help="post each finished capture to a case queue at this URL (off by default)")
+    a.add_argument("--post-token-env", default=ingest.TOKEN_VAR, metavar="VAR",
+                   help="environment variable holding the workspace token (default %(default)s)")
+    a.add_argument("--post-revision", default="", metavar="SHA",
+                   help="40-hex commit of the engine that scored this capture; defaults to "
+                        "%s or the engine's own identity" % ingest.REVISION_VAR)
     a.add_argument("--enrich", action="store_true",
                    help="also collect the SNI and DNS names observed for each address")
     a.add_argument("--baseline", action="store_true",
