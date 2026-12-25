@@ -142,10 +142,12 @@ section.stats{display:flex;flex-wrap:wrap}
 @media(min-width:901px){
   section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,516px);gap:44px;
     align-items:start;padding:44px 0 30px}
-  .hero h1{grid-column:1;grid-row:1/span 2}
-  .hero p{grid-column:2;max-width:58ch}
-  .hero p:first-of-type{grid-row:1}
-  .hero p:last-of-type{grid-row:2}
+  .hero h1{grid-column:1;grid-row:1}
+  .hero p{max-width:58ch}
+  .hero p:nth-of-type(1){grid-column:2;grid-row:1}
+  .hero p:nth-of-type(2){grid-column:1;grid-row:2}
+  .hero p:nth-of-type(3){grid-column:1;grid-row:3}
+  .hero p:nth-of-type(4){grid-column:2;grid-row:2}
 }
 </style></head>
 <body>
@@ -168,7 +170,7 @@ section.stats{display:flex;flex-wrap:wrap}
   <section class="hero">
     <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
     <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 22 public captures, seven of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
-    <p style="margin:20px 0 0"><a href="./demo/" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:2px">Use now</a></p>
+    <p style="margin:20px 0 0"><a href="./demo/" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px">Use now</a></p>
     <p style="font:11.5px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
     <p style="font:11.5px/1.6 var(--mono);color:var(--muted)">22 captures &middot; 14 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,539 flows &middot; 2.46 M packets &middot; measured 2026-12-24</p>
   </section>
