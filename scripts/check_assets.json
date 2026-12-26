@@ -1,0 +1,4 @@
+{
+  "publish_root": "docs",
+  "exclude": ["docs/logos/**"]
+}
