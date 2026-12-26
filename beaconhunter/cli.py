@@ -912,3 +912,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     return args.func(args)
+
+
+if __name__ == "__main__":
+    # Without this, `python -m beaconhunter.cli` imports the module, calls nothing, and
+    # exits 0: a silent no-op that looks like a successful run. The console script calls
+    # main() directly, so both entries now do the same thing.
+    raise SystemExit(main())

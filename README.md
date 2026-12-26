@@ -557,10 +557,8 @@ analysis is written before the post either way, so a refusal costs no work - but
 change the exit code, because a finding that never reached the queue has to be visible in
 whatever ran the engine.
 
-Run it through the installed `beaconhunter` command, or as `python -c "from
-beaconhunter.cli import main; raise SystemExit(main([...]))"`. `python -m beaconhunter.cli`
-executes the module without calling `main`, so it analyzes nothing, posts nothing, and
-exits 0: a silent no-op, not a post.
+Run it through the installed `beaconhunter` command or as `python -m beaconhunter.cli`;
+both call `main`, so both analyze and post.
 
 ### Enrichment: what the sensor can say about an address, from free sources (23 December 2026)
 
