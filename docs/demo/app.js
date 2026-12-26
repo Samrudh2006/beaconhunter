@@ -71,11 +71,18 @@ function engineAnalyze(name, buffer) {
 
 /* ------------------------------------------------------------------ boot */
 async function resolveApi() {
+  /* The static build carries index.json beside this page; the live server has no
+     such file and serves /api/*. Probing the static file first means the page a
+     reader opens makes no request that 404s at the site root, which is what the
+     old order did on every visit. */
   try {
-    const probe = await fetch("/api/index.json");
-    if (probe.ok) return;
-  } catch (e) { /* static build */ }
-  API.index = "index.json"; API.eval = "eval.json"; API.capture = (id) => `captures/${id}.json`; API.live = false;
+    const probe = await fetch("index.json", { cache: "no-store" });
+    if (probe.ok) {
+      API.index = "index.json"; API.eval = "eval.json";
+      API.capture = (id) => `captures/${id}.json`; API.live = false;
+      return;
+    }
+  } catch (e) { /* no static corpus */ }
 }
 
 async function boot() {
