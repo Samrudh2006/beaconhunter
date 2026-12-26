@@ -9,7 +9,7 @@ description = "C2 beacon, session, DNS tunnel and TLS fingerprint detector for r
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Samrudh Dwivedula" }]
+authors = [{ name = "Venkata Satya Samrudh Dwivedula", email = "samrudhdwivedula12@gmail.com" }]
 keywords = ["security", "pcap", "c2", "beacon", "dns-tunneling", "ja3", "dfir"]
 classifiers = [
   "Programming Language :: Python :: 3",
