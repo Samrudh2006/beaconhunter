@@ -537,6 +537,31 @@ so on the ticket rather than being presented as a hit; and a parenthesised
 reason could break the PDF text stream, so parentheses and backslashes are
 escaped.
 
+### Filing a capture in a case queue (26 December 2026)
+
+A capture is only evidence once an analyst's queue has it. `--post <url>` sends each
+capture the run scored to a case queue, with the engine's own alert id (a hash of the
+capture bytes, so re-posting the same capture is the same alert and the queue keeps one
+case for it) and the 40-hex commit that produced the score. It is off unless you pass it.
+
+```console
+$ export BEACONHUNTER_INGEST_TOKEN=...   # the workspace token, never on the command line
+$ beaconhunter analyze capture.pcap --post https://your-queue/api/ingest
+posted to the queue: case 0b0d...
+```
+
+The token is read from the environment variable `--post-token-env` names, so it does not
+land in a shell history or a process list, and nothing prints it. A post the queue refuses
+prints the queue's own reason and exits 3; a queue that cannot be reached exits 4. The
+analysis is written before the post either way, so a refusal costs no work - but it does
+change the exit code, because a finding that never reached the queue has to be visible in
+whatever ran the engine.
+
+Run it through the installed `beaconhunter` command, or as `python -c "from
+beaconhunter.cli import main; raise SystemExit(main([...]))"`. `python -m beaconhunter.cli`
+executes the module without calling `main`, so it analyzes nothing, posts nothing, and
+exits 0: a silent no-op, not a post.
+
 ### Enrichment: what the sensor can say about an address, from free sources (23 December 2026)
 
 A finding that says one host talked to one address is a lead. The analyst's next
