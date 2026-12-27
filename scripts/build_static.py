@@ -170,6 +170,19 @@ def main() -> None:
     for rel in ("app.js", "engine.worker.js", "style.css"):
         with open(os.path.join(OUT, rel), "rb") as fh:
             code.update(fh.read())
+    # The console's own scripts and stylesheet need the same treatment as the
+    # engine bundle: the page is fetched fresh but app.js was cached by URL, so a
+    # returning visitor ran yesterday's console against today's page. Stamping the
+    # console hash into each local asset reference makes a deploy a new URL.
+    stamp = code.hexdigest()[:12]
+    page_path = os.path.join(OUT, "index.html")
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    for asset in ("app.js", "icons.js", "style.css", "engine.worker.js"):
+        page = page.replace('"%s"' % asset, '"%s?c=%s"' % (asset, stamp))
+    with open(page_path, "w", encoding="utf-8") as fh:
+        fh.write(page)
+
     with open(os.path.join(OUT, "engine.json"), "w") as fh:
         json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha,
                    "console_sha256": code.hexdigest()}, fh, indent=1)
