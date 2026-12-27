@@ -203,136 +203,6 @@
      "count": 5
     }
    ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "178.156.199.54",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779480078.869,
-   "last_seen": 1779480201.707,
-   "packets": 11,
-   "bytes": 1565,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 213230,
-    "org": "HETZNER-CLOUD2-AS Hetzner Online GmbH"
-   },
-   "timeline": [
-    0.0,
-    0.09,
-    0.09,
-    0.22,
-    5.19,
-    122.84
-   ],
-   "score": 11.6,
-   "tier": "none",
-   "interval_median": 2.55,
-   "jitter_pct": 0.0,
-   "events": 6,
-   "span_seconds": 122.8,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.6,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "6 events over 2 min, median gap 2.5s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "10.5.22.101",
-   "server": "5.161.235.47",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1779480080.917,
-   "last_seen": 1779480201.707,
-   "packets": 12,
-   "bytes": 2938,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 213230,
-    "org": "HETZNER-CLOUD2-AS Hetzner Online GmbH"
-   },
-   "timeline": [
-    0.0,
-    0.09,
-    0.09,
-    0.17,
-    5.23,
-    120.79
-   ],
-   "score": 11.6,
-   "tier": "none",
-   "interval_median": 2.57,
-   "jitter_pct": 0.0,
-   "events": 6,
-   "span_seconds": 120.8,
-   "beat_coverage": 0.5,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 0.6,
-    "payload": 0.0,
-    "rarity": 1.0,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "6 events over 2 min, median gap 2.6s",
-    "jitter 0.0% of the interval",
-    "destination is rarely contacted by this host"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
   }
  ],
  "exclusions": {
@@ -1355,7 +1225,7 @@
   {
    "host": "10.5.22.101",
    "flows": 190,
-   "beacons": 5,
+   "beacons": 3,
    "max_score": 74.2,
    "dns_tunnels": 3
   }
@@ -1375,7 +1245,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

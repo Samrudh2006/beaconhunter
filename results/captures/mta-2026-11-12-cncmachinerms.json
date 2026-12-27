@@ -269,64 +269,6 @@
   },
   {
    "client": "10.11.12.57",
-   "server": "151.101.182.172",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 5,
-   "first_seen": 1794515300.624,
-   "last_seen": 1794515391.155,
-   "packets": 13,
-   "bytes": 3509,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 54113,
-    "org": "FASTLY - Fastly, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.1,
-    0.12,
-    90.49,
-    90.53
-   ],
-   "score": 12.8,
-   "tier": "none",
-   "interval_median": 895.54,
-   "jitter_pct": 0.0,
-   "events": 5,
-   "span_seconds": 2133.9,
-   "beat_coverage": 0.333,
-   "payload_consistency": 0.2,
-   "components": {
-    "regularity": 0.733,
-    "volume": 0.149,
-    "payload": 0.2,
-    "rarity": 0.287,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "5 events over 36 min, median gap 895.5s",
-    "jitter 0.0% of the interval",
-    "destination address is Fastly (AS54113) but the name msedge.b.tlu.dl.delivery.mp.microsoft.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    }
-   ]
-  },
-  {
-   "client": "10.11.12.57",
    "server": "172.253.156.102",
    "server_port": 443,
    "proto": "TCP",
@@ -1344,7 +1286,7 @@
   {
    "host": "10.11.12.57",
    "flows": 165,
-   "beacons": 5,
+   "beacons": 4,
    "max_score": 44.4,
    "dns_tunnels": 4
   }
@@ -1364,7 +1306,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

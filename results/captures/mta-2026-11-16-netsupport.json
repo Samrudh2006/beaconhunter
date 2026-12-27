@@ -640,66 +640,6 @@
      "count": 2
     }
    ]
-  },
-  {
-   "client": "10.11.16.128",
-   "server": "184.29.91.124",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 5,
-   "first_seen": 1794868273.132,
-   "last_seen": 1794868333.943,
-   "packets": 11,
-   "bytes": 946,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 16625,
-    "org": "AKAMAI-AS - Akamai Technologies, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.22,
-    60.74,
-    60.81
-   ],
-   "score": 11.3,
-   "tier": "none",
-   "interval_median": 4146.75,
-   "jitter_pct": 1.2,
-   "events": 5,
-   "span_seconds": 16393.8,
-   "beat_coverage": 1.0,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.984,
-    "volume": 0.247,
-    "payload": 1.0,
-    "rarity": 0.383,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "5 events over 4.6 h, median gap 4146.7s",
-    "100% of gaps land on a multiple of the median",
-    "jitter 1.2% of the interval",
-    "client payload sizes are near-constant",
-    "destination address is Akamai (AS16625) but the name x1.c.lencr.org does not belong to the platform, so the shared address is not treated as telemetry",
-    "check-in interval longer than an hour"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    }
-   ]
   }
  ],
  "exclusions": {
@@ -1578,7 +1518,7 @@
   {
    "host": "10.11.16.128",
    "flows": 272,
-   "beacons": 4,
+   "beacons": 3,
    "max_score": 91.6,
    "dns_tunnels": 6
   }
@@ -1598,7 +1538,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

@@ -245,97 +245,6 @@
    ]
   },
   {
-   "client": "192.168.10.16",
-   "server": "72.21.91.29",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 18,
-   "first_seen": 1499083606.597,
-   "last_seen": 1499083780.666,
-   "packets": 69,
-   "bytes": 17167,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.02,
-    0.03,
-    0.05,
-    7.49,
-    7.51,
-    7.51,
-    7.58,
-    11.93,
-    11.96,
-    13.1,
-    13.13,
-    14.54,
-    14.56,
-    14.56,
-    14.63,
-    24.62,
-    34.86,
-    45.1,
-    55.34,
-    56.11,
-    56.13,
-    56.13,
-    56.16,
-    56.22,
-    58.76,
-    58.79,
-    68.9,
-    79.14,
-    89.38,
-    99.62,
-    109.86,
-    120.1,
-    130.34,
-    140.58,
-    150.82,
-    161.06,
-    171.3,
-    174.05,
-    174.07
-   ],
-   "score": 59.3,
-   "tier": "low",
-   "interval_median": 7.51,
-   "jitter_pct": 0.0,
-   "events": 18,
-   "span_seconds": 387.1,
-   "beat_coverage": 0.571,
-   "payload_consistency": 0.625,
-   "components": {
-    "regularity": 0.829,
-    "volume": 1.0,
-    "payload": 0.625,
-    "rarity": 0.257,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "18 events over 6 min, median gap 7.5s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    },
-    {
-     "beats": 6,
-     "count": 3
-    }
-   ]
-  },
-  {
    "client": "192.168.10.14",
    "server": "104.27.175.43",
    "server_port": 80,
@@ -938,98 +847,6 @@
    ]
   },
   {
-   "client": "192.168.10.14",
-   "server": "72.21.91.29",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 8,
-   "first_seen": 1499083585.561,
-   "last_seen": 1499083759.71,
-   "packets": 69,
-   "bytes": 17653,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.11,
-    0.27,
-    0.36,
-    5.04,
-    5.14,
-    8.13,
-    8.24,
-    16.51,
-    16.64,
-    17.16,
-    17.19,
-    17.3,
-    18.06,
-    18.24,
-    28.12,
-    28.27,
-    30.03,
-    30.27,
-    40.07,
-    50.09,
-    55.99,
-    56.06,
-    58.44,
-    58.6,
-    68.5,
-    78.61,
-    88.7,
-    98.72,
-    108.75,
-    118.77,
-    128.79,
-    138.82,
-    148.84,
-    158.86,
-    168.89,
-    174.13,
-    174.15
-   ],
-   "score": 51.9,
-   "tier": "low",
-   "interval_median": 15.27,
-   "jitter_pct": 1.6,
-   "events": 8,
-   "span_seconds": 390.8,
-   "beat_coverage": 0.8,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.897,
-    "volume": 0.8,
-    "payload": 0.0,
-    "rarity": 0.325,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "8 events over 7 min, median gap 15.3s",
-    "80% of gaps land on a multiple of the median",
-    "jitter 1.6% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 6,
-     "count": 2
-    }
-   ]
-  },
-  {
    "client": "192.168.10.16",
    "server": "152.163.56.2",
    "server_port": 80,
@@ -1092,71 +909,6 @@
     {
      "beats": 1,
      "count": 12
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.12",
-   "server": "72.21.91.29",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 9,
-   "first_seen": 1499083316.437,
-   "last_seen": 1499083432.348,
-   "packets": 32,
-   "bytes": 2915,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.05,
-    10.12,
-    20.36,
-    30.6,
-    40.84,
-    51.08,
-    61.32,
-    71.56,
-    81.8,
-    92.04,
-    102.28,
-    112.52,
-    115.89,
-    115.91
-   ],
-   "score": 48.8,
-   "tier": "low",
-   "interval_median": 294.0,
-   "jitter_pct": 4.5,
-   "events": 9,
-   "span_seconds": 632.7,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.833,
-   "components": {
-    "regularity": 0.805,
-    "volume": 0.242,
-    "payload": 0.833,
-    "rarity": 0.313,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "9 events over 11 min, median gap 294.0s",
-    "jitter 4.5% of the interval",
-    "client payload sizes are near-constant"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
     }
    ]
   },
@@ -1607,241 +1359,6 @@
     {
      "beats": 1,
      "count": 16
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.14",
-   "server": "72.167.239.239",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 18,
-   "first_seen": 1499083589.241,
-   "last_seen": 1499083589.328,
-   "packets": 8,
-   "bytes": 1411,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 26496,
-    "org": "AS-26496-GO-DADDY-COM-LLC - GoDaddy.com, LLC"
-   },
-   "timeline": [
-    0.0,
-    0.03,
-    0.03,
-    0.06,
-    0.06
-   ],
-   "score": 43.5,
-   "tier": "none",
-   "interval_median": 2.49,
-   "jitter_pct": 0.0,
-   "events": 18,
-   "span_seconds": 32.4,
-   "beat_coverage": 0.375,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.5,
-    "volume": 0.541,
-    "payload": 1.0,
-    "rarity": 0.257,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "18 events over 32s, median gap 2.5s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 5
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 4,
-     "count": 1
-    },
-    {
-     "beats": 5,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.9",
-   "server": "72.21.91.29",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 20,
-   "first_seen": 1499083330.206,
-   "last_seen": 1499083623.825,
-   "packets": 96,
-   "bytes": 20988,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {},
-   "timeline": [
-    0.0,
-    0.02,
-    0.33,
-    0.36,
-    0.38,
-    0.61,
-    0.63,
-    10.41,
-    20.44,
-    30.47,
-    40.5,
-    50.53,
-    53.22,
-    53.45,
-    53.47,
-    63.25,
-    73.28,
-    83.31,
-    93.36,
-    103.39,
-    113.42,
-    123.45,
-    128.09,
-    128.13,
-    128.16,
-    128.39,
-    128.4,
-    138.19,
-    148.22,
-    158.25,
-    168.28,
-    178.31,
-    188.34,
-    198.37,
-    208.4,
-    218.44,
-    223.65,
-    223.89,
-    225.26,
-    225.47,
-    225.49,
-    225.71,
-    235.52,
-    245.54,
-    255.57,
-    265.59,
-    275.62,
-    285.64,
-    293.62
-   ],
-   "score": 41.3,
-   "tier": "none",
-   "interval_median": 97.33,
-   "jitter_pct": 12.1,
-   "events": 20,
-   "span_seconds": 529.9,
-   "beat_coverage": 0.571,
-   "payload_consistency": 0.111,
-   "components": {
-    "regularity": 0.662,
-    "volume": 0.681,
-    "payload": 0.111,
-    "rarity": 0.25,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "20 events over 9 min, median gap 97.3s"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 2,
-     "count": 1
-    }
-   ]
-  },
-  {
-   "client": "192.168.10.14",
-   "server": "178.255.83.1",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 10,
-   "first_seen": 1499083590.379,
-   "last_seen": 1499083590.644,
-   "packets": 10,
-   "bytes": 1714,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 35838,
-    "org": "CCANET CCANET Limited"
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.22,
-    0.24,
-    0.24
-   ],
-   "score": 40.4,
-   "tier": "none",
-   "interval_median": 1.99,
-   "jitter_pct": 0.0,
-   "events": 10,
-   "span_seconds": 368.5,
-   "beat_coverage": 0.5,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.55,
-    "volume": 1.0,
-    "payload": 1.0,
-    "rarity": 0.303,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "10 events over 6 min, median gap 2.0s",
-    "jitter 0.0% of the interval",
-    "client payload sizes are near-constant"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 2,
-     "count": 1
-    },
-    {
-     "beats": 4,
-     "count": 1
-    },
-    {
-     "beats": 6,
-     "count": 1
     }
    ]
   },
@@ -3225,12 +2742,463 @@
      "count": 15
     }
    ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "216.58.217.100",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083765.39,
+   "last_seen": 1499083881.96,
+   "packets": 35,
+   "bytes": 3229,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.44,
+    0.6,
+    1.0,
+    1.1,
+    11.1,
+    21.2,
+    31.3,
+    41.34,
+    51.38,
+    61.42,
+    71.46,
+    81.57,
+    91.62,
+    101.67,
+    111.72,
+    116.53,
+    116.57
+   ],
+   "score": 30.1,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.1,
+   "events": 19,
+   "span_seconds": 116.6,
+   "beat_coverage": 0.611,
+   "payload_consistency": 0.846,
+   "components": {
+    "regularity": 0.844,
+    "volume": 1.0,
+    "payload": 0.846,
+    "rarity": 0.591,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "19 events over 2 min, median gap 10.0s",
+    "jitter 0.1% of the interval",
+    "client payload sizes are near-constant",
+    "SNI www.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name www.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 18
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.9",
+   "server": "172.217.11.14",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083331.858,
+   "last_seen": 1499083447.404,
+   "packets": 32,
+   "bytes": 2626,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.36,
+    0.62,
+    10.43,
+    20.47,
+    30.52,
+    40.57,
+    50.61,
+    60.66,
+    70.71,
+    80.75,
+    90.8,
+    100.84,
+    110.89,
+    115.51,
+    115.55
+   ],
+   "score": 30.0,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.0,
+   "events": 17,
+   "span_seconds": 115.5,
+   "beat_coverage": 0.688,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.875,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.419,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.0s",
+    "jitter 0.0% of the interval",
+    "client payload sizes are near-constant",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 16
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "23.203.78.65",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083757.283,
+   "last_seen": 1499083872.848,
+   "packets": 89,
+   "bytes": 77428,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 16625,
+    "org": "AKAMAI-AS - Akamai Technologies, Inc."
+   },
+   "timeline": [
+    0.0,
+    0.02,
+    0.02,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.06,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.1,
+    10.18,
+    20.28,
+    30.48,
+    40.68,
+    50.78,
+    60.88,
+    70.91,
+    80.99,
+    91.03,
+    101.13,
+    111.34,
+    115.54,
+    115.57
+   ],
+   "score": 30.0,
+   "tier": "none",
+   "interval_median": 10.08,
+   "jitter_pct": 0.3,
+   "events": 41,
+   "span_seconds": 115.6,
+   "beat_coverage": 0.647,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.854,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.477,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "41 events over 2 min, median gap 10.1s",
+    "jitter 0.3% of the interval",
+    "client payload sizes are near-constant",
+    "SNI www.disney.com is popular web infrastructure (Tranco rank 2678)",
+    "destination address is Akamai (AS16625) but the name www.disney.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 17
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.10.138",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083757.376,
+   "last_seen": 1499083872.862,
+   "packets": 62,
+   "bytes": 36400,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    0.04,
+    0.07,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.11,
+    0.11,
+    0.12,
+    0.12,
+    0.12,
+    0.13,
+    0.13,
+    10.21,
+    20.31,
+    30.41,
+    40.51,
+    50.55,
+    60.58,
+    70.62,
+    80.68,
+    90.79,
+    100.84,
+    110.89,
+    115.45,
+    115.49
+   ],
+   "score": 30.0,
+   "tier": "none",
+   "interval_median": 10.04,
+   "jitter_pct": 0.2,
+   "events": 28,
+   "span_seconds": 115.5,
+   "beat_coverage": 0.688,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.873,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.419,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "28 events over 2 min, median gap 10.0s",
+    "jitter 0.2% of the interval",
+    "client payload sizes are near-constant",
+    "SNI ajax.googleapis.com is popular web infrastructure (Tranco rank 8)",
+    "destination is Google (AS15169) and the name ajax.googleapis.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 16
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "130.211.198.204",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083757.092,
+   "last_seen": 1499083807.234,
+   "packets": 18,
+   "bytes": 1191,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 396982,
+    "org": "GOOGLE-CLOUD-PLATFORM - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.05,
+    0.05,
+    0.12,
+    10.17,
+    20.37,
+    30.48,
+    40.57,
+    50.1,
+    50.1
+   ],
+   "score": 29.9,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.6,
+   "events": 10,
+   "span_seconds": 50.1,
+   "beat_coverage": 0.714,
+   "payload_consistency": 0.8,
+   "components": {
+    "regularity": 0.878,
+    "volume": 0.623,
+    "payload": 0.8,
+    "rarity": 1.0,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "10 events over 50s, median gap 10.1s",
+    "jitter 0.6% of the interval",
+    "client payload sizes are near-constant",
+    "destination is rarely contacted by this host",
+    "SNI disney.com is popular web infrastructure (Tranco rank 2678)",
+    "destination address is Google Cloud (AS396982) but the name disney.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 7
+    }
+   ]
+  },
+  {
+   "client": "192.168.10.14",
+   "server": "172.217.12.206",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1499083611.86,
+   "last_seen": 1499083727.683,
+   "packets": 32,
+   "bytes": 2620,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 15169,
+    "org": "GOOGLE - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.05,
+    0.05,
+    0.13,
+    10.18,
+    20.28,
+    30.38,
+    40.48,
+    50.58,
+    60.68,
+    70.78,
+    80.88,
+    90.92,
+    100.95,
+    110.99,
+    115.79,
+    115.82
+   ],
+   "score": 29.8,
+   "tier": "none",
+   "interval_median": 10.05,
+   "jitter_pct": 0.5,
+   "events": 17,
+   "span_seconds": 115.8,
+   "beat_coverage": 0.733,
+   "payload_consistency": 0.917,
+   "components": {
+    "regularity": 0.887,
+    "volume": 1.0,
+    "payload": 0.917,
+    "rarity": 0.339,
+    "anomaly": 0.0,
+    "burst": 0.0
+   },
+   "reasons": [
+    "17 events over 2 min, median gap 10.1s",
+    "jitter 0.5% of the interval",
+    "client payload sizes are near-constant",
+    "SNI clients1.google.com is popular web infrastructure (Tranco rank 1)",
+    "destination is Google (AS15169) and the name clients1.google.com belongs to it, so this is telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 15
+    }
+   ]
   }
  ],
  "exclusions": {
   "browser_stack": {
    "rule": "client offered h2 in ALPN",
-   "dropped": 46
+   "dropped": 47
   }
  },
  "sessions": [
@@ -5763,14 +5731,14 @@
   {
    "host": "192.168.10.14",
    "flows": 2057,
-   "beacons": 22,
+   "beacons": 24,
    "max_score": 67.3,
    "dns_tunnels": 82
   },
   {
    "host": "192.168.10.16",
    "flows": 643,
-   "beacons": 11,
+   "beacons": 10,
    "max_score": 62.0,
    "dns_tunnels": 18
   },
@@ -5784,7 +5752,7 @@
   {
    "host": "192.168.10.12",
    "flows": 688,
-   "beacons": 2,
+   "beacons": 1,
    "max_score": 56.8,
    "dns_tunnels": 18
   },
@@ -5895,7 +5863,7 @@
   }
  ],
  "dns_queries": 8652,
- "flagged_beacons": 8,
+ "flagged_beacons": 7,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -5909,7 +5877,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

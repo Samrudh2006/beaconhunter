@@ -40,18 +40,18 @@ def main() -> int:
     totals = bench["totals"]
 
     wanted = [
-        ("combined precision", "%.3f" % comb["precision"], "0.618"),
+        ("combined precision", "%.3f" % comb["precision"], "0.656"),
         ("combined recall", "%.3f" % comb["recall"], "0.955"),
         ("combined counts", "%d TP / %d FP / %d FN" % (comb["tp"], comb["fp"], comb["fn"]),
          "%d true positives, %d false positives, %d false negative" % (comb["tp"], comb["fp"], comb["fn"])),
-        ("held-out precision", "%.3f" % held["precision"], "0.618"),
+        ("held-out precision", "%.3f" % held["precision"], "0.656"),
         ("held-out recall", "%.3f" % held["recall"], "0.955"),
-        ("held-out F1", "%.3f" % held["f1"], "0.750"),
-        ("beacon precision", "%.3f" % b55["precision"], "0.435"),
+        ("held-out F1", "%.3f" % held["f1"], "0.778"),
+        ("beacon precision", "%.3f" % b55["precision"], "0.476"),
         ("beacon recall", "%.3f" % b55["recall"], "0.409"),
         ("session precision", "%.3f" % sess["precision"], "1.000"),
         ("session recall", "%.3f" % sess["recall"], "0.818"),
-        ("held-out beacon precision", "%.3f" % hb["precision"], "0.409"),
+        ("held-out beacon precision", "%.3f" % hb["precision"], "0.450"),
         ("captures", str(len(ev["captures"])), "24"),
         ("flows", "{:,}".format(totals["flows"]), "504,864"),
     ]

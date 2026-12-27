@@ -152,7 +152,8 @@ def telemetry_discount_applies(sni: Optional[str], provider: str) -> bool:
 
 
 def benign_evidence_for(sni: Optional[str], server: str, popular: dict[str, int],
-                        asn_lookup, names: Optional[list[str]] = None) -> tuple[float, list[str]]:
+                        asn_lookup, names: Optional[list[str]] = None,
+                        unnamed_plain_http: bool = False) -> tuple[float, list[str]]:
     """How much the destination's own name says it is ordinary infrastructure.
 
     The name is what identifies a peer behind a shared address, so it decides:
@@ -204,6 +205,18 @@ def benign_evidence_for(sni: Optional[str], server: str, popular: dict[str, int]
                     "destination address is %s (AS%d) but the name %s does not belong to the "
                     "platform, so the shared address is not treated as telemetry"
                     % (provider, asn_num, candidates[0]))
+    if value == 0.0 and unnamed_plain_http:
+        # Plain HTTP to an address with no name anywhere - no SNI, no Host
+        # header, no DNS answer in the capture - is a browser fetching
+        # resources, not a named check-in.  Measured: it removes two of the
+        # corpus's thirteen false positives and costs no labelled endpoint.
+        # The other eleven carry a Host header naming a CDN edge, which is the
+        # destination-class question docs/FALSE-POSITIVES.md measures and
+        # refuses to suppress, because the same class holds both sides.
+        value = 1.0
+        reasons.append(
+            "plain HTTP on port 80 with no name on the destination: a browser fetching "
+            "resources from an edge, not a named check-in")
     return value, reasons
 
 
@@ -594,6 +607,13 @@ def analyze_capture(
                 http_name = request.host
         benign_evidence, benign_reasons = benign_evidence_for(
             sni or http_name, f.server, popular, asn_lookup, ip_names.get(f.server))
+        # The plain-HTTP refetch shape discounts the beacon score only.  The
+        # session detector is not part of that measurement: it already keeps a
+        # labelled HTTP command and control (5.252.177.69:80, two-rats) on its
+        # own evidence, and discounting it there cost that endpoint.
+        beacon_benign, beacon_benign_reasons = benign_evidence_for(
+            sni or http_name, f.server, popular, asn_lookup, ip_names.get(f.server),
+            unnamed_plain_http=(f.proto == 6 and f.sport_srv == 80 and not sni and not http_name))
         if ja3 and ja3 in blocklist:
             anomaly_evidence = 1.0
             reasons.append("JA3 matches the abuse.ch blocklist")
@@ -614,8 +634,8 @@ def analyze_capture(
             destination_flow_count=dest_flows[(f.client, f.server)],
             anomaly=anomaly_evidence,
             anomaly_reasons=reasons,
-            benign_evidence=benign_evidence,
-            benign_reasons=benign_reasons,
+            benign_evidence=beacon_benign,
+            benign_reasons=beacon_benign_reasons,
         )
         _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
         scored_flows.append(f)
@@ -710,15 +730,26 @@ def analyze_capture(
         # check-in to a Microsoft telemetry endpoint was judged as if the
         # address were unidentified - the one class where a beacon and a
         # telemetry client look alike.
+        http_name = None
+        for m in members:
+            if not m.client_payload:
+                continue
+            request = httpmod.parse_request(m.client_payload)
+            if request and request.host and not request.host_is_ip:
+                http_name = request.host
+                break
         benign_evidence, benign_reasons = benign_evidence_for(
-            hello.sni if hello else None, key[1], popular, asn_lookup, ip_names.get(key[1]))
+            (hello.sni if hello else None) or http_name, key[1], popular, asn_lookup, ip_names.get(key[1]))
+        beacon_benign, beacon_benign_reasons = benign_evidence_for(
+            (hello.sni if hello else None) or http_name, key[1], popular, asn_lookup, ip_names.get(key[1]),
+            unnamed_plain_http=(key[2] == 80 and not (hello.sni if hello else None) and not http_name))
         score = beacon.score_events(
             starts, sizes,
             destination_flow_count=dest_flows[(key[0], key[1])],
             anomaly=anomaly_evidence,
             anomaly_reasons=reasons,
-            benign_evidence=benign_evidence,
-            benign_reasons=benign_reasons,
+            benign_evidence=beacon_benign,
+            benign_reasons=beacon_benign_reasons,
         )
         _apply_penalties(score, len(dest_ports[(key[0], key[1])]))
         if score.score <= 0:

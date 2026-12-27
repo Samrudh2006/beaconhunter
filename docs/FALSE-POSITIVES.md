@@ -9,6 +9,25 @@ check-in channel, both described at the end of this page. This page is
 about those two, about the third one that used to be here and is gone, and about
 what a hard telemetry rule would buy and cost.
 
+## The plain-HTTP shape: two of the eleven are unnamed, nine are not
+
+The eleven false positives on the CIC working-hours captures are one shape -
+plain HTTP on port 80, repeating on a short clock, every destination a CDN or
+hosting edge - so the obvious rule is "a plain-HTTP beacon to an unnamed
+destination is a browser refetch". Measured against the corpus, that rule is
+smaller than it looks: it removes **two** of the thirteen false positives and
+costs no labelled endpoint (precision 0.618 to 0.656, recall 0.955 unchanged),
+because nine of the eleven carry a `Host` header naming the edge they belong to.
+A named CDN edge is not an unnamed destination, and the engine already treats the
+name as the evidence.
+
+Suppressing the named ones is the destination-class question this page measures
+and refuses: PeeringDB's `Content` class holds both sides of the corpus, and a
+rule that removed the CDN edges would hide a C2 fronted by the same CDN. So the
+two unnamed ones are discounted, the nine named ones stay on the page as false
+positives, and the honest reading is that the browser-refetch shape is mostly
+named traffic rather than anonymous traffic.
+
 ## What they are
 
 | capture | destination | ASN | score | cutoff | evidence |

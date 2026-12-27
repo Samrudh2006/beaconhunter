@@ -29,15 +29,6 @@
   },
   {
    "capture": "cic-ids2017-monday-prefix",
-   "server": "72.21.91.29",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "",
-   "asn": null
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
    "server": "104.27.175.43",
    "port": 80,
    "kind": "fp",
@@ -80,15 +71,6 @@
    "cdn": null,
    "info_type": "Content",
    "asn": 13335
-  },
-  {
-   "capture": "cic-ids2017-tuesday-prefix",
-   "server": "72.21.91.29",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "",
-   "asn": null
   },
   {
    "capture": "cic-ids2017-tuesday-prefix",
@@ -219,7 +201,7 @@
   "classes": {
    "": {
     "tp": 5,
-    "fp": 3
+    "fp": 1
    },
    "Content": {
     "tp": 4,
@@ -244,7 +226,7 @@
   }
  },
  "counts": {
-  "fp": 13,
+  "fp": 11,
   "tp": 10
  }
 }

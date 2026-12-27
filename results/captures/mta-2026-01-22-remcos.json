@@ -10,7 +10,7 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.3,
  "monitored_hosts": [
   "10.1.22.101"
  ],
@@ -727,67 +727,6 @@
     {
      "beats": 1,
      "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.1.22.101",
-   "server": "98.142.251.63",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "single-flow",
-   "sessions": 1,
-   "first_seen": 1769097926.811,
-   "last_seen": 1769098021.509,
-   "packets": 11,
-   "bytes": 1026,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 202015,
-    "org": "HZ-US-AS HZ Hosting Ltd"
-   },
-   "timeline": [
-    0.0,
-    1.0,
-    1.04,
-    1.05,
-    1.13,
-    76.1,
-    94.7
-   ],
-   "score": 12.9,
-   "tier": "none",
-   "interval_median": 1.0,
-   "jitter_pct": 0.0,
-   "events": 7,
-   "span_seconds": 94.7,
-   "beat_coverage": 0.6,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.84,
-    "volume": 0.7,
-    "payload": 0.0,
-    "rarity": 0.419,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "7 events over 2 min, median gap 1.0s",
-    "jitter 0.0% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 3
-    },
-    {
-     "beats": 6,
-     "count": 2
     }
    ]
   }
@@ -1664,7 +1603,7 @@
   {
    "host": "10.1.22.101",
    "flows": 172,
-   "beacons": 13,
+   "beacons": 12,
    "max_score": 14.8,
    "dns_tunnels": 1
   }
@@ -1684,7 +1623,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

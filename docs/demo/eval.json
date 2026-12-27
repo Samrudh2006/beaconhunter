@@ -6,11 +6,11 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "combined": {
   "tp": 21,
-  "fp": 13,
+  "fp": 11,
   "fn": 1,
   "captures_detected": 16,
   "malware_captures": 17,
@@ -229,7 +229,7 @@
   ],
   "endpoints_matched": 21,
   "endpoints_total": 22,
-  "precision": 0.618,
+  "precision": 0.656,
   "recall": 0.955
  },
  "dns": {
@@ -267,11 +267,11 @@
   {
    "threshold": 40,
    "tp": 12,
-   "fp": 33,
+   "fp": 26,
    "fn": 11,
    "endpoints_matched": 11,
    "endpoints_total": 22,
-   "precision": 0.267,
+   "precision": 0.316,
    "recall": 0.5,
    "captures_detected": 10,
    "malware_captures": 17
@@ -279,11 +279,11 @@
   {
    "threshold": 45,
    "tp": 11,
-   "fp": 27,
+   "fp": 23,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.289,
+   "precision": 0.324,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
@@ -291,11 +291,11 @@
   {
    "threshold": 50,
    "tp": 10,
-   "fp": 18,
+   "fp": 15,
    "fn": 13,
    "endpoints_matched": 9,
    "endpoints_total": 22,
-   "precision": 0.357,
+   "precision": 0.4,
    "recall": 0.409,
    "captures_detected": 8,
    "malware_captures": 17
@@ -303,11 +303,11 @@
   {
    "threshold": 55,
    "tp": 10,
-   "fp": 13,
+   "fp": 11,
    "fn": 13,
    "endpoints_matched": 9,
    "endpoints_total": 22,
-   "precision": 0.435,
+   "precision": 0.476,
    "recall": 0.409,
    "captures_detected": 8,
    "malware_captures": 17
@@ -533,17 +533,6 @@
      "score": 13.5,
      "interval": 45.01,
      "events": 5,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "98.142.251.63",
-     "port": 80,
-     "score": 12.9,
-     "interval": 1.0,
-     "events": 7,
      "method": "single-flow",
      "sni": null,
      "tier": "none",
@@ -969,28 +958,6 @@
      "sni": null,
      "tier": "none",
      "is_c2": false
-    },
-    {
-     "server": "178.156.199.54",
-     "port": 80,
-     "score": 11.6,
-     "interval": 2.55,
-     "events": 6,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "5.161.235.47",
-     "port": 80,
-     "score": 11.6,
-     "interval": 2.57,
-     "events": 6,
-     "method": "single-flow",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
     }
    ],
    "sessions": [
@@ -1165,17 +1132,6 @@
      "sni": null,
      "tier": "none",
      "is_c2": true
-    },
-    {
-     "server": "199.232.214.172",
-     "port": 80,
-     "score": 11.9,
-     "interval": 3.52,
-     "events": 4,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
     }
    ],
    "sessions": [
@@ -1523,17 +1479,6 @@
      "is_c2": false
     },
     {
-     "server": "151.101.182.172",
-     "port": 80,
-     "score": 12.8,
-     "interval": 895.54,
-     "events": 5,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
      "server": "172.253.156.102",
      "port": 443,
      "score": 11.9,
@@ -1699,17 +1644,6 @@
      "events": 15,
      "method": "reconnect",
      "sni": "ecs.office.com",
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "184.29.91.124",
-     "port": 80,
-     "score": 11.3,
-     "interval": 4146.75,
-     "events": 5,
-     "method": "reconnect",
-     "sni": null,
      "tier": "none",
      "is_c2": false
     }
@@ -2446,17 +2380,6 @@
      "is_c2": false
     },
     {
-     "server": "72.21.91.29",
-     "port": 80,
-     "score": 59.3,
-     "interval": 7.51,
-     "events": 18,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "104.27.175.43",
      "port": 80,
      "score": 59.0,
@@ -2523,34 +2446,12 @@
      "is_c2": false
     },
     {
-     "server": "72.21.91.29",
-     "port": 80,
-     "score": 51.9,
-     "interval": 15.27,
-     "events": 8,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
      "server": "152.163.56.2",
      "port": 80,
      "score": 51.8,
      "interval": 10.24,
      "events": 14,
      "method": "single-flow",
-     "sni": null,
-     "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "72.21.91.29",
-     "port": 80,
-     "score": 48.8,
-     "interval": 294.0,
-     "events": 9,
-     "method": "reconnect",
      "sni": null,
      "tier": "low",
      "is_c2": false
@@ -2608,39 +2509,6 @@
      "method": "single-flow",
      "sni": null,
      "tier": "low",
-     "is_c2": false
-    },
-    {
-     "server": "72.167.239.239",
-     "port": 80,
-     "score": 43.5,
-     "interval": 2.49,
-     "events": 18,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "72.21.91.29",
-     "port": 80,
-     "score": 41.3,
-     "interval": 97.33,
-     "events": 20,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": false
-    },
-    {
-     "server": "178.255.83.1",
-     "port": 80,
-     "score": 40.4,
-     "interval": 1.99,
-     "events": 10,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
      "is_c2": false
     },
     {
@@ -2851,6 +2719,72 @@
      "sni": null,
      "tier": "none",
      "is_c2": false
+    },
+    {
+     "server": "216.58.217.100",
+     "port": 80,
+     "score": 30.1,
+     "interval": 10.04,
+     "events": 19,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.11.14",
+     "port": 80,
+     "score": 30.0,
+     "interval": 10.05,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "23.203.78.65",
+     "port": 80,
+     "score": 30.0,
+     "interval": 10.08,
+     "events": 41,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.10.138",
+     "port": 80,
+     "score": 30.0,
+     "interval": 10.04,
+     "events": 28,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "130.211.198.204",
+     "port": 80,
+     "score": 29.9,
+     "interval": 10.05,
+     "events": 10,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "172.217.12.206",
+     "port": 80,
+     "score": 29.8,
+     "interval": 10.05,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
     }
    ],
    "sessions": [
@@ -2991,17 +2925,6 @@
      "method": "single-flow",
      "sni": null,
      "tier": "medium",
-     "is_c2": false
-    },
-    {
-     "server": "72.21.91.29",
-     "port": 80,
-     "score": 59.4,
-     "interval": 20.27,
-     "events": 11,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "low",
      "is_c2": false
     },
     {
@@ -3413,6 +3336,17 @@
     },
     {
      "server": "172.217.12.206",
+     "port": 80,
+     "score": 29.8,
+     "interval": 10.03,
+     "events": 17,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "72.21.91.29",
      "port": 80,
      "score": 29.8,
      "interval": 10.03,

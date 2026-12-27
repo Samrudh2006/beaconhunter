@@ -626,78 +626,6 @@
      "count": 5
     }
    ]
-  },
-  {
-   "client": "10.5.27.101",
-   "server": "199.232.214.172",
-   "server_port": 80,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 4,
-   "first_seen": 1779915308.7,
-   "last_seen": 1779915309.76,
-   "packets": 43,
-   "bytes": 28754,
-   "ja3": null,
-   "ja3s": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 54113,
-    "org": "FASTLY - Fastly, Inc."
-   },
-   "timeline": [
-    0.0,
-    0.02,
-    0.02,
-    0.05,
-    0.05,
-    0.05,
-    0.05,
-    0.07,
-    0.07,
-    0.08,
-    0.08,
-    0.11,
-    0.11,
-    0.11,
-    0.11,
-    1.03,
-    1.06
-   ],
-   "score": 11.9,
-   "tier": "none",
-   "interval_median": 3.52,
-   "jitter_pct": 0.0,
-   "events": 4,
-   "span_seconds": 1913.0,
-   "beat_coverage": 0.667,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.867,
-    "volume": 0.4,
-    "payload": 0.0,
-    "rarity": 0.419,
-    "anomaly": 0.0,
-    "burst": 0.0
-   },
-   "reasons": [
-    "4 events over 32 min, median gap 3.5s",
-    "jitter 0.0% of the interval",
-    "destination address is Fastly (AS54113) but the name download.windowsupdate.com does not belong to the platform, so the shared address is not treated as telemetry"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 2
-    },
-    {
-     "beats": 6,
-     "count": 1
-    }
-   ]
   }
  ],
  "exclusions": {
@@ -1785,7 +1713,7 @@
   {
    "host": "10.5.27.101",
    "flows": 245,
-   "beacons": 4,
+   "beacons": 3,
    "max_score": 72.4,
    "dns_tunnels": 3
   }
@@ -1805,7 +1733,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
+  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
  },
  "linktypes": [
   1

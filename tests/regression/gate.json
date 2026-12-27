@@ -162,10 +162,28 @@
         "session_recall": 0.818
       },
       "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+    },
+    {
+      "date": "2026-12-27",
+      "change": "plain HTTP to an unnamed destination discounted on the beacon path only",
+      "why": "the browser-refetch shape on the two CIC captures is plain HTTP to a CDN edge; two of the eleven carry no name at all and are discounted, which removes two false positives and costs no labelled endpoint. The other nine carry a Host header naming the edge, and suppressing those is the destination-class decision docs/FALSE-POSITIVES.md measures and refuses. The discount is applied to the beacon score only: applying it to the session path cost the labelled HTTP command and control 5.252.177.69:80 in the two-rats capture.",
+      "before": {
+        "beacon_precision": 0.435,
+        "beacon_recall": 0.409,
+        "session_precision": 1.0,
+        "session_recall": 0.818
+      },
+      "after": {
+        "beacon_precision": 0.476,
+        "beacon_recall": 0.409,
+        "session_precision": 1.0,
+        "session_recall": 0.818
+      },
+      "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/FALSE-POSITIVES.md, docs/ATTACK-MATRIX.md, hub figures"
     }
   ],
   "minimum": {
-    "beacon_precision": 0.435,
+    "beacon_precision": 0.476,
     "beacon_recall": 0.409,
     "session_precision": 1.0,
     "session_recall": 0.818,
