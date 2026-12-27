@@ -1,0 +1,48 @@
+/* mech.js - the mechanisms HUD. No library, no dependency on system.js.
+   The served markup already says stage 1 of 6 with the first segment lit, so the
+   page is correct with this file blocked. All this does is move the marker as you
+   read, and the number it moves is a count of rows, never a measurement. */
+(function () {
+  var hud = document.getElementById('mech-hud');
+  if (!hud) return;
+  var list = document.querySelector('#mechanisms .mech');
+  if (!list) return;
+  var rows = [].filter.call(list.children, function (el) { return !el.classList.contains('beat'); });
+  var out = document.getElementById('hud-stage');
+  var segs = hud.querySelectorAll('.seg i');
+  if (!rows.length) return;
+
+  var current = 0;
+  function set(i) {
+    if (i === current) return;
+    current = i;
+    if (out) out.textContent = String(i + 1);
+    for (var s = 0; s < segs.length; s++) segs[s].className = s <= i ? 'on' : '';
+  }
+  function tick() {
+    var line = window.innerHeight * 0.45, best = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i].getBoundingClientRect();
+      if (r.top <= line) best = i;          /* the last row that has reached the line */
+    }
+    set(best);
+  }
+  /* the HUD sticks under the header, and the header is two rows tall on a phone,
+     so its height is measured rather than assumed */
+  function height() {
+    var bar = document.querySelector('.topbar') || document.querySelector('header');
+    if (bar) hud.style.setProperty('--hud-top', Math.round(bar.getBoundingClientRect().height) + 'px');
+  }
+  height();
+  window.addEventListener('resize', height);
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; tick(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  tick();
+})();
