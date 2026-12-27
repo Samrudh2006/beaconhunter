@@ -41,6 +41,10 @@
   }
   height();
   window.addEventListener('resize', height);
+  /* the header wraps on a phone and the fonts arrive after first paint, so the
+     stack is measured again once both have settled */
+  window.addEventListener('load', height);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(height);
 
   var queued = false;
   function onScroll() {
