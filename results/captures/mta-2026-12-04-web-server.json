@@ -10,11 +10,11 @@
  "start_ts": 1795814800.831,
  "end_ts": 1796428794.472,
  "duration_s": 613993.6,
- "elapsed_s": 4.5,
+ "elapsed_s": 4.7,
  "timing": {
-  "ingest_s": 4.145,
-  "scoring_s": 0.328,
-  "total_s": 4.473
+  "ingest_s": 4.322,
+  "scoring_s": 0.367,
+  "total_s": 4.69
  },
  "monitored_hosts": [
   "195.3.223.177",
@@ -514,12 +514,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 223183,
+  "tcp_flows": 217332,
+  "udp_flows": 5851,
+  "tcp_flows_with_handshake": 217331,
+  "candidates_scored": 0,
+  "candidates_discounted": 0,
+  "sessions_built": 0,
+  "dns_queries": 200,
+  "excluded_browser_stack": 0,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 217332,
  "tcp_flows_with_handshake": 217331,
  "id": "mta-2026-12-04-web-server",

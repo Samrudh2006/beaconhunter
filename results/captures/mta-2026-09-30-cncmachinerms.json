@@ -12,9 +12,9 @@
  "duration_s": 1329.2,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.161,
-  "scoring_s": 0.028,
-  "total_s": 0.189
+  "ingest_s": 0.165,
+  "scoring_s": 0.032,
+  "total_s": 0.196
  },
  "monitored_hosts": [
   "10.9.30.101"
@@ -269,12 +269,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 13,
+  "tcp_flows": 9,
+  "udp_flows": 4,
+  "tcp_flows_with_handshake": 9,
+  "candidates_scored": 7,
+  "candidates_discounted": 1,
+  "sessions_built": 1,
+  "dns_queries": 5,
+  "excluded_browser_stack": 0,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 9,
  "tcp_flows_with_handshake": 9,
  "id": "mta-2026-09-30-cncmachinerms",

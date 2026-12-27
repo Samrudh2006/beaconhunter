@@ -12,9 +12,9 @@
  "duration_s": 4465.5,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.214,
-  "scoring_s": 0.043,
-  "total_s": 0.257
+  "ingest_s": 0.219,
+  "scoring_s": 0.042,
+  "total_s": 0.261
  },
  "monitored_hosts": [
   "10.5.27.101"
@@ -1741,12 +1741,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 245,
+  "tcp_flows": 121,
+  "udp_flows": 124,
+  "tcp_flows_with_handshake": 116,
+  "candidates_scored": 65,
+  "candidates_discounted": 61,
+  "sessions_built": 2,
+  "dns_queries": 160,
+  "excluded_browser_stack": 1,
+  "quic_flows": 8,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 121,
  "tcp_flows_with_handshake": 116,
  "id": "mta-2026-05-27-netsupport",

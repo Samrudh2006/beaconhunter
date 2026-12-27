@@ -42,3 +42,34 @@ class CaptureTimingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoverageTests(unittest.TestCase):
+    """The coverage block is what makes an empty ranking an answer.
+
+    It has to be on every result, count destinations rather than scoring rows,
+    and say what the tool could not see - the no-handshake capture has 65 flows
+    and nothing scored, and both numbers belong in the answer.
+    """
+
+    def test_a_capture_reports_what_was_and_was_not_scored(self):
+        from beaconhunter import analyze
+        fixtures = os.path.join(ROOT, "tests", "fixtures")
+        table = analyze.load_popular_domains(os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"))
+        result = analyze.analyze_capture(os.path.join(fixtures, "beacon-named-popular.pcap"),
+                                        popular_domains=table)
+        coverage = result["coverage"]
+        self.assertEqual(coverage["flows"], 65)
+        self.assertEqual(coverage["candidates_scored"], 1)
+        self.assertEqual(coverage["candidates_discounted"], 1)
+        self.assertEqual(coverage["tcp_flows_with_handshake"], 65)
+
+    def test_a_capture_with_no_handshake_says_it_could_not_build_sessions(self):
+        from beaconhunter import analyze
+        fixtures = os.path.join(ROOT, "tests", "fixtures")
+        result = analyze.analyze_capture(os.path.join(fixtures, "beacon-no-handshake.pcap"))
+        coverage = result["coverage"]
+        self.assertEqual(coverage["flows"], 65)
+        self.assertEqual(coverage["tcp_flows_with_handshake"], 0)
+        self.assertEqual(coverage["candidates_scored"], 0)
+        self.assertEqual(coverage["sessions_built"], 0)

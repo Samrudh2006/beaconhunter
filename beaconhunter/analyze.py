@@ -938,6 +938,27 @@ def analyze_capture(
         "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
         "capture_warnings": warnings,
+        # What the tool looked at, and what it did not. An empty ranking is an
+        # answer only if the reader can see the size of the net that produced it,
+        # so this travels with every result rather than being reconstructed by a
+        # consumer from the pieces.
+        "coverage": {
+            "flows": len(table),
+            "tcp_flows": tcp_flows,
+            "udp_flows": len(table) - tcp_flows,
+            "tcp_flows_with_handshake": tcp_with_handshake,
+            # Distinct destinations, not scoring rows: the same destination is
+            # scored by more than one method, and a summary that counted rows
+            # would say "66 candidates" about a capture with 65 connections.
+            "candidates_scored": len({(r["flow"].server, r["flow"].sport_srv) for r in flow_rows}),
+            "candidates_discounted": len({(r["flow"].server, r["flow"].sport_srv)
+                                          for r in flow_rows if r.get("benign", 0.0) > 0}),
+            "sessions_built": len(session_rows),
+            "dns_queries": len(dns_queries),
+            "excluded_browser_stack": (excluded.get("browser_stack") or {}).get("dropped", 0),
+            "quic_flows": len(quic_flows),
+            "quic_unparsed": quic_unparsed,
+        },
         "tcp_flows": tcp_flows,
         "tcp_flows_with_handshake": tcp_with_handshake,
     }

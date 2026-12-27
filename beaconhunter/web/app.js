@@ -279,6 +279,7 @@ function renderCapture() {
     </div>
     ${warnStrip(d)}
     ${discountNote(d)}
+    ${coverageNote(d)}
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Search host, port, SNI, reason…  ( / )" value="${esc(state.q)}">
       <div class="filters" id="filters">
@@ -320,6 +321,27 @@ function renderCapture() {
   renderTable();
   renderDetail();
   if (state.replay.active) renderReplayUI();
+}
+
+function coverageNote(d) {
+  // An empty ranking is an answer only if the reader can see the net that
+  // produced it. Deliberately written as what the tool did not look at: it must
+  // never read as "the capture is clean".
+  const c = d && d.coverage;
+  if (!c) return "";
+  const bits = [];
+  bits.push(`${(c.flows || 0).toLocaleString()} flows (${(c.tcp_flows || 0).toLocaleString()} TCP, ${(c.udp_flows || 0).toLocaleString()} UDP)`);
+  bits.push(`${(c.candidates_scored || 0).toLocaleString()} destination${c.candidates_scored === 1 ? "" : "s"} scored as check-in candidates`);
+  if (c.candidates_discounted) bits.push(`${c.candidates_discounted} of them discounted on the destination's own name`);
+  if (c.tcp_flows && !c.tcp_flows_with_handshake) bits.push("no TCP handshake, so no session could be built");
+  if (c.sessions_built) bits.push(`${c.sessions_built.toLocaleString()} sessions built`);
+  if (c.excluded_browser_stack) bits.push(`${c.excluded_browser_stack} dropped as a browser stack (ALPN h2)`);
+  if (c.quic_flows) bits.push(`${c.quic_flows} QUIC flows scored on timing only`);
+  if (c.quic_unparsed) bits.push(`${c.quic_unparsed} UDP flows to a QUIC port did not parse`);
+  if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString()} DNS queries`);
+  return `<div class="capture-note coverage" role="status">
+    <b>what this capture contains, and what was not scored</b>
+    <span>${esc(bits.join(" · "))}. Nothing here says the capture is clean; it says what the tool could see.</span></div>`;
 }
 
 function discountNote(d) {

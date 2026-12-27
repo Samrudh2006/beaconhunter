@@ -220,12 +220,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 3,
+  "tcp_flows": 2,
+  "udp_flows": 1,
+  "tcp_flows_with_handshake": 2,
+  "candidates_scored": 1,
+  "candidates_discounted": 0,
+  "sessions_built": 1,
+  "dns_queries": 1,
+  "excluded_browser_stack": 0,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 2,
  "tcp_flows_with_handshake": 2,
  "id": "mta-2026-08-06-remcos",

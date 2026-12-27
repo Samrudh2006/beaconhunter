@@ -12,9 +12,9 @@
  "duration_s": 232.9,
  "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.327,
+  "ingest_s": 0.328,
   "scoring_s": 0.069,
-  "total_s": 0.396
+  "total_s": 0.397
  },
  "monitored_hosts": [
   "10.3.12.101"
@@ -488,12 +488,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 44,
+  "tcp_flows": 32,
+  "udp_flows": 12,
+  "tcp_flows_with_handshake": 32,
+  "candidates_scored": 18,
+  "candidates_discounted": 12,
+  "sessions_built": 1,
+  "dns_queries": 23,
+  "excluded_browser_stack": 0,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 32,
  "tcp_flows_with_handshake": 32,
  "id": "mta-2026-03-12-remcos",

@@ -13,7 +13,7 @@
  "elapsed_s": 0.0,
  "timing": {
   "ingest_s": 0.013,
-  "scoring_s": 0.004,
+  "scoring_s": 0.005,
   "total_s": 0.017
  },
  "monitored_hosts": [
@@ -462,12 +462,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 109,
+  "tcp_flows": 107,
+  "udp_flows": 2,
+  "tcp_flows_with_handshake": 105,
+  "candidates_scored": 8,
+  "candidates_discounted": 5,
+  "sessions_built": 1,
+  "dns_queries": 5,
+  "excluded_browser_stack": 0,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 107,
  "tcp_flows_with_handshake": 105,
  "id": "mta-2026-01-29-njrat",

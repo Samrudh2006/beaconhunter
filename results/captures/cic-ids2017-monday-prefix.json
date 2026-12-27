@@ -12,9 +12,9 @@
  "duration_s": 1101.4,
  "elapsed_s": 1.8,
  "timing": {
-  "ingest_s": 1.448,
-  "scoring_s": 0.317,
-  "total_s": 1.765
+  "ingest_s": 1.492,
+  "scoring_s": 0.318,
+  "total_s": 1.81
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -5922,7 +5922,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
@@ -5931,6 +5931,19 @@
   "the capture ends inside a packet record, so the last frame was ignored",
   "7 UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted"
  ],
+ "coverage": {
+  "flows": 6434,
+  "tcp_flows": 1508,
+  "udp_flows": 4926,
+  "tcp_flows_with_handshake": 1501,
+  "candidates_scored": 464,
+  "candidates_discounted": 434,
+  "sessions_built": 1,
+  "dns_queries": 8652,
+  "excluded_browser_stack": 47,
+  "quic_flows": 0,
+  "quic_unparsed": 7
+ },
  "tcp_flows": 1508,
  "tcp_flows_with_handshake": 1501,
  "id": "cic-ids2017-monday-prefix",

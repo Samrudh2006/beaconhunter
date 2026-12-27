@@ -12,9 +12,9 @@
  "duration_s": 5011.2,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.213,
-  "scoring_s": 0.045,
-  "total_s": 0.258
+  "ingest_s": 0.216,
+  "scoring_s": 0.048,
+  "total_s": 0.263
  },
  "monitored_hosts": [
   "10.12.10.232"
@@ -656,7 +656,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
@@ -664,6 +664,19 @@
  "capture_warnings": [
   "1 UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted"
  ],
+ "coverage": {
+  "flows": 252,
+  "tcp_flows": 162,
+  "udp_flows": 90,
+  "tcp_flows_with_handshake": 141,
+  "candidates_scored": 40,
+  "candidates_discounted": 29,
+  "sessions_built": 2,
+  "dns_queries": 74,
+  "excluded_browser_stack": 0,
+  "quic_flows": 4,
+  "quic_unparsed": 1
+ },
  "tcp_flows": 162,
  "tcp_flows_with_handshake": 141,
  "id": "mta-2026-12-10-downthedrain",

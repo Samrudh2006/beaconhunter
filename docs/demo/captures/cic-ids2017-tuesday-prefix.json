@@ -10,11 +10,11 @@
  "start_ts": 1499169212.364,
  "end_ts": 1499170160.981,
  "duration_s": 948.6,
- "elapsed_s": 1.8,
+ "elapsed_s": 1.9,
  "timing": {
-  "ingest_s": 1.512,
-  "scoring_s": 0.318,
-  "total_s": 1.83
+  "ingest_s": 1.549,
+  "scoring_s": 0.313,
+  "total_s": 1.862
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -5931,7 +5931,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
@@ -5939,6 +5939,19 @@
  "capture_warnings": [
   "the capture ends inside a packet record, so the last frame was ignored"
  ],
+ "coverage": {
+  "flows": 6116,
+  "tcp_flows": 1534,
+  "udp_flows": 4582,
+  "tcp_flows_with_handshake": 1533,
+  "candidates_scored": 459,
+  "candidates_discounted": 425,
+  "sessions_built": 0,
+  "dns_queries": 8020,
+  "excluded_browser_stack": 52,
+  "quic_flows": 0,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 1534,
  "tcp_flows_with_handshake": 1533,
  "id": "cic-ids2017-tuesday-prefix",

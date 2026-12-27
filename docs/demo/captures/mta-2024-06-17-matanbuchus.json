@@ -12,9 +12,9 @@
  "duration_s": 1882.9,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.153,
-  "scoring_s": 0.045,
-  "total_s": 0.198
+  "ingest_s": 0.154,
+  "scoring_s": 0.04,
+  "total_s": 0.194
  },
  "monitored_hosts": [
   "10.6.17.101"
@@ -1624,12 +1624,25 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
+  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "coverage": {
+  "flows": 194,
+  "tcp_flows": 127,
+  "udp_flows": 67,
+  "tcp_flows_with_handshake": 127,
+  "candidates_scored": 52,
+  "candidates_discounted": 47,
+  "sessions_built": 0,
+  "dns_queries": 147,
+  "excluded_browser_stack": 0,
+  "quic_flows": 1,
+  "quic_unparsed": 0
+ },
  "tcp_flows": 127,
  "tcp_flows_with_handshake": 127,
  "id": "mta-2024-06-17-matanbuchus",
