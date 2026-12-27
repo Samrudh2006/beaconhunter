@@ -31,7 +31,13 @@
      so its height is measured rather than assumed */
   function height() {
     var bar = document.querySelector('.topbar') || document.querySelector('header');
-    if (bar) hud.style.setProperty('--hud-top', Math.round(bar.getBoundingClientRect().height) + 'px');
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var hudH = hud.getBoundingClientRect().height;
+    hud.style.setProperty('--hud-top', Math.round(barH) + 'px');
+    /* an anchor jump lands under the sticky stack, which is the header plus this
+       bar, not the header alone. The offset is the measured pair. */
+    var sec = document.getElementById('mechanisms');
+    if (sec) sec.style.scrollMarginTop = Math.round(barH + hudH + 8) + 'px';
   }
   height();
   window.addEventListener('resize', height);
