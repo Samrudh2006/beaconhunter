@@ -268,9 +268,9 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="limits"><div class="rtype">LIMITS</div><div>
     <h2>Where it is weak, with numbers</h2>
     <p><b>The blind spot:</b> a C2 hosted on a CDN or a consumer ISP is indistinguishable from ordinary traffic by every signal this detector uses. That is one sentence in <a href="METHOD.md">METHOD.md</a> and it is the class this tool will always be weakest on.</p>
-    <p><b>19 endpoints is a small denominator.</b> One false positive moves precision by about two points; one missed endpoint moves recall by five. The corpus plan calls for 40 labelled endpoints, 30 malware captures and 20 benign before the number is worth quoting as a rate.</p>
+    <p><b>22 endpoints is a small denominator.</b> One false positive moves precision by about two points; one missed endpoint moves recall by five. The corpus plan calls for 40 labelled endpoints, 30 malware captures and 20 benign before the number is worth quoting as a rate.</p>
     <p><b>The benign traffic is 2017.</b> Corporate working hours from eight years ago are not a modern network, and the ad-tech destinations that dominate the false positives have changed since.</p>
-    <p><b>The held-out beacon row is 0.316.</b> Tuned on everything it is 0.381; the difference is the cost of choosing a cutoff, and it is published rather than smoothed.</p>
+    <p><b>The held-out beacon row is 0.409.</b> Tuned on everything it is 0.435; the difference is the cost of choosing a cutoff, and it is published rather than smoothed.</p><p><b>A capture with no handshakes looks clean and is not.</b> Sessions are built from TCP handshake evidence, so a capture started mid-stream, trimmed, or reassembled into flows has no session boundaries: sixty-five check-ins to one address, sixty seconds apart, come back as <b>0 findings</b> with nothing said about the sessions that were never visible. The same traffic with a handshake and teardown per connection scores <b>69.0</b>, method reconnect. <code>scripts/measure_no_handshake.py</code> records all three shapes (<code>results/no_handshake.json</code>); the fixtures are constructed, not corpus traffic.</p>
   </div></section>
 
   <section id="run"><div class="rtype">RUN</div><div>

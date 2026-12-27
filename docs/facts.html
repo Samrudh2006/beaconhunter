@@ -145,11 +145,13 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <tr><th scope="row">External captures, not in the corpus</th><td>3 Malware Traffic Analysis captures measured 2026-12-23, 12 published C2 names</td><td>3 of 12 names found: a quarter. The nine misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape</td></tr>
       <tr><th scope="row">DNS tunnelling</th><td>The one labelled domain in the corpus, cutoff 50</td><td>1 of 1 found, top score 76.7; no DNS flags on the three control captures</td></tr>
       <tr><th scope="row">Throughput</th><td>1,477.1 MB, 2,603,094 packets, one CPU, Python 3.10</td><td>19.15 s total, 77.1 MB/s, median capture 0.24 s, peak memory 400.8 MB</td></tr>
-  </tbody>
+        <tr><th scope="row">A capture with no TCP handshakes</th><td>Three constructed fixtures, not corpus traffic: the same 65 check-ins to one address 60 s apart, 240-byte payloads</td><td>no handshake, fresh port each time: 130 packets, 65 one-packet flows, <b>0 findings</b>; one reused source port: 89.5, method single-flow, 65 events; handshake and teardown per check-in: 69.0, method reconnect, 65 events, 60.0 s</td></tr>
+</tbody>
 </table>
 
 <h2>What it does not do</h2>
 <ul>
+      <li>A capture with no TCP handshakes has no session boundaries: every check-in stays a one-packet flow and the ranking is empty. Nothing in the output warns about it, and an empty result there is not a clean result.</li>
       <li>The corpus number is tuned on the corpus: both cutoffs were chosen by looking at the same 18 captures, and the four misses the earlier measurement carried have since been closed.</li>
       <li>On three external captures the tool finds 3 of 12 published names. A detector built on timing and session structure cannot reach one-shot payload delivery.</li>
       <li>The three negative captures are publisher traces, not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.</li>

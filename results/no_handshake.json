@@ -1,0 +1,46 @@
+{
+ "what": "the same sixty-five check-ins in three capture shapes",
+ "why": "the engine skips a TCP flow with fewer than six packets or no server timestamp, so a capture with no handshakes never forms sessions and every check-in stays a one-packet flow. The ranking is empty and nothing in the output says the sessions were never visible.",
+ "fixtures_are": "constructed fixtures, not corpus traffic",
+ "captures": [
+  {
+   "capture": "beacon-no-handshake.pcap",
+   "description": "no handshakes, a fresh port per check-in - a mid-stream or reassembled capture",
+   "packets": 130,
+   "flows": 65,
+   "flagged_beacons": 0,
+   "flagged_sessions": 0,
+   "top_score": null,
+   "top_method": null,
+   "top_events": null,
+   "top_interval_median": null,
+   "sessions_built": false
+  },
+  {
+   "capture": "beacon-fixed-port.pcap",
+   "description": "no handshakes, one reused source port",
+   "packets": 130,
+   "flows": 1,
+   "flagged_beacons": 1,
+   "flagged_sessions": 1,
+   "top_score": 89.5,
+   "top_method": "single-flow",
+   "top_events": 65,
+   "top_interval_median": 60.04,
+   "sessions_built": true
+  },
+  {
+   "capture": "beacon-with-handshake.pcap",
+   "description": "handshake and teardown per check-in, a fresh port every time",
+   "packets": 455,
+   "flows": 65,
+   "flagged_beacons": 1,
+   "flagged_sessions": 0,
+   "top_score": 69.0,
+   "top_method": "reconnect",
+   "top_events": 65,
+   "top_interval_median": 60.0,
+   "sessions_built": true
+  }
+ ]
+}
