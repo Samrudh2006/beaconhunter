@@ -90,6 +90,14 @@ def claims() -> list[tuple[str, str, list[str]]]:
             gated.get("precision", 0), gated.get("recall", 0)),
     ]))
 
+    prof = load("results/profile.json")
+    sh = prof["share"]
+    out.append(("results/profile.json", "README.md", [
+        "over the same %d captures and %d packets" % (prof["captures"], prof["packets"]),
+        "decoding packets is %.1f%% of the run, the flow table %.1f%%, reading records %.1f%% and the detectors %.1f%%"
+        % (sh["decode"] * 100, sh["flows"] * 100, sh["read"] * 100, sh["scoring"] * 100),
+    ]))
+
     quic = load("results/quic.json")["totals"]
     out.append(("results/quic.json", "README.md", [
         "%d QUIC version 1 flows" % quic.get("flows", 0),
