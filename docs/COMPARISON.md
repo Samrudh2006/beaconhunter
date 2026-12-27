@@ -36,7 +36,7 @@ python3 -m comparison.run --captures captures --out comparison/results.json
 
 ## Method
 
-Identical inputs to BeaconHunter's evaluation: the same 18 captures, the same
+Identical inputs to BeaconHunter's evaluation: the same 24 captures, the same
 labels from each capture's publisher, the same benign captures.
 
 The unit is RITA's: one `(source, destination)` host pair, fed one timestamp
@@ -50,7 +50,7 @@ that IP.
 | tool | threshold | C2 endpoints found | captures hit | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|---:|
 | RITA v5 scoring (port) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
-| BeaconHunter (beacons + sessions) | 55 / 50 | 13 / 18 | 12 / 14 | 3 | **0.812** | **0.722** |
+| BeaconHunter (beacons + sessions) | 55 / 50 | 21 / 22 | 16 / 17 | 11 | **0.656** | **0.955** |
 
 Per capture, where the two disagree:
 

@@ -29,9 +29,9 @@
    "quic_initial": 1,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 8,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 5,
+   "ja3_distinct": 25,
+   "client_hellos": 30
   },
   {
    "id": "mta-2026-03-12-remcos",
@@ -62,9 +62,9 @@
    "quic_initial": 8,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 12,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 9,
+   "ja3_distinct": 40,
+   "client_hellos": 77
   },
   {
    "id": "mta-2026-08-06-remcos",
@@ -84,9 +84,9 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 13,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 8,
+   "ja3_distinct": 7,
+   "client_hellos": 45
   },
   {
    "id": "mta-2026-09-08-xworm",
@@ -106,9 +106,9 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 2,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 5,
+   "ja3_distinct": 4,
+   "client_hellos": 6
   },
   {
    "id": "mta-2026-09-30-cncmachinerms",
@@ -117,9 +117,9 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 4,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 4,
+   "ja3_distinct": 5,
+   "client_hellos": 6
   },
   {
    "id": "mta-2026-11-12-cncmachinerms",
@@ -128,9 +128,9 @@
    "quic_initial": 0,
    "quic_unparsed_udp": 0,
    "ja3s_distinct": 9,
-   "ja4_distinct": 0,
-   "ja3_distinct": 0,
-   "client_hellos": 0
+   "ja4_distinct": 9,
+   "ja3_distinct": 40,
+   "client_hellos": 50
   },
   {
    "id": "mta-2026-11-16-netsupport",
@@ -152,7 +152,7 @@
    "ja3s_distinct": 4,
    "ja4_distinct": 3,
    "ja3_distinct": 2,
-   "client_hellos": 11
+   "client_hellos": 14
   },
   {
    "id": "mta-2026-08-06-initial-download",
@@ -197,18 +197,84 @@
    "ja4_distinct": 0,
    "ja3_distinct": 0,
    "client_hellos": 0
+  },
+  {
+   "id": "mta-2024-06-17-matanbuchus",
+   "family": "Matanbuchus/Danbot",
+   "quic_flows": 1,
+   "quic_initial": 1,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 14,
+   "ja4_distinct": 8,
+   "ja3_distinct": 26,
+   "client_hellos": 86
+  },
+  {
+   "id": "cic-ids2017-monday-prefix",
+   "family": "",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 7,
+   "ja3s_distinct": 40,
+   "ja4_distinct": 16,
+   "ja3_distinct": 16,
+   "client_hellos": 831
+  },
+  {
+   "id": "cic-ids2017-tuesday-prefix",
+   "family": "",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 40,
+   "ja4_distinct": 15,
+   "ja3_distinct": 16,
+   "client_hellos": 882
+  },
+  {
+   "id": "cic-ids2017-wednesday-prefix",
+   "family": "",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 10,
+   "ja4_distinct": 6,
+   "ja3_distinct": 6,
+   "client_hellos": 64
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
+   "quic_flows": 0,
+   "quic_initial": 0,
+   "quic_unparsed_udp": 0,
+   "ja3s_distinct": 8,
+   "ja4_distinct": 8,
+   "ja3_distinct": 7,
+   "client_hellos": 53
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "family": "DownTheDRAIN infostealer",
+   "quic_flows": 4,
+   "quic_initial": 4,
+   "quic_unparsed_udp": 1,
+   "ja3s_distinct": 4,
+   "ja4_distinct": 5,
+   "ja3_distinct": 3,
+   "client_hellos": 44
   }
  ],
  "totals": {
-  "captures_in_corpus": 18,
-  "captures": 4,
-  "flows": 22,
-  "initial": 22,
+  "captures_in_corpus": 24,
+  "captures": 6,
+  "flows": 27,
+  "initial": 27,
   "versions": {
-   "v1": 4
+   "v1": 6
   },
-  "ja3s_distinct_summed": 102,
-  "ja4_distinct_summed": 36
+  "ja3s_distinct_summed": 218,
+  "ja4_distinct_summed": 134
  },
  "servers": [
   {
@@ -361,6 +427,41 @@
   {
    "capture": "mta-2026-12-01-downthedrain",
    "server": "17.248.195.70",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2024-06-17-matanbuchus",
+   "server": "23.198.7.167",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-10-downthedrain",
+   "server": "17.248.195.75",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-10-downthedrain",
+   "server": "17.248.195.29",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-10-downthedrain",
+   "server": "17.248.195.70",
+   "port": 443,
+   "version": "v1",
+   "packet_type": "initial"
+  },
+  {
+   "capture": "mta-2026-12-10-downthedrain",
+   "server": "17.248.195.65",
    "port": 443,
    "version": "v1",
    "packet_type": "initial"

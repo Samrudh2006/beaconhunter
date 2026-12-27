@@ -1,8 +1,8 @@
 # The false positives, and what removing them would cost
 
-The leave-one-capture-out run on the combined rule flags 19 of 22 labelled C2
-endpoints with 13 false positives: precision 0.594, recall 0.864. Eleven of them
-are on the two CIC working-hours captures, and the other two sit inside one
+The leave-one-capture-out run on the combined rule flags 21 of 22 labelled C2
+endpoints with 11 false positives: precision 0.656, recall 0.955. Nine of them
+are on the CIC working-hours captures, and the other two sit inside one
 malware capture, on an address that is not its labelled command and control.
 The two misses are one capture the engine never names and one follow-up RAT's
 check-in channel, both described at the end of this page. This page is
@@ -103,7 +103,7 @@ gap with 0.1% jitter is a beacon shape whatever the destination, and a discount
 multiplies rather than caps. A discount of 0.51 would clear both.
 
 The discount has since been raised to 0.55 (BH-41), which clears both. It was
-fitted on all 18 captures, so the held-out row is in-sample for this one
+fitted on all 24 captures, so the held-out row is in-sample for this one
 parameter; that is stated on the page and in the result rather than presented as
 a clean held-out number. A split-half fit is the next measurement.
 
@@ -115,13 +115,13 @@ would clear.
 
 ## What a hard rule would buy
 
-Measured by `scripts/measure_telemetry_gate.py`, over the same 18 folds, dropping
+Measured by `scripts/measure_telemetry_gate.py`, over the same 24 folds, dropping
 any held-out finding whose destination ASN is in `TELEMETRY_ASNS`:
 
 | rule | TP | FP | FN | precision | recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| either detector, as shipped | 19 | 13 | 3 | 0.594 | 0.864 |
-| with the telemetry gate | 19 | 8 | 3 | 0.704 | 0.864 |
+| either detector, as shipped | 21 | 11 | 1 | 0.656 | 0.955 |
+| with the telemetry gate | 21 | 6 | 1 | 0.778 | 0.955 |
 
 Five findings dropped, all five false positives, none a labelled endpoint - four CDN edges on the CIC captures and one Akamai address on Monday. Every
 labelled endpoint in the corpus is on a hosting provider (VDSINA, MivoCloud,
@@ -134,7 +134,7 @@ or AWS - and plenty are - would be dropped by that rule, and this corpus contain
 no such case, so the measured 1.000/1.000 would be the number a reader saw for a
 rule that fails exactly where hosting is cheapest.
 
-What the measurement does say is narrower and still useful: on 18 captures of real
+What the measurement does say is narrower and still useful: on 24 captures of real
 malware traffic, every false positive the combined rule still produces comes from
 one /24 of one network, and the existing discount is not strong enough to keep a
 245-second Microsoft beacon under the line. If that discount is to change, it

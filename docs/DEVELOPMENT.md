@@ -170,7 +170,7 @@ evidence that two sensors detect more than one.
 
 The unit tests build their traffic by hand and the gate reads committed result
 files. Neither would notice a detector that got worse on the real corpus. The
-nightly job (`.github/workflows/nightly.yml`) fetches the 18 captures from their
+nightly job (`.github/workflows/nightly.yml`) fetches the 24 captures from their
 publishers, evaluates them into a scratch directory, and runs
 [`scripts/regression_nightly.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/regression_nightly.py), which compares
 the fresh evaluation against the committed one per detector and fails when
