@@ -11,6 +11,11 @@
  "end_ts": 1790788807.158,
  "duration_s": 1329.2,
  "elapsed_s": 0.2,
+ "timing": {
+  "ingest_s": 0.161,
+  "scoring_s": 0.024,
+  "total_s": 0.186
+ },
  "monitored_hosts": [
   "10.9.30.101"
  ],
@@ -264,7 +269,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a27b3dd633ab765dced31f0a05ca463348e78ef5"
+  "commit": "7f6ea17ae00d9a27c9b565202dc5106f1e824c12"
  },
  "linktypes": [
   1

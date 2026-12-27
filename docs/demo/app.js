@@ -274,6 +274,7 @@ function renderCapture() {
       <span class="chip">duration <b>${dur(d.duration_s)}</b></span>
       <span class="chip">hosts <b>${esc((d.monitored_hosts || []).join(", ") || "–")}</b></span>
       <span class="chip">findings <b>${flagged}</b></span>
+      ${d.timing ? `<span class="chip" title="measured on this capture, in this tab">ingest <b>${(d.timing.ingest_s || 0).toFixed(2)}s</b> · scoring <b>${(d.timing.scoring_s || 0).toFixed(2)}s</b></span>` : ""}
       ${verdictChip(meta.id)}
     </div>
     ${warnStrip(d)}
