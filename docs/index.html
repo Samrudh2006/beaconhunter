@@ -43,7 +43,7 @@ section p{max-width:74ch}
 .stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .stat{flex:1 1 200px;padding:14px 18px 14px 0;border-right:1px solid var(--line)}
 .stat:last-child{border-right:none}
-@media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{flex:0 0 auto;border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:none}}
+@media (max-width:900px){main.wrap{display:flex;flex-direction:column}section.hero{order:1;display:flex;flex-direction:column}.chain{order:2}.chain + p{order:3}.stats{order:4}section:not(.hero):not(.stats){order:5}.hero h1{order:1}.hero > p{order:4}.hero > p.cta{order:2;margin-top:16px !important}.hero > p.cta-note{order:3}}@media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{display:grid;grid-template-columns:1fr 1fr;padding:10px 0}.node{flex:0 0 auto;border-left:none;border-top:1px solid var(--line);padding:8px 10px}.node:nth-child(-n+2){border-top:none}.node:after{content:none}}
 html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none !important}
 /* hero h1 fix */
 .hero h1{font:500 34px/1.18 var(--sans) !important;color:var(--ink) !important;opacity:1 !important;max-width:26ch !important;letter-spacing:-.02em}
@@ -171,8 +171,8 @@ section.stats{display:flex;flex-wrap:wrap}
     <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
     <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 22 public captures, seven of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
     <p style="max-width:78ch;margin:14px 0 0;font:13px/1.6 var(--mono);color:var(--muted)">Upload a packet capture, and <a href="https://soc-suite.onrender.com" style="color:inherit;text-decoration:underline;text-underline-offset:2px">this</a> turns what BeaconHunter found into a case you can work and defend: a playbook with the evidence at each step, one timeline for the sender, host or address, and a close with a written reason the audit chain keeps.</p>
-    <p style="margin:20px 0 0"><a href="./demo/" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px">Use now</a></p>
-    <p style="font:11.5px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
+    <p class="cta" style="margin:20px 0 0"><a href="./demo/" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px">Use now</a></p>
+    <p class="cta-note" style="font:11.5px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
     <p style="font:11.5px/1.6 var(--mono);color:var(--muted)">22 captures &middot; 14 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,539 flows &middot; 2.46 M packets &middot; measured 2026-12-24</p>
   </section>
 
