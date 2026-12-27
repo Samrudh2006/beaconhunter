@@ -51,7 +51,7 @@ def main() -> int:
         return 0
     if args.write:
         with open(README, "w", encoding="utf-8") as fh:
-            fh.write(LINE.sub("**%d tests**, CI green" % count, text, count=1))
+            fh.write(LINE.sub("**%d tests**" % count, text, count=1))
         print("README updated: %d -> %d tests" % (stated, count))
         return 0
     print("README says %d tests, the suite collects %d; run scripts/check_test_count.py --write"
