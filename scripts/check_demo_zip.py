@@ -19,6 +19,7 @@ not. The remedy is always `python3 scripts/build_static.py`.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -61,6 +62,26 @@ def main() -> int:
             compared += 1
     if compared == 0:
         problems.append("the zip carries no beaconhunter/ files to compare")
+    # The engine is fetched by content hash so a returning visitor cannot run a
+    # cached bundle against a fresh page. That only holds if the manifest carries
+    # the hash of the zip actually shipped, and if both sides use it.
+    manifest = os.path.join(ROOT, "docs", "demo", "engine.json")
+    if not os.path.exists(manifest):
+        problems.append("docs/demo/engine.json is missing; run scripts/build_static.py")
+    else:
+        with open(manifest, encoding="utf-8") as fh:
+            meta = json.load(fh)
+        with open(ZIP, "rb") as fh:
+            shipped = digest(fh.read())
+        if meta.get("sha256") != shipped:
+            problems.append("engine.json says the bundle is %s..., the shipped zip is %s..."
+                            % (str(meta.get("sha256"))[:12], shipped[:12]))
+    for rel, needle in (("beaconhunter/web/app.js", 'cache: "no-store"'),
+                        ("beaconhunter/web/engine.worker.js", 'searchParams.get("h")')):
+        path = os.path.join(ROOT, rel)
+        with open(path, encoding="utf-8") as fh:
+            if needle not in fh.read():
+                problems.append("%s no longer uses the engine hash (%s missing)" % (rel, needle))
     if problems:
         for line in problems:
             print("drift: %s" % line)

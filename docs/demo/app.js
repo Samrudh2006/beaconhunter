@@ -40,12 +40,25 @@ function setEngine(s, note) {
     pill.className = "pill " + (s === "ready" ? "ok" : s === "error" ? "bad" : s === "loading" ? "busy" : "");
   }
 }
-function startEngine() {
+async function engineHash() {
+  // no-store: this is the one small file that tells a returning visitor their
+  // cached engine is stale. Everything else is cached by content hash.
+  try {
+    const res = await fetch("engine.json", { cache: "no-store" });
+    if (!res.ok) return "";
+    const meta = await res.json();
+    return String(meta.sha256 || "").slice(0, 16);
+  } catch (err) {
+    return "";
+  }
+}
+async function startEngine() {
   if (engine.worker || engine.loading) return;
   engine.loading = true;
   setEngine("loading", "Pyodide");
+  const h = await engineHash();
   try {
-    engine.worker = new Worker("engine.worker.js");
+    engine.worker = new Worker("engine.worker.js" + (h ? "?h=" + h : ""));
   } catch (err) {
     setEngine("error", "worker blocked");
     return;

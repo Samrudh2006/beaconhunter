@@ -13,7 +13,10 @@ onmessage = async (e) => {
       importScripts(BASE + "pyodide.js");
       pyodide = await loadPyodide({ indexURL: BASE });
       status("unpacking detector");
-      const zip = await (await fetch("beaconhunter.zip")).arrayBuffer();
+      // The hash comes from the worker URL, so the bundle is cached forever by
+      // content and a new deploy is a new URL rather than a stale cache hit.
+      const h = new URL(self.location.href).searchParams.get("h") || "";
+      const zip = await (await fetch("beaconhunter.zip" + (h ? "?h=" + h : ""))).arrayBuffer();
       pyodide.FS.writeFile("/tmp/bh.zip", new Uint8Array(zip));
       await pyodide.runPythonAsync(`
 import sys, zipfile

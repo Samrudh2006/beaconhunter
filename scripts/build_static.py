@@ -155,6 +155,18 @@ def main() -> None:
         add(zf, os.path.join(ROOT, "data", "popular-domains-top1m.csv.gz"),
             "data/popular-domains-top1m.csv.gz")
 
+    # The engine bundle is fetched by URL, so a returning visitor's browser can
+    # serve a cached copy from before the deploy: the page would then describe a
+    # result the cached engine did not produce. The zip is fetched with its own
+    # content hash as a query, and this manifest is the one file the page reads
+    # with cache: "no-store", so a new deploy is always seen.
+    import hashlib
+    with open(os.path.join(OUT, "beaconhunter.zip"), "rb") as fh:
+        engine_sha = hashlib.sha256(fh.read()).hexdigest()
+    with open(os.path.join(OUT, "engine.json"), "w") as fh:
+        json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha}, fh, indent=1)
+        fh.write("\n")
+
     with open(os.path.join(ROOT, "results", "eval.json")) as fh:
         evaluated = json.load(fh)
     with open(os.path.join(ROOT, "results", "bench.json")) as fh:
