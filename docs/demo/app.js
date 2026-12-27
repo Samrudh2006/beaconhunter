@@ -278,6 +278,7 @@ function renderCapture() {
       ${verdictChip(meta.id)}
     </div>
     ${warnStrip(d)}
+    ${discountNote(d)}
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Search host, port, SNI, reason…  ( / )" value="${esc(state.q)}">
       <div class="filters" id="filters">
@@ -319,6 +320,23 @@ function renderCapture() {
   renderTable();
   renderDetail();
   if (state.replay.active) renderReplayUI();
+}
+
+function discountNote(d) {
+  // A capture can be clean and still have had candidates: the engine scores every
+  // destination it sees, and the ones below the cutoff are interesting when it
+  // discounted them because the destination named itself as ordinary
+  // infrastructure. Without this line the console says "no findings" and hides
+  // that it looked.
+  const rows = (d && d.beacons) || [];
+  const below = rows.filter((b) => (b.score || 0) < 55 && (b.score || 0) > 0);
+  const discounted = below.filter((b) => (b.benign_evidence || 0) > 0);
+  if (!discounted.length) return "";
+  const top = discounted.slice().sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+  const why = (top.benign_reasons || [])[0] || "the destination is ordinary infrastructure";
+  return `<div class="capture-note" role="status">
+    <b>${discounted.length} of ${below.length} candidate check-in${below.length === 1 ? "" : "s"} below the cutoff ${discounted.length === 1 ? "was" : "were"} discounted</b>
+    <span>Highest: ${esc(top.server)}:${esc(String(top.server_port))} scored ${num(top.score)} - ${esc(why)}.</span></div>`;
 }
 
 function warnStrip(d) {

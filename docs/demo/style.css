@@ -70,6 +70,8 @@ button,input,select,textarea{font-family:inherit}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:var(--s1) var(--s2);font:var(--fs-11) var(--mono);color:var(--muted)}
 .chip b{color:var(--text);font-weight:600}
 .capture-warn{margin-top:var(--s3);border:1px solid #6b4d12;background:#2a2110;border-radius:8px;padding:var(--s2) var(--s3);font:var(--fs-12) var(--mono);color:#fcd34d}
+.capture-note{margin-top:var(--s3);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:var(--s2) var(--s3);font:var(--fs-12) var(--mono);color:var(--muted)}
+.capture-note b{color:var(--text);display:block;margin-bottom:2px;font-weight:600}
 .capture-warn b{color:#fde68a;display:block;margin-bottom:2px;font-weight:600}
 .capture-warn ul{margin:0;padding-left:1.1em}
 .capture-warn li{margin:1px 0}
