@@ -1,0 +1,187 @@
+{
+ "rule": "a flagged beacon whose flow is plain HTTP (port 80) with no SNI is a browser refetch, not a command-and-control channel",
+ "measured_on": "24 committed captures",
+ "flagged_findings": 23,
+ "labelled_flagged": 10,
+ "would_suppress": [
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "52.84.26.228",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 17,
+   "interval_median": 10.03,
+   "bytes": 4928,
+   "score": 67.3,
+   "asn": "AMAZON-02 - Amazon.com, Inc."
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "23.208.92.71",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 17,
+   "interval_median": 10.08,
+   "bytes": 2258,
+   "score": 65.5,
+   "asn": "AKAMAI-ASN1 Akamai International B.V."
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "64.34.226.94",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 18,
+   "interval_median": 3.8,
+   "bytes": 9063,
+   "score": 62.0,
+   "asn": "COGECO-PEER1 - Aptum Technologies"
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "72.21.91.29",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 18,
+   "interval_median": 7.51,
+   "bytes": 17167,
+   "score": 59.3,
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "104.27.175.43",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 213,
+   "interval_median": 9.9,
+   "bytes": 605486,
+   "score": 59.0,
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "23.194.108.45",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 17,
+   "interval_median": 10.24,
+   "bytes": 2412,
+   "score": 57.9,
+   "asn": "AKAMAI-ASN1 Akamai International B.V."
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "124.39.4.138",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 35,
+   "interval_median": 10.24,
+   "bytes": 30494,
+   "score": 56.8,
+   "asn": "UCOM - ARTERIA Networks Corporation"
+  },
+  {
+   "capture": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "server": "65.39.202.99",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 16,
+   "interval_median": 3.75,
+   "bytes": 5442,
+   "score": 55.7,
+   "asn": "COGECO-PEER1 - Aptum Technologies"
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "kind": "benign",
+   "server": "104.28.6.120",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 15,
+   "interval_median": 10.03,
+   "bytes": 18175,
+   "score": 65.2,
+   "asn": "CLOUDFLARENET - Cloudflare, Inc."
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "kind": "benign",
+   "server": "72.21.91.29",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 11,
+   "interval_median": 20.27,
+   "bytes": 23410,
+   "score": 59.4,
+   "asn": null
+  },
+  {
+   "capture": "cic-ids2017-tuesday-prefix",
+   "kind": "benign",
+   "server": "104.28.12.116",
+   "port": 80,
+   "sni": null,
+   "labelled": false,
+   "events": 27,
+   "interval_median": 1.17,
+   "bytes": 35113,
+   "score": 56.5,
+   "asn": "CLOUDFLARENET - Cloudflare, Inc."
+  }
+ ],
+ "counts": {
+  "suppressed": 11,
+  "labelled_suppressed": 0
+ },
+ "left_alone_on_purpose": {
+  "why": "the two other false positives are on 194.67.193.206 inside the Matanbuchus capture: one on port 59619 at a 130 s interval with 1.6 KB, one on 443 with SNI ahazko.com at a 180 s interval with 740 KB. A slow, named, 740 KB flow to an address inside a malware capture is not a browser refetch, and a rule that suppressed it would be trading a real detection for a cleaner precision number.",
+  "findings": [
+   {
+    "capture": "mta-2024-06-17-matanbuchus",
+    "kind": "malware",
+    "server": "194.67.193.206",
+    "port": 59619,
+    "sni": null,
+    "labelled": false,
+    "events": 15,
+    "interval_median": 130.67,
+    "bytes": 1623,
+    "score": 78.1,
+    "asn": "MFI-AS MFI INVESTMENTS LIMITED"
+   },
+   {
+    "capture": "mta-2024-06-17-matanbuchus",
+    "kind": "malware",
+    "server": "194.67.193.206",
+    "port": 443,
+    "sni": "ahazko.com",
+    "labelled": false,
+    "events": 10,
+    "interval_median": 180.02,
+    "bytes": 739550,
+    "score": 70.1,
+    "asn": "MFI-AS MFI INVESTMENTS LIMITED"
+   }
+  ]
+ },
+ "what_the_corpus_cannot_say": "no labelled endpoint in this corpus is command and control over plain HTTP to an IP literal, so the corpus cannot price this rule against a real HTTP C2. That is why it is recorded as a measured candidate rather than shipped on this evidence alone."
+}
