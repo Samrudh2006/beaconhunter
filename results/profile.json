@@ -4,43 +4,43 @@
  "caveat": "profiling costs roughly a factor of two, so these are shares of the profiled run, not the throughput in results/bench.json",
  "captures": 24,
  "packets": 2603094,
- "total_s": 42.395,
+ "total_s": 41.603,
  "stages_s": {
-  "read": 10.296,
-  "decode": 14.226,
-  "flows": 11.15,
-  "scoring": 6.722
+  "read": 10.319,
+  "decode": 13.906,
+  "flows": 10.831,
+  "scoring": 6.544
  },
  "share": {
-  "read": 0.243,
-  "decode": 0.336,
-  "flows": 0.263,
-  "scoring": 0.159
+  "read": 0.248,
+  "decode": 0.334,
+  "flows": 0.26,
+  "scoring": 0.157
  },
  "per_capture": [
   {
    "capture": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
    "packets": 31449,
-   "flows": 0.101,
-   "total_s": 0.464,
-   "read": 0.095,
-   "decode": 0.167,
-   "scoring": 0.101
+   "flows": 0.099,
+   "total_s": 0.459,
+   "read": 0.097,
+   "decode": 0.163,
+   "scoring": 0.1
   },
   {
    "capture": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
    "packets": 35152,
-   "flows": 0.115,
-   "total_s": 0.525,
+   "flows": 0.113,
+   "total_s": 0.516,
    "read": 0.118,
-   "decode": 0.194,
-   "scoring": 0.098
+   "decode": 0.188,
+   "scoring": 0.097
   },
   {
    "capture": "2026-01-29-njRAT-infection-with-MassLogger.pcap",
    "packets": 2621,
    "flows": 0.009,
-   "total_s": 0.046,
+   "total_s": 0.045,
    "read": 0.008,
    "decode": 0.014,
    "scoring": 0.014
@@ -48,191 +48,191 @@
   {
    "capture": "2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
    "packets": 25841,
-   "flows": 0.082,
-   "total_s": 0.361,
-   "read": 0.078,
-   "decode": 0.139,
-   "scoring": 0.062
+   "flows": 0.08,
+   "total_s": 0.355,
+   "read": 0.08,
+   "decode": 0.134,
+   "scoring": 0.06
   },
   {
    "capture": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
    "packets": 70237,
-   "flows": 0.178,
-   "total_s": 0.917,
-   "read": 0.219,
-   "decode": 0.374,
-   "scoring": 0.147
+   "flows": 0.177,
+   "total_s": 0.928,
+   "read": 0.227,
+   "decode": 0.371,
+   "scoring": 0.154
   },
   {
    "capture": "2026-05-22-SmartApeSG-activity.pcap",
    "packets": 51200,
-   "flows": 0.161,
-   "total_s": 0.728,
-   "read": 0.161,
-   "decode": 0.275,
-   "scoring": 0.132
+   "flows": 0.157,
+   "total_s": 0.719,
+   "read": 0.168,
+   "decode": 0.265,
+   "scoring": 0.129
   },
   {
    "capture": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
    "packets": 45281,
-   "flows": 0.143,
+   "flows": 0.142,
    "total_s": 0.633,
-   "read": 0.134,
-   "decode": 0.24,
+   "read": 0.14,
+   "decode": 0.234,
    "scoring": 0.116
   },
   {
    "capture": "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
    "packets": 619,
    "flows": 0.002,
-   "total_s": 0.013,
+   "total_s": 0.014,
    "read": 0.002,
    "decode": 0.003,
-   "scoring": 0.005
+   "scoring": 0.006
   },
   {
    "capture": "2026-08-06-example-of-initial-file-download.pcap",
    "packets": 1022,
    "flows": 0.003,
-   "total_s": 0.017,
-   "read": 0.003,
+   "total_s": 0.02,
+   "read": 0.004,
    "decode": 0.005,
-   "scoring": 0.006
+   "scoring": 0.007
   },
   {
    "capture": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
    "packets": 41041,
-   "flows": 0.129,
+   "flows": 0.127,
    "total_s": 0.553,
-   "read": 0.12,
-   "decode": 0.218,
+   "read": 0.126,
+   "decode": 0.214,
    "scoring": 0.086
   },
   {
    "capture": "2026-09-08-XWorm-post-infection-traffic.pcap",
    "packets": 146,
    "flows": 0.001,
-   "total_s": 0.006,
+   "total_s": 0.007,
    "read": 0.0,
    "decode": 0.001,
-   "scoring": 0.004
+   "scoring": 0.005
   },
   {
    "capture": "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
    "packets": 22998,
-   "flows": 0.071,
-   "total_s": 0.306,
-   "read": 0.068,
-   "decode": 0.122,
+   "flows": 0.069,
+   "total_s": 0.299,
+   "read": 0.067,
+   "decode": 0.118,
    "scoring": 0.045
   },
   {
    "capture": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
    "packets": 32140,
-   "flows": 0.102,
-   "total_s": 0.438,
-   "read": 0.098,
-   "decode": 0.174,
-   "scoring": 0.065
+   "flows": 0.098,
+   "total_s": 0.429,
+   "read": 0.099,
+   "decode": 0.168,
+   "scoring": 0.064
   },
   {
    "capture": "2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
    "packets": 116982,
-   "flows": 0.339,
-   "total_s": 1.552,
-   "read": 0.355,
-   "decode": 0.63,
-   "scoring": 0.228
+   "flows": 0.329,
+   "total_s": 1.519,
+   "read": 0.358,
+   "decode": 0.608,
+   "scoring": 0.224
   },
   {
    "capture": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
    "packets": 30269,
-   "flows": 0.1,
-   "total_s": 0.477,
-   "read": 0.092,
-   "decode": 0.168,
-   "scoring": 0.116
+   "flows": 0.099,
+   "total_s": 0.472,
+   "read": 0.098,
+   "decode": 0.162,
+   "scoring": 0.113
   },
   {
    "capture": "2026-11-25-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
    "packets": 659276,
-   "flows": 3.848,
-   "total_s": 10.934,
-   "read": 2.252,
-   "decode": 3.623,
-   "scoring": 1.211
+   "flows": 3.785,
+   "total_s": 10.803,
+   "read": 2.284,
+   "decode": 3.595,
+   "scoring": 1.14
   },
   {
    "capture": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
    "packets": 39565,
-   "flows": 0.117,
-   "total_s": 0.536,
-   "read": 0.118,
-   "decode": 0.211,
+   "flows": 0.114,
+   "total_s": 0.523,
+   "read": 0.117,
+   "decode": 0.203,
    "scoring": 0.089
   },
   {
    "capture": "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
    "packets": 628761,
-   "flows": 3.102,
-   "total_s": 9.982,
-   "read": 2.275,
-   "decode": 3.338,
-   "scoring": 1.268
+   "flows": 2.937,
+   "total_s": 9.665,
+   "read": 2.279,
+   "decode": 3.244,
+   "scoring": 1.204
   },
   {
    "capture": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
    "packets": 95775,
-   "flows": 0.284,
-   "total_s": 1.279,
-   "read": 0.298,
-   "decode": 0.518,
-   "scoring": 0.18
+   "flows": 0.276,
+   "total_s": 1.237,
+   "read": 0.292,
+   "decode": 0.496,
+   "scoring": 0.173
   },
   {
    "capture": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
    "packets": 45934,
-   "flows": 0.141,
-   "total_s": 0.642,
-   "read": 0.141,
-   "decode": 0.247,
-   "scoring": 0.113
+   "flows": 0.136,
+   "total_s": 0.627,
+   "read": 0.134,
+   "decode": 0.241,
+   "scoring": 0.116
   },
   {
    "capture": "dns-tunnel-iodine.pcap",
    "packets": 438,
    "flows": 0.001,
-   "total_s": 0.021,
-   "read": 0.001,
-   "decode": 0.004,
+   "total_s": 0.019,
+   "read": 0.002,
+   "decode": 0.002,
    "scoring": 0.014
   },
   {
    "capture": "monday-prefix.pcap",
    "packets": 227932,
-   "flows": 0.791,
-   "total_s": 4.501,
-   "read": 1.327,
-   "decode": 1.281,
-   "scoring": 1.101
+   "flows": 0.779,
+   "total_s": 4.494,
+   "read": 1.338,
+   "decode": 1.262,
+   "scoring": 1.115
   },
   {
    "capture": "tuesday-prefix.pcap",
    "packets": 231321,
-   "flows": 0.852,
-   "total_s": 4.643,
-   "read": 1.346,
-   "decode": 1.322,
-   "scoring": 1.123
+   "flows": 0.837,
+   "total_s": 4.534,
+   "read": 1.326,
+   "decode": 1.287,
+   "scoring": 1.084
   },
   {
    "capture": "wednesday-prefix.pcap",
    "packets": 167094,
-   "flows": 0.478,
-   "total_s": 2.821,
-   "read": 0.987,
-   "decode": 0.958,
-   "scoring": 0.398
+   "flows": 0.461,
+   "total_s": 2.733,
+   "read": 0.955,
+   "decode": 0.928,
+   "scoring": 0.389
   }
  ]
 }

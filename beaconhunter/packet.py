@@ -24,12 +24,39 @@ class Packet(NamedTuple):
     ip_len: int         # total IP length as seen on the wire
 
 
+# A capture is a conversation between a handful of addresses, so the same four
+# bytes are formatted millions of times. The cache is bounded so a spoofed scan
+# cannot grow it without limit, and it is keyed by the raw bytes so it costs one
+# hash per packet instead of four indexing operations and a string format.
+_IPV4_CACHE: dict = {}
+_IPV4_CACHE_MAX = 65536
+
+
 def _ipv4(raw: bytes) -> str:
-    return "%d.%d.%d.%d" % (raw[0], raw[1], raw[2], raw[3])
+    text = _IPV4_CACHE.get(raw)
+    if text is not None:
+        return text
+    text = "%d.%d.%d.%d" % (raw[0], raw[1], raw[2], raw[3])
+    if len(_IPV4_CACHE) < _IPV4_CACHE_MAX:
+        _IPV4_CACHE[raw] = text
+    return text
+
+
+_IPV6_CACHE: dict = {}
 
 
 def _ipv6(raw: bytes) -> str:
     """RFC 5952 text form, pure Python so it also runs under Pyodide."""
+    cached = _IPV6_CACHE.get(raw)
+    if cached is not None:
+        return cached
+    text = _format_ipv6(raw)
+    if len(_IPV6_CACHE) < _IPV4_CACHE_MAX:
+        _IPV6_CACHE[raw] = text
+    return text
+
+
+def _format_ipv6(raw: bytes) -> str:
     groups = ["%x" % ((raw[i] << 8) | raw[i + 1]) for i in range(0, 16, 2)]
     best_start, best_len, i = -1, 0, 0
     while i < 8:
