@@ -32,32 +32,32 @@ the batch table above is still produced by the same code with the same line.
 
 | ranking | TP | FP | precision | recall | captures hit |
 |---|---:|---:|---:|---:|---:|
-| corpus-wide line (published) | 9 | 1 | 0.900 | 0.444 | 7 / 14 |
-| per-host line | 10 | 0 | 1.000 | 0.389 | 7 / 14 |
+| corpus-wide line (published) | 10 | 11 | 0.476 | 0.409 | 8 / 17 |
+| per-host line | 7 | 22 | 0.241 | 0.318 | 7 / 17 |
 
-**When the first finding appears** (`results/live.json`, the same 16 captures replayed through the live
-path): nine of the sixteen produce a finding - eight of the twelve malware captures and two of the three
-benign ones. On the malware captures the first finding lands between **67 seconds** and **1,849 seconds**
-into the capture; on the two week-long benign server captures it lands at **6,144** and **8,842 seconds**
-(1.7 and 2.5 hours), which is the false-positive cost measured as time rather than as a count. A score
+**When the first finding appears** (`results/live.json`, all 24 captures replayed through the live
+path): sixteen of the twenty-four produce a finding - eleven of the seventeen malware captures and five
+of the seven benign ones. On the malware captures the first finding lands between **45 seconds** and
+**4,228 seconds** into the capture; on the two week-long benign server captures it lands at **6,144** and
+**8,842 seconds** (1.7 and 2.5 hours), and on the three CIC working-hours captures at **121**, **419** and
+**430 seconds**, which is the false-positive cost measured as time rather than as a count. A score
 computed over a finished dataset has no equivalent of this number, because it is a property of the
 stream and not of the file.
 
-Both rows are from the corpus as it stood before the benign captures joined;
-they have not been re-measured since, and the numbers above them are quoted with
-that date rather than as current. They come from one pass over the captures then in
+Both rows come from one pass over all 24 captures, in
 [`results/baseline.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/baseline.json) via
-[`scripts/baseline_eval.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/baseline_eval.py). The per-host line trades
-one endpoint of recall for the false positive: it removes the one the corpus
-line produces and adds one endpoint the corpus line misses, so precision rises
-to 1.000 and recall falls from 0.444 to 0.389. That is the whole measured
-effect on this corpus, and it is small because the corpus is small.
+[`scripts/baseline_eval.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/baseline_eval.py). On the 24-capture corpus the per-host
+line is worse on both axes, not better: 7 TP / 22 FP against 10 TP / 11 FP,
+precision 0.241 against 0.476 and recall 0.318 against 0.409. It exists for the
+streaming path, where a host can only be judged against its own history, and this
+measurement says it does not beat the corpus-wide line on batch data. The
+published ranking stays on the corpus line for that reason, and the number is
+here rather than in a footnote.
 
 **Where the streaming path is not the batch path.** [`scripts/live_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/live_check.py)
 replays each capture through the streaming engine and compares the flagged
 endpoint set with the batch result ([`results/live.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/live.json)).
-On the 16 captures it could finish (two are skipped by `--limit` and named in
-that file) the two agree on 7. The differences are real and both ways:
+On all 24 captures the two agree on the endpoint set for 7 of them. The differences are real and both ways:
 
 - The batch rarity term counts every flow to a destination in the whole
   capture, which is a fact about the future a stream cannot have. A stream can
@@ -117,7 +117,16 @@ hand and run over all 24 captures:
 
 Small numbers, and they are what the rules say: this corpus has no SMB traffic,
 no HTTPS check-in that jitters at that width, and three upload-dominant
-sessions. A rule that found
+sessions.
+
+The jittered-HTTPS spec matched one finding when the corpus was smaller and
+matches none now, and that is a boundary rather than a broken rule: the highest
+jitter on a 443 destination with eight or more events anywhere in the corpus is
+**14.1%** (9 events, score 22.8), against a spec that asks for 15%. So it
+described a shape the corpus no longer yields in that form - the row that used to
+satisfy it is no longer produced - and it is kept as a documented negative
+result with the nearest row stated, rather than loosened until something
+matches. A rule that found
 nothing is a fact about the traffic, not a failure of the rule.
 
 The console carries the same thing as a **Detector lab** panel under the
