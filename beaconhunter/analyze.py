@@ -252,14 +252,26 @@ def load_popular_domains(path: Optional[str], limit: Optional[int] = None) -> di
         for i, line in enumerate(fh):
             if limit is not None and i >= limit:
                 break
-            parts = line.strip().split(",")
-            if len(parts) < 2:
+            text = line.strip()
+            if not text:
                 continue
-            try:
-                rank = int(parts[0])
-            except ValueError:
-                continue
-            dom = dnsq.registered_domain(parts[1].strip().lower())
+            if "," in text:
+                parts = text.split(",")
+                if len(parts) < 2:
+                    continue
+                try:
+                    rank = int(parts[0])
+                except ValueError:
+                    continue
+                name = parts[1]
+            else:
+                # Rank-free form: the file is in rank order, so the position is
+                # the rank. It carries the same information in 30% fewer bytes,
+                # and a column of a million sorted integers is not worth 2.9 MB
+                # of a page that has to download the list.
+                rank = i + 1
+                name = text
+            dom = dnsq.registered_domain(name.strip().lower())
             if dom and dom not in out:
                 out[dom] = rank
     return out

@@ -1,0 +1,194 @@
+{
+ "what": "the whole corpus re-analysed at each truncation of the shipped Tranco list",
+ "shipped": {
+  "rows": 1000000,
+  "gz_bytes": 9690470
+ },
+ "engine_bands": {
+  "popular_10000_or_better": 1.0,
+  "popular_100000_or_better": 0.7,
+  "in_the_list": 0.35,
+  "not_in_the_list": 0.0
+ },
+ "captures": 24,
+ "truncations": [
+  {
+   "rows": 100000,
+   "names_loaded": 97925,
+   "gz_bytes": 895788,
+   "captures_with_any_change": 4,
+   "changes": [
+    {
+     "capture": "monday-prefix.pcap",
+     "flagged_beacons": [
+      7,
+      10
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      40,
+      40
+     ]
+    },
+    {
+     "capture": "tuesday-prefix.pcap",
+     "flagged_beacons": [
+      2,
+      3
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      40,
+      40
+     ]
+    },
+    {
+     "capture": "wednesday-prefix.pcap",
+     "flagged_beacons": [
+      0,
+      0
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      14,
+      14
+     ]
+    },
+    {
+     "capture": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+     "flagged_beacons": [
+      1,
+      1
+     ],
+     "flagged_sessions": [
+      1,
+      1
+     ],
+     "beacon_rows_differ": [
+      2,
+      2
+     ]
+    }
+   ],
+   "identical": false
+  },
+  {
+   "rows": 200000,
+   "names_loaded": 195719,
+   "gz_bytes": 1842566,
+   "captures_with_any_change": 3,
+   "changes": [
+    {
+     "capture": "monday-prefix.pcap",
+     "flagged_beacons": [
+      7,
+      9
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      40,
+      40
+     ]
+    },
+    {
+     "capture": "wednesday-prefix.pcap",
+     "flagged_beacons": [
+      0,
+      0
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      14,
+      14
+     ]
+    },
+    {
+     "capture": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+     "flagged_beacons": [
+      1,
+      1
+     ],
+     "flagged_sessions": [
+      1,
+      1
+     ],
+     "beacon_rows_differ": [
+      2,
+      2
+     ]
+    }
+   ],
+   "identical": false
+  },
+  {
+   "rows": 400000,
+   "names_loaded": 391772,
+   "gz_bytes": 3778156,
+   "captures_with_any_change": 3,
+   "changes": [
+    {
+     "capture": "monday-prefix.pcap",
+     "flagged_beacons": [
+      7,
+      7
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      40,
+      40
+     ]
+    },
+    {
+     "capture": "wednesday-prefix.pcap",
+     "flagged_beacons": [
+      0,
+      0
+     ],
+     "flagged_sessions": [
+      0,
+      0
+     ],
+     "beacon_rows_differ": [
+      14,
+      14
+     ]
+    },
+    {
+     "capture": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+     "flagged_beacons": [
+      1,
+      1
+     ],
+     "flagged_sessions": [
+      1,
+      1
+     ],
+     "beacon_rows_differ": [
+      2,
+      2
+     ]
+    }
+   ],
+   "identical": false
+  }
+ ],
+ "ships_only_if": "every capture's flagged counts and every scored row are identical to the full list"
+}
