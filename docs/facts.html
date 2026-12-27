@@ -20,6 +20,13 @@ p, li { max-width: 74ch; }
 .kicker { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px;
   letter-spacing:.14em; text-transform:uppercase; color:#6b7280; margin:0 0 14px; }
 table { border-collapse: collapse; width:100%; margin: 14px 0 6px; font-size:14.5px; }
+@media (max-width:600px){
+  table, tbody, tr, td, th { display:block; width:auto; }
+  thead { display:none; }
+  tr { border:1px solid #e6e6e6; border-radius:6px; padding:8px 12px; margin:0 0 12px; }
+  th, td { border:0; padding:3px 0; }
+  th[scope="row"] { font-weight:700; margin-bottom:4px; }
+}
 th, td { text-align:left; vertical-align: top; padding:9px 10px; border-bottom:1px solid #ececec; }
 thead th { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#6b7280; border-bottom:1px solid #d9d9d9; }
 tbody th { font-weight:600; width: 26%; }
