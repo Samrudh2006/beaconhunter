@@ -855,6 +855,14 @@ def analyze_capture(
                         " fingerprinted" % quic_unparsed)
     if not total and not scan.get("truncated_tail"):
         warnings.append("the capture holds no packet records")
+    tcp_flows = sum(1 for f in table.flows() if f.proto == 6)
+    tcp_with_handshake = sum(1 for f in table.flows() if f.proto == 6 and (f.syn or f.synack))
+    if tcp_flows and not tcp_with_handshake:
+        warnings.append(
+            "no TCP handshake in this capture: all %d TCP flow(s) begin mid-stream, so a "
+            "session is only built where one connection carries the whole exchange and a "
+            "check-in that opens a new connection each time stays a one-packet flow that "
+            "nothing scores" % tcp_flows)
 
     result = {
         "file": os.path.basename(path),
@@ -901,5 +909,7 @@ def analyze_capture(
         "engine": engine_identity(),
         "linktypes": sorted(scan.get("linktypes") or []),
         "capture_warnings": warnings,
+        "tcp_flows": tcp_flows,
+        "tcp_flows_with_handshake": tcp_with_handshake,
     }
     return result

@@ -49,6 +49,34 @@ class NoHandshakeTests(unittest.TestCase):
         self.assertEqual(top["events"], 65)
         self.assertGreaterEqual(top["score"], 55.0)
 
+    def test_the_capture_without_handshakes_says_so_in_its_warnings(self):
+        """The empty ranking has to be explained by the result itself.
+
+        A consumer that only sees the JSON - the CLI's --json, the browser
+        console, anything downstream - must be able to tell that the sessions
+        were never visible, so the warning is produced where the answer is
+        produced and not only written on the page.
+        """
+        for name in ("beacon-no-handshake.pcap", "beacon-fixed-port.pcap"):
+            result = score(name)
+            self.assertEqual(result["tcp_flows_with_handshake"], 0, name)
+            self.assertTrue(any("no TCP handshake" in w for w in result["capture_warnings"]), name)
+
+    def test_a_capture_with_handshakes_carries_no_such_warning(self):
+        result = score("beacon-with-handshake.pcap")
+        self.assertEqual(result["tcp_flows_with_handshake"], result["tcp_flows"])
+        self.assertFalse(any("no TCP handshake" in w for w in result["capture_warnings"]))
+
+    def test_a_capture_with_no_tcp_at_all_is_not_warned_about_handshakes(self):
+        """A DNS-only capture has nothing to handshake with, so the warning would be noise."""
+        path = os.path.join(ROOT, "results", "captures", "elastic-dns-tunnel-iodine.json")
+        if not os.path.exists(path):
+            self.skipTest("no committed per-capture result")
+        with open(path, encoding="utf-8") as fh:
+            committed = json.load(fh)
+        self.assertEqual(committed["tcp_flows"], 0)
+        self.assertFalse(any("no TCP handshake" in w for w in committed["capture_warnings"]))
+
     def test_the_committed_measurement_matches_what_the_engine_does(self):
         with open(os.path.join(ROOT, "results", "no_handshake.json"), encoding="utf-8") as fh:
             committed = json.load(fh)

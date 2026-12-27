@@ -186,12 +186,14 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "15a2532838130a2332e3cf379e42643c185cd8b3"
+  "commit": "fc66bd4b6452400926a16e591713a0190f127a55"
  },
  "linktypes": [
   1
  ],
  "capture_warnings": [],
+ "tcp_flows": 1,
+ "tcp_flows_with_handshake": 1,
  "id": "mta-2026-09-08-xworm",
  "kind": "malware",
  "family": "XWorm",

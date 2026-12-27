@@ -259,6 +259,7 @@ function renderCapture() {
       <span class="chip">findings <b>${flagged}</b></span>
       ${verdictChip(meta.id)}
     </div>
+    ${warnStrip(d)}
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Search host, port, SNI, reason…  ( / )" value="${esc(state.q)}">
       <div class="filters" id="filters">
@@ -300,6 +301,14 @@ function renderCapture() {
   renderTable();
   renderDetail();
   if (state.replay.active) renderReplayUI();
+}
+
+function warnStrip(d) {
+  const warns = (d && d.capture_warnings) || [];
+  if (!warns.length) return "";
+  return `<div class="capture-warn" role="status"><b>the engine could not see everything in this capture</b>
+    <ul>${warns.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+    <span>An empty or short ranking here is a property of the capture, not a verdict on the traffic.</span></div>`;
 }
 
 function verdictChip(id) {
