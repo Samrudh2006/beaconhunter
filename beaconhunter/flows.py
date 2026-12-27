@@ -59,9 +59,14 @@ class FlowTable:
         self._flows: Dict[Tuple, Flow] = {}
 
     def _key(self, p: pkt.Packet) -> Tuple:
+        # One flat tuple per packet, in one allocation: the nested form built two
+        # inner tuples for every packet and then a third to hold them, which is
+        # three allocations per packet on the hottest path in the engine.
         a = (p.src, p.sport)
         b = (p.dst, p.dport)
-        return (a, b, p.proto) if a <= b else (b, a, p.proto)
+        if a <= b:
+            return (p.src, p.sport, p.dst, p.dport, p.proto)
+        return (p.dst, p.dport, p.src, p.sport, p.proto)
 
     def add(self, p: pkt.Packet) -> Optional[Flow]:
         key = self._key(p)
