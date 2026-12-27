@@ -331,7 +331,7 @@ function coverageNote(d) {
   if (!c) return "";
   const bits = [];
   bits.push(`${(c.flows || 0).toLocaleString()} flows (${(c.tcp_flows || 0).toLocaleString()} TCP, ${(c.udp_flows || 0).toLocaleString()} UDP)`);
-  bits.push(`${(c.candidates_scored || 0).toLocaleString()} destination${c.candidates_scored === 1 ? "" : "s"} scored as check-in candidates`);
+  bits.push(`${(c.candidates_scored || 0).toLocaleString()} destination${c.candidates_scored === 1 ? "" : "s"} scored as a check-in candidate${c.candidates_scored === 1 ? "" : "s"}`);
   if (c.candidates_discounted) bits.push(`${c.candidates_discounted} of them discounted on the destination's own name`);
   if (c.tcp_flows && !c.tcp_flows_with_handshake) bits.push("no TCP handshake, so no session could be built");
   if (c.sessions_built) bits.push(`${c.sessions_built.toLocaleString()} sessions built`);
