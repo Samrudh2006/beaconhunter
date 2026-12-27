@@ -55,7 +55,14 @@ json.dumps(r)
       // A file the engine cannot read is not an engine that failed to load: the
       // console has to be able to say which, because the two need different
       // answers from the reader.
-      postMessage({ type: "error", kind: "analyse", error: String((err && err.message) || err) });
+      // Pyodide wraps the engine's exception in a Python traceback, and the
+      // reader needs the sentence at the end of it, not the trace: "not a pcap or
+      // pcapng file". The traceback is kept for the console log.
+      const raw = String((err && err.message) || err);
+      const lastLine = raw.trim().split("\n").filter(Boolean).pop() || raw;
+      const named = lastLine.match(/^[A-Za-z_.]*(?:Error|Exception):\s*(.+)$/);
+      postMessage({ type: "error", kind: "analyse", error: named ? named[1] : lastLine,
+                    traceback: raw });
     }
     return;
   }
