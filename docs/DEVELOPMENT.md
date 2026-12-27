@@ -75,6 +75,8 @@ On all 24 captures the two agree on the endpoint set for 7 of them. The differen
 
 So "live equals batch" is not claimed and is not true yet. What is measured is
 that the stream finds the same endpoint set on 7 of the 16 captures it can
+The flow table's payload copy was measured and left alone. Appending each packet's payload to a bytes object reallocates and copies what was collected so far, so the obvious fix is to keep the immutable slices and join them once at the end. Measured over the same corpus: 18.45 s against 18.21 s for the shipped code, with the shipped code itself between 17.9 s and 18.21 s across two runs - inside the run-to-run spread - and peak memory 376 MB against 342 MB. It did not ship: the copy is not what the flow table costs, and holding the slices costs 34 MB to save nothing. `tests/test_flow_payload.py` holds the property any future shared buffer has to keep - a payload already read does not change when the next packet arrives.
+
 finish, that its throughput is 30k to 170k packets per second on one core, and
 that the first finding lands 10 to 85k seconds into a capture depending on the
 file - both figures per capture in `results/live.json`.
