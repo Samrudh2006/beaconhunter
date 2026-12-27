@@ -14,7 +14,7 @@
  "timing": {
   "ingest_s": 0.013,
   "scoring_s": 0.004,
-  "total_s": 0.018
+  "total_s": 0.017
  },
  "monitored_hosts": [
   "10.1.29.101"
@@ -37,6 +37,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 14061,
     "org": "DIGITALOCEAN-ASN - DigitalOcean, LLC"
@@ -94,6 +95,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 14061,
     "org": "DIGITALOCEAN-ASN - DigitalOcean, LLC"
@@ -460,7 +462,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

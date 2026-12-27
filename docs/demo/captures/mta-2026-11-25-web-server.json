@@ -10,11 +10,11 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 5.2,
+ "elapsed_s": 5.1,
  "timing": {
-  "ingest_s": 4.861,
-  "scoring_s": 0.371,
-  "total_s": 5.232
+  "ingest_s": 4.702,
+  "scoring_s": 0.381,
+  "total_s": 5.083
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -39,6 +39,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 22612,
     "org": "NAMECHEAP-NET - Namecheap, Inc."
@@ -97,6 +98,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 22612,
     "org": "NAMECHEAP-NET - Namecheap, Inc."
@@ -155,6 +157,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 22612,
     "org": "NAMECHEAP-NET - Namecheap, Inc."
@@ -214,6 +217,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 22612,
     "org": "NAMECHEAP-NET - Namecheap, Inc."
@@ -684,7 +688,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

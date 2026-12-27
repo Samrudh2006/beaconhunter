@@ -779,6 +779,7 @@ def analyze_capture(
             "method": "reconnect",
             "sessions": len(members),
             "benign": benign_evidence,
+            "benign_reasons": beacon_benign_reasons,
         })
 
     flow_rows.sort(key=lambda r: r["score"].score, reverse=True)
@@ -823,6 +824,10 @@ def analyze_capture(
             "sni": row["sni"],
             "alpn": row["alpn"],
             "benign_evidence": row.get("benign", 0.0),
+            # Why the score was discounted, in the engine's own words. A finding
+            # that reads 31.3 instead of 85 is only explainable if the analyst can
+            # see that the destination named itself as popular infrastructure.
+            "benign_reasons": list(row.get("benign_reasons") or []),
             "asn": _asn_fields(asn_lookup, f.server),
             "timeline": [round(t - f.start, 2) for t in list(f.client_ts)[:400]],
             **row["score"].to_dict(),

@@ -10,11 +10,11 @@
  "start_ts": 1499254962.084,
  "end_ts": 1499255166.049,
  "duration_s": 204.0,
- "elapsed_s": 1.2,
+ "elapsed_s": 1.1,
  "timing": {
-  "ingest_s": 1.043,
-  "scoring_s": 0.175,
-  "total_s": 1.218
+  "ingest_s": 0.963,
+  "scoring_s": 0.163,
+  "total_s": 1.126
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -55,6 +55,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -130,6 +131,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -201,6 +203,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -265,6 +268,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.35,
+   "benign_reasons": [],
    "asn": {
     "asn": 13335,
     "org": "CLOUDFLARENET - Cloudflare, Inc."
@@ -330,6 +334,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -400,6 +405,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -462,6 +468,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -525,6 +532,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -593,6 +601,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -650,6 +659,10 @@
    "sni": "fe2.update.microsoft.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [
+    "SNI fe2.update.microsoft.com is popular web infrastructure (Tranco rank 13)",
+    "destination is Microsoft (AS8075) and the name fe2.update.microsoft.com belongs to it, so this is telemetry"
+   ],
    "asn": {
     "asn": 8075,
     "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
@@ -776,6 +789,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -842,6 +856,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -2174,7 +2189,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

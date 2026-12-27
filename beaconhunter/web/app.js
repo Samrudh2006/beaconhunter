@@ -468,6 +468,10 @@ function renderDetail() {
   if (!f) { panel.innerHTML = ""; return; }
   const c = caseOf(f);
   const reasons = (f.raw.reasons || []).map((r) => `<li>${esc(r)}</li>`).join("");
+  // The engine records why it discounted a finding as well as why it scored one.
+  // Shown separately, because "31.3 instead of 85" is a question the analyst has
+  // and the answer is that the destination named itself as ordinary infrastructure.
+  const benign = (f.raw.benign_reasons || []).map((r) => `<li>${esc(r)}</li>`).join("");
   const comp = f.raw.components || null;
   const bars = comp ? `<div class="bars">${["regularity", "volume", "payload", "rarity", "anomaly"].map((k) =>
     `<div class="bar"><span>${k}</span><i class="${comp[k] < 0.4 ? "low" : ""}" style="width:${Math.round((comp[k] || 0) * 100)}%"></i><span>${num(comp[k], 2)}</span></div>`).join("")}</div>` : "";
@@ -494,6 +498,8 @@ function renderDetail() {
       <h3 style="margin-top:14px">Check-in timeline</h3><canvas id="time" height="70"></canvas>` : ""}
     ${bars}
     <ul class="reasons">${reasons}</ul>
+    ${benign ? `<h3 style="margin-top:14px">Why the score was discounted</h3>
+      <ul class="reasons discounted">${benign}</ul>` : ""}
     ${f.det === "dns" && f.raw.sample_names ? `<p class="note mono">${f.raw.sample_names.map(esc).join("<br>")}</p>` : ""}
     <div class="casebar">
       <button class="rowbtn" data-act="fp">mark false positive</button>

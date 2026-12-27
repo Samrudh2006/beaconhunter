@@ -12,9 +12,9 @@
  "duration_s": 19131.7,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.151,
-  "scoring_s": 0.042,
-  "total_s": 0.193
+  "ingest_s": 0.15,
+  "scoring_s": 0.045,
+  "total_s": 0.195
  },
  "monitored_hosts": [
   "10.11.16.128"
@@ -37,6 +37,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 58215,
     "org": "Omniline-net-as Omniline Investment s.r.o."
@@ -414,6 +415,7 @@
    "sni": "client.wns.windows.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 8075,
     "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
@@ -596,6 +598,10 @@
    "sni": "ecs.office.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [
+    "SNI ecs.office.com is popular web infrastructure (Tranco rank 43)",
+    "destination is Microsoft (AS8075) and the name ecs.office.com belongs to it, so this is telemetry"
+   ],
    "asn": {
     "asn": 8075,
     "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
@@ -1543,7 +1549,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

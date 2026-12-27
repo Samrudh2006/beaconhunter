@@ -10,11 +10,11 @@
  "start_ts": 1499169212.364,
  "end_ts": 1499170160.981,
  "duration_s": 948.6,
- "elapsed_s": 1.9,
+ "elapsed_s": 1.8,
  "timing": {
-  "ingest_s": 1.572,
-  "scoring_s": 0.321,
-  "total_s": 1.893
+  "ingest_s": 1.512,
+  "scoring_s": 0.318,
+  "total_s": 1.83
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -60,6 +60,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 13335,
     "org": "CLOUDFLARENET - Cloudflare, Inc."
@@ -128,6 +129,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 13335,
     "org": "CLOUDFLARENET - Cloudflare, Inc."
@@ -214,6 +216,7 @@
    "sni": "p1.trrsf.com.br",
    "alpn": [],
    "benign_evidence": 0.35,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -293,6 +296,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {
     "asn": 7029,
     "org": "WINDSTREAM - Windstream Communications LLC"
@@ -459,6 +463,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {
     "asn": 2828,
     "org": "XO-AS15 - Verizon Business"
@@ -529,6 +534,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {
     "asn": 31898,
     "org": "ORACLE-BMC-31898 - Oracle Corporation"
@@ -594,6 +600,7 @@
    "sni": "s.cricketcb.com",
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 13335,
     "org": "CLOUDFLARENET - Cloudflare, Inc."
@@ -673,6 +680,9 @@
    "sni": "tr2.terra.com",
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [
+    "SNI tr2.terra.com is popular web infrastructure (Tranco rank 39431)"
+   ],
    "asn": {},
    "timeline": [
     0.0,
@@ -736,6 +746,7 @@
    "sni": "gs.trrsf.com",
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -811,6 +822,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -882,6 +894,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -960,6 +973,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -1031,6 +1045,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 7843,
     "org": "TWC-7843-BB - Charter Communications Inc"
@@ -1103,6 +1118,7 @@
    "sni": "coletor.terra.com",
    "alpn": [],
    "benign_evidence": 0.7,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -1181,6 +1197,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1264,6 +1281,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -1334,6 +1352,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1404,6 +1423,7 @@
    "sni": "www.google.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1495,6 +1515,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1565,6 +1586,7 @@
    "sni": "tap-secure.rubiconproject.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -1643,6 +1665,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1718,6 +1741,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1815,6 +1839,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -1880,6 +1905,7 @@
    "sni": "fonts.googleapis.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1957,6 +1983,7 @@
    "sni": "sb.scorecardresearch.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 20940,
     "org": "AKAMAI-ASN1 Akamai International B.V."
@@ -2034,6 +2061,7 @@
    "sni": "securepubads.g.doubleclick.net",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -2115,6 +2143,7 @@
    "sni": "widgets.outbrain.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -2202,6 +2231,7 @@
    "sni": "services.addons.mozilla.org",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -2283,6 +2313,7 @@
    "sni": "ad.doubleclick.net",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -2392,6 +2423,7 @@
    "sni": "vk.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 47541,
     "org": "VKONTAKTE-SPB-AS LLC VK"
@@ -2480,6 +2512,7 @@
    "sni": "ajax.googleapis.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -2580,6 +2613,7 @@
    "sni": "odb.outbrain.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 54113,
     "org": "FASTLY - Fastly, Inc."
@@ -2659,6 +2693,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16509,
     "org": "AMAZON-02 - Amazon.com, Inc."
@@ -2725,6 +2760,7 @@
    "sni": "ads.rubiconproject.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 16625,
     "org": "AKAMAI-AS - Akamai Technologies, Inc."
@@ -2812,6 +2848,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -2896,6 +2933,7 @@
    "sni": "online-whatsnew.api.2gis.ru",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 197482,
     "org": "DGIS DoubleGIS LLC"
@@ -2976,6 +3014,7 @@
    "sni": "www.google.com",
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -3057,6 +3096,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -3127,6 +3167,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -3197,6 +3238,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -5889,7 +5931,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

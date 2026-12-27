@@ -12,9 +12,9 @@
  "duration_s": 1473.7,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.26,
-  "scoring_s": 0.056,
-  "total_s": 0.316
+  "ingest_s": 0.253,
+  "scoring_s": 0.055,
+  "total_s": 0.308
  },
  "monitored_hosts": [
   "10.5.22.101"
@@ -37,6 +37,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 216071,
     "org": "VDSINA SERVERS TECH FZCO"
@@ -102,6 +103,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 39798,
     "org": "MivoCloud MivoCloud SRL"
@@ -158,6 +160,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 8075,
     "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation"
@@ -1250,7 +1253,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

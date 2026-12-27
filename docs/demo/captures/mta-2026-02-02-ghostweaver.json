@@ -12,9 +12,9 @@
  "duration_s": 314.0,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.124,
+  "ingest_s": 0.119,
   "scoring_s": 0.045,
-  "total_s": 0.169
+  "total_s": 0.164
  },
  "monitored_hosts": [
   "10.2.2.37"
@@ -37,6 +37,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 31898,
     "org": "ORACLE-BMC-31898 - Oracle Corporation"
@@ -113,6 +114,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 62904,
     "org": "AS62904 - Eonix Corporation"
@@ -207,6 +209,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -268,6 +271,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -329,6 +333,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -390,6 +395,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -450,6 +456,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -510,6 +517,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -567,6 +575,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -624,6 +633,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.85,
+   "benign_reasons": [],
    "asn": {
     "asn": 15169,
     "org": "GOOGLE - Google LLC"
@@ -1387,7 +1397,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1

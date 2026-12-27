@@ -124,6 +124,7 @@ picture{display:block}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
 canvas{width:100%;height:110px;display:block}
+.reasons.discounted{color:#fcd34d}
 .reasons{margin:var(--s2) 0 0;padding-left:var(--s4);color:#cfdae6;font-size:var(--fs-12)}
 .reasons li{margin:2px 0}
 .bars{display:grid;gap:6px;margin-top:var(--s2)}

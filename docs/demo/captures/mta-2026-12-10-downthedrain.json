@@ -12,9 +12,9 @@
  "duration_s": 5011.2,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.221,
-  "scoring_s": 0.047,
-  "total_s": 0.268
+  "ingest_s": 0.213,
+  "scoring_s": 0.045,
+  "total_s": 0.258
  },
  "monitored_hosts": [
   "10.12.10.232"
@@ -37,6 +37,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 714,
     "org": "APPLE-ENGINEERING - Apple Inc."
@@ -107,6 +108,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -180,6 +182,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 1.0,
+   "benign_reasons": [],
    "asn": {
     "asn": 53334,
     "org": "TUT-AS - Total Uptime Technologies, LLC"
@@ -244,6 +247,7 @@
    "sni": null,
    "alpn": [],
    "benign_evidence": 0.0,
+   "benign_reasons": [],
    "asn": {},
    "timeline": [
     0.0,
@@ -652,7 +656,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7cbd1c4243beaaf9d866cfefc089820f030bffd4"
+  "commit": "6470e53d19dfd32844209c668fdc4de6d994248d"
  },
  "linktypes": [
   1
