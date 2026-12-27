@@ -1,0 +1,45 @@
+{
+ "what": "the same 65 check-ins to 185.14.92.102:80, one Host header apart",
+ "why": "the rarity term is the only difference, so a browser engine that reads a different list (or none) scores these differently from the CLI",
+ "list": {
+  "path": "data/popular-domains-top1m.csv.gz",
+  "names": 980420
+ },
+ "threshold": 55,
+ "captures": [
+  {
+   "capture": "beacon-named-popular.pcap",
+   "host": "google.com",
+   "with_list": {
+    "score": 31.3,
+    "server": "185.14.92.102",
+    "events": 65,
+    "flagged": 0
+   },
+   "no_list": {
+    "score": 69.5,
+    "server": "185.14.92.102",
+    "events": 65,
+    "flagged": 1
+   },
+   "scores_differ": true
+  },
+  {
+   "capture": "beacon-named-unlisted.pcap",
+   "host": "quiet-node-71.example",
+   "with_list": {
+    "score": 69.5,
+    "server": "185.14.92.102",
+    "events": 65,
+    "flagged": 1
+   },
+   "no_list": {
+    "score": 69.5,
+    "server": "185.14.92.102",
+    "events": 65,
+    "flagged": 1
+   },
+   "scores_differ": false
+  }
+ ]
+}
