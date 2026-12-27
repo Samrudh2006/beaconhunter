@@ -129,11 +129,14 @@ def _coverage_sentence(result: dict) -> str:
 
 
 def _print_capture(result: dict, min_score: float) -> None:
-    print("%s  (%s, %s, %d packet%s, %d flows, %s)"
+    # Grouped the same way the coverage line below it is grouped, and the same way
+    # the console groups: 628,761 in one line and 628761 in the next reads as two
+    # different numbers.
+    print("%s  (%s, %s, %s packet%s, %s flows, %s)"
           % (result["file"], _fmt_span(result["duration_s"]),
-             "%.1f MB" % (result["size_bytes"] / 1e6), result["packets_total"],
+             "%.1f MB" % (result["size_bytes"] / 1e6), _count(result["packets_total"]),
              "" if result["packets_total"] == 1 else "s",
-             result["flows"], ", ".join(result["monitored_hosts"]) or "no host"))
+             _count(result["flows"]), ", ".join(result["monitored_hosts"]) or "no host"))
     if result.get("suppressed"):
         # Otherwise a run with a decision on record looks exactly like a run
         # where the detector found nothing, and the analyst cannot tell a
@@ -169,14 +172,14 @@ def _print_capture(result: dict, min_score: float) -> None:
     if sessions:
         print("  sustained sessions")
         for s in sessions[:6]:
-            print("  %5.1f  %-15s %-15s %5d  %6d pkts  %8s  %s"
-                  % (s["score"], s["client"], s["server"], s["server_port"], s["packets"],
+            print("  %5.1f  %-15s %-15s %5d  %9s pkts  %8s  %s"
+                  % (s["score"], s["client"], s["server"], s["server_port"], _count(s["packets"]),
                      _fmt_span(s["duration_s"]), "; ".join(s["reasons"][:2])[:60]))
     if tunnels:
         print("  DNS tunnels")
         for t in tunnels[:5]:
-            print("  %5.1f  %-15s %-30s %5d queries  %5d unique  %.1f%% TXT"
-                  % (t["score"], t["client"], t["domain"], t["queries"], t["unique_names"],
+            print("  %5.1f  %-15s %-30s %8s queries  %8s unique  %.1f%% TXT"
+                  % (t["score"], t["client"], t["domain"], _count(t["queries"]), _count(t["unique_names"]),
                      100 * t["txt_share"]))
     quic = result.get("quic") or {}
     if quic.get("flows"):
