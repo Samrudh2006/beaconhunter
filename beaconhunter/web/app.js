@@ -74,8 +74,12 @@ async function startEngine() {
     if (m.type === "error" && m.kind === "analyse") {
       // The engine is fine; the file is not. Say that, in the place the result
       // would have gone, instead of reporting an engine failure.
-      if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; }
-      renderUnanalysable(m.error);
+      if (engine.pending) {
+        const err = new Error(m.error);
+        err.kind = "analyse";
+        engine.pending.reject(err);
+        engine.pending = null;
+      }
     } else if (m.type === "error") { engine.loading = false; setEngine("error", "load failed"); if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; } toast("Engine failed to load: " + m.error, "bad"); }
     if (m.type === "result" && engine.pending) {
       const p = engine.pending; engine.pending = null; p.resolve(m);
@@ -821,6 +825,13 @@ async function analyseFile(file) {
     resetReplay(); renderSidebar(); renderCapture();
     toast(`Analysed ${file.name}: ${data.flagged_beacons} beacons, ${data.flagged_sessions} sessions, ${data.flagged_dns} DNS`, "ok");
   } catch (err) {
+    if (err && err.kind === "analyse") {
+      // The engine is fine and the file is not: show the file answer in the place
+      // the result would have gone, not a generic failure with a reload hint.
+      toast("Could not read " + file.name, "bad");
+      renderUnanalysable(err.message);
+      return;
+    }
     toast("Analysis failed: " + err.message, "bad");
     $("#detail").innerHTML = `<div class="error">Analysis failed: ${esc(err.message)}.
       <p class="note" style="margin-top:8px">The engine runs locally; if it could not start, check that the page could download Pyodide, then try again.</p>
