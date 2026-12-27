@@ -157,7 +157,7 @@ def main() -> int:
     distinguishable = distinct(forward) or distinct(backward)
 
     result = {
-        "measured_on": "the 18 committed captures, halves by manifest order (odd to A, even to B)",
+        "measured_on": "the committed captures, halves by manifest order (odd to A, even to B)",
         "cutoffs": {"beacon": BEACON_CUTOFF, "session": SESSION_CUTOFF},
         "candidates": list(per_candidate),
         "halves": {"A": side(half_a), "B": side(half_b)},

@@ -43,7 +43,9 @@ into the capture; on the two week-long benign server captures it lands at **6,14
 computed over a finished dataset has no equivalent of this number, because it is a property of the
 stream and not of the file.
 
-Both rows come from one pass over all 18 captures, in
+Both rows are from the corpus as it stood before the benign captures joined;
+they have not been re-measured since, and the numbers above them are quoted with
+that date rather than as current. They come from one pass over the captures then in
 [`results/baseline.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/baseline.json) via
 [`scripts/baseline_eval.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/baseline_eval.py). The per-host line trades
 one endpoint of recall for the false positive: it removes the one the corpus
@@ -105,16 +107,17 @@ exactly like a quiet network.
 
 Measured with [`scripts/detector_check.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/detector_check.py)
 ([`results/detectors.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/detectors.json)), three specs written by
-hand and run over all 18 captures:
+hand and run over all 24 captures:
 
 | spec | matches | captures |
 |---|---:|---:|
 | SMB with a repeatable interval (port 445, 4+ events) | 0 | 0 |
-| HTTPS check-ins that jitter (443, 8+ events, 15%+ jitter) | 1 | 1 |
-| upload-heavy session (client pushed more than 100 kB, server less) | 2 | 2 |
+| HTTPS check-ins that jitter (443, 8+ events, 15%+ jitter) | 0 | 0 |
+| upload-heavy session (client pushed more than 100 kB, server less) | 3 | 3 |
 
 Small numbers, and they are what the rules say: this corpus has no SMB traffic,
-one jittered HTTPS pattern and two upload-dominant sessions. A rule that found
+no HTTPS check-in that jitters at that width, and three upload-dominant
+sessions. A rule that found
 nothing is a fact about the traffic, not a failure of the rule.
 
 The console carries the same thing as a **Detector lab** panel under the
@@ -318,8 +321,8 @@ its RFC 3339 timestamps and the address and port inside its pattern:
 
 | step | findings |
 |---|---:|
-| flagged findings exported from 18 captures | 28 |
-| passed both validators | 28 |
+| flagged findings exported from 24 captures | 39 |
+| passed both validators | 39 |
 | failed | 0 |
 
 [`results/export.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/export.json) holds the run and its failure list,
