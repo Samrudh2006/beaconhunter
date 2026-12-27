@@ -339,6 +339,11 @@ function coverageNote(d) {
   if (c.quic_flows) bits.push(`${c.quic_flows} QUIC flows scored on timing only`);
   if (c.quic_unparsed) bits.push(`${c.quic_unparsed} UDP flows to a QUIC port did not parse`);
   if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString()} DNS queries`);
+  // A finding shown against the net that produced it: one hit out of forty
+  // candidates and one hit out of one are different claims, and the reader should
+  // be able to tell which they are looking at without opening another page.
+  const flagged = findings().length;
+  bits.push(`${flagged} finding${flagged === 1 ? "" : "s"} from ${(c.candidates_scored || 0).toLocaleString()} candidate destination${c.candidates_scored === 1 ? "" : "s"}`);
   return `<div class="capture-note coverage" role="status">
     <b>what this capture contains, and what was not scored</b>
     <span>${esc(bits.join(" · "))}. Nothing here says the capture is clean; it says what the tool could see.</span></div>`;
@@ -533,7 +538,9 @@ function renderDetail() {
       <h3>${esc(f.label)}${f.det !== "dns" ? ":" + f.port : ""} · ${num(f.score)} / 100 · ${esc(f.tier)}</h3>
       ${statusBadge(f)}
     </div>
-    <dl class="kv">${facts}</dl>
+    <dl class="kv">${facts}
+      ${(state.data && state.data.coverage) ? `<dt>net</dt><dd>this capture scored ${(state.data.coverage.candidates_scored || 0).toLocaleString()} candidate destination${state.data.coverage.candidates_scored === 1 ? "" : "s"} and flagged ${findings().length}</dd>` : ""}
+    </dl>
     ${f.det === "beacon" ? `<h3 style="margin-top:14px">Interval histogram</h3><canvas id="hist" height="110"></canvas>
       <h3 style="margin-top:14px">Check-in timeline</h3><canvas id="time" height="70"></canvas>` : ""}
     ${bars}
