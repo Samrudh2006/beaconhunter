@@ -2,6 +2,8 @@
 
 import json
 import os
+import tempfile
+import unittest
 
 from beaconhunter import suricata
 
@@ -36,30 +38,43 @@ def write(tmp_path):
     return path
 
 
-def test_alerts_skips_non_alert_events(tmp_path):
-    records = list(suricata.alerts(write(tmp_path)))
-    assert [r["signature"] for r in records] == [
-        "ET EXPLOIT ETERNALBLUE Exploit M2 MS17-010",
-        "ET SCAN Possible Nmap User-Agent Observed",
-    ]
+class SuricataAlertTests(unittest.TestCase):
+    """These live in a TestCase because unittest is the runner CI uses.
+
+    They were module-level pytest functions, and unittest never collects those:
+    four tests were invisible to the suite .github/workflows/tests.yml runs while
+    pytest reported them as passing.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp, ignore_errors=True))
+
+    def test_alerts_skips_non_alert_events(self):
+        records = list(suricata.alerts(write(self.tmp)))
+        self.assertEqual([r["signature"] for r in records], [
+            "ET EXPLOIT ETERNALBLUE Exploit M2 MS17-010",
+            "ET SCAN Possible Nmap User-Agent Observed",
+        ])
+
+    def test_a_broken_line_is_counted_not_guessed(self):
+        skipped = []
+        list(suricata.alerts(write(self.tmp), skipped=skipped))
+        self.assertEqual(len(skipped), 1)
+
+    def test_an_alert_with_no_app_layer_object_is_marked(self):
+        records = list(suricata.alerts(write(self.tmp)))
+        self.assertIs(records[0]["has_app_layer"], False)
+        self.assertIs(records[1]["has_app_layer"], True)
+
+    def test_the_summary_counts_what_the_packet_path_cannot_reach(self):
+        summary = suricata.summarise(write(self.tmp), example_signature="ETERNALBLUE")
+        self.assertEqual(summary["alerts"], 2)
+        self.assertEqual(summary["alerts_without_app_layer"], 1)
+        self.assertEqual(summary["skipped_lines"], 1)
+        self.assertEqual(summary["example"]["signature_id"], 2024297)
+        self.assertEqual(summary["example"]["dest_port"], 445)
 
 
-def test_a_broken_line_is_counted_not_guessed(tmp_path):
-    skipped = []
-    list(suricata.alerts(write(tmp_path), skipped=skipped))
-    assert len(skipped) == 1
-
-
-def test_an_alert_with_no_app_layer_object_is_marked(tmp_path):
-    records = list(suricata.alerts(write(tmp_path)))
-    assert records[0]["has_app_layer"] is False
-    assert records[1]["has_app_layer"] is True
-
-
-def test_the_summary_counts_what_the_packet_path_cannot_reach(tmp_path):
-    summary = suricata.summarise(write(tmp_path), example_signature="ETERNALBLUE")
-    assert summary["alerts"] == 2
-    assert summary["alerts_without_app_layer"] == 1
-    assert summary["skipped_lines"] == 1
-    assert summary["example"]["signature_id"] == 2024297
-    assert summary["example"]["dest_port"] == 445
+if __name__ == "__main__":
+    unittest.main()

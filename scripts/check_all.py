@@ -102,14 +102,29 @@ def run_all(verbose: bool = True) -> int:
             print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
+    unittest_ran = re.search(r"Ran (\d+) test", tests.stderr or "")
+    unittest_count = int(unittest_ran.group(1)) if unittest_ran else 0
     if tests.returncode != 0:
         failures += 1
         print("FAIL the test suite", file=sys.stderr)
         for line in (tests.stderr or tests.stdout).strip().splitlines()[-8:]:
             print("     " + line, file=sys.stderr)
-    elif verbose:
-        ran = re.search(r"Ran (\d+) test", tests.stderr or "")
-        print("ok   the test suite  %s tests" % (ran.group(1) if ran else ""))
+    else:
+        # The count and the runner are printed every run, so a suite that lost
+        # tests cannot read as a pass. unittest is what .github/workflows/tests.yml
+        # runs; pytest is the second opinion that catches tests unittest cannot see.
+        print("ok   the test suite  %d tests (unittest)" % unittest_count)
+    pytest_seen = _pytest_count()
+    if pytest_seen is None:
+        failures += 1
+        print("FAIL pytest is not installed here: cannot prove unittest collects every test",
+              file=sys.stderr)
+    elif pytest_seen > unittest_count:
+        failures += 1
+        print("FAIL %d test(s) pytest collects are invisible to unittest, the runner CI uses"
+              % (pytest_seen - unittest_count), file=sys.stderr)
+    else:
+        print("ok   the same suite  %d tests (pytest agrees)" % pytest_seen)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
@@ -121,6 +136,24 @@ def run_all(verbose: bool = True) -> int:
         return 1
     print("\nall guards pass")
     return 0
+
+
+def _pytest_count() -> int | None:
+    """How many tests pytest collects, or None when pytest is not installed.
+
+    A module-level ``def test_x()`` is a test to pytest and nothing to unittest,
+    so the two counts are a check on each other rather than a formality: a suite
+    that silently loses tests is the failure mode this looks for.
+    """
+    try:
+        got = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "tests"],
+                             cwd=ROOT, capture_output=True, text=True)
+    except OSError:
+        return None
+    if got.returncode not in (0, 5):
+        return None
+    ids = [line for line in got.stdout.splitlines() if "::" in line]
+    return len(ids) or None
 
 
 def _visible_numbers(page: str, limit: int = 8) -> list:
