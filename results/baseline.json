@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23",
- "captures_dir": "/tmp/bh-captures",
- "captures_measured": 18,
+ "generated": "2026-12-27",
+ "captures_dir": "/tmp/corpus",
+ "captures_measured": 24,
  "captures_missing": [],
  "global_line": 55.0,
  "thresholds": {
@@ -12,26 +12,26 @@
   "ceiling": 95.0
  },
  "global": {
-  "tp": 9,
-  "fp": 1,
-  "endpoints_matched": 8,
-  "endpoints_total": 18,
-  "captures_detected": 7,
-  "malware_captures": 14,
-  "precision": 0.9,
-  "fn": 10,
-  "recall": 0.444
+  "tp": 10,
+  "fp": 11,
+  "endpoints_matched": 9,
+  "endpoints_total": 22,
+  "captures_detected": 8,
+  "malware_captures": 17,
+  "precision": 0.476,
+  "fn": 13,
+  "recall": 0.409
  },
  "baseline": {
-  "tp": 10,
-  "fp": 0,
+  "tp": 7,
+  "fp": 22,
   "endpoints_matched": 7,
-  "endpoints_total": 18,
+  "endpoints_total": 22,
   "captures_detected": 7,
-  "malware_captures": 14,
-  "precision": 1.0,
-  "fn": 11,
-  "recall": 0.389
+  "malware_captures": 17,
+  "precision": 0.241,
+  "fn": 15,
+  "recall": 0.318
  },
  "per_capture": [
   {
@@ -55,7 +55,7 @@
    "id": "mta-2026-01-29-njrat",
    "kind": "malware",
    "hosts": 1,
-   "warm_hosts": 1,
+   "warm_hosts": 0,
    "connections": 106,
    "global": {
     "tp": 2,
@@ -80,7 +80,7 @@
     "endpoints": 0
    },
    "baseline": {
-    "tp": 1,
+    "tp": 0,
     "fp": 0,
     "endpoints": 0
    }
@@ -124,7 +124,7 @@
    "kind": "malware",
    "hosts": 1,
    "warm_hosts": 1,
-   "connections": 125,
+   "connections": 124,
    "global": {
     "tp": 1,
     "fp": 0,
@@ -233,7 +233,7 @@
     "endpoints": 0
    },
    "baseline": {
-    "tp": 1,
+    "tp": 0,
     "fp": 0,
     "endpoints": 0
    }
@@ -246,7 +246,7 @@
    "connections": 180,
    "global": {
     "tp": 1,
-    "fp": 1,
+    "fp": 0,
     "endpoints": 1
    },
    "baseline": {
@@ -267,7 +267,7 @@
     "endpoints": 0
    },
    "baseline": {
-    "tp": 1,
+    "tp": 0,
     "fp": 0,
     "endpoints": 0
    }
@@ -290,7 +290,7 @@
    "kind": "benign",
    "hosts": 2,
    "warm_hosts": 0,
-   "connections": 81,
+   "connections": 77,
    "global": {
     "fp": 0
    },
@@ -317,16 +317,106 @@
    "hosts": 0,
    "warm_hosts": 0,
    "connections": 0
+  },
+  {
+   "id": "mta-2024-06-17-matanbuchus",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 123,
+   "global": {
+    "tp": 0,
+    "fp": 2,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "hosts": 8,
+   "warm_hosts": 2,
+   "connections": 1294,
+   "global": {
+    "fp": 7
+   },
+   "baseline": {
+    "fp": 8
+   }
+  },
+  {
+   "id": "cic-ids2017-tuesday-prefix",
+   "kind": "benign",
+   "hosts": 11,
+   "warm_hosts": 2,
+   "connections": 1259,
+   "global": {
+    "fp": 2
+   },
+   "baseline": {
+    "fp": 14
+   }
+  },
+  {
+   "id": "cic-ids2017-wednesday-prefix",
+   "kind": "benign",
+   "hosts": 5,
+   "warm_hosts": 0,
+   "connections": 111,
+   "global": {
+    "fp": 0
+   },
+   "baseline": {
+    "fp": 0
+   }
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 59,
+   "global": {
+    "tp": 1,
+    "fp": 0,
+    "endpoints": 1
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "kind": "malware",
+   "hosts": 1,
+   "warm_hosts": 0,
+   "connections": 146,
+   "global": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   },
+   "baseline": {
+    "tp": 0,
+    "fp": 0,
+    "endpoints": 0
+   }
   }
  ],
- "elapsed_s": 17.4,
+ "elapsed_s": 20.4,
  "engine": {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "thresholds": {
    "beacon": 55.0,
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "f62fbf399fbb8dc73a0870f066c3d81ddd222ad0"
+  "commit": "fc66bd4b6452400926a16e591713a0190f127a55"
  }
 }
