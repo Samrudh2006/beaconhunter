@@ -1,0 +1,74 @@
+"""The demo zip has to be the code at the commit it ships with.
+
+docs/demo/beaconhunter.zip is what a visitor's browser downloads and runs: it is
+the engine the page executes through Pyodide. It is built from the package by
+scripts/build_static.py, and until this guard existed nothing compared it with
+the files in the repository, so it drifted: at one commit the zip carried a
+beacon.py whose bytes were not the beacon.py at that commit. The code was the
+same; the comment above it was not. That is still a false provenance claim for
+anyone who downloads the artefact and compares it with the source.
+
+This compares every file in the zip with the tracked file at the same path, by
+content, and fails on any difference in either direction - a file that differs,
+a file the zip is missing, or a file the zip carries that the repository does
+not. The remedy is always `python3 scripts/build_static.py`.
+
+    python3 scripts/check_demo_zip.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import subprocess
+import sys
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ZIP = os.path.join(ROOT, "docs", "demo", "beaconhunter.zip")
+
+
+def tracked() -> list[str]:
+    out = subprocess.run(["git", "-C", ROOT, "ls-files"], capture_output=True, text=True, check=True).stdout
+    return [line for line in out.split("\n") if line]
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def main() -> int:
+    if not os.path.exists(ZIP):
+        print("the demo zip is missing; run scripts/build_static.py")
+        return 1
+    files = set(tracked())
+    problems = []
+    compared = 0
+    with zipfile.ZipFile(ZIP) as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            name = info.filename
+            if not name.startswith("beaconhunter/"):
+                continue
+            if name not in files:
+                problems.append("%s is in the zip but not tracked in the repository" % name)
+                continue
+            with open(os.path.join(ROOT, name), "rb") as fh:
+                on_disk = fh.read()
+            if digest(zf.read(info)) != digest(on_disk):
+                problems.append("%s inside the zip is not the file in the repository" % name)
+            compared += 1
+    if compared == 0:
+        problems.append("the zip carries no beaconhunter/ files to compare")
+    if problems:
+        for line in problems:
+            print("drift: %s" % line)
+        print("rebuild with: python3 scripts/build_static.py")
+        return 1
+    print("demo zip matches the repository: %d files compared by content" % compared)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
