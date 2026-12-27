@@ -4,15 +4,15 @@
    "name": "beacons@55 reproduces results/eval.json",
    "ok": true,
    "eval": [
-    8,
+    9,
     13,
-    14
+    13
    ],
-   "eval_findings": 9,
+   "eval_findings": 10,
    "here": [
-    8,
+    9,
     13,
-    14
+    13
    ]
   },
   {
@@ -43,12 +43,12 @@
  "published": {
   "beacons": {
    "threshold": 55,
-   "tp": 8,
+   "tp": 9,
    "fp": 13,
-   "fn": 14,
-   "precision": 0.381,
-   "recall": 0.364,
-   "f1": 0.372
+   "fn": 13,
+   "precision": 0.409,
+   "recall": 0.409,
+   "f1": 0.409
   },
   "sessions": {
    "threshold": 50,
@@ -64,24 +64,23 @@
   "beacons": {
    "detector": "beacons",
    "folds": 24,
-   "tp": 6,
+   "tp": 9,
    "fp": 13,
-   "fn": 16,
-   "precision": 0.316,
-   "recall": 0.273,
-   "f1": 0.293,
+   "fn": 13,
+   "precision": 0.409,
+   "recall": 0.409,
+   "f1": 0.409,
    "threshold_min": 55,
-   "threshold_max": 65,
+   "threshold_max": 55,
    "threshold_median": 55,
    "threshold_counts": {
-    "55": 21,
-    "65": 3
+    "55": 24
    },
    "per_fold": [
     {
      "held_out": "mta-2026-01-22-remcos",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -100,7 +99,7 @@
     {
      "held_out": "mta-2026-01-29-njrat",
      "threshold": 55,
-     "train_f1": 0.341,
+     "train_f1": 0.381,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -109,7 +108,7 @@
     {
      "held_out": "mta-2026-02-02-ghostweaver",
      "threshold": 55,
-     "train_f1": 0.39,
+     "train_f1": 0.429,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -136,46 +135,26 @@
     },
     {
      "held_out": "mta-2026-03-12-remcos",
-     "threshold": 65,
-     "train_f1": 0.375,
-     "tp": 0,
+     "threshold": 55,
+     "train_f1": 0.381,
+     "tp": 1,
      "fp": 0,
-     "fn": 1,
-     "misses": [
-      {
-       "capture": "mta-2026-03-12-remcos",
-       "server": "193.178.170.155",
-       "port": 443,
-       "kind": "near_miss",
-       "best_score": 58.6,
-       "threshold": 65,
-       "margin": 6.4
-      }
-     ]
+     "fn": 0,
+     "misses": []
     },
     {
      "held_out": "mta-2026-05-22-netsupport",
-     "threshold": 65,
-     "train_f1": 0.333,
-     "tp": 1,
+     "threshold": 55,
+     "train_f1": 0.35,
+     "tp": 2,
      "fp": 0,
-     "fn": 1,
-     "misses": [
-      {
-       "capture": "mta-2026-05-22-netsupport",
-       "server": "194.180.191.223",
-       "port": 443,
-       "kind": "near_miss",
-       "best_score": 58.4,
-       "threshold": 65,
-       "margin": 6.6
-      }
-     ]
+     "fn": 0,
+     "misses": []
     },
     {
      "held_out": "mta-2026-05-27-netsupport",
      "threshold": 55,
-     "train_f1": 0.35,
+     "train_f1": 0.39,
      "tp": 1,
      "fp": 0,
      "fn": 1,
@@ -194,7 +173,7 @@
     {
      "held_out": "mta-2026-08-06-remcos",
      "threshold": 55,
-     "train_f1": 0.341,
+     "train_f1": 0.381,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -203,7 +182,7 @@
     {
      "held_out": "mta-2026-08-12-two-rats",
      "threshold": 55,
-     "train_f1": 0.39,
+     "train_f1": 0.429,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -231,7 +210,7 @@
     {
      "held_out": "mta-2026-09-08-xworm",
      "threshold": 55,
-     "train_f1": 0.341,
+     "train_f1": 0.381,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -240,7 +219,7 @@
     {
      "held_out": "mta-2026-09-15-meshagent",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -259,7 +238,7 @@
     {
      "held_out": "mta-2026-09-30-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -278,7 +257,7 @@
     {
      "held_out": "mta-2026-11-12-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -297,7 +276,7 @@
     {
      "held_out": "mta-2026-11-16-netsupport",
      "threshold": 55,
-     "train_f1": 0.341,
+     "train_f1": 0.381,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -306,7 +285,7 @@
     {
      "held_out": "mta-2026-12-01-downthedrain",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -325,7 +304,7 @@
     {
      "held_out": "mta-2026-08-06-initial-download",
      "threshold": 55,
-     "train_f1": 0.372,
+     "train_f1": 0.409,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -334,7 +313,7 @@
     {
      "held_out": "mta-2026-11-25-web-server",
      "threshold": 55,
-     "train_f1": 0.372,
+     "train_f1": 0.409,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -343,7 +322,7 @@
     {
      "held_out": "mta-2026-12-04-web-server",
      "threshold": 55,
-     "train_f1": 0.372,
+     "train_f1": 0.409,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -352,7 +331,7 @@
     {
      "held_out": "elastic-dns-tunnel-iodine",
      "threshold": 55,
-     "train_f1": 0.372,
+     "train_f1": 0.409,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -360,8 +339,8 @@
     },
     {
      "held_out": "mta-2024-06-17-matanbuchus",
-     "threshold": 65,
-     "train_f1": 0.4,
+     "threshold": 55,
+     "train_f1": 0.439,
      "tp": 0,
      "fp": 2,
      "fn": 1,
@@ -372,15 +351,15 @@
        "port": null,
        "kind": "far_miss",
        "best_score": 36.2,
-       "threshold": 65,
-       "margin": 28.8
+       "threshold": 55,
+       "margin": 18.8
       }
      ]
     },
     {
      "held_out": "cic-ids2017-monday-prefix",
      "threshold": 55,
-     "train_f1": 0.457,
+     "train_f1": 0.5,
      "tp": 0,
      "fp": 8,
      "fn": 0,
@@ -389,7 +368,7 @@
     {
      "held_out": "cic-ids2017-tuesday-prefix",
      "threshold": 55,
-     "train_f1": 0.4,
+     "train_f1": 0.439,
      "tp": 0,
      "fp": 3,
      "fn": 0,
@@ -398,7 +377,7 @@
     {
      "held_out": "cic-ids2017-wednesday-prefix",
      "threshold": 55,
-     "train_f1": 0.372,
+     "train_f1": 0.409,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -408,9 +387,9 @@
      "held_out": "mta-2026-12-09-smartapesg",
      "threshold": 55,
      "train_f1": 0.39,
-     "tp": 0,
+     "tp": 1,
      "fp": 0,
-     "fn": 2,
+     "fn": 1,
      "misses": [
       {
        "capture": "mta-2026-12-09-smartapesg",
@@ -420,22 +399,13 @@
        "best_score": null,
        "threshold": 55,
        "margin": null
-      },
-      {
-       "capture": "mta-2026-12-09-smartapesg",
-       "server": "45.84.222.15",
-       "port": 443,
-       "kind": "far_miss",
-       "best_score": 11.7,
-       "threshold": 55,
-       "margin": 43.3
       }
      ]
     },
     {
      "held_out": "mta-2026-12-10-downthedrain",
      "threshold": 55,
-     "train_f1": 0.381,
+     "train_f1": 0.419,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -731,12 +701,12 @@
  "held_out_combined": {
   "detector": "beacons or sessions",
   "folds": 24,
-  "tp": 19,
+  "tp": 21,
   "fp": 13,
-  "fn": 3,
-  "precision": 0.594,
-  "recall": 0.864,
-  "f1": 0.704,
+  "fn": 1,
+  "precision": 0.618,
+  "recall": 0.955,
+  "f1": 0.75,
   "per_fold": [
    {
     "held_out": "mta-2026-01-22-remcos",
@@ -764,7 +734,7 @@
    },
    {
     "held_out": "mta-2026-03-12-remcos",
-    "beacon_threshold": 65,
+    "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 1,
     "fp": 0,
@@ -772,11 +742,11 @@
    },
    {
     "held_out": "mta-2026-05-22-netsupport",
-    "beacon_threshold": 65,
+    "beacon_threshold": 55,
     "session_threshold": 50,
-    "tp": 1,
+    "tp": 2,
     "fp": 0,
-    "fn": 1
+    "fn": 0
    },
    {
     "held_out": "mta-2026-05-27-netsupport",
@@ -884,7 +854,7 @@
    },
    {
     "held_out": "mta-2024-06-17-matanbuchus",
-    "beacon_threshold": 65,
+    "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 0,
     "fp": 2,
@@ -918,9 +888,9 @@
     "held_out": "mta-2026-12-09-smartapesg",
     "beacon_threshold": 55,
     "session_threshold": 50,
-    "tp": 1,
+    "tp": 2,
     "fp": 0,
-    "fn": 1
+    "fn": 0
    },
    {
     "held_out": "mta-2026-12-10-downthedrain",
@@ -1032,14 +1002,14 @@
   {
    "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
    "captures": 1,
-   "tp": 0,
-   "fn": 2,
+   "tp": 1,
+   "fn": 1,
    "fp": 0,
-   "recall": 0.0,
-   "combined_tp": 1,
-   "combined_fn": 1,
+   "recall": 0.5,
+   "combined_tp": 2,
+   "combined_fn": 0,
    "combined_fp": 0,
-   "combined_recall": 0.5
+   "combined_recall": 1.0
   },
   {
    "family": "XWorm",

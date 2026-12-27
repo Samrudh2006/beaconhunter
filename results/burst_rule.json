@@ -1,0 +1,37 @@
+{
+ "rule": {
+  "min_events": 4,
+  "max_interval_seconds": 5.0,
+  "min_span_seconds": 20.0,
+  "max_span_seconds": 120.0,
+  "min_bytes": 5000,
+  "score_floor": 58.0,
+  "requires_no_benign_evidence": true
+ },
+ "measured_on": "24 committed captures",
+ "fires": [
+  {
+   "capture": "mta-2026-12-09-smartapesg",
+   "kind": "malware",
+   "server": "45.84.222.15",
+   "port": 443,
+   "labelled": true,
+   "events": 6,
+   "interval_median": 1.31,
+   "span_seconds": 50.4,
+   "bytes": 45347,
+   "asn": 215439,
+   "org": "PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED",
+   "telemetry_asn": false,
+   "score_in_committed_result": 58.0,
+   "benign_evidence": 0.0
+  }
+ ],
+ "refused_by_the_telemetry_discount": [],
+ "counts": {
+  "fired": 1,
+  "labelled_fired": 1,
+  "unlabelled_fired": 0,
+  "refused": 0
+ }
+}

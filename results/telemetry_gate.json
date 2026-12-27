@@ -2,11 +2,11 @@
   "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
   "measured_on": "leave-one-capture-out over the 24 committed captures, thresholds picked per fold",
   "gated": {
-    "tp": 19,
+    "tp": 21,
     "fp": 8,
-    "fn": 3,
-    "precision": 0.704,
-    "recall": 0.864
+    "fn": 1,
+    "precision": 0.724,
+    "recall": 0.955
   },
   "dropped": [
     {

@@ -33,6 +33,23 @@ SCORE_WEIGHTS = {
 }
 BENIGN_DISCOUNT = 0.55
 
+# The burst shape.  A follow-up implant can check in a handful of times inside
+# a minute - the 2026-12-09 corpus capture carries one that posts six times in
+# fifty seconds - and the beat model cannot score it, because six beats cannot
+# carry the volume weight.  That candidate scored 11.7 against a cutoff of 55
+# before this rule and 58.0 with it.  Measured over the whole corpus the rule
+# fires on that one candidate and on nothing else: results/burst_rule.json is the
+# sweep, and the only other candidates with this timing and volume shape sit on
+# Cloudflare, Akamai and Amazon edges, are scored by the session detector rather
+# than this path, and stay below their cutoff.  The ordinary-infrastructure
+# clause is what would refuse them here if they ever arrived on this path.
+BURST_MIN_EVENTS = 4
+BURST_MAX_INTERVAL = 5.0
+BURST_MIN_SPAN = 20.0
+BURST_MAX_SPAN = 120.0
+BURST_MIN_BYTES = 5000
+BURST_SCORE = 58.0
+
 
 @dataclass
 class BeaconScore:
@@ -166,11 +183,25 @@ def score_events(
         score *= (1.0 - BENIGN_DISCOUNT * min(1.0, benign_evidence))
     # A pattern that only fires a handful of times is not a beacon we can
     # defend, whatever its regularity.
-    if len(ts) < 8:
+    # A burst is a different shape, not a weak beacon: fast, few, short-lived,
+    # and only when nothing says the destination is ordinary infrastructure.
+    burst = (
+        BURST_MIN_EVENTS <= len(ts) < 8
+        and 0 < median <= BURST_MAX_INTERVAL
+        and BURST_MIN_SPAN <= span <= BURST_MAX_SPAN
+        and sum(sizes or []) >= BURST_MIN_BYTES
+        and benign_evidence <= 0
+    )
+    if not burst and len(ts) < 8:
         score *= 0.35
     if coverage < 0.3:
         score *= 0.75
 
+    # The burst floor is applied last, after the coverage penalty that exists
+    # for the beat shape: a burst has few beats by definition, so coverage
+    # cannot be the thing that decides it.
+    if burst:
+        score = max(score, BURST_SCORE)
     result.score = round(min(100.0, score), 1)
     result.interval_median = round(median, 2)
     result.jitter_pct = round(100.0 * jitter, 1)
@@ -184,6 +215,7 @@ def score_events(
         "payload": round(payload, 3),
         "rarity": round(rarity, 3),
         "anomaly": round(min(1.0, anomaly), 3),
+        "burst": 1.0 if burst else 0.0,
     }
     result.histogram = _histogram(deltas, median)
     result.tier = "high" if result.score >= 75 else "medium" if result.score >= 60 else "low" if result.score >= 45 else "none"

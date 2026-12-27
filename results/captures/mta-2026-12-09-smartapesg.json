@@ -10,11 +10,87 @@
  "start_ts": 1796840682.674,
  "end_ts": 1796841764.601,
  "duration_s": 1081.9,
- "elapsed_s": 0.6,
+ "elapsed_s": 0.5,
  "monitored_hosts": [
   "10.12.9.101"
  ],
  "beacons": [
+  {
+   "client": "10.12.9.101",
+   "server": "45.84.222.15",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 6,
+   "first_seen": 1796841002.296,
+   "last_seen": 1796841138.957,
+   "packets": 60,
+   "bytes": 45347,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja3s": null,
+   "quic": false,
+   "sni": "shared1hub.net",
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 215439,
+    "org": "PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED"
+   },
+   "timeline": [
+    0.0,
+    0.14,
+    0.32,
+    0.48,
+    0.5,
+    0.54,
+    0.54,
+    0.64,
+    0.83,
+    0.83,
+    0.83,
+    0.83,
+    0.97,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    75.85,
+    136.66
+   ],
+   "score": 58.0,
+   "tier": "low",
+   "interval_median": 1.31,
+   "jitter_pct": 0.9,
+   "events": 6,
+   "span_seconds": 50.4,
+   "beat_coverage": 0.6,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.828,
+    "volume": 0.504,
+    "payload": 0.0,
+    "rarity": 0.358,
+    "anomaly": 0.0,
+    "burst": 1.0
+   },
+   "reasons": [
+    "6 events over 50s, median gap 1.3s",
+    "jitter 0.9% of the interval"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  },
   {
    "client": "10.12.9.101",
    "server": "104.197.108.2",
@@ -62,7 +138,8 @@
     "volume": 0.269,
     "payload": 1.0,
     "rarity": 0.383,
-    "anomaly": 0.0
+    "anomaly": 0.0,
+    "burst": 0.0
    },
    "reasons": [
     "5 events over 4 min, median gap 50.0s",
@@ -75,81 +152,6 @@
     {
      "beats": 1,
      "count": 4
-    }
-   ]
-  },
-  {
-   "client": "10.12.9.101",
-   "server": "45.84.222.15",
-   "server_port": 443,
-   "proto": "TCP",
-   "method": "reconnect",
-   "sessions": 6,
-   "first_seen": 1796841002.296,
-   "last_seen": 1796841138.957,
-   "packets": 60,
-   "bytes": 45347,
-   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
-   "ja3s": null,
-   "quic": false,
-   "sni": "shared1hub.net",
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "asn": {
-    "asn": 215439,
-    "org": "PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED"
-   },
-   "timeline": [
-    0.0,
-    0.14,
-    0.32,
-    0.48,
-    0.5,
-    0.54,
-    0.54,
-    0.64,
-    0.83,
-    0.83,
-    0.83,
-    0.83,
-    0.97,
-    0.98,
-    0.98,
-    0.98,
-    0.98,
-    0.98,
-    0.98,
-    0.98,
-    75.85,
-    136.66
-   ],
-   "score": 11.7,
-   "tier": "none",
-   "interval_median": 1.31,
-   "jitter_pct": 0.9,
-   "events": 6,
-   "span_seconds": 50.4,
-   "beat_coverage": 0.6,
-   "payload_consistency": 0.0,
-   "components": {
-    "regularity": 0.828,
-    "volume": 0.504,
-    "payload": 0.0,
-    "rarity": 0.358,
-    "anomaly": 0.0
-   },
-   "reasons": [
-    "6 events over 50s, median gap 1.3s",
-    "jitter 0.9% of the interval"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 4
-    },
-    {
-     "beats": 6,
-     "count": 1
     }
    ]
   }
@@ -600,12 +602,12 @@
    "host": "10.12.9.101",
    "flows": 73,
    "beacons": 2,
-   "max_score": 14.7,
+   "max_score": 58.0,
    "dns_tunnels": 1
   }
  ],
  "dns_queries": 43,
- "flagged_beacons": 0,
+ "flagged_beacons": 1,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -619,7 +621,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
+  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
  },
  "linktypes": [
   1

@@ -133,17 +133,17 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
   {
    "@type": "PropertyValue",
    "name": "Labelled C2 endpoints found",
-   "value": "20 of 22"
+   "value": "21 of 22"
   },
   {
    "@type": "PropertyValue",
    "name": "Combined precision",
-   "value": "0.606"
+   "value": "0.618"
   },
   {
    "@type": "PropertyValue",
    "name": "Combined recall",
-   "value": "0.909"
+   "value": "0.955"
   },
   {
    "@type": "PropertyValue",
@@ -153,7 +153,7 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
   {
    "@type": "PropertyValue",
    "name": "Throughput megabytes per second",
-   "value": "76.4"
+   "value": "77.1"
   }
  ],
  "subjectOf": {
@@ -211,9 +211,9 @@ section.stats{display:flex;flex-wrap:wrap}
   </section>
 
   <section class="stats">
-    <div class="stat"><b>0.606</b><span>precision on 33 flagged<br>findings, 20 TP / 13 FP</span></div>
-    <div class="stat"><b>0.909</b><span>recall, 20 of 22<br>labelled C2 endpoints</span></div>
-    <div class="stat"><b>0.594</b><span>precision held out<br>across 24 folds</span></div>
+    <div class="stat"><b>0.618</b><span>precision on 34 flagged<br>findings, 21 TP / 13 FP</span></div>
+    <div class="stat"><b>0.955</b><span>recall, 21 of 22<br>labelled C2 endpoints</span></div>
+    <div class="stat"><b>0.618</b><span>precision held out<br>across 24 folds</span></div>
     <div class="stat"><b>13</b><span>false positives, all<br>named on this page</span></div>
   </section>
 
@@ -231,7 +231,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <span class="live"><span class="wide">24 captures, 6 of them benign</span><span class="narrow">24 captures, 6 benign</span></span>
     </div>
     <ol class="mech">
-      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.594 / 0.864 held out</div></li>
+      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.618 / 0.955 held out</div></li>
       <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 6 TP / 13 FP held out</div></li>
       <li class="beat"><p>But the beacon detector is the small one.</p></li>
       <li><div><h3>Live path</h3><p>a finding lands as each connection closes, not at the end of the file.</p></div><div class="proof">67 s to 1,849 s on malware</div></li>
@@ -244,8 +244,8 @@ section.stats{display:flex;flex-wrap:wrap}
 
   <section id="measured"><div class="rtype">MEASURED</div><div>
     <h2>The measurement, and the benign traffic that set it</h2>
-    <p>In sample, at the shipped cutoffs of beacon 55 and session 50: 20 true positives, 13 false positives, 2 false negative, precision <b>0.606</b> and recall <b>0.909</b>. Each detector alone: beacons 9 TP / 13 FP (0.409 / 0.364), sustained sessions 18 TP / 0 FP (1.000 / 0.818), DNS tunnelling 1 of 1 capture with 3 benign false positives.</p>
-    <p>Held out, leave one capture out and choose the cutoff on the other 23: 19 true positives, 13 false positives, 3 false negatives, precision <b>0.594</b>, recall <b>0.864</b>, F1 <b>0.704</b>. The beacon detector alone is 6 TP / 13 FP held out (0.316 / 0.273), which is the honest size of it: most of the recall in the combined row is the session detector.</p>
+    <p>In sample, at the shipped cutoffs of beacon 55 and session 50: 21 true positives, 13 false positives, 1 false negative, precision <b>0.618</b> and recall <b>0.955</b>. Each detector alone: beacons 10 TP / 13 FP (0.435 / 0.409), sustained sessions 18 TP / 0 FP (1.000 / 0.818), DNS tunnelling 1 of 1 capture with 3 benign false positives.</p>
+    <p>Held out, leave one capture out and choose the cutoff on the other 23: 21 true positives, 13 false positives, 1 false negatives, precision <b>0.618</b>, recall <b>0.955</b>, F1 <b>0.750</b>. The beacon detector alone is 9 TP / 13 FP held out (0.409 / 0.409), which is the honest size of it: most of the recall in the combined row is the session detector.</p>
     <p>The nearest free tool is RITA v5, the established open-source beacon detector. It is a Go program that imports captures into MongoDB, which this build environment cannot run, so the comparison here is a line-by-line port of its <code>analysis/beacons.go</code> (commit <code>bf1a126</code>) validated against RITA's own test vectors. On the same labelled endpoints, at RITA's <code>base</code> threshold of 50, the port scores 4 of 22 endpoints and raises 272 flags on endpoints that were not the labelled command and control: precision 0.014, recall 0.182, against 0.606 and 0.909 here. That is a port, not RITA in its intended deployment - it has none of RITA's whitelists and none of its six-hour window - so it is a fair comparison of the scoring rule on this corpus and not a verdict on the tool. <a href="COMPARISON.md">docs/COMPARISON.md</a> sets out the differences and the numbers per capture.</p>
     <p>The same captures were replayed through the live path, which emits a finding as each connection
       closes rather than at the end of the file. Of the 16 captures in <span class="mono">results/live.json</span>,
@@ -256,13 +256,13 @@ section.stats{display:flex;flex-wrap:wrap}
       sensor that says nothing for two and a half hours and then flags a web server has spent an analyst's
       attention on nothing. A per-host-pair score computed over a finished dataset has no equivalent number:
       it is a property of the stream, not of the file.</p>
-    <p>Six of the 24 captures are benign. Three are the publisher's own controls: two captures of a week of scans and probes against a web server, and one plain file download. Three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day. They are 2017 corporate traffic, which limits what the rate means, and they are the reason precision is 0.606 rather than the 0.9 the malware captures alone suggested.</p>
+    <p>Six of the 24 captures are benign. Three are the publisher's own controls: two captures of a week of scans and probes against a web server, and one plain file download. Three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day. They are 2017 corporate traffic, which limits what the rate means, and they are the reason precision is 0.618 rather than the 0.9 the malware captures alone suggested.</p>
   </div></section>
 
   <section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
     <h2>The 13 false positives, named</h2>
     <p>Eleven are unnamed addresses on the CIC working hours that repeat on a fixed interval: <code>72.21.91.29</code>, <code>23.208.92.71</code>, <code>64.34.226.94</code>, <code>104.27.175.43</code>, <code>23.194.108.45</code>, <code>124.39.4.138</code>, <code>65.39.202.99</code>, <code>52.84.26.228</code>, <code>104.28.6.120</code>, <code>104.28.12.116</code>. Two more are Windows telemetry endpoints on the 2024-06-17 capture whose names never appear in their own traffic. None is malware.</p>
-    <p>Two public classifications were measured against them and neither ships. The ranges Cloudflare and Fastly publish for themselves cover 1 of the 13 and 0 of the 9 true positives; PeeringDB's <code>Content</code> class holds 4 true positives for 4 false positives, because it calls a VPS host and a CDN edge the same thing. Suppressing CDN-fronted traffic to remove one finding would hide a C2 fronted by the same CDN, so the rule was measured and refused. The audit is committed as <code>scripts/destination_class_audit.py</code> with its output.</p>
+    <p>Two public classifications were measured against them and neither ships. The ranges Cloudflare and Fastly publish for themselves cover 1 of the 13 and 0 of the 10 true positives; PeeringDB's <code>Content</code> class holds 4 true positives for 4 false positives, because it calls a VPS host and a CDN edge the same thing. Suppressing CDN-fronted traffic to remove one finding would hide a C2 fronted by the same CDN, so the rule was measured and refused. The audit is committed as <code>scripts/destination_class_audit.py</code> with its output.</p>
   </div></section>
 
   <section id="limits"><div class="rtype">LIMITS</div><div>

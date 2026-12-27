@@ -423,10 +423,10 @@
    "duration_s": 1081.9,
    "flows": 73,
    "packets": 95775,
-   "flagged_beacons": 0,
+   "flagged_beacons": 1,
    "flagged_sessions": 1,
    "flagged_dns": 0,
-   "top_score": 14.7,
+   "top_score": 58.0,
    "monitored_hosts": [
     "10.12.9.101"
    ]

@@ -6,12 +6,12 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
+  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
  },
  "combined": {
-  "tp": 20,
+  "tp": 21,
   "fp": 13,
-  "fn": 2,
+  "fn": 1,
   "captures_detected": 16,
   "malware_captures": 17,
   "endpoints": [
@@ -212,8 +212,10 @@
     "capture": "mta-2026-12-09-smartapesg",
     "ip": "45.84.222.15",
     "port": 443,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "beacon"
+    ]
    },
    {
     "capture": "mta-2026-12-10-downthedrain",
@@ -225,10 +227,10 @@
     ]
    }
   ],
-  "endpoints_matched": 20,
+  "endpoints_matched": 21,
   "endpoints_total": 22,
-  "precision": 0.606,
-  "recall": 0.909
+  "precision": 0.618,
+  "recall": 0.955
  },
  "dns": {
   "captures": 1,
@@ -264,50 +266,50 @@
  "thresholds": [
   {
    "threshold": 40,
-   "tp": 11,
+   "tp": 12,
    "fp": 33,
+   "fn": 11,
+   "endpoints_matched": 11,
+   "endpoints_total": 22,
+   "precision": 0.267,
+   "recall": 0.5,
+   "captures_detected": 10,
+   "malware_captures": 17
+  },
+  {
+   "threshold": 45,
+   "tp": 11,
+   "fp": 27,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.25,
+   "precision": 0.289,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
   },
   {
-   "threshold": 45,
+   "threshold": 50,
    "tp": 10,
-   "fp": 27,
+   "fp": 18,
    "fn": 13,
    "endpoints_matched": 9,
    "endpoints_total": 22,
-   "precision": 0.27,
+   "precision": 0.357,
    "recall": 0.409,
    "captures_detected": 8,
    "malware_captures": 17
   },
   {
-   "threshold": 50,
-   "tp": 9,
-   "fp": 18,
-   "fn": 14,
-   "endpoints_matched": 8,
-   "endpoints_total": 22,
-   "precision": 0.333,
-   "recall": 0.364,
-   "captures_detected": 7,
-   "malware_captures": 17
-  },
-  {
    "threshold": 55,
-   "tp": 9,
+   "tp": 10,
    "fp": 13,
-   "fn": 14,
-   "endpoints_matched": 8,
+   "fn": 13,
+   "endpoints_matched": 9,
    "endpoints_total": 22,
-   "precision": 0.409,
-   "recall": 0.364,
-   "captures_detected": 7,
+   "precision": 0.435,
+   "recall": 0.409,
+   "captures_detected": 8,
    "malware_captures": 17
   },
   {
@@ -3793,6 +3795,17 @@
    "flows": 73,
    "beacons": [
     {
+     "server": "45.84.222.15",
+     "port": 443,
+     "score": 58.0,
+     "interval": 1.31,
+     "events": 6,
+     "method": "reconnect",
+     "sni": "shared1hub.net",
+     "tier": "low",
+     "is_c2": true
+    },
+    {
      "server": "104.197.108.2",
      "port": 443,
      "score": 14.7,
@@ -3802,17 +3815,6 @@
      "sni": "nevercenter.com",
      "tier": "none",
      "is_c2": false
-    },
-    {
-     "server": "45.84.222.15",
-     "port": 443,
-     "score": 11.7,
-     "interval": 1.31,
-     "events": 6,
-     "method": "reconnect",
-     "sni": "shared1hub.net",
-     "tier": "none",
-     "is_c2": true
     }
    ],
    "sessions": [

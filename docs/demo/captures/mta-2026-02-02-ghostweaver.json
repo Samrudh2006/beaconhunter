@@ -63,7 +63,8 @@
     "volume": 1.0,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.0
+    "anomaly": 0.0,
+    "burst": 0.0
    },
    "reasons": [
     "12 events over 2 min, median gap 2.7s",
@@ -161,7 +162,8 @@
     "volume": 0.471,
     "payload": 0.2,
     "rarity": 0.383,
-    "anomaly": 0.55
+    "anomaly": 0.55,
+    "burst": 0.0
    },
    "reasons": [
     "5 events over 62s, median gap 8.2s",
@@ -223,7 +225,8 @@
     "volume": 0.19,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 61s, median gap 16.1s",
@@ -283,7 +286,8 @@
     "volume": 0.192,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 61s, median gap 15.9s",
@@ -343,7 +347,8 @@
     "volume": 0.195,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 61s, median gap 15.5s",
@@ -403,7 +408,8 @@
     "volume": 0.19,
     "payload": 0.0,
     "rarity": 0.591,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 61s, median gap 16.1s",
@@ -462,7 +468,8 @@
     "volume": 0.201,
     "payload": 0.0,
     "rarity": 0.591,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 60s, median gap 14.9s",
@@ -521,7 +528,8 @@
     "volume": 0.115,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 80s, median gap 34.8s",
@@ -577,7 +585,8 @@
     "volume": 0.115,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 80s, median gap 34.8s",
@@ -633,7 +642,8 @@
     "volume": 0.119,
     "payload": 0.0,
     "rarity": 1.0,
-    "anomaly": 0.6
+    "anomaly": 0.6,
+    "burst": 0.0
    },
    "reasons": [
     "4 events over 78s, median gap 32.6s",
@@ -1372,7 +1382,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
+  "commit": "4fba606e8d433a0596ca590af72f67d6c6de3a7c"
  },
  "linktypes": [
   1

@@ -197,6 +197,15 @@
    "cdn": null,
    "info_type": "",
    "asn": 58215
+  },
+  {
+   "capture": "mta-2026-12-09-smartapesg",
+   "server": "45.84.222.15",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 215439
   }
  ],
  "cdn_range": {
@@ -209,7 +218,7 @@
  "peeringdb": {
   "classes": {
    "": {
-    "tp": 4,
+    "tp": 5,
     "fp": 3
    },
    "Content": {
@@ -236,6 +245,6 @@
  },
  "counts": {
   "fp": 13,
-  "tp": 9
+  "tp": 10
  }
 }

@@ -35,7 +35,7 @@ class DestinationClassAuditTests(unittest.TestCase):
         self.assertEqual(committed["peeringdb"], self.report["peeringdb"])
 
     def test_the_published_counts_are_the_measured_ones(self):
-        self.assertEqual(self.report["counts"].get("tp"), 9)
+        self.assertEqual(self.report["counts"].get("tp"), 10)
         self.assertEqual(self.report["counts"].get("fp"), 13)
         self.assertEqual(self.report["cdn_range"]["fp_in_cdn_range"], 1)
         self.assertEqual(self.report["cdn_range"]["tp_in_cdn_range"], 0)
