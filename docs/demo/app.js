@@ -97,12 +97,11 @@ async function boot() {
     if (hash[3]) selectRow(Number(hash[3]));
     return;
   }
-  if (state.captures.length) {
-    const best = [...state.captures].sort((a, b) =>
-      (b.flagged_beacons + b.flagged_sessions + b.flagged_dns) - (a.flagged_beacons + a.flagged_sessions + a.flagged_dns)
-      || b.top_score - a.top_score)[0];
-    await openCapture(best.id);
-  }
+  // No capture is opened on arrival. The console starts on the empty state so
+  // the first thing on screen is never a result the visitor did not ask for:
+  // the corpus on the left is pre-analysed and labelled as such, and one click
+  // opens it, but a landing page that already shows someone else's capture
+  // reads as if it were the answer to their file.
 }
 
 function renderCorpus() {
