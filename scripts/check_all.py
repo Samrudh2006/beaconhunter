@@ -83,6 +83,7 @@ def _tree_state() -> str:
 
 def run_all(verbose: bool = True) -> int:
     failures = 0
+    ran = 0
     before = _tree_state()
     for path, extra in guards():
         result = _run(path, *extra)
@@ -92,6 +93,7 @@ def run_all(verbose: bool = True) -> int:
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
             continue
+        ran += 1
         if result.returncode != 0:
             failures += 1
             print("FAIL %s" % name, file=sys.stderr)
@@ -125,6 +127,16 @@ def run_all(verbose: bool = True) -> int:
               % (pytest_seen - unittest_count), file=sys.stderr)
     else:
         print("ok   the same suite  %d tests (pytest agrees)" % pytest_seen)
+    # A floor, not a list. Enumerating the guards by glob stops one being dropped
+    # from a list; the floor stops one being dropped from the repository, which is
+    # how a guard disappears quietly - delete the file and the run is green with
+    # fewer checks. Raise the floor when a guard is added; a run below it fails.
+    with open(CONFIG, encoding="utf-8") as fh:
+        floor = int(json.load(fh).get("guard_floor", 0))
+    print("guards run: %d (floor %d)" % (ran, floor))
+    if ran < floor:
+        failures += 1
+        print("FAIL only %d guard(s) ran, the floor is %d" % (ran, floor), file=sys.stderr)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -

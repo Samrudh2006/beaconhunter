@@ -10,7 +10,7 @@ This is that reading, in three places: a test that runs on every `python -m
 unittest`, a CI step that runs on every push, and a pre-commit hook for a clone
 that has `git config core.hooksPath .githooks`.
 
-    python scripts/check_commit_identity.py                  # the last 50 commits
+    python scripts/check_commit_identity.py                  # every commit in the history
     python scripts/check_commit_identity.py --limit 500      # a longer history
     python scripts/check_commit_identity.py --staged-identity # what a commit would use now
 """
@@ -21,7 +21,7 @@ import os
 import re
 import subprocess
 import sys
-from typing import List, Tuple
+from typing import Optional, List, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -75,10 +75,19 @@ def identity_problems(name: str, email: str, role: str, ref: str = "") -> List[s
     return problems
 
 
-def history(limit: int = 50) -> List[Tuple[str, str, str, str, str]]:
-    """(ref, author name, author email, committer name, committer email) per commit."""
+def history(limit: Optional[int] = None) -> List[Tuple[str, str, str, str, str]]:
+    """(ref, author name, author email, committer name, committer email) per commit.
+
+    Every commit, not the last N. A window is the wrong shape for this check: the
+    commits that matter most in a long session are exactly the ones a window
+    leaves behind, and a repository that has been quiet for a while can carry a
+    bad commit from months ago that no window will ever read again.
+    """
+    command = ["git", "-C", ROOT, "log", "--format=%h%x00%an%x00%ae%x00%cn%x00%ce"]
+    if limit is not None:
+        command[4:4] = ["-n", str(limit)]
     out = subprocess.run(
-        ["git", "-C", ROOT, "log", "-n", str(limit), "--format=%h%x00%an%x00%ae%x00%cn%x00%ce"],
+        command,
         capture_output=True,
         text=True,
     )
@@ -92,7 +101,7 @@ def history(limit: int = 50) -> List[Tuple[str, str, str, str, str]]:
     return commits
 
 
-def check_history(limit: int = 50) -> List[str]:
+def check_history(limit: Optional[int] = None) -> List[str]:
     problems: List[str] = []
     commits = history(limit)
     if not commits:
@@ -132,7 +141,8 @@ def staged_identity() -> List[str]:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="fail when a commit is not his")
-    parser.add_argument("--limit", type=int, default=50)
+    parser.add_argument("--limit", type=int, default=None,
+                        help="only this many commits; the default is every commit in the history")
     parser.add_argument("--staged-identity", action="store_true")
     args = parser.parse_args(argv)
 
@@ -147,8 +157,10 @@ def main(argv=None) -> int:
     if args.staged_identity:
         print("identity ok: %s <%s>" % (NAME, EMAIL))
     else:
-        print("every one of the last %d commits is %s <%s> as author and committer"
-              % (min(args.limit, len(history(args.limit))), NAME, EMAIL))
+        commits = history(args.limit)
+        where = ("all %d commits" % len(commits)) if args.limit is None else \
+                ("the last %d commits" % min(args.limit, len(commits)))
+        print("every one of %s is %s <%s> as author and committer" % (where, NAME, EMAIL))
     return 0
 
 
