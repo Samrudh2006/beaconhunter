@@ -1,0 +1,126 @@
+{
+ "what": "whether the shipped Tranco list changes any score, per capture",
+ "why": "a lazy fetch of the list only saves anything if most first captures do not need it",
+ "captures": 24,
+ "needing_the_list": 15,
+ "not_needing_it": 9,
+ "decision": "not built: 15 of 24 captures change a score when the list is absent, so a lazy fetch would fire on most first loads and add a failure mode for nothing",
+ "captures_needing_it": [
+  {
+   "capture": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+   "flagged_with_list": 3,
+   "flagged_without": 4,
+   "rows_with_list": 5,
+   "rows_without": 5
+  },
+  {
+   "capture": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 0,
+   "rows_with_list": 14,
+   "rows_without": 13
+  },
+  {
+   "capture": "2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 0,
+   "rows_with_list": 12,
+   "rows_without": 12
+  },
+  {
+   "capture": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
+   "flagged_with_list": 1,
+   "flagged_without": 1,
+   "rows_with_list": 2,
+   "rows_without": 3
+  },
+  {
+   "capture": "2026-05-22-SmartApeSG-activity.pcap",
+   "flagged_with_list": 3,
+   "flagged_without": 3,
+   "rows_with_list": 3,
+   "rows_without": 4
+  },
+  {
+   "capture": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
+   "flagged_with_list": 2,
+   "flagged_without": 2,
+   "rows_with_list": 3,
+   "rows_without": 4
+  },
+  {
+   "capture": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 0,
+   "rows_with_list": 0,
+   "rows_without": 1
+  },
+  {
+   "capture": "2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+   "flagged_with_list": 2,
+   "flagged_without": 3,
+   "rows_with_list": 15,
+   "rows_without": 17
+  },
+  {
+   "capture": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+   "flagged_with_list": 1,
+   "flagged_without": 3,
+   "rows_with_list": 3,
+   "rows_without": 7
+  },
+  {
+   "capture": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 0,
+   "rows_with_list": 2,
+   "rows_without": 2
+  },
+  {
+   "capture": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+   "flagged_with_list": 1,
+   "flagged_without": 1,
+   "rows_with_list": 2,
+   "rows_without": 2
+  },
+  {
+   "capture": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 0,
+   "rows_with_list": 4,
+   "rows_without": 4
+  },
+  {
+   "capture": "monday-prefix.pcap",
+   "flagged_with_list": 7,
+   "flagged_without": 40,
+   "rows_with_list": 40,
+   "rows_without": 40
+  },
+  {
+   "capture": "tuesday-prefix.pcap",
+   "flagged_with_list": 2,
+   "flagged_without": 40,
+   "rows_with_list": 40,
+   "rows_without": 40
+  },
+  {
+   "capture": "wednesday-prefix.pcap",
+   "flagged_with_list": 0,
+   "flagged_without": 7,
+   "rows_with_list": 14,
+   "rows_without": 15
+  }
+ ],
+ "captures_not_needing_it": [
+  "2026-01-29-njRAT-infection-with-MassLogger.pcap",
+  "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
+  "2026-08-06-example-of-initial-file-download.pcap",
+  "2026-09-08-XWorm-post-infection-traffic.pcap",
+  "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
+  "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+  "2026-11-25-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+  "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+  "dns-tunnel-iodine.pcap"
+ ]
+}

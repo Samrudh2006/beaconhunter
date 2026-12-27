@@ -98,6 +98,12 @@ def claims() -> list[tuple[str, str, list[str]]]:
         % (sh["decode"] * 100, sh["flows"] * 100, sh["read"] * 100, sh["scoring"] * 100),
     ]))
 
+    need = load("results/rarity_need.json")
+    out.append(("results/rarity_need.json", "README.md", [
+        "with the table absent, %d of %d captures change a score" % (need["needing_the_list"],
+                                                                   need["captures"]),
+    ]))
+
     quic = load("results/quic.json")["totals"]
     out.append(("results/quic.json", "README.md", [
         "%d QUIC version 1 flows" % quic.get("flows", 0),
