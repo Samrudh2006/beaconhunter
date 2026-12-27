@@ -668,3 +668,42 @@ installed command reports `beaconhunter 1.0.1`, lists no dependencies beyond pip
 and setuptools, and analyses the sample capture from another directory: one
 beacon at 70.1 on 203.0.113.9, exit 0. That is the path a reader takes.
 
+
+### The same net, in the terminal (28 December 2026)
+
+The console grew a coverage block, and the command line did not. On the seven-day
+web-server capture the CLI printed one line - `628761 packets, 223183 flows` - and
+then nothing, because the capture produced no finding. 72,710 of those frames were
+never scored, and the analyst reading a terminal had no way to know that from the
+output. The number read as complete coverage of the file.
+
+`analyze` now prints the same facts the console shows, in the same order, from the
+same coverage block:
+
+```
+2026-12-04-...web-server.pcap  (7.1d, 59.6 MB, 628761 packets, 223183 flows, 195.3.223.177, ...)
+  coverage: 0 destinations scored as check-in candidates; 72,710 of 628,761 frames not scored (72,708 not TCP or UDP, 2 fragment)
+  no finding above the threshold; nothing here says this capture is clean, it says what the tool could see
+```
+
+and on a capture that does have findings, the ranking is shown against the number
+of candidate destinations that produced it:
+
+```
+  coverage: 52 destinations scored as check-in candidates; 47 of them discounted on the destination's own name; 24 of 31,449 frames not scored (14 unreadable link layer, 10 not TCP or UDP)
+  beacons (2 of 52 candidate destinations at or above 55.0)
+```
+
+**What is verified:** the numbers come from the result's `coverage` block and are
+never recomputed from packet totals, so the CLI cannot disagree with the console or
+with the results files; `tests/test_cli_coverage.py` pins each line, including the
+case where `frames_skipped` and `frames` disagree with the packet count. The
+markdown report carries the same fact, because a report is where the number is most
+likely to be read without the console beside it. **What is not:** the CLI prints
+candidate destinations, not the interval bands behind them - the console's table has
+the per-candidate detail and the terminal does not.
+
+One wording fix came out of it: the console said these frames "could not be read",
+and most of them were read perfectly well and are simply outside the detector's
+scope. Both surfaces say "not scored" now, because a frame the engine chose not to
+score is not a frame it failed on.

@@ -76,6 +76,58 @@ def _fmt_span(seconds: float) -> str:
     return "%.1fd" % (seconds / 86400)
 
 
+def _count(n) -> str:
+    return "{:,}".format(int(n or 0))
+
+
+# The same reasons the engine records, in the words a terminal reader can act on.
+_SKIP_LABELS = {
+    "not_tcp_or_udp": "not TCP or UDP",
+    "fragment": "fragment",
+    "ipv6_unparsed": "IPv6 not parsed",
+    "unreadable_link": "unreadable link layer",
+}
+
+
+def _skipped_phrase(coverage: dict) -> str:
+    reasons = coverage.get("skipped_by_reason") or {}
+    parts = ["%s %s" % (_count(v), _SKIP_LABELS.get(k, k.replace("_", " ")))
+             for k, v in sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0]))]
+    return "%s of %s frames not scored%s" % (
+        _count(coverage.get("frames_skipped")), _count(coverage.get("frames")),
+        (" (%s)" % ", ".join(parts)) if parts else "")
+
+
+def _coverage_sentence(result: dict) -> str:
+    """The net behind the ranking, for the terminal.
+
+    The console shows this and the CLI did not, which meant a capture with 72,710
+    frames the engine never scored printed one line saying "628761 packets" and
+    nothing else: the number read as complete coverage. Same facts, same refusal
+    to let an empty ranking pass for a clean capture.
+    """
+    c = result.get("coverage") or {}
+    bits = []
+    cand = c.get("candidates_scored")
+    if cand is not None:
+        bits.append("%s destination%s scored as check-in candidate%s"
+                    % (_count(cand), "" if cand == 1 else "s", "" if cand == 1 else "s"))
+        if c.get("candidates_discounted"):
+            bits.append("%s of them discounted on the destination's own name"
+                        % _count(c["candidates_discounted"]))
+    if c.get("tcp_flows") and not c.get("tcp_flows_with_handshake"):
+        bits.append("no TCP handshake, so no session could be built")
+    if c.get("sessions_built"):
+        bits.append("%s session%s built" % (_count(c["sessions_built"]),
+                                            "" if c["sessions_built"] == 1 else "s"))
+    if c.get("quic_unparsed"):
+        bits.append("%s UDP flow%s to a QUIC port did not parse"
+                    % (_count(c["quic_unparsed"]), "" if c["quic_unparsed"] == 1 else "s"))
+    if c.get("frames_skipped"):
+        bits.append(_skipped_phrase(c))
+    return "; ".join(bits)
+
+
 def _print_capture(result: dict, min_score: float) -> None:
     print("%s  (%s, %s, %d packet%s, %d flows, %s)"
           % (result["file"], _fmt_span(result["duration_s"]),
@@ -88,8 +140,25 @@ def _print_capture(result: dict, min_score: float) -> None:
         # remembered benign from a miss.
         print("  %d finding(s) held back by a case marked benign" % result["suppressed"])
     beacons = [b for b in result["beacons"] if b["score"] >= min_score]
+    sessions = [s for s in result.get("sessions", []) if s["score"] >= 50]
+    tunnels = [t for t in result.get("dns_tunnels", []) if t["score"] >= 50]
+    coverage = result.get("coverage") or {}
+    sentence = _coverage_sentence(result)
+    if sentence:
+        print("  coverage: %s" % sentence)
+    if not (beacons or sessions or tunnels):
+        # An empty ranking is an answer only if the reader can see the net that
+        # produced it. One line saying what was scored, then the sentence that
+        # refuses the other reading, so a quiet capture never looks like a clean one.
+        print("  no finding above the threshold; nothing here says this capture is clean,"
+              " it says what the tool could see")
     if beacons:
-        print("  beacons")
+        cand = coverage.get("candidates_scored")
+        if cand:
+            print("  beacons (%d of %d candidate destination%s at or above %.1f)"
+                  % (len(beacons), cand, "" if cand == 1 else "s", min_score))
+        else:
+            print("  beacons")
         print("  %5s  %-15s %-15s %5s %-9s %6s %8s %7s %-6s %s"
               % ("score", "client", "server", "port", "method", "events", "interval", "jitter", "tier", "context"))
         for b in beacons:
@@ -97,14 +166,12 @@ def _print_capture(result: dict, min_score: float) -> None:
             print("  %5.1f  %-15s %-15s %5d %-9s %6d %8.1f %6.1f%% %-6s %s"
                   % (b["score"], b["client"], b["server"], b["server_port"], b["method"],
                      b["events"], b["interval_median"], b["jitter_pct"], b["tier"], ctx[:38]))
-    sessions = [s for s in result.get("sessions", []) if s["score"] >= 50]
     if sessions:
         print("  sustained sessions")
         for s in sessions[:6]:
             print("  %5.1f  %-15s %-15s %5d  %6d pkts  %8s  %s"
                   % (s["score"], s["client"], s["server"], s["server_port"], s["packets"],
                      _fmt_span(s["duration_s"]), "; ".join(s["reasons"][:2])[:60]))
-    tunnels = [t for t in result.get("dns_tunnels", []) if t["score"] >= 50]
     if tunnels:
         print("  DNS tunnels")
         for t in tunnels[:5]:
@@ -309,8 +376,12 @@ def render_markdown(results: list[dict]) -> str:
     for r in results:
         lines.append("## %s" % r["file"])
         lines.append("")
-        lines.append("- packets: %d (%d parsed), flows: %d, duration: %s"
-                     % (r["packets_total"], r["packets_parsed"], r["flows"], _fmt_span(r["duration_s"])))
+        line = ("- packets: %d (%d parsed), flows: %d, duration: %s"
+                % (r["packets_total"], r["packets_parsed"], r["flows"], _fmt_span(r["duration_s"])))
+        coverage = r.get("coverage") or {}
+        if coverage.get("frames_skipped"):
+            line += "; " + _skipped_phrase(coverage)
+        lines.append(line)
         lines.append("- sha256: `%s`" % r["sha256"])
         lines.append("")
         beacons = [b for b in r["beacons"] if b["score"] >= 55]
@@ -327,6 +398,9 @@ def render_markdown(results: list[dict]) -> str:
         for t in tunnels:
             lines.append("- DNS tunnel candidate **%s** from %s: %d queries, %d unique names, score %.1f"
                          % (t["domain"], t["client"], t["queries"], t["unique_names"], t["score"]))
+        if not (beacons or tunnels):
+            lines.append("- no finding above the threshold; nothing here says this capture is clean,"
+                         " it says what the tool could see")
     return "\n".join(lines) + "\n"
 
 

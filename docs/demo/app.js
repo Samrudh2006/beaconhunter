@@ -365,7 +365,11 @@ function coverageNote(d) {
   if (c.frames_skipped) {
     const why = Object.entries(c.skipped_by_reason || {}).sort((a, b) => b[1] - a[1])
       .map(([k, v]) => `${v.toLocaleString()} ${k.replace(/_/g, " ")}`).join(", ");
-    bits.push(`${c.frames_skipped.toLocaleString()} of ${(c.frames || 0).toLocaleString()} frames could not be read${why ? " (" + why + ")" : ""}`);
+    // "not scored", not "could not be read": most of these frames were read
+    // perfectly well and are outside the detector's scope (a UDP frame on a
+    // non-QUIC port, a fragment). Saying they could not be read claims a failure
+    // the engine did not have.
+    bits.push(`${c.frames_skipped.toLocaleString()} of ${(c.frames || 0).toLocaleString()} frames not scored${why ? " (" + why + ")" : ""}`);
   }
   // A finding shown against the net that produced it: one hit out of forty
   // candidates and one hit out of one are different claims, and the reader should
