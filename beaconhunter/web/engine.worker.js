@@ -52,7 +52,10 @@ json.dumps(r)
 `);
       postMessage({ type: "result", json: out, ms: Date.now() - t0 });
     } catch (err) {
-      postMessage({ type: "error", error: String((err && err.message) || err) });
+      // A file the engine cannot read is not an engine that failed to load: the
+      // console has to be able to say which, because the two need different
+      // answers from the reader.
+      postMessage({ type: "error", kind: "analyse", error: String((err && err.message) || err) });
     }
     return;
   }

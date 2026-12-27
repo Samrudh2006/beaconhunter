@@ -71,7 +71,12 @@ async function startEngine() {
     if (m.type === "status") setEngine("loading", m.text);
     if (m.type === "ready") { engine.ready = true; engine.loading = false; engine.names = m.names || 0; setEngine("ready", "local"); }
     if (m.type === "ready" && !engine.names) setEngine("error", "no name list");
-    if (m.type === "error") { engine.loading = false; setEngine("error", "load failed"); if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; } toast("Engine failed to load: " + m.error, "bad"); }
+    if (m.type === "error" && m.kind === "analyse") {
+      // The engine is fine; the file is not. Say that, in the place the result
+      // would have gone, instead of reporting an engine failure.
+      if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; }
+      renderUnanalysable(m.error);
+    } else if (m.type === "error") { engine.loading = false; setEngine("error", "load failed"); if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; } toast("Engine failed to load: " + m.error, "bad"); }
     if (m.type === "result" && engine.pending) {
       const p = engine.pending; engine.pending = null; p.resolve(m);
     }
@@ -321,6 +326,20 @@ function renderCapture() {
   renderTable();
   renderDetail();
   if (state.replay.active) renderReplayUI();
+}
+
+function renderUnanalysable(reason) {
+  // The third case the coverage panel has to cover: a file nothing could be read
+  // from. The page must not fall back to the empty state, which reads as "nothing
+  // to see" rather than "nothing could be read".
+  const detail = $("#detail");
+  if (!detail) return;
+  detail.innerHTML = `<div class="detail-head"><div><h2>this file could not be analysed</h2>
+      <div class="file">${esc(reason || "unknown reason")}</div></div></div>
+    <div class="capture-warn" role="status"><b>nothing was scored, and that is not the same as a clean capture</b>
+      <ul><li>the engine reads pcap and pcapng files, with Ethernet, raw IP, Linux cooked capture (SLL and SLL2), loopback and null link types</li>
+      <li>a capture saved by a tool that wrote something else - a text export, a zip, a truncated download - fails here rather than scoring as an empty result</li></ul>
+      <span>Re-export the capture as .pcap or .pcapng and load it again.</span></div>`;
 }
 
 function coverageNote(d) {

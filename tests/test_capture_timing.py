@@ -98,3 +98,28 @@ class FrameAccountingTests(unittest.TestCase):
             coverage = json.load(fh)["coverage"]
         self.assertGreater(coverage["frames_skipped"], 0)
         self.assertIn("unreadable_link", coverage["skipped_by_reason"])
+
+
+class UnanalysableFileTests(unittest.TestCase):
+    """A file that is not a capture has to fail as a file, not as a capture.
+
+    The console used to report an engine load failure for this case and fall back
+    to the empty state, which reads as "nothing to see". The engine's message is
+    what the page shows, so it has to be a sentence about the file.
+    """
+
+    def test_a_file_that_is_not_a_capture_says_so(self):
+        import os
+        import tempfile
+        from beaconhunter import analyze
+        from beaconhunter.pcap import PcapError
+        handle, path = tempfile.mkstemp(suffix=".pcap")
+        os.close(handle)
+        with open(path, "wb") as fh:
+            fh.write(b"this is not a capture\n")
+        try:
+            with self.assertRaises(PcapError) as caught:
+                analyze.analyze_capture(path)
+            self.assertIn("not a pcap", str(caught.exception))
+        finally:
+            os.unlink(path)
