@@ -13,6 +13,11 @@ const API = { index: "/api/index.json", eval: "/api/eval.json", capture: (id) =>
 const CASES_KEY = "beaconhunter.cases.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Numbers are grouped the same way everywhere on the page, and the same way the CLI
+// groups them: 628,761, never 6,28,761. A bare toLocaleString() follows the browser's
+// locale, so a reader in India saw lakh grouping on a page written for an audience
+// that reads 6,28,761 as a typo - and the same figure appeared in two styles in two
+// places. Pin the locale at the call site so a default cannot creep back in.
 const num = (v, d = 1) => (v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(d));
 function dur(s) {
   if (s == null) return "–";
@@ -153,7 +158,7 @@ function renderSidebar() {
     return `<li data-id="${esc(cap.id)}" class="${state.meta && state.meta.id === cap.id ? "active" : ""}">
       <div class="cap-top"><span class="cap-name">${esc(cap.family || cap.file)}</span>
       <span class="badge ${esc(cap.kind)}">${esc(cap.kind)}</span></div>
-      <div class="cap-sub">${esc(dur(cap.duration_s))} · ${cap.flows.toLocaleString()} flows · ${flags} flagged</div></li>`;
+      <div class="cap-sub">${esc(dur(cap.duration_s))} · ${cap.flows.toLocaleString("en-US")} flows · ${flags} flagged</div></li>`;
   }).join("");
   ul.querySelectorAll("li").forEach((li) => { li.onclick = () => openCapture(li.dataset.id); });
   const yours = $("#your-captures");
@@ -278,8 +283,8 @@ function renderCapture() {
       <span class="badge ${esc(meta.kind || "malware")}">${esc(meta.kind || "")}</span>
     </div>
     <div class="chips">
-      <span class="chip">packets <b>${(d.packets_total || 0).toLocaleString()}</b></span>
-      <span class="chip">flows <b>${(d.flows || 0).toLocaleString()}</b></span>
+      <span class="chip">packets <b>${(d.packets_total || 0).toLocaleString("en-US")}</b></span>
+      <span class="chip">flows <b>${(d.flows || 0).toLocaleString("en-US")}</b></span>
       <span class="chip">duration <b>${dur(d.duration_s)}</b></span>
       <span class="chip">hosts <b>${esc((d.monitored_hosts || []).join(", ") || "–")}</b></span>
       <span class="chip">findings <b>${flagged}</b></span>
@@ -363,29 +368,29 @@ function coverageNote(d) {
   const c = d && d.coverage;
   if (!c) return "";
   const bits = [];
-  bits.push(`${(c.flows || 0).toLocaleString()} flows (${(c.tcp_flows || 0).toLocaleString()} TCP, ${(c.udp_flows || 0).toLocaleString()} UDP)`);
-  bits.push(`${(c.candidates_scored || 0).toLocaleString()} destination${c.candidates_scored === 1 ? "" : "s"} scored as ${c.candidates_scored === 1 ? "a check-in candidate" : "check-in candidates"}`);
+  bits.push(`${(c.flows || 0).toLocaleString("en-US")} flows (${(c.tcp_flows || 0).toLocaleString("en-US")} TCP, ${(c.udp_flows || 0).toLocaleString("en-US")} UDP)`);
+  bits.push(`${(c.candidates_scored || 0).toLocaleString("en-US")} destination${c.candidates_scored === 1 ? "" : "s"} scored as ${c.candidates_scored === 1 ? "a check-in candidate" : "check-in candidates"}`);
   if (c.candidates_discounted) bits.push(`${c.candidates_discounted} of them discounted on the destination's own name`);
   if (c.tcp_flows && !c.tcp_flows_with_handshake) bits.push("no TCP handshake, so no session could be built");
-  if (c.sessions_built) bits.push(`${c.sessions_built.toLocaleString()} sessions built`);
+  if (c.sessions_built) bits.push(`${c.sessions_built.toLocaleString("en-US")} sessions built`);
   if (c.excluded_browser_stack) bits.push(`${c.excluded_browser_stack} dropped as a browser stack (ALPN h2)`);
   if (c.quic_flows) bits.push(`${c.quic_flows} QUIC flows scored on timing only`);
   if (c.quic_unparsed) bits.push(`${c.quic_unparsed} UDP flows to a QUIC port did not parse`);
-  if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString()} DNS queries`);
+  if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString("en-US")} DNS queries`);
   if (c.frames_skipped) {
     const why = Object.entries(c.skipped_by_reason || {}).sort((a, b) => b[1] - a[1])
-      .map(([k, v]) => `${v.toLocaleString()} ${SKIP_LABELS[k] || k.replace(/_/g, " ")}`).join(", ");
+      .map(([k, v]) => `${v.toLocaleString("en-US")} ${SKIP_LABELS[k] || k.replace(/_/g, " ")}`).join(", ");
     // "not scored", not "could not be read": most of these frames were read
     // perfectly well and are outside the detector's scope (a UDP frame on a
     // non-QUIC port, a fragment). Saying they could not be read claims a failure
     // the engine did not have.
-    bits.push(`${c.frames_skipped.toLocaleString()} of ${(c.frames || 0).toLocaleString()} frames not scored${why ? " (" + why + ")" : ""}`);
+    bits.push(`${c.frames_skipped.toLocaleString("en-US")} of ${(c.frames || 0).toLocaleString("en-US")} frames not scored${why ? " (" + why + ")" : ""}`);
   }
   // A finding shown against the net that produced it: one hit out of forty
   // candidates and one hit out of one are different claims, and the reader should
   // be able to tell which they are looking at without opening another page.
   const flagged = findings().length;
-  bits.push(`${flagged} finding${flagged === 1 ? "" : "s"} from ${(c.candidates_scored || 0).toLocaleString()} candidate destination${c.candidates_scored === 1 ? "" : "s"}`);
+  bits.push(`${flagged} finding${flagged === 1 ? "" : "s"} from ${(c.candidates_scored || 0).toLocaleString("en-US")} candidate destination${c.candidates_scored === 1 ? "" : "s"}`);
   return `<div class="capture-note coverage" role="status">
     <b>what this capture contains, and what was not scored</b>
     <span>${esc(bits.join(" · "))}. Nothing here says the capture is clean; it says what the tool could see.</span></div>`;
@@ -474,7 +479,7 @@ function renderTable() {
   wrap.innerHTML = `<table><thead><tr>
     <th>score</th><th>detector</th><th>flow</th><th>port</th><th>interval</th><th>context</th><th>status</th><th class="actions-col">actions</th>
   </tr></thead><tbody>${rows.map((f, i) => {
-    const extra = f.det === "beacon" ? `${num(f.raw.interval_median, 2)}s` : f.det === "session" ? `${(f.raw.packets || 0).toLocaleString()} pkts` : `${f.raw.queries} q`;
+    const extra = f.det === "beacon" ? `${num(f.raw.interval_median, 2)}s` : f.det === "session" ? `${(f.raw.packets || 0).toLocaleString("en-US")} pkts` : `${f.raw.queries} q`;
     return `<tr data-i="${i}" class="${state.selected === i ? "sel" : ""}">
       <td data-label="score"><span class="score ${esc(f.tier)}">${num(f.score)}</span></td>
       <td data-label="detector">${esc(f.det)}</td>
@@ -568,8 +573,8 @@ function renderDetail() {
       <dt>method</dt><dd>${esc(f.raw.method)}${f.raw.sessions > 1 ? " · " + f.raw.sessions + " sessions" : ""}</dd>
       <dt>server</dt><dd>${esc(f.raw.sni || "no SNI")}${f.raw.asn && f.raw.asn.asn ? " · AS" + f.raw.asn.asn + " " + esc(f.raw.asn.org || "") : ""}</dd>`
     : f.det === "session" ? `
-      <dt>packets / duration</dt><dd>${(f.raw.packets || 0).toLocaleString()} · ${dur(f.raw.duration_s)}</dd>
-      <dt>bytes</dt><dd>${(f.raw.client_bytes || 0).toLocaleString()} out / ${(f.raw.server_bytes || 0).toLocaleString()} in</dd>
+      <dt>packets / duration</dt><dd>${(f.raw.packets || 0).toLocaleString("en-US")} · ${dur(f.raw.duration_s)}</dd>
+      <dt>bytes</dt><dd>${(f.raw.client_bytes || 0).toLocaleString("en-US")} out / ${(f.raw.server_bytes || 0).toLocaleString("en-US")} in</dd>
       <dt>server</dt><dd>${esc(f.raw.sni || "no SNI")}</dd>`
     : `
       <dt>queries</dt><dd>${f.raw.queries} for ${f.raw.unique_names} unique names</dd>
@@ -581,7 +586,7 @@ function renderDetail() {
       ${statusBadge(f)}
     </div>
     <dl class="kv">${facts}
-      ${(state.data && state.data.coverage) ? `<dt>net</dt><dd>this capture scored ${(state.data.coverage.candidates_scored || 0).toLocaleString()} candidate destination${state.data.coverage.candidates_scored === 1 ? "" : "s"} and flagged ${findings().length}</dd>` : ""}
+      ${(state.data && state.data.coverage) ? `<dt>net</dt><dd>this capture scored ${(state.data.coverage.candidates_scored || 0).toLocaleString("en-US")} candidate destination${state.data.coverage.candidates_scored === 1 ? "" : "s"} and flagged ${findings().length}</dd>` : ""}
     </dl>
     ${f.det === "beacon" ? `<h3 style="margin-top:14px">Interval histogram</h3><canvas id="hist" height="110"></canvas>
       <h3 style="margin-top:14px">Check-in timeline</h3><canvas id="time" height="70"></canvas>` : ""}
@@ -971,8 +976,8 @@ function renderOverview(wrap) {
     ["malware traffic", kinds.malware || 0],
     ["benign", kinds.benign || 0],
     ["DNS tunnel", kinds.dnstunnel || 0],
-    ["packets", sum("packets").toLocaleString()],
-    ["flows", sum("flows").toLocaleString()],
+    ["packets", sum("packets").toLocaleString("en-US")],
+    ["flows", sum("flows").toLocaleString("en-US")],
   ];
   const el = document.querySelector("#ov-stats");
   if (el) el.innerHTML = cells.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
