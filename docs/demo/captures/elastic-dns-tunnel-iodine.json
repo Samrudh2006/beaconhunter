@@ -102,7 +102,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
+  "commit": "9bae4331872acd458fa6ff5dc1ae47adb55e15d0"
  },
  "linktypes": [
   1
@@ -119,7 +119,13 @@
   "dns_queries": 222,
   "excluded_browser_stack": 0,
   "quic_flows": 0,
-  "quic_unparsed": 0
+  "quic_unparsed": 0,
+  "frames": 438,
+  "frames_parsed": 434,
+  "frames_skipped": 4,
+  "skipped_by_reason": {
+   "unreadable_link": 4
+  }
  },
  "tcp_flows": 0,
  "tcp_flows_with_handshake": 0,

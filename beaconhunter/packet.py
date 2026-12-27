@@ -139,6 +139,40 @@ def _mac_and_offset(linktype: int, data: bytes) -> Optional[tuple[int, int]]:
     return None
 
 
+def skip_reason(linktype: int, data: bytes) -> str:
+    """Why parse() would refuse this frame, in one word, for the coverage count.
+
+    A capture where the engine skipped a fifth of the frames currently reads
+    exactly like one where it saw everything, so the skips are counted and named.
+    This re-reads only the few bytes the decision depends on and is called only
+    for frames parse() already refused.
+    """
+    layer = _mac_and_offset(linktype, data)
+    if layer is None:
+        return "unreadable_link"
+    ethertype, offset = layer
+    if ethertype == 0x0800:
+        if len(data) < offset + 20:
+            return "truncated_header"
+        if data[offset] >> 4 != 4:
+            return "not_ipv4"
+        ihl = (data[offset] & 0x0F) * 4
+        if ihl < 20:
+            return "truncated_header"
+        frag = struct.unpack("!H", data[offset + 6:offset + 8])[0]
+        if frag & 0x1FFF:
+            return "fragment"
+        proto = data[offset + 9]
+        if proto not in (6, 17):
+            return "not_tcp_or_udp"
+        return "truncated_header"
+    if ethertype == 0x86DD:
+        if len(data) < offset + 40:
+            return "truncated_header"
+        return "ipv6_unparsed"
+    return "not_ip"
+
+
 def parse(ts: float, linktype: int, data: bytes, payload_cap: int = 1600) -> Optional[Packet]:
     """Decode one frame.  Returns None for anything that is not IPv4/IPv6 TCP/UDP."""
     layer = _mac_and_offset(linktype, data)

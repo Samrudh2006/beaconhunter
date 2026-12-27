@@ -450,6 +450,7 @@ def analyze_capture(
     scan: dict = {}
     ip_names: dict[str, list[str]] = {}
     first_seen_by_ip: dict[str, float] = {}
+    skipped: dict[str, int] = {}
     for rec in pcap.iter_records(path, scan):
         total += 1
         if linktype is None:
@@ -459,6 +460,11 @@ def analyze_capture(
         last_ts = rec.ts
         p = pkt.parse(rec.ts, rec.linktype, rec.data)
         if p is None:
+            # Counted, not dropped quietly: a capture where a fifth of the frames
+            # were unreadable has to be distinguishable from one where they were
+            # all read, and the reason belongs in the count.
+            reason = pkt.skip_reason(rec.linktype, rec.data)
+            skipped[reason] = skipped.get(reason, 0) + 1
             continue
         parsed += 1
         if p.proto == 17 and (p.sport == 53 or p.dport == 53) and p.payload:
@@ -958,6 +964,10 @@ def analyze_capture(
             "excluded_browser_stack": (excluded.get("browser_stack") or {}).get("dropped", 0),
             "quic_flows": len(quic_flows),
             "quic_unparsed": quic_unparsed,
+            "frames": total,
+            "frames_parsed": parsed,
+            "frames_skipped": total - parsed,
+            "skipped_by_reason": dict(sorted(skipped.items())),
         },
         "tcp_flows": tcp_flows,
         "tcp_flows_with_handshake": tcp_with_handshake,

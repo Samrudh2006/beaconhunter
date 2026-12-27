@@ -339,6 +339,11 @@ function coverageNote(d) {
   if (c.quic_flows) bits.push(`${c.quic_flows} QUIC flows scored on timing only`);
   if (c.quic_unparsed) bits.push(`${c.quic_unparsed} UDP flows to a QUIC port did not parse`);
   if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString()} DNS queries`);
+  if (c.frames_skipped) {
+    const why = Object.entries(c.skipped_by_reason || {}).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${v.toLocaleString()} ${k.replace(/_/g, " ")}`).join(", ");
+    bits.push(`${c.frames_skipped.toLocaleString()} of ${(c.frames || 0).toLocaleString()} frames could not be read${why ? " (" + why + ")" : ""}`);
+  }
   // A finding shown against the net that produced it: one hit out of forty
   // candidates and one hit out of one are different claims, and the reader should
   // be able to tell which they are looking at without opening another page.

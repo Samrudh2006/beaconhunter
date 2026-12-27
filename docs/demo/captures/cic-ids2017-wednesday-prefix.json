@@ -12,8 +12,8 @@
  "duration_s": 204.0,
  "elapsed_s": 1.2,
  "timing": {
-  "ingest_s": 1.002,
-  "scoring_s": 0.167,
+  "ingest_s": 0.997,
+  "scoring_s": 0.172,
   "total_s": 1.169
  },
  "monitored_hosts": [
@@ -2189,7 +2189,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6c4262b0cd4201bc8e2a3d9585ccebb7768d44ab"
+  "commit": "9bae4331872acd458fa6ff5dc1ae47adb55e15d0"
  },
  "linktypes": [
   1
@@ -2208,7 +2208,16 @@
   "dns_queries": 798,
   "excluded_browser_stack": 5,
   "quic_flows": 0,
-  "quic_unparsed": 0
+  "quic_unparsed": 0,
+  "frames": 167094,
+  "frames_parsed": 166496,
+  "frames_skipped": 598,
+  "skipped_by_reason": {
+   "fragment": 8,
+   "ipv6_unparsed": 121,
+   "not_tcp_or_udp": 7,
+   "unreadable_link": 462
+  }
  },
  "tcp_flows": 183,
  "tcp_flows_with_handshake": 158,

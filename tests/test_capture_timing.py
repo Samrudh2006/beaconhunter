@@ -73,3 +73,28 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(coverage["tcp_flows_with_handshake"], 0)
         self.assertEqual(coverage["candidates_scored"], 0)
         self.assertEqual(coverage["sessions_built"], 0)
+
+
+class FrameAccountingTests(unittest.TestCase):
+    """Frames the engine could not read are counted, not dropped quietly.
+
+    A capture where a fifth of the frames were unreadable has to be
+    distinguishable from one where they were all read; these are the invariants
+    the count has to keep.
+    """
+
+    def test_the_frame_counts_add_up_on_a_committed_capture(self):
+        import json
+        path = os.path.join(ROOT, "results", "captures", "mta-2026-12-10-downthedrain.json")
+        with open(path, encoding="utf-8") as fh:
+            coverage = json.load(fh)["coverage"]
+        self.assertEqual(coverage["frames"], coverage["frames_parsed"] + coverage["frames_skipped"])
+        self.assertEqual(coverage["frames_skipped"], sum(coverage["skipped_by_reason"].values()))
+
+    def test_a_capture_with_unreadable_frames_names_why(self):
+        import json
+        path = os.path.join(ROOT, "results", "captures", "mta-2026-12-10-downthedrain.json")
+        with open(path, encoding="utf-8") as fh:
+            coverage = json.load(fh)["coverage"]
+        self.assertGreater(coverage["frames_skipped"], 0)
+        self.assertIn("unreadable_link", coverage["skipped_by_reason"])
