@@ -107,7 +107,7 @@ def measure() -> dict:
     recall = tp / (tp + fn) if tp + fn else 0.0
     return {
         "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
-        "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
+        "measured_on": "leave-one-capture-out over the %d committed captures, thresholds picked per fold" % len(json.load(open(os.path.join(ROOT, "data", "manifest.json")))["captures"]),
         "gated": {"tp": tp, "fp": fp, "fn": fn, "precision": round(precision, 3), "recall": round(recall, 3)},
         "dropped": dropped,
         "labelled_endpoint_asns": labelled_asns,

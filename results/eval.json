@@ -6,14 +6,14 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "combined": {
-  "tp": 18,
+  "tp": 20,
   "fp": 13,
-  "fn": 1,
-  "captures_detected": 14,
-  "malware_captures": 15,
+  "fn": 2,
+  "captures_detected": 16,
+  "malware_captures": 17,
   "endpoints": [
    {
     "capture": "mta-2026-01-22-remcos",
@@ -198,12 +198,37 @@
     "port": null,
     "detected": false,
     "detectors": []
+   },
+   {
+    "capture": "mta-2026-12-09-smartapesg",
+    "ip": "92.118.234.152",
+    "port": 443,
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
+   },
+   {
+    "capture": "mta-2026-12-09-smartapesg",
+    "ip": "45.84.222.15",
+    "port": 443,
+    "detected": false,
+    "detectors": []
+   },
+   {
+    "capture": "mta-2026-12-10-downthedrain",
+    "ip": "83.141.88.113",
+    "port": 8133,
+    "detected": true,
+    "detectors": [
+     "session"
+    ]
    }
   ],
-  "endpoints_matched": 18,
-  "endpoints_total": 19,
-  "precision": 0.581,
-  "recall": 0.947
+  "endpoints_matched": 20,
+  "endpoints_total": 22,
+  "precision": 0.606,
+  "recall": 0.909
  },
  "dns": {
   "captures": 1,
@@ -212,15 +237,15 @@
   "benign_false_positives": 3
  },
  "sessions": {
-  "tp": 16,
+  "tp": 18,
   "fp": 0,
-  "fn": 3,
-  "endpoints_matched": 16,
-  "endpoints_total": 19,
-  "captures_detected": 13,
-  "malware_captures": 15,
+  "fn": 4,
+  "endpoints_matched": 18,
+  "endpoints_total": 22,
+  "captures_detected": 15,
+  "malware_captures": 17,
   "precision": 1.0,
-  "recall": 0.842
+  "recall": 0.818
  },
  "intel": {
   "popular": {
@@ -239,135 +264,135 @@
  "thresholds": [
   {
    "threshold": 40,
-   "tp": 10,
-   "fp": 32,
-   "fn": 10,
-   "endpoints_matched": 9,
-   "endpoints_total": 19,
-   "precision": 0.238,
-   "recall": 0.474,
-   "captures_detected": 8,
-   "malware_captures": 15
+   "tp": 11,
+   "fp": 33,
+   "fn": 12,
+   "endpoints_matched": 10,
+   "endpoints_total": 22,
+   "precision": 0.25,
+   "recall": 0.455,
+   "captures_detected": 9,
+   "malware_captures": 17
   },
   {
    "threshold": 45,
    "tp": 10,
-   "fp": 26,
-   "fn": 10,
+   "fp": 27,
+   "fn": 13,
    "endpoints_matched": 9,
-   "endpoints_total": 19,
-   "precision": 0.278,
-   "recall": 0.474,
+   "endpoints_total": 22,
+   "precision": 0.27,
+   "recall": 0.409,
    "captures_detected": 8,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 50,
    "tp": 9,
-   "fp": 17,
-   "fn": 11,
+   "fp": 18,
+   "fn": 14,
    "endpoints_matched": 8,
-   "endpoints_total": 19,
-   "precision": 0.346,
-   "recall": 0.421,
+   "endpoints_total": 22,
+   "precision": 0.333,
+   "recall": 0.364,
    "captures_detected": 7,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 55,
    "tp": 9,
    "fp": 13,
-   "fn": 11,
+   "fn": 14,
    "endpoints_matched": 8,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 0.409,
-   "recall": 0.421,
+   "recall": 0.364,
    "captures_detected": 7,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 60,
    "tp": 7,
    "fp": 6,
-   "fn": 13,
+   "fn": 16,
    "endpoints_matched": 6,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 0.538,
-   "recall": 0.316,
+   "recall": 0.273,
    "captures_detected": 6,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 65,
    "tp": 6,
    "fp": 5,
-   "fn": 13,
+   "fn": 16,
    "endpoints_matched": 6,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 0.545,
-   "recall": 0.316,
+   "recall": 0.273,
    "captures_detected": 6,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 70,
    "tp": 4,
    "fp": 2,
-   "fn": 15,
+   "fn": 18,
    "endpoints_matched": 4,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 0.667,
-   "recall": 0.211,
+   "recall": 0.182,
    "captures_detected": 4,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 75,
    "tp": 2,
    "fp": 1,
-   "fn": 17,
+   "fn": 20,
    "endpoints_matched": 2,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 0.667,
-   "recall": 0.105,
+   "recall": 0.091,
    "captures_detected": 2,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 80,
    "tp": 2,
    "fp": 0,
-   "fn": 17,
+   "fn": 20,
    "endpoints_matched": 2,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 1.0,
-   "recall": 0.105,
+   "recall": 0.091,
    "captures_detected": 2,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 85,
    "tp": 2,
    "fp": 0,
-   "fn": 17,
+   "fn": 20,
    "endpoints_matched": 2,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 1.0,
-   "recall": 0.105,
+   "recall": 0.091,
    "captures_detected": 2,
-   "malware_captures": 15
+   "malware_captures": 17
   },
   {
    "threshold": 90,
    "tp": 1,
    "fp": 0,
-   "fn": 18,
+   "fn": 21,
    "endpoints_matched": 1,
-   "endpoints_total": 19,
+   "endpoints_total": 22,
    "precision": 1.0,
-   "recall": 0.053,
+   "recall": 0.045,
    "captures_detected": 1,
-   "malware_captures": 15
+   "malware_captures": 17
   }
  ],
  "captures": [
@@ -3751,6 +3776,202 @@
       "name_length": 0.11785714285714288,
       "entropy": 0.36666666666666653,
       "rate": 1.0,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
+    }
+   ],
+   "tunnel_domain": null
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "status": "ok",
+   "kind": "malware",
+   "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
+   "duration_s": 1081.9,
+   "flows": 73,
+   "beacons": [
+    {
+     "server": "104.197.108.2",
+     "port": 443,
+     "score": 14.7,
+     "interval": 49.98,
+     "events": 5,
+     "method": "reconnect",
+     "sni": "nevercenter.com",
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "45.84.222.15",
+     "port": 443,
+     "score": 11.7,
+     "interval": 1.31,
+     "events": 6,
+     "method": "reconnect",
+     "sni": "shared1hub.net",
+     "tier": "none",
+     "is_c2": true
+    }
+   ],
+   "sessions": [
+    {
+     "server": "92.118.234.152",
+     "port": 443,
+     "score": 55.0,
+     "packets": 29885,
+     "duration_s": 1005.5,
+     "is_c2": true
+    },
+    {
+     "server": "51.194.112.216",
+     "port": 443,
+     "score": 45.0,
+     "packets": 1938,
+     "duration_s": 122.8,
+     "is_c2": false
+    }
+   ],
+   "dns_top": [
+    {
+     "client": "10.12.9.101",
+     "domain": "msftncsi.com",
+     "queries": 12,
+     "unique_names": 2,
+     "mean_subdomain_len": 3.8,
+     "max_subdomain_len": 4,
+     "mean_entropy": 1.9,
+     "max_qname_len": 17,
+     "txt_share": 0.0,
+     "queries_per_minute": 5.1,
+     "response_bytes": 0,
+     "first_seen": 1796840700.163,
+     "last_seen": 1796840842.345,
+     "score": 4.3,
+     "tier": "none",
+     "reasons": [
+      "12 queries for 2 unique names in 2 min"
+     ],
+     "sample_names": [
+      "dns.msftncsi.com",
+      "ipv6.msftncsi.com",
+      "ipv6.msftncsi.com"
+     ],
+     "components": {
+      "unique_ratio": 0.16666666666666666,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.255,
+      "record_types": 0.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
+    }
+   ],
+   "tunnel_domain": null
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "status": "ok",
+   "kind": "malware",
+   "family": "DownTheDRAIN infostealer",
+   "duration_s": 5011.2,
+   "flows": 252,
+   "beacons": [
+    {
+     "server": "17.57.144.93",
+     "port": 5223,
+     "score": 52.4,
+     "interval": 28.62,
+     "events": 10,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "low",
+     "is_c2": false
+    },
+    {
+     "server": "83.141.88.113",
+     "port": 8133,
+     "score": 40.9,
+     "interval": 1.27,
+     "events": 89,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": true
+    },
+    {
+     "server": "208.95.112.1",
+     "port": 80,
+     "score": 19.9,
+     "interval": 14.99,
+     "events": 8,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "83.141.88.113",
+     "port": 8133,
+     "score": 12.7,
+     "interval": 1.94,
+     "events": 7,
+     "method": "single-flow",
+     "sni": null,
+     "tier": "none",
+     "is_c2": true
+    }
+   ],
+   "sessions": [
+    {
+     "server": "83.141.88.113",
+     "port": 8133,
+     "score": 90.0,
+     "packets": 1373,
+     "duration_s": 4605.8,
+     "is_c2": true
+    },
+    {
+     "server": "2.56.127.220",
+     "port": 80,
+     "score": 45.0,
+     "packets": 34726,
+     "duration_s": 6.6,
+     "is_c2": false
+    }
+   ],
+   "dns_top": [
+    {
+     "client": "10.12.10.232",
+     "domain": "apple.com",
+     "queries": 40,
+     "unique_names": 16,
+     "mean_subdomain_len": 7.8,
+     "max_subdomain_len": 23,
+     "mean_entropy": 2.34,
+     "max_qname_len": 33,
+     "txt_share": 0.0,
+     "queries_per_minute": 0.5,
+     "response_bytes": 0,
+     "first_seen": 1796865180.793,
+     "last_seen": 1796869617.015,
+     "score": 9.2,
+     "tier": "none",
+     "reasons": [
+      "40 queries for 16 unique names in 74 min"
+     ],
+     "sample_names": [
+      "itunes.apple.com",
+      "itunes.apple.com",
+      "ocsp2.apple.com"
+     ],
+     "components": {
+      "unique_ratio": 0.4,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.025,
       "record_types": 0.0,
       "qname_length": 0.0
      },

@@ -1,6 +1,6 @@
 {
  "file": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
- "path": "/tmp/bh-corpus/2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+ "path": "/tmp/corpus/2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
  "sha256": "d6d892b8901d1148a023256bc86ad52be02deb5ad59296dadada3b5a80ab55fe",
  "size_bytes": 47616358,
  "linktype": 1,
@@ -429,7 +429,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

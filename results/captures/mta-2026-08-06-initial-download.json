@@ -1,6 +1,6 @@
 {
  "file": "2026-08-06-example-of-initial-file-download.pcap",
- "path": "/tmp/bh-corpus/2026-08-06-example-of-initial-file-download.pcap",
+ "path": "/tmp/corpus/2026-08-06-example-of-initial-file-download.pcap",
  "sha256": "c64c82c5de7dcfed2e57abc7530544efa3951036485f0b3be5dda965ae3deecc",
  "size_bytes": 1216167,
  "linktype": 1,
@@ -126,7 +126,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

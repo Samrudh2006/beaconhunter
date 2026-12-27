@@ -1,6 +1,6 @@
 {
  "file": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
- "path": "/tmp/bh-corpus/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+ "path": "/tmp/corpus/2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
  "sha256": "2bf9b92fc6399249943cd4669d5a187fceecb27c3fc9371443d286c32c2d1441",
  "size_bytes": 44942644,
  "linktype": 1,
@@ -1671,7 +1671,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

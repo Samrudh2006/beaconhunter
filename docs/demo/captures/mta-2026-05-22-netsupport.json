@@ -1,6 +1,6 @@
 {
  "file": "2026-05-22-SmartApeSG-activity.pcap",
- "path": "/tmp/bh-corpus/2026-05-22-SmartApeSG-activity.pcap",
+ "path": "/tmp/corpus/2026-05-22-SmartApeSG-activity.pcap",
  "sha256": "ecfd1c75d3e1688052f4260b89af5ac627aa3aacd8d72008a788eee1c286d75d",
  "size_bytes": 63855660,
  "linktype": 1,
@@ -1370,7 +1370,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

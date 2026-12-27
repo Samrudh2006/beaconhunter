@@ -25,6 +25,31 @@ def _get(url: str, dest: str) -> None:
         fh.write(resp.read())
 
 
+def _get_range(url: str, dest: str, limit: int) -> None:
+    """Fetch the first `limit` bytes of a file, and no more.
+
+    Two of the benign captures are 200 MB prefixes of multi-gigabyte day
+    captures: the whole file is not what the corpus scores, and pulling it
+    would cost gigabytes for a prefix that is already measured.  A Range
+    request asks the publisher for exactly the bytes the prefix is, so a
+    fresh clone rebuilds the same file the results name, byte for byte.
+    """
+    req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-%d" % (limit - 1)})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        if resp.status != 206:
+            raise RuntimeError("server answered %d, not a partial response" % resp.status)
+        written = 0
+        with open(dest, "wb") as fh:
+            while written < limit:
+                chunk = resp.read(min(1 << 20, limit - written))
+                if not chunk:
+                    break
+                fh.write(chunk)
+                written += len(chunk)
+    if written != limit:
+        raise RuntimeError("asked for %d bytes, got %d" % (limit, written))
+
+
 def intel(dest: str = "data") -> None:
     os.makedirs(dest, exist_ok=True)
     print("Tranco top-1M ...")
@@ -79,6 +104,17 @@ def captures(manifest_path: str = "data/manifest.json", dest: str = "captures", 
         url, password = _download_url(entry)
         if entry.get("download"):
             url = entry["download"]
+        prefix = entry.get("prefix_bytes")
+        if prefix and not url.endswith(".zip"):
+            print("fetch %s (first %d bytes)" % (url, prefix))
+            try:
+                _get_range(url, target, prefix)
+                print("  -> %s" % entry["file"])
+            except Exception as exc:  # noqa: BLE001 - report and continue
+                print("  failed: %s" % exc, file=sys.stderr)
+                if os.path.exists(target) and os.path.getsize(target) == 0:
+                    os.remove(target)
+            continue
         if not url.endswith(".zip"):
             print("fetch %s" % url)
             try:

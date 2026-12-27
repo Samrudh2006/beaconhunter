@@ -1,0 +1,666 @@
+{
+ "file": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+ "path": "/tmp/corpus/2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+ "sha256": "abce979c7cbb3db71287a612957c767d2e8fb2edc75277db121278951f4d6db0",
+ "size_bytes": 50495538,
+ "linktype": 1,
+ "packets_total": 45934,
+ "packets_parsed": 45802,
+ "flows": 252,
+ "start_ts": 1796865158.728,
+ "end_ts": 1796870169.888,
+ "duration_s": 5011.2,
+ "elapsed_s": 0.3,
+ "monitored_hosts": [
+  "10.12.10.232"
+ ],
+ "beacons": [
+  {
+   "client": "10.12.10.232",
+   "server": "17.57.144.93",
+   "server_port": 5223,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796865191.04,
+   "last_seen": 1796868792.637,
+   "packets": 16,
+   "bytes": 3078,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 714,
+    "org": "APPLE-ENGINEERING - Apple Inc."
+   },
+   "timeline": [
+    0.0,
+    0.04,
+    894.46,
+    894.51,
+    2047.73,
+    2047.74,
+    2104.93,
+    2104.99,
+    3601.54,
+    3601.6
+   ],
+   "score": 52.4,
+   "tier": "low",
+   "interval_median": 28.62,
+   "jitter_pct": 0.0,
+   "events": 10,
+   "span_seconds": 3601.6,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.667,
+   "components": {
+    "regularity": 0.55,
+    "volume": 1.0,
+    "payload": 0.667,
+    "rarity": 1.0,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "10 events over 60 min, median gap 28.6s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "non-standard destination port 5223"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.12.10.232",
+   "server": "83.141.88.113",
+   "server_port": 8133,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 89,
+   "first_seen": 1796865252.339,
+   "last_seen": 1796865252.85,
+   "packets": 10,
+   "bytes": 1765,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.17,
+    0.17,
+    0.36,
+    0.36,
+    0.51
+   ],
+   "score": 40.9,
+   "tier": "none",
+   "interval_median": 1.27,
+   "jitter_pct": 17.5,
+   "events": 89,
+   "span_seconds": 4820.7,
+   "beat_coverage": 0.517,
+   "payload_consistency": 0.213,
+   "components": {
+    "regularity": 0.567,
+    "volume": 1.0,
+    "payload": 0.213,
+    "rarity": 0.182,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "89 events over 80 min, median gap 1.3s",
+    "non-standard destination port 8133"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 46
+    },
+    {
+     "beats": 2,
+     "count": 5
+    },
+    {
+     "beats": 3,
+     "count": 2
+    },
+    {
+     "beats": 4,
+     "count": 1
+    },
+    {
+     "beats": 5,
+     "count": 1
+    },
+    {
+     "beats": 6,
+     "count": 32
+    }
+   ]
+  },
+  {
+   "client": "10.12.10.232",
+   "server": "208.95.112.1",
+   "server_port": 80,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796865262.413,
+   "last_seen": 1796865352.649,
+   "packets": 12,
+   "bytes": 1139,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 1.0,
+   "asn": {
+    "asn": 53334,
+    "org": "TUT-AS - Total Uptime Technologies, LLC"
+   },
+   "timeline": [
+    0.0,
+    0.08,
+    0.08,
+    0.16,
+    30.16,
+    60.25,
+    90.16,
+    90.24
+   ],
+   "score": 19.9,
+   "tier": "none",
+   "interval_median": 14.99,
+   "jitter_pct": 0.0,
+   "events": 8,
+   "span_seconds": 90.2,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.602,
+    "payload": 0.0,
+    "rarity": 1.0,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "8 events over 2 min, median gap 15.0s",
+    "jitter 0.0% of the interval",
+    "destination is rarely contacted by this host",
+    "SNI ip-api.com is popular web infrastructure (Tranco rank 360)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 3
+    },
+    {
+     "beats": 2,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "client": "10.12.10.232",
+   "server": "83.141.88.113",
+   "server_port": 8133,
+   "proto": "TCP",
+   "method": "single-flow",
+   "sessions": 1,
+   "first_seen": 1796865309.262,
+   "last_seen": 1796865319.441,
+   "packets": 13,
+   "bytes": 3487,
+   "ja3": null,
+   "ja3s": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {},
+   "timeline": [
+    0.0,
+    0.16,
+    3.84,
+    3.84,
+    4.04,
+    10.03,
+    10.03
+   ],
+   "score": 12.7,
+   "tier": "none",
+   "interval_median": 1.94,
+   "jitter_pct": 0.0,
+   "events": 7,
+   "span_seconds": 10.0,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.55,
+    "volume": 0.117,
+    "payload": 0.0,
+    "rarity": 0.182,
+    "anomaly": 0.55
+   },
+   "reasons": [
+    "7 events over 10s, median gap 1.9s",
+    "jitter 0.0% of the interval",
+    "non-standard destination port 8133"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 2
+    },
+    {
+     "beats": 2,
+     "count": 1
+    },
+    {
+     "beats": 3,
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 0
+  }
+ },
+ "sessions": [
+  {
+   "client": "10.12.10.232",
+   "server": "83.141.88.113",
+   "server_port": 8133,
+   "proto": "TCP",
+   "first_seen": 1796865564.076,
+   "last_seen": 1796870169.888,
+   "duration_s": 4605.8,
+   "packets": 1373,
+   "bytes": 143747,
+   "client_bytes": 104434,
+   "server_bytes": 39313,
+   "ja3": null,
+   "ja4": null,
+   "ja3s": null,
+   "sni": null,
+   "http_method": "GET",
+   "http_target": "/api/remote-desktop/control",
+   "http_host": "83.141.88.113:8133",
+   "client_payload_packets_after_1s": 460,
+   "client_payload_bytes_after_1s": 60012,
+   "score": 90.0,
+   "tier": "high",
+   "reasons": [
+    "HTTP request addressed to an IP literal (83.141.88.113:8133), not a host name",
+    "client addressed this server by IP literal and sent at least half of the session's bytes",
+    "non-standard destination port 8133",
+    "session held open for 77 min with 1373 packets",
+    "client sent 60012 bytes after the first second, so this is a conversation and not a download",
+    "client packets are small (median 62 bytes)"
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "addressed by IP and sent at least half the bytes": 20,
+    "non-standard destination port 8133": 15,
+    "session held open for 77 min with 1373 packets": 15,
+    "1373 packets": 10,
+    "client keeps sending data after the first second": 10,
+    "client packets are small (median 62 bytes)": 5
+   },
+   "benign_factor": 1.0
+  },
+  {
+   "client": "10.12.10.232",
+   "server": "2.56.127.220",
+   "server_port": 80,
+   "proto": "TCP",
+   "first_seen": 1796865252.341,
+   "last_seen": 1796865258.902,
+   "duration_s": 6.6,
+   "packets": 34726,
+   "bytes": 42876586,
+   "client_bytes": 235493,
+   "server_bytes": 42641093,
+   "ja3": null,
+   "ja4": null,
+   "ja3s": null,
+   "sni": null,
+   "http_method": "GET",
+   "http_target": "/4de0614531e839",
+   "http_host": "2.56.127.220",
+   "client_payload_packets_after_1s": 0,
+   "client_payload_bytes_after_1s": 0,
+   "score": 45.0,
+   "tier": "none",
+   "reasons": [
+    "HTTP request addressed to an IP literal (2.56.127.220), not a host name",
+    "host almost never talks to this destination",
+    "server pushes much more data than the client sends"
+   ],
+   "components": {
+    "HTTP request addressed to an IP literal": 15,
+    "host almost never talks to this destination": 15,
+    "34726 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
+  }
+ ],
+ "flagged_sessions": 1,
+ "dns_tunnels": [
+  {
+   "client": "10.12.10.232",
+   "domain": "apple.com",
+   "queries": 40,
+   "unique_names": 16,
+   "mean_subdomain_len": 7.8,
+   "max_subdomain_len": 23,
+   "mean_entropy": 2.34,
+   "max_qname_len": 33,
+   "txt_share": 0.0,
+   "queries_per_minute": 0.5,
+   "response_bytes": 0,
+   "first_seen": 1796865180.793,
+   "last_seen": 1796869617.015,
+   "score": 9.2,
+   "tier": "none",
+   "reasons": [
+    "40 queries for 16 unique names in 74 min"
+   ],
+   "sample_names": [
+    "itunes.apple.com",
+    "itunes.apple.com",
+    "ocsp2.apple.com"
+   ],
+   "components": {
+    "unique_ratio": 0.4,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.025,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 1.0
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "ecdf4f49dd59effc439639da29186671",
+   "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+   "count": 40,
+   "snis": [
+    "sfwaretech.com",
+    "fonts.googleapis.com",
+    "fern-moss-fiofkayn.pro",
+    "www.gstatic.com",
+    "itunes.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6618231821d2d40f8d1859f5a43a0307",
+   "ja4": "t13d2014h2_a09f3c656075_d0a99439f9b1",
+   "count": 3,
+   "snis": [
+    "gsp57-ssl-background.ls.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "375c6162a492dfbf2795909110ce8424",
+   "ja4": "t13d4907h2_0d8feac7bc37_7395dae3b2f3",
+   "count": 1,
+   "snis": [
+    "fern-moss-fiofkayn.pro"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+   "ja3": "ecdf4f49dd59effc439639da29186671",
+   "count": 28,
+   "snis": [
+    "sfwaretech.com",
+    "fonts.googleapis.com",
+    "fern-moss-fiofkayn.pro",
+    "www.gstatic.com",
+    "itunes.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_a09f3c656075_7f0f34a4126d",
+   "ja3": "ecdf4f49dd59effc439639da29186671",
+   "count": 12,
+   "snis": [
+    "configuration.apple.com",
+    "gdmf.apple.com",
+    "swscan.apple.com",
+    "swdist.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja4": "t13d2014h1_a09f3c656075_d0a99439f9b1",
+   "ja3": "6618231821d2d40f8d1859f5a43a0307",
+   "count": 2,
+   "snis": [
+    "gsp57-ssl-background.ls.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja4": "t13d4907h2_0d8feac7bc37_7395dae3b2f3",
+   "ja3": "375c6162a492dfbf2795909110ce8424",
+   "count": 1,
+   "snis": [
+    "fern-moss-fiofkayn.pro"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja4": "t13d2014h2_a09f3c656075_d0a99439f9b1",
+   "ja3": "6618231821d2d40f8d1859f5a43a0307",
+   "count": 1,
+   "snis": [
+    "gsp57-ssl-background.ls.apple.com"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  }
+ ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 22,
+   "servers": [
+    "172.105.113.101",
+    "95.181.174.203",
+    "23.61.2.31",
+    "17.171.47.114",
+    "23.219.160.231"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "version": 771,
+   "cipher": 4866,
+   "count": 20,
+   "servers": [
+    "142.250.114.95",
+    "142.251.154.120",
+    "17.253.127.149",
+    "17.253.127.138",
+    "17.253.127.150"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja3s": "475c9302dc42b2751db9edcac3b74891",
+   "version": 771,
+   "cipher": 4867,
+   "count": 1,
+   "servers": [
+    "95.181.174.203"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 1,
+   "servers": [
+    "44.225.42.84"
+   ],
+   "clients": [
+    "10.12.10.232"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 4,
+  "initial": 4,
+  "versions": [
+   "v1"
+  ],
+  "by_server": [
+   {
+    "client": "10.12.10.232",
+    "server": "17.248.195.75",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "efe6da108aec5022",
+    "packets": 85
+   },
+   {
+    "client": "10.12.10.232",
+    "server": "17.248.195.29",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "41ecb473d822b396",
+    "packets": 28
+   },
+   {
+    "client": "10.12.10.232",
+    "server": "17.248.195.70",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "dab7017d4a3a231a",
+    "packets": 55
+   },
+   {
+    "client": "10.12.10.232",
+    "server": "17.248.195.65",
+    "server_port": 443,
+    "version": "v1",
+    "packet_type": "initial",
+    "dcid": "9f2aefd597d13f2d",
+    "packets": 54
+   }
+  ],
+  "unparsed_udp": 1,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
+ "hosts": [
+  {
+   "host": "10.12.10.232",
+   "flows": 252,
+   "beacons": 4,
+   "max_score": 52.4,
+   "dns_tunnels": 1
+  }
+ ],
+ "dns_queries": 74,
+ "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
+ "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
+ },
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [
+  "1 UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted"
+ ],
+ "id": "mta-2026-12-10-downthedrain",
+ "kind": "malware",
+ "family": "DownTheDRAIN infostealer",
+ "source": "https://www.malware-traffic-analysis.net/2026/12/10/index.html",
+ "label_source": "post IOC list",
+ "c2": [
+  {
+   "ip": "83.141.88.113",
+   "port": 8133
+  }
+ ],
+ "tunnel_domain": null
+}

@@ -11,10 +11,10 @@ tuning, so the next work is captures rather than more sweeps.
 
 | what | now | target | why that number |
 | --- | ---: | ---: | --- |
-| labelled C2 endpoints found | 18 | **40 or more** | one false positive costs `1/(TP+1)` of precision: at 18 it is 5.3 points, at 40 it is 2.4 |
-| malware captures | 14 | **30 or more** | a capture is the unit the folds separate, so the fold count is what a held-out claim rests on |
-| benign captures | 3 | **20 or more** | one false positive on three benign captures is a 33% capture-level rate; on twenty it is 5% |
-| labelled endpoints on a telemetry ASN | 0 | **at least 1** | the telemetry discount's risk is currently a caveat, because no labelled endpoint is on Azure, AWS, GCP, Cloudflare, Akamai or Fastly |
+| labelled C2 endpoints found | 20 | **40 or more** | one false positive costs `1/(TP+1)` of precision: at 18 it is 5.3 points, at 40 it is 2.4 |
+| malware captures | 17 | **30 or more** | a capture is the unit the folds separate, so the fold count is what a held-out claim rests on |
+| benign captures | 6 | **20 or more** | one false positive on three benign captures is a 33% capture-level rate; on twenty it is 5% |
+| labelled endpoints on a telemetry ASN | 1 | **at least 1** | the telemetry discount's risk is currently a caveat, because no labelled endpoint is on Azure, AWS, GCP, Cloudflare, Akamai or Fastly |
 
 A single false positive should move precision by less than a few points, and the
 benign side should be large enough that one capture cannot dominate it.

@@ -1,6 +1,6 @@
 {
  "file": "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
- "path": "/tmp/bh-corpus/2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
+ "path": "/tmp/corpus/2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
  "sha256": "a48aac50133d9e2094d92b64b15880a64b2b07aeaedbe1f80afdcbc122fa4b1b",
  "size_bytes": 534586,
  "linktype": 1,
@@ -213,7 +213,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

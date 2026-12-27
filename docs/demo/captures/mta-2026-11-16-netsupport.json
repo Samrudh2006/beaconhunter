@@ -1,6 +1,6 @@
 {
  "file": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
- "path": "/tmp/bh-corpus/2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+ "path": "/tmp/corpus/2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
  "sha256": "30ab1b26b358314ad7e37f084765dd14aabcea85ef65dc716c41cb635ad90498",
  "size_bytes": 30017024,
  "linktype": 1,
@@ -1594,7 +1594,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

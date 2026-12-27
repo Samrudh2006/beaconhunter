@@ -49,7 +49,7 @@ that IP.
 
 | tool | threshold | C2 endpoints found | captures hit | false positives | precision | recall |
 |---|---:|---:|---:|---:|---:|---:|
-| RITA v5 scoring (port) | 50 (base) | 2 / 18 | 2 / 14 | 232 | **0.009** | **0.111** |
+| RITA v5 scoring (port) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
 | BeaconHunter (beacons + sessions) | 55 / 50 | 13 / 18 | 12 / 14 | 3 | **0.812** | **0.722** |
 
 Per capture, where the two disagree:

@@ -414,6 +414,38 @@
     "fe80::cd08:22a7:a40f:3d73",
     "fe80::f470:cd16:3cf6:bd7b"
    ]
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "file": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+   "kind": "malware",
+   "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
+   "duration_s": 1081.9,
+   "flows": 73,
+   "packets": 95775,
+   "flagged_beacons": 0,
+   "flagged_sessions": 1,
+   "flagged_dns": 0,
+   "top_score": 14.7,
+   "monitored_hosts": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "file": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+   "kind": "malware",
+   "family": "DownTheDRAIN infostealer",
+   "duration_s": 5011.2,
+   "flows": 252,
+   "packets": 45934,
+   "flagged_beacons": 0,
+   "flagged_sessions": 1,
+   "flagged_dns": 0,
+   "top_score": 52.4,
+   "monitored_hosts": [
+    "10.12.10.232"
+   ]
   }
  ]
 }

@@ -7,11 +7,17 @@ without a red test.
 """
 
 import importlib.util
+import json
 import os
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def _result(name):
+    with open(os.path.join(ROOT, "results", name), encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 class LandingPageTests(unittest.TestCase):
@@ -25,7 +31,12 @@ class LandingPageTests(unittest.TestCase):
     def test_the_page_carries_the_numbers_it_is_built_on(self):
         with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for fragment in ("0.581", "0.947", "0.567", "0.895", "0.694", "22 captures", "504,539"):
+        ev = _result("eval.json")
+        ho = _result("holdout.json")
+        be = _result("bench.json")
+        c = ev["combined"]
+        hc = ho["held_out_combined"]
+        for fragment in ("%.3f" % c["precision"], "%.3f" % c["recall"], "%.3f" % hc["precision"], "%.3f" % hc["recall"], "%.3f" % hc["f1"], "%d captures" % len(ev["captures"]), "{:,}".format(be["totals"]["flows"])):
             self.assertIn(fragment, page)
 
 

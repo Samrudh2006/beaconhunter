@@ -1,6 +1,6 @@
 {
  "file": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
- "path": "/tmp/bh-corpus/2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+ "path": "/tmp/corpus/2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
  "sha256": "b4295b09cda99713ef7192321339e1d238701f42c397e6d731b97dc3a1fbbded",
  "size_bytes": 38311052,
  "linktype": 1,
@@ -1604,7 +1604,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

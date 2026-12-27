@@ -1,6 +1,6 @@
 {
  "file": "tuesday-prefix.pcap",
- "path": "/tmp/bh-corpus/tuesday-prefix.pcap",
+ "path": "/tmp/corpus/tuesday-prefix.pcap",
  "sha256": "5afeea86996cdd63572cc29f9076bb648e765bd91f02c0466cd610200c78dd34",
  "size_bytes": 209715200,
  "linktype": 1,
@@ -10,7 +10,7 @@
  "start_ts": 1499169212.364,
  "end_ts": 1499170160.981,
  "duration_s": 948.6,
- "elapsed_s": 1.6,
+ "elapsed_s": 2.0,
  "monitored_hosts": [
   "192.168.10.12",
   "192.168.10.14",
@@ -5887,7 +5887,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1
@@ -5898,7 +5898,7 @@
  "id": "cic-ids2017-tuesday-prefix",
  "kind": "benign",
  "family": "",
- "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+ "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Tuesday-WorkingHours.pcap",
  "label_source": "publisher",
  "c2": [],
  "tunnel_domain": null

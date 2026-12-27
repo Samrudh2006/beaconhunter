@@ -40,20 +40,20 @@ def main() -> int:
     totals = bench["totals"]
 
     wanted = [
-        ("combined precision", "%.3f" % comb["precision"], "0.581"),
-        ("combined recall", "%.3f" % comb["recall"], "0.947"),
+        ("combined precision", "%.3f" % comb["precision"], "0.606"),
+        ("combined recall", "%.3f" % comb["recall"], "0.909"),
         ("combined counts", "%d TP / %d FP / %d FN" % (comb["tp"], comb["fp"], comb["fn"]),
          "%d true positives, %d false positives, %d false negative" % (comb["tp"], comb["fp"], comb["fn"])),
-        ("held-out precision", "%.3f" % held["precision"], "0.567"),
-        ("held-out recall", "%.3f" % held["recall"], "0.895"),
-        ("held-out F1", "%.3f" % held["f1"], "0.694"),
+        ("held-out precision", "%.3f" % held["precision"], "0.594"),
+        ("held-out recall", "%.3f" % held["recall"], "0.864"),
+        ("held-out F1", "%.3f" % held["f1"], "0.704"),
         ("beacon precision", "%.3f" % b55["precision"], "0.409"),
-        ("beacon recall", "%.3f" % b55["recall"], "0.421"),
+        ("beacon recall", "%.3f" % b55["recall"], "0.364"),
         ("session precision", "%.3f" % sess["precision"], "1.000"),
-        ("session recall", "%.3f" % sess["recall"], "0.842"),
+        ("session recall", "%.3f" % sess["recall"], "0.818"),
         ("held-out beacon precision", "%.3f" % hb["precision"], "0.316"),
-        ("captures", str(len(ev["captures"])), "22"),
-        ("flows", "{:,}".format(totals["flows"]), "504,539"),
+        ("captures", str(len(ev["captures"])), "24"),
+        ("flows", "{:,}".format(totals["flows"]), "504,864"),
     ]
     problems = []
     for name, derived, rendered in wanted:

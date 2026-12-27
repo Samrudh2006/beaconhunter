@@ -1,6 +1,6 @@
 {
  "file": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
- "path": "/tmp/bh-corpus/2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
+ "path": "/tmp/corpus/2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
  "sha256": "627134878f88a3942d15caedb28c89d017f6c6177018c756c442265cf6dda9ba",
  "size_bytes": 37679936,
  "linktype": 1,
@@ -581,7 +581,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

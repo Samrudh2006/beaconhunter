@@ -284,33 +284,71 @@
    "file": "monday-prefix.pcap",
    "kind": "benign",
    "family": "",
-   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Monday-WorkingHours.pcap",
    "label_source": "publisher",
    "note": "the first 200 MB of Monday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
    "c2": [],
-   "tunnel_domain": null
+   "tunnel_domain": null,
+   "download": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Monday-WorkingHours.pcap",
+   "prefix_bytes": 209715200
   },
   {
    "id": "cic-ids2017-tuesday-prefix",
    "file": "tuesday-prefix.pcap",
    "kind": "benign",
    "family": "",
-   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Tuesday-WorkingHours.pcap",
    "label_source": "publisher",
    "note": "the first 200 MB of Tuesday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
    "c2": [],
-   "tunnel_domain": null
+   "tunnel_domain": null,
+   "download": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Tuesday-WorkingHours.pcap",
+   "prefix_bytes": 209715200
   },
   {
    "id": "cic-ids2017-wednesday-prefix",
    "file": "wednesday-prefix.pcap",
    "kind": "benign",
    "family": "",
-   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick)",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Wednesday-workingHours.pcap",
    "label_source": "publisher",
    "note": "the first 200 MB of Wednesday-workingHours.pcap, fetched with an HTTP range request; CIC publishes this day as benign working-hours traffic. 2017 traffic: a real limit on what a false-positive rate means here.",
    "c2": [],
-   "tunnel_domain": null
+   "tunnel_domain": null,
+   "download": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Wednesday-workingHours.pcap",
+   "prefix_bytes": 209715200
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "file": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+   "kind": "malware",
+   "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
+   "source": "https://www.malware-traffic-analysis.net/2026/12/09/index.html",
+   "label_source": "post notes",
+   "c2": [
+    {
+     "ip": "92.118.234.152",
+     "port": 443
+    },
+    {
+     "ip": "45.84.222.15",
+     "port": 443
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "file": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+   "kind": "malware",
+   "family": "DownTheDRAIN infostealer",
+   "source": "https://www.malware-traffic-analysis.net/2026/12/10/index.html",
+   "label_source": "post IOC list",
+   "c2": [
+    {
+     "ip": "83.141.88.113",
+     "port": 8133
+    }
+   ]
   }
  ]
 }

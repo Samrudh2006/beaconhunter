@@ -1,13 +1,13 @@
 {
  "tool": "RITA v5 scoring (port of analysis/beacons.go)",
  "threshold": 50,
- "endpoints_matched": 2,
- "endpoints_total": 18,
- "captures_hit": 2,
- "malware_captures": 14,
- "false_positives": 232,
- "precision": 0.009,
- "recall": 0.111,
+ "endpoints_matched": 4,
+ "endpoints_total": 22,
+ "captures_hit": 4,
+ "malware_captures": 17,
+ "false_positives": 272,
+ "precision": 0.014,
+ "recall": 0.182,
  "captures": [
   {
    "id": "mta-2026-01-22-remcos",
@@ -1390,6 +1390,887 @@
       "ds": 0.997,
       "dur": 1.0,
       "hist": 1.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2024-06-17-matanbuchus",
+   "kind": "malware",
+   "file": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+   "pairs_scored": 9,
+   "flagged": 3,
+   "false_positives": 2,
+   "c2": [
+    "34.130.217.52"
+   ],
+   "c2_matched": [
+    "34.130.217.52"
+   ],
+   "top": [
+    {
+     "client": "10.6.17.101",
+     "server": "194.67.193.206",
+     "score": 90.8,
+     "severity": "medium",
+     "ports": [
+      443,
+      59619
+     ],
+     "subscores": {
+      "ts": 0.632,
+      "ds": 1.0,
+      "dur": 1.0,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "34.130.217.52",
+     "score": 67.1,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.893,
+      "dur": 0.79,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "10.6.17.1",
+     "score": 52.9,
+     "severity": "base",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 0.12,
+      "ds": 0.449,
+      "dur": 0.964,
+      "hist": 0.583
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "52.113.194.132",
+     "score": 49.9,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.57,
+      "ds": 0.628,
+      "dur": 0.798,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "20.114.59.183",
+     "score": 49.8,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.992,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "172.64.149.23",
+     "score": 45.5,
+     "severity": "none",
+     "ports": [
+      80
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.819,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "20.49.150.241",
+     "score": 43.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.72,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.6.17.101",
+     "server": "52.191.219.104",
+     "score": 42.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.68,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "cic-ids2017-monday-prefix",
+   "kind": "benign",
+   "file": "monday-prefix.pcap",
+   "pairs_scored": 125,
+   "flagged": 15,
+   "false_positives": 15,
+   "c2": [],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "192.168.10.14",
+     "server": "192.168.10.3",
+     "score": 91.4,
+     "severity": "medium",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      137,
+      389
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.941,
+      "dur": 1.0,
+      "hist": 0.714
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.9",
+     "server": "192.168.10.3",
+     "score": 85.1,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      137,
+      138
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.942,
+      "dur": 0.853,
+      "hist": 0.611
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.3",
+     "server": "192.168.10.1",
+     "score": 80.9,
+     "severity": "low",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.539,
+      "dur": 1.0,
+      "hist": 0.696
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.12",
+     "server": "192.168.10.3",
+     "score": 80.8,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.688,
+      "dur": 0.903,
+      "hist": 0.643
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.5",
+     "server": "192.168.10.3",
+     "score": 64.4,
+     "severity": "base",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      389,
+      445
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.827,
+      "dur": 0.75,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.16",
+     "server": "192.168.10.3",
+     "score": 53.5,
+     "severity": "base",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.663,
+      "dur": 0.478,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.9",
+     "server": "52.84.145.142",
+     "score": 50.0,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.14",
+     "server": "198.22.162.9",
+     "score": 50.0,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "cic-ids2017-tuesday-prefix",
+   "kind": "benign",
+   "file": "tuesday-prefix.pcap",
+   "pairs_scored": 108,
+   "flagged": 16,
+   "false_positives": 16,
+   "c2": [],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "192.168.10.14",
+     "server": "192.168.10.3",
+     "score": 95.0,
+     "severity": "medium",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      137,
+      389
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.934,
+      "dur": 1.0,
+      "hist": 0.867
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.3",
+     "server": "192.168.10.1",
+     "score": 87.5,
+     "severity": "low",
+     "ports": [
+      53,
+      137
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.546,
+      "dur": 1.0,
+      "hist": 0.952
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.9",
+     "server": "192.168.10.3",
+     "score": 86.3,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      137,
+      389
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.763,
+      "dur": 0.689,
+      "hist": 1.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.51",
+     "server": "192.168.10.3",
+     "score": 83.9,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      445,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.744,
+      "dur": 1.0,
+      "hist": 0.611
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.5",
+     "server": "192.168.10.3",
+     "score": 70.3,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      389,
+      445
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.413,
+      "dur": 0.981,
+      "hist": 0.417
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.50",
+     "server": "192.168.10.3",
+     "score": 61.7,
+     "severity": "base",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.682,
+      "dur": 0.785,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.16",
+     "server": "192.168.10.3",
+     "score": 61.6,
+     "severity": "base",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.791,
+      "dur": 0.673,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.51",
+     "server": "208.84.244.40",
+     "score": 51.6,
+     "severity": "base",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.503,
+      "ds": 0.979,
+      "dur": 0.584,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "cic-ids2017-wednesday-prefix",
+   "kind": "benign",
+   "file": "wednesday-prefix.pcap",
+   "pairs_scored": 17,
+   "flagged": 6,
+   "false_positives": 6,
+   "c2": [],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "192.168.10.14",
+     "server": "192.168.10.3",
+     "score": 83.1,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      135,
+      389,
+      445
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.889,
+      "dur": 0.798,
+      "hist": 0.636
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.12",
+     "server": "192.168.10.3",
+     "score": 79.6,
+     "severity": "low",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.784,
+      "dur": 0.901,
+      "hist": 0.5
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.3",
+     "server": "192.168.10.1",
+     "score": 76.8,
+     "severity": "low",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.769,
+      "dur": 0.952,
+      "hist": 0.353
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.9",
+     "server": "192.168.10.3",
+     "score": 69.9,
+     "severity": "base",
+     "ports": [
+      53,
+      123,
+      445
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.817,
+      "dur": 0.977,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.12",
+     "server": "192.168.10.255",
+     "score": 50.0,
+     "severity": "base",
+     "ports": [
+      137,
+      138
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.50",
+     "server": "192.168.10.3",
+     "score": 50.0,
+     "severity": "base",
+     "ports": [
+      53,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.17",
+     "server": "192.168.10.3",
+     "score": 46.0,
+     "severity": "none",
+     "ports": [
+      53,
+      88,
+      123,
+      389,
+      3268
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.838,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "192.168.10.15",
+     "server": "192.168.10.3",
+     "score": 37.9,
+     "severity": "none",
+     "ports": [
+      53,
+      123,
+      445,
+      49666
+     ],
+     "subscores": {
+      "ts": 0.675,
+      "ds": 0.463,
+      "dur": 0.376,
+      "hist": 0.0
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-12-09-smartapesg",
+   "kind": "malware",
+   "file": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+   "pairs_scored": 8,
+   "flagged": 0,
+   "false_positives": 0,
+   "c2": [
+    "92.118.234.152",
+    "45.84.222.15"
+   ],
+   "c2_matched": [],
+   "top": [
+    {
+     "client": "10.12.9.101",
+     "server": "104.197.108.2",
+     "score": 43.5,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.739,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "100.50.232.100",
+     "score": 37.4,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.498,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "194.1.147.13",
+     "score": 37.3,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.492,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "10.12.9.1",
+     "score": 36.9,
+     "severity": "none",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.518,
+      "ds": 0.957,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "51.194.112.219",
+     "score": 30.0,
+     "severity": "none",
+     "ports": [
+      80,
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.199,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "45.84.222.15",
+     "score": 20.8,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.409,
+      "ds": 0.423,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "142.250.115.94",
+     "score": 0.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.0,
+      "ds": 0.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": "timestamp slice must contain at least 3 non-zero intervals"
+    },
+    {
+     "client": "10.12.9.101",
+     "server": "3.171.153.66",
+     "score": 0.0,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.0,
+      "ds": 0.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": "timestamp slice must contain at least 3 non-zero intervals"
+    }
+   ]
+  },
+  {
+   "id": "mta-2026-12-10-downthedrain",
+   "kind": "malware",
+   "file": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+   "pairs_scored": 5,
+   "flagged": 2,
+   "false_positives": 1,
+   "c2": [
+    "83.141.88.113"
+   ],
+   "c2_matched": [
+    "83.141.88.113"
+   ],
+   "top": [
+    {
+     "client": "10.12.10.232",
+     "server": "10.12.10.1",
+     "score": 69.5,
+     "severity": "base",
+     "ports": [
+      53
+     ],
+     "subscores": {
+      "ts": 0.501,
+      "ds": 0.698,
+      "dur": 0.89,
+      "hist": 0.692
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.10.232",
+     "server": "83.141.88.113",
+     "score": 65.9,
+     "severity": "base",
+     "ports": [
+      8133
+     ],
+     "subscores": {
+      "ts": 0.051,
+      "ds": 0.74,
+      "dur": 0.962,
+      "hist": 0.882
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.10.232",
+     "server": "17.253.127.195",
+     "score": 49.7,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 1.0,
+      "ds": 0.988,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.10.232",
+     "server": "17.253.12.37",
+     "score": 37.6,
+     "severity": "none",
+     "ports": [
+      123
+     ],
+     "subscores": {
+      "ts": 0.503,
+      "ds": 1.0,
+      "dur": 0.0,
+      "hist": 0.0
+     },
+     "error": null
+    },
+    {
+     "client": "10.12.10.232",
+     "server": "17.171.47.40",
+     "score": 30.2,
+     "severity": "none",
+     "ports": [
+      443
+     ],
+     "subscores": {
+      "ts": 0.252,
+      "ds": 0.958,
+      "dur": 0.0,
+      "hist": 0.0
      },
      "error": null
     }

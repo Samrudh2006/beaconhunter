@@ -1,11 +1,11 @@
 # The false positives, and what removing them would cost
 
-The leave-one-capture-out run on the combined rule flags 18 of 19 labelled C2
-endpoints with 13 false positives: precision 0.581, recall 0.947. Eleven of them
-are on real benign captures, described at the end of this page. The three false
-positives and the one miss all come from the same capture, added on 24 December
-2026 to test the telemetry discount, and that capture is described at the end of
-this page. This page is
+The leave-one-capture-out run on the combined rule flags 19 of 22 labelled C2
+endpoints with 13 false positives: precision 0.594, recall 0.864. Eleven of them
+are on the two CIC working-hours captures, and the other two sit inside one
+malware capture, on an address that is not its labelled command and control.
+The two misses are one capture the engine never names and one follow-up RAT's
+check-in channel, both described at the end of this page. This page is
 about those two, about the third one that used to be here and is gone, and about
 what a hard telemetry rule would buy and cost.
 
@@ -101,10 +101,10 @@ any held-out finding whose destination ASN is in `TELEMETRY_ASNS`:
 
 | rule | TP | FP | FN | precision | recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| either detector, as shipped | 18 | 2 | 1 | 0.900 | 0.947 |
-| with the telemetry gate | 18 | 0 | 0 | 1.000 | 1.000 |
+| either detector, as shipped | 19 | 13 | 3 | 0.594 | 0.864 |
+| with the telemetry gate | 19 | 8 | 3 | 0.704 | 0.864 |
 
-Two findings dropped, both false positives, neither a labelled endpoint. Every
+Five findings dropped, all five false positives, none a labelled endpoint - four CDN edges on the CIC captures and one Akamai address on Monday. Every
 labelled endpoint in the corpus is on a hosting provider (VDSINA, MivoCloud,
 DigitalOcean, Eonix, one unrouted address), not on a hyperscaler.
 

@@ -126,13 +126,31 @@
         "note": "not a gated minimum yet: gate.py computes per-detector counts only"
       },
       "published": "README results, holdout and false-positive sections, docs/facts.html, docs/FALSE-POSITIVES.md, hub figures"
+    },
+    {
+      "date": "2026-12-27",
+      "change": "corpus grew from 22 captures to 24, 19 labelled endpoints to 22",
+      "why": "two malware-traffic-analysis.net posts published after the corpus was last grown, both labelled by the publisher: 2026-12-09 SmartApeSG ClickFix (92.118.234.152:443 chaseandtufa.beer, 45.84.222.15:443 shared1hub.net) and 2026-12-10 DownTheDRAIN (83.141.88.113:8133). Two of the three new endpoints are found by the session detector (55 and 90); 45.84.222.15 is missed at beacon score 11.7 because six POSTs over 50 s is too few beats for the volume weight. No new false positives, so beacon precision holds at 0.409 while beacon and session recall fall to 0.364 and 0.818 on the larger denominator. The three CIC-IDS prefixes were rebuilt from the publisher's mirror by byte range and match their recorded sha256.",
+      "before": {
+        "beacon_precision": 0.409,
+        "beacon_recall": 0.421,
+        "session_precision": 1.0,
+        "session_recall": 0.842
+      },
+      "after": {
+        "beacon_precision": 0.409,
+        "beacon_recall": 0.364,
+        "session_precision": 1.0,
+        "session_recall": 0.818
+      },
+      "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, comparison/results.json, hub figures"
     }
   ],
   "minimum": {
     "beacon_precision": 0.409,
-    "beacon_recall": 0.421,
+    "beacon_recall": 0.364,
     "session_precision": 1.0,
-    "session_recall": 0.842,
+    "session_recall": 0.818,
     "dns_detected": 1
   }
 }

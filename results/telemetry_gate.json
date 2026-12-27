@@ -1,12 +1,12 @@
 {
   "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
-  "measured_on": "leave-one-capture-out over the 18 committed captures, thresholds picked per fold",
+  "measured_on": "leave-one-capture-out over the 24 committed captures, thresholds picked per fold",
   "gated": {
-    "tp": 17,
+    "tp": 19,
     "fp": 8,
-    "fn": 2,
-    "precision": 0.68,
-    "recall": 0.895
+    "fn": 3,
+    "precision": 0.704,
+    "recall": 0.864
   },
   "dropped": [
     {
@@ -118,6 +118,14 @@
     "34.130.217.52": {
       "asn": 396982,
       "org": "GOOGLE-CLOUD-PLATFORM - Google LLC"
+    },
+    "92.118.234.152": {
+      "asn": 212171,
+      "org": "Local-as Local NCC Ltd."
+    },
+    "45.84.222.15": {
+      "asn": 215439,
+      "org": "PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED"
     }
   },
   "telemetry_asns": [

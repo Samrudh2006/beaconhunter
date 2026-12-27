@@ -1,6 +1,6 @@
 {
  "file": "dns-tunnel-iodine.pcap",
- "path": "/tmp/bh-corpus/dns-tunnel-iodine.pcap",
+ "path": "/tmp/corpus/dns-tunnel-iodine.pcap",
  "sha256": "91fd221e07107507c8327a9d9487cd7f7531a1fd87cf543b1a76160ff0609b7b",
  "size_bytes": 77524,
  "linktype": 1,
@@ -97,7 +97,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

@@ -1,6 +1,6 @@
 {
  "file": "2026-09-08-XWorm-post-infection-traffic.pcap",
- "path": "/tmp/bh-corpus/2026-09-08-XWorm-post-infection-traffic.pcap",
+ "path": "/tmp/corpus/2026-09-08-XWorm-post-infection-traffic.pcap",
  "sha256": "b3980aba704350696af90410ca597189a959d2772570721c39866e970cbb45fb",
  "size_bytes": 13279,
  "linktype": 1,
@@ -185,7 +185,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "a04fcf8b83683bbcd8c0c32b3063220d5b2c3eef"
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
  },
  "linktypes": [
   1

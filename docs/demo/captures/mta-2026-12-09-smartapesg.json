@@ -1,0 +1,644 @@
+{
+ "file": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+ "path": "/tmp/corpus/2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+ "sha256": "f4d2532659bdfda04fae831b43cc6f2c41a57fdd8ddf4708c648425a092cb300",
+ "size_bytes": 90470901,
+ "linktype": 1,
+ "packets_total": 95775,
+ "packets_parsed": 95711,
+ "flows": 73,
+ "start_ts": 1796840682.674,
+ "end_ts": 1796841764.601,
+ "duration_s": 1081.9,
+ "elapsed_s": 0.6,
+ "monitored_hosts": [
+  "10.12.9.101"
+ ],
+ "beacons": [
+  {
+   "client": "10.12.9.101",
+   "server": "104.197.108.2",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 5,
+   "first_seen": 1796840751.054,
+   "last_seen": 1796840751.352,
+   "packets": 23,
+   "bytes": 7393,
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "ja3s": null,
+   "quic": false,
+   "sni": "nevercenter.com",
+   "alpn": [],
+   "benign_evidence": 0.35,
+   "asn": {
+    "asn": 396982,
+    "org": "GOOGLE-CLOUD-PLATFORM - Google LLC"
+   },
+   "timeline": [
+    0.0,
+    0.05,
+    0.05,
+    0.11,
+    0.11,
+    0.11,
+    0.16,
+    0.21,
+    0.25,
+    0.26,
+    0.26
+   ],
+   "score": 14.7,
+   "tier": "none",
+   "interval_median": 49.98,
+   "jitter_pct": 7.2,
+   "events": 5,
+   "span_seconds": 215.2,
+   "beat_coverage": 0.75,
+   "payload_consistency": 1.0,
+   "components": {
+    "regularity": 0.801,
+    "volume": 0.269,
+    "payload": 1.0,
+    "rarity": 0.383,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "5 events over 4 min, median gap 50.0s",
+    "jitter 7.2% of the interval",
+    "client payload sizes are near-constant",
+    "SNI nevercenter.com is popular web infrastructure (Tranco rank 417082)",
+    "destination address is Google Cloud (AS396982) but the name nevercenter.com does not belong to the platform, so the shared address is not treated as telemetry"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "client": "10.12.9.101",
+   "server": "45.84.222.15",
+   "server_port": 443,
+   "proto": "TCP",
+   "method": "reconnect",
+   "sessions": 6,
+   "first_seen": 1796841002.296,
+   "last_seen": 1796841138.957,
+   "packets": 60,
+   "bytes": 45347,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja3s": null,
+   "quic": false,
+   "sni": "shared1hub.net",
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "asn": {
+    "asn": 215439,
+    "org": "PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED"
+   },
+   "timeline": [
+    0.0,
+    0.14,
+    0.32,
+    0.48,
+    0.5,
+    0.54,
+    0.54,
+    0.64,
+    0.83,
+    0.83,
+    0.83,
+    0.83,
+    0.97,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    75.85,
+    136.66
+   ],
+   "score": 11.7,
+   "tier": "none",
+   "interval_median": 1.31,
+   "jitter_pct": 0.9,
+   "events": 6,
+   "span_seconds": 50.4,
+   "beat_coverage": 0.6,
+   "payload_consistency": 0.0,
+   "components": {
+    "regularity": 0.828,
+    "volume": 0.504,
+    "payload": 0.0,
+    "rarity": 0.358,
+    "anomaly": 0.0
+   },
+   "reasons": [
+    "6 events over 50s, median gap 1.3s",
+    "jitter 0.9% of the interval"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 6,
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "exclusions": {
+  "browser_stack": {
+   "rule": "client offered h2 in ALPN",
+   "dropped": 0
+  }
+ },
+ "sessions": [
+  {
+   "client": "10.12.9.101",
+   "server": "92.118.234.152",
+   "server_port": 443,
+   "proto": "TCP",
+   "first_seen": 1796840759.126,
+   "last_seen": 1796841764.601,
+   "duration_s": 1005.5,
+   "packets": 29885,
+   "bytes": 26626807,
+   "client_bytes": 651020,
+   "server_bytes": 25975787,
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "sni": "chaseandtufa.beer",
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
+   "client_payload_packets_after_1s": 218,
+   "client_payload_bytes_after_1s": 196177,
+   "score": 55.0,
+   "tier": "low",
+   "reasons": [
+    "host almost never talks to this destination",
+    "session held open for 17 min with 29885 packets",
+    "server pushes much more data than the client sends",
+    "client sent 196177 bytes after the first second, so this is a conversation and not a download"
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 17 min with 29885 packets": 15,
+    "29885 packets": 10,
+    "server pushes much more data than the client sends": 5,
+    "client keeps sending data after the first second": 10
+   },
+   "benign_factor": 1.0
+  },
+  {
+   "client": "10.12.9.101",
+   "server": "51.194.112.216",
+   "server_port": 443,
+   "proto": "TCP",
+   "first_seen": 1796840683.809,
+   "last_seen": 1796840806.634,
+   "duration_s": 122.8,
+   "packets": 1938,
+   "bytes": 1822688,
+   "client_bytes": 28092,
+   "server_bytes": 1794596,
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "sni": "lilacbailey.net",
+   "http_method": null,
+   "http_target": null,
+   "http_host": null,
+   "client_payload_packets_after_1s": 1,
+   "client_payload_bytes_after_1s": 624,
+   "score": 45.0,
+   "tier": "none",
+   "reasons": [
+    "host almost never talks to this destination",
+    "session held open for 2 min with 1938 packets",
+    "server pushes much more data than the client sends"
+   ],
+   "components": {
+    "host almost never talks to this destination": 15,
+    "session held open for 2 min with 1938 packets": 15,
+    "1938 packets": 10,
+    "server pushes much more data than the client sends": 5
+   },
+   "benign_factor": 1.0
+  }
+ ],
+ "flagged_sessions": 1,
+ "dns_tunnels": [
+  {
+   "client": "10.12.9.101",
+   "domain": "msftncsi.com",
+   "queries": 12,
+   "unique_names": 2,
+   "mean_subdomain_len": 3.8,
+   "max_subdomain_len": 4,
+   "mean_entropy": 1.9,
+   "max_qname_len": 17,
+   "txt_share": 0.0,
+   "queries_per_minute": 5.1,
+   "response_bytes": 0,
+   "first_seen": 1796840700.163,
+   "last_seen": 1796840842.345,
+   "score": 4.3,
+   "tier": "none",
+   "reasons": [
+    "12 queries for 2 unique names in 2 min"
+   ],
+   "sample_names": [
+    "dns.msftncsi.com",
+    "ipv6.msftncsi.com",
+    "ipv6.msftncsi.com"
+   ],
+   "components": {
+    "unique_ratio": 0.16666666666666666,
+    "name_length": 0.0,
+    "entropy": 0.0,
+    "rate": 0.255,
+    "record_types": 0.0,
+    "qname_length": 0.0
+   },
+   "damping": 0.6
+  }
+ ],
+ "ja3": [
+  {
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "count": 22,
+   "snis": [
+    "collegerank.net",
+    "fonts.googleapis.com",
+    "plausible.io",
+    "static.getclicky.com",
+    "sonic-ui.highereducation.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
+   "count": 21,
+   "snis": [
+    "collegerank.net",
+    "www.googletagmanager.com",
+    "fonts.gstatic.com",
+    "plausible.io",
+    "www.google-analytics.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "ja4": "t13d311000_e8f1e7e78f70_5ac7197df9d2",
+   "count": 5,
+   "snis": [
+    "nevercenter.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "count": 2,
+   "snis": [
+    "reachpearl.com",
+    "dns.google"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "count": 1,
+   "snis": [
+    "reachpearl.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "count": 1,
+   "snis": [
+    "chaseandtufa.beer"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  },
+  {
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ],
+   "blocklisted": false,
+   "label": null
+  }
+ ],
+ "ja4": [
+  {
+   "ja4": "t13d201100_2b729b4bf6f3_36bf25f296df",
+   "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+   "count": 22,
+   "snis": [
+    "collegerank.net",
+    "fonts.googleapis.com",
+    "plausible.io",
+    "static.getclicky.com",
+    "sonic-ui.highereducation.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d201200_2b729b4bf6f3_89322cc15493",
+   "ja3": "6ad69cecca55b3321a3261b1ae4aaab1",
+   "count": 21,
+   "snis": [
+    "collegerank.net",
+    "www.googletagmanager.com",
+    "fonts.gstatic.com",
+    "plausible.io",
+    "www.google-analytics.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d311000_e8f1e7e78f70_5ac7197df9d2",
+   "ja3": "40adfd923eb82b89d8836ba37a19bca1",
+   "count": 5,
+   "snis": [
+    "nevercenter.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d2012h1_2b729b4bf6f3_36bf25f296df",
+   "ja3": "2e6c64f66822fc35b6a7a128b557f1de",
+   "count": 1,
+   "snis": [
+    "reachpearl.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h1_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "reachpearl.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+   "ja3": "fae0e5d973c96ae1888b99538efa0363",
+   "count": 1,
+   "snis": [
+    "dns.google"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t12d180700_4b22cbed5bed_2dae41c691ec",
+   "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
+   "count": 1,
+   "snis": [
+    "chaseandtufa.beer"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja4": "t13d201300_2b729b4bf6f3_1ea369dc5faa",
+   "ja3": "6634ba84945fce7cc2d7864edc49b103",
+   "count": 1,
+   "snis": [
+    "ecs.office.com"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  }
+ ],
+ "ja3s": [
+  {
+   "ja3s": "15af977ce25de452b96affa2addb1036",
+   "version": 771,
+   "cipher": 4866,
+   "count": 17,
+   "servers": [
+    "194.1.147.13",
+    "37.19.216.130",
+    "51.194.112.216",
+    "51.194.112.219",
+    "4.150.223.96"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "f590053ff246338aff7c203dbe7164d6",
+   "version": 771,
+   "cipher": 4866,
+   "count": 10,
+   "servers": [
+    "142.250.138.97",
+    "142.250.115.94",
+    "142.250.114.113",
+    "142.250.114.101"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "version": 771,
+   "cipher": 4865,
+   "count": 10,
+   "servers": [
+    "3.171.153.66",
+    "3.171.153.12",
+    "100.50.232.100",
+    "3.171.153.20"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "version": 771,
+   "cipher": 4866,
+   "count": 8,
+   "servers": [
+    "194.1.147.13",
+    "37.19.216.130",
+    "52.123.250.6",
+    "45.84.222.15"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "version": 771,
+   "cipher": 4866,
+   "count": 4,
+   "servers": [
+    "172.253.156.95",
+    "104.16.224.240",
+    "8.8.4.4",
+    "104.26.1.100"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "fcb2d4d0991292272fcb1e464eedfd43",
+   "version": 771,
+   "cipher": 4865,
+   "count": 2,
+   "servers": [
+    "100.50.232.100"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "2ab44dd8c27bdce434a961463587356a",
+   "version": 771,
+   "cipher": 49199,
+   "count": 1,
+   "servers": [
+    "3.213.9.189"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  },
+  {
+   "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "version": 771,
+   "cipher": 49200,
+   "count": 1,
+   "servers": [
+    "92.118.234.152"
+   ],
+   "clients": [
+    "10.12.9.101"
+   ]
+  }
+ ],
+ "quic": {
+  "flows": 0,
+  "initial": 0,
+  "versions": [],
+  "by_server": [],
+  "unparsed_udp": 0,
+  "note": "QUIC headers are parsed; the handshake inside an Initial packet is encrypted with keys derived from the connection ID, so QUIC flows are scored on timing and packet sizes, not on a TLS fingerprint."
+ },
+ "hosts": [
+  {
+   "host": "10.12.9.101",
+   "flows": 73,
+   "beacons": 2,
+   "max_score": 14.7,
+   "dns_tunnels": 1
+  }
+ ],
+ "dns_queries": 43,
+ "flagged_beacons": 0,
+ "baseline": null,
+ "flagged_baseline": 0,
+ "anomaly": null,
+ "flagged_anomaly": 0,
+ "address_context": null,
+ "flagged_dns": 0,
+ "engine": {
+  "version": "1.0.1",
+  "thresholds": {
+   "beacon": 55.0,
+   "session": 50.0,
+   "dns": 55.0
+  },
+  "commit": "7c4fb6a0878f1db71c83c478acdbbad27132432a"
+ },
+ "linktypes": [
+  1
+ ],
+ "capture_warnings": [],
+ "id": "mta-2026-12-09-smartapesg",
+ "kind": "malware",
+ "family": "SmartApeSG ClickFix, initial malware and follow-up RAT",
+ "source": "https://www.malware-traffic-analysis.net/2026/12/09/index.html",
+ "label_source": "post notes",
+ "c2": [
+  {
+   "ip": "92.118.234.152",
+   "port": 443
+  },
+  {
+   "ip": "45.84.222.15",
+   "port": 443
+  }
+ ],
+ "tunnel_domain": null
+}
