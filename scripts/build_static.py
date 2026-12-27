@@ -163,8 +163,16 @@ def main() -> None:
     import hashlib
     with open(os.path.join(OUT, "beaconhunter.zip"), "rb") as fh:
         engine_sha = hashlib.sha256(fh.read()).hexdigest()
+    # The console's own scripts are cached by the same URL, so their bytes belong
+    # in the hash too: a change to app.js or the worker has to change the URL, or
+    # a returning visitor runs the old console against the new page.
+    code = hashlib.sha256()
+    for rel in ("app.js", "engine.worker.js", "style.css"):
+        with open(os.path.join(OUT, rel), "rb") as fh:
+            code.update(fh.read())
     with open(os.path.join(OUT, "engine.json"), "w") as fh:
-        json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha}, fh, indent=1)
+        json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha,
+                   "console_sha256": code.hexdigest()}, fh, indent=1)
         fh.write("\n")
 
     with open(os.path.join(ROOT, "results", "eval.json")) as fh:

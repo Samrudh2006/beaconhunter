@@ -47,7 +47,9 @@ async function engineHash() {
     const res = await fetch("engine.json", { cache: "no-store" });
     if (!res.ok) return "";
     const meta = await res.json();
-    return String(meta.sha256 || "").slice(0, 16);
+    const zip = String(meta.sha256 || "").slice(0, 12);
+    const code = String(meta.console_sha256 || "").slice(0, 12);
+    return { zip, code };
   } catch (err) {
     return "";
   }
@@ -57,8 +59,9 @@ async function startEngine() {
   engine.loading = true;
   setEngine("loading", "Pyodide");
   const h = await engineHash();
+  const q = h && h.code ? "?c=" + h.code + "&z=" + h.zip : "";
   try {
-    engine.worker = new Worker("engine.worker.js" + (h ? "?h=" + h : ""));
+    engine.worker = new Worker("engine.worker.js" + q);
   } catch (err) {
     setEngine("error", "worker blocked");
     return;
@@ -66,7 +69,8 @@ async function startEngine() {
   engine.worker.onmessage = (e) => {
     const m = e.data || {};
     if (m.type === "status") setEngine("loading", m.text);
-    if (m.type === "ready") { engine.ready = true; engine.loading = false; setEngine("ready", "local"); }
+    if (m.type === "ready") { engine.ready = true; engine.loading = false; engine.names = m.names || 0; setEngine("ready", "local"); }
+    if (m.type === "ready" && !engine.names) setEngine("error", "no name list");
     if (m.type === "error") { engine.loading = false; setEngine("error", "load failed"); if (engine.pending) { engine.pending.reject(new Error(m.error)); engine.pending = null; } toast("Engine failed to load: " + m.error, "bad"); }
     if (m.type === "result" && engine.pending) {
       const p = engine.pending; engine.pending = null; p.resolve(m);

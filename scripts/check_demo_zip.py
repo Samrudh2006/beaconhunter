@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -73,11 +74,28 @@ def main() -> int:
             meta = json.load(fh)
         with open(ZIP, "rb") as fh:
             shipped = digest(fh.read())
+        code = hashlib.sha256()
+        for rel in ("app.js", "engine.worker.js", "style.css"):
+            with open(os.path.join(ROOT, "docs", "demo", rel), "rb") as fh:
+                code.update(fh.read())
+        if meta.get("console_sha256") != code.hexdigest():
+            problems.append("engine.json's console hash is not the console it ships with")
         if meta.get("sha256") != shipped:
             problems.append("engine.json says the bundle is %s..., the shipped zip is %s..."
                             % (str(meta.get("sha256"))[:12], shipped[:12]))
+    # The worker's rarity list has to be a file the bundle actually carries. It
+    # named a path the zip does not contain, so the browser engine silently ran
+    # with no name list while the CLI ran with a million names.
+    with open(os.path.join(ROOT, "beaconhunter", "web", "engine.worker.js"), encoding="utf-8") as fh:
+        worker = fh.read()
+    with zipfile.ZipFile(ZIP) as zf:
+        packed = set(zf.namelist())
+    for match in re.finditer(r"load_popular_domains\('([^']+)'\)", worker):
+        rel = match.group(1).replace("/tmp/bh/", "")
+        if rel not in packed:
+            problems.append("the worker loads %s, which is not in the zip" % match.group(1))
     for rel, needle in (("beaconhunter/web/app.js", 'cache: "no-store"'),
-                        ("beaconhunter/web/engine.worker.js", 'searchParams.get("h")')):
+                        ("beaconhunter/web/engine.worker.js", 'searchParams.get("z")')):
         path = os.path.join(ROOT, rel)
         with open(path, encoding="utf-8") as fh:
             if needle not in fh.read():
