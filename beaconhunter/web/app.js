@@ -346,6 +346,16 @@ function renderUnanalysable(reason) {
       <span>Re-export the capture as .pcap or .pcapng and load it again.</span></div>`;
 }
 
+// The same reasons, in the same words the CLI uses. "not tcp or udp" and "not TCP
+// or UDP" are the same fact on two surfaces, and a reader comparing them should not
+// have to check whether they mean the same thing.
+const SKIP_LABELS = {
+  not_tcp_or_udp: "not TCP or UDP",
+  fragment: "fragment",
+  ipv6_unparsed: "IPv6 not parsed",
+  unreadable_link: "unreadable link layer",
+};
+
 function coverageNote(d) {
   // An empty ranking is an answer only if the reader can see the net that
   // produced it. Deliberately written as what the tool did not look at: it must
@@ -364,7 +374,7 @@ function coverageNote(d) {
   if (c.dns_queries) bits.push(`${c.dns_queries.toLocaleString()} DNS queries`);
   if (c.frames_skipped) {
     const why = Object.entries(c.skipped_by_reason || {}).sort((a, b) => b[1] - a[1])
-      .map(([k, v]) => `${v.toLocaleString()} ${k.replace(/_/g, " ")}`).join(", ");
+      .map(([k, v]) => `${v.toLocaleString()} ${SKIP_LABELS[k] || k.replace(/_/g, " ")}`).join(", ");
     // "not scored", not "could not be read": most of these frames were read
     // perfectly well and are outside the detector's scope (a UDP frame on a
     // non-QUIC port, a fragment). Saying they could not be read claims a failure
