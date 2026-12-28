@@ -77,6 +77,29 @@ def endpoints(entry: dict) -> set:
     return out
 
 
+
+def _signals(rows: list) -> dict:
+    """The four signals, tallied the way the false-positive table states them."""
+    import statistics
+    out = {}
+    for kind in ("tp", "fp"):
+        side = [r for r in rows if r["kind"] == kind]
+        per_check_in = [r["bytes_per_check_in"] for r in side if r["bytes_per_check_in"] is not None]
+        connections = Counter(r["sessions"] for r in side if r["sessions"])
+        out[kind] = {
+            "findings": len(side),
+            "named": sum(1 for r in side if r["named"]),
+            "fingerprint": sum(1 for r in side if r["fingerprint"]),
+            "connections": {str(k): v for k, v in sorted(connections.items())},
+            "bytes_per_check_in": {
+                "min": min(per_check_in) if per_check_in else None,
+                "median": statistics.median(per_check_in) if per_check_in else None,
+                "max": max(per_check_in) if per_check_in else None,
+            },
+        }
+    return out
+
+
 def audit(results_dir: str = "results", manifest: str = "data/manifest.json",
           cdn_path: str = "data/cdn-ranges.json",
           peer_path: str = "data/peeringdb-info-types.json") -> dict:
@@ -95,6 +118,7 @@ def audit(results_dir: str = "results", manifest: str = "data/manifest.json",
             if finding.get("score", 0) < 55:
                 continue
             asn = (finding.get("asn") or {}).get("asn")
+            events = finding.get("events") or 0
             rows.append({
                 "capture": capture.get("id"),
                 "server": finding["server"],
@@ -103,6 +127,14 @@ def audit(results_dir: str = "results", manifest: str = "data/manifest.json",
                 "cdn": cdn_owner(ranges, finding["server"]),
                 "info_type": info.get(asn, ""),
                 "asn": asn,
+                # The four signals the false-positive section argues about. They
+                # were written down from a measurement nobody kept; recording them
+                # here is what lets the table be regenerated instead of remembered.
+                "named": bool(finding.get("sni")),
+                "fingerprint": bool(finding.get("ja3") or finding.get("ja3s")),
+                "sessions": finding.get("sessions"),
+                "events": events,
+                "bytes_per_check_in": (finding.get("bytes", 0) / events) if events else None,
             })
 
     def tally(key, value):
@@ -120,6 +152,13 @@ def audit(results_dir: str = "results", manifest: str = "data/manifest.json",
             "classes": {cls: {"tp": sum(1 for r in rows if r["kind"] == "tp" and r["info_type"] == cls),
                               "fp": sum(1 for r in rows if r["kind"] == "fp" and r["info_type"] == cls)}
                         for cls in sorted({r["info_type"] for r in rows})},
+        },
+        "signals": _signals(rows),
+        "definitions": {
+            "named": "the finding carries an SNI or an HTTP Host",
+            "fingerprint": "a JA3 or JA3S fingerprint was recorded for the finding",
+            "sessions": "sessions the finding covers, which is its connections to that destination",
+            "bytes_per_check_in": "the finding's bytes divided by its events",
         },
         "counts": Counter(r["kind"] for r in rows),
     }

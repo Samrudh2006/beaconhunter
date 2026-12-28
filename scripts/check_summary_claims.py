@@ -115,6 +115,30 @@ def main() -> int:
                                       cdn["fp_in_cdn_range"], counts["fp"]),
          "the same CDN row on the false-positive page")
 
+    signals = audit.get("signals", {})
+    if signals:
+        tp, fp = signals["tp"], signals["fp"]
+        rows = [
+            "| TLS fingerprint recorded (JA3 or JA3S) | %d of %d | %d of %d |"
+            % (tp["fingerprint"], tp["findings"], fp["fingerprint"], fp["findings"]),
+            "| destination named (SNI or Host) | %d of %d | %d of %d |"
+            % (tp["named"], tp["findings"], fp["named"], fp["findings"]),
+            "| bytes per check-in | %s to %s, median %s | %s to %s, median %s |" % (
+                format(round(tp["bytes_per_check_in"]["min"]), ","),
+                format(round(tp["bytes_per_check_in"]["max"]), ","),
+                format(round(tp["bytes_per_check_in"]["median"]), ","),
+                format(round(fp["bytes_per_check_in"]["min"]), ","),
+                format(round(fp["bytes_per_check_in"]["max"]), ","),
+                format(round(fp["bytes_per_check_in"]["median"]), ",")),
+            "absence of a name is true of %d of %d true positives and %d of %d false positives"
+            % (tp["findings"] - tp["named"], tp["findings"],
+               fp["findings"] - fp["named"], fp["findings"]),
+        ]
+        for needle in rows:
+            want("docs/FALSE-POSITIVES.md", "docs/FALSE-POSITIVES.md",
+                 text(os.path.join(ROOT, "docs", "FALSE-POSITIVES.md")), needle,
+                 "results/destination_class_audit.json signals")
+
     ext = load("results/external.json")
     ext_found = sum(row.get("found") or 0 for row in ext)
     ext_labels = sum(row.get("labelled", 0) for row in ext)

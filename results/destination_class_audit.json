@@ -7,7 +7,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Enterprise",
-   "asn": 16509
+   "asn": 16509,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 17,
+   "bytes_per_check_in": 289.88235294117646
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -16,7 +21,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 20940
+   "asn": 20940,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 17,
+   "bytes_per_check_in": 132.8235294117647
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -25,7 +35,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Network Services",
-   "asn": 13768
+   "asn": 13768,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 18,
+   "bytes_per_check_in": 503.5
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -34,7 +49,12 @@
    "kind": "fp",
    "cdn": "Cloudflare",
    "info_type": "",
-   "asn": null
+   "asn": null,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 213,
+   "bytes_per_check_in": 2842.657276995305
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -43,7 +63,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 20940
+   "asn": 20940,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 17,
+   "bytes_per_check_in": 141.88235294117646
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -52,7 +77,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "NSP",
-   "asn": 17506
+   "asn": 17506,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 35,
+   "bytes_per_check_in": 871.2571428571429
   },
   {
    "capture": "cic-ids2017-monday-prefix",
@@ -61,7 +91,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Network Services",
-   "asn": 13768
+   "asn": 13768,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 16,
+   "bytes_per_check_in": 340.125
   },
   {
    "capture": "cic-ids2017-tuesday-prefix",
@@ -70,7 +105,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 13335
+   "asn": 13335,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 15,
+   "bytes_per_check_in": 1211.6666666666667
   },
   {
    "capture": "cic-ids2017-tuesday-prefix",
@@ -79,7 +119,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 13335
+   "asn": 13335,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 27,
+   "bytes_per_check_in": 1300.4814814814815
   },
   {
    "capture": "mta-2024-06-17-matanbuchus",
@@ -88,7 +133,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Educational/Research",
-   "asn": 211072
+   "asn": 211072,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 15,
+   "events": 15,
+   "bytes_per_check_in": 108.2
   },
   {
    "capture": "mta-2024-06-17-matanbuchus",
@@ -97,7 +147,12 @@
    "kind": "fp",
    "cdn": null,
    "info_type": "Educational/Research",
-   "asn": 211072
+   "asn": 211072,
+   "named": true,
+   "fingerprint": true,
+   "sessions": 10,
+   "events": 10,
+   "bytes_per_check_in": 73955.0
   },
   {
    "capture": "mta-2026-01-29-njrat",
@@ -106,7 +161,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 14061
+   "asn": 14061,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 97,
+   "events": 97,
+   "bytes_per_check_in": 4.742268041237113
   },
   {
    "capture": "mta-2026-01-29-njrat",
@@ -115,7 +175,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 14061
+   "asn": 14061,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 153,
+   "bytes_per_check_in": 9539.934640522875
   },
   {
    "capture": "mta-2026-03-12-remcos",
@@ -124,7 +189,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "",
-   "asn": 48282
+   "asn": 48282,
+   "named": false,
+   "fingerprint": true,
+   "sessions": 1,
+   "events": 12,
+   "bytes_per_check_in": 286.5
   },
   {
    "capture": "mta-2026-05-22-netsupport",
@@ -133,7 +203,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 216071
+   "asn": 216071,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 14,
+   "bytes_per_check_in": 354.07142857142856
   },
   {
    "capture": "mta-2026-05-22-netsupport",
@@ -142,7 +217,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "",
-   "asn": 39798
+   "asn": 39798,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 12,
+   "events": 12,
+   "bytes_per_check_in": 25.0
   },
   {
    "capture": "mta-2026-05-27-netsupport",
@@ -151,7 +231,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "Content",
-   "asn": 216071
+   "asn": 216071,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 24,
+   "bytes_per_check_in": 245.75
   },
   {
    "capture": "mta-2026-08-06-remcos",
@@ -160,7 +245,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "NSP",
-   "asn": 58087
+   "asn": 58087,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 65,
+   "bytes_per_check_in": 240.35384615384615
   },
   {
    "capture": "mta-2026-09-08-xworm",
@@ -169,7 +259,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "",
-   "asn": 403005
+   "asn": 403005,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 62,
+   "bytes_per_check_in": 143.1451612903226
   },
   {
    "capture": "mta-2026-11-16-netsupport",
@@ -178,7 +273,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "",
-   "asn": 58215
+   "asn": 58215,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 323,
+   "bytes_per_check_in": 312.41486068111453
   },
   {
    "capture": "mta-2026-12-09-smartapesg",
@@ -187,7 +287,12 @@
    "kind": "tp",
    "cdn": null,
    "info_type": "",
-   "asn": 215439
+   "asn": 215439,
+   "named": true,
+   "fingerprint": true,
+   "sessions": 6,
+   "events": 6,
+   "bytes_per_check_in": 7557.833333333333
   }
  ],
  "cdn_range": {
@@ -224,6 +329,45 @@
     "fp": 2
    }
   }
+ },
+ "signals": {
+  "tp": {
+   "findings": 10,
+   "named": 1,
+   "fingerprint": 2,
+   "connections": {
+    "1": 7,
+    "6": 1,
+    "12": 1,
+    "97": 1
+   },
+   "bytes_per_check_in": {
+    "min": 4.742268041237113,
+    "median": 266.125,
+    "max": 9539.934640522875
+   }
+  },
+  "fp": {
+   "findings": 11,
+   "named": 1,
+   "fingerprint": 1,
+   "connections": {
+    "1": 9,
+    "10": 1,
+    "15": 1
+   },
+   "bytes_per_check_in": {
+    "min": 108.2,
+    "median": 503.5,
+    "max": 73955.0
+   }
+  }
+ },
+ "definitions": {
+  "named": "the finding carries an SNI or an HTTP Host",
+  "fingerprint": "a JA3 or JA3S fingerprint was recorded for the finding",
+  "sessions": "sessions the finding covers, which is its connections to that destination",
+  "bytes_per_check_in": "the finding's bytes divided by its events"
  },
  "counts": {
   "fp": 11,

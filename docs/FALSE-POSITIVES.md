@@ -235,22 +235,16 @@ per check-in.
 | | true positives (10) | false positives (11) |
 |---|---|---|
 | port | 443 in 7, 7007, 7492, 10042 in the rest; none on 80 | 80 in 9, 443 and 59619 in the rest |
-| TLS or parsable HTTP seen † | 5 TLS, 4 neither | 1 TLS, 0 HTTP, 12 neither |
-| destination named (SNI or Host) † | 0 of 9 | 1 of 13 |
+| TLS fingerprint recorded (JA3 or JA3S) | 2 of 10 | 1 of 11 |
+| destination named (SNI or Host) | 1 of 10 | 1 of 11 |
 | network | hosting and VPS providers: DigitalOcean, VDSINA, MivoCloud, BlatantHost, Omniline | content delivery and consumer ISPs: Akamai, CloudFront, Cloudflare, Aptum, Ucom |
-| connections per destination † | 1 in 6, 11 to 97 in 3 | 1 in 9, 10 to 18 in 4 |
-| bytes per check-in † | 5 to 9540, median 286 | 108 to 73955, median 504 |
-
-Rows marked † are from the measurement this section was written on, when the beacon
-detector had 9 true positives and 13 false positives on an 18-capture corpus. The header
-counts, the port row and the three destination-class rows are current: 10 and 11 on the
-24-capture corpus, from `results/destination_class_audit.json`. The marked rows are queued
-for recomputation and are not quoted anywhere else until they are.
+| connections per destination | 1 in 7, 6, 12, 97 in the rest | 1 in 9, 10, 15 in the rest |
+| bytes per check-in | 5 to 9,540, median 266 | 108 to 73,955, median 504 |
 
 Read plainly: **none of the timing or volume signals separates them.** Connections
 per destination overlaps (both sides have one-connection and many-connection
 beacons), bytes per check-in overlaps, payload consistency overlaps, and the
-absence of a name is true of 9 of 9 true positives and 12 of 13 false positives -
+absence of a name is true of 9 of 10 true positives and 10 of 11 false positives -
 so "unnamed destination" cannot be the rule. A rule on any of those would have
 dropped true positives to remove false positives, and the held-out split says the
 same thing.

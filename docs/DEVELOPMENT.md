@@ -1129,3 +1129,30 @@ Both figures are in `results/figures.json` now (27 figures), and
 `results/destination_class_audit.json` and requires them on the page. Proved by
 putting the old tile text back: the guard reports both, naming the file each number
 should have come from.
+
+## The false-positive table's four unkept signals are measured now
+
+The table in `docs/FALSE-POSITIVES.md` that argues no timing or volume signal
+separates the true positives from the false positives was written from a
+measurement nobody kept, on the 18-capture corpus. Four of its six rows - the TLS
+or HTTP one, the named-destination one, connections per destination, and bytes per
+check-in - could not be regenerated from anything in the repository, which is how
+they came to sit under a header that said 10 and 11 while they said 9 and 13.
+
+`scripts/destination_class_audit.py` records them per finding now: whether the
+finding carries an SNI or a Host, whether a JA3 or JA3S fingerprint was recorded,
+how many sessions it covers, and its bytes per event. The definitions live in the
+file beside the numbers, because a row called "TLS seen" that actually counts
+fingerprints is a different claim, and this one is named for what it counts.
+
+Regenerated on the 24-capture corpus, the table reads: fingerprint recorded 2 of 10
+true positives and 1 of 11 false positives; destination named 1 of 10 and 1 of 11;
+connections per destination 1 in 7 against 1 in 9, with the rest spread to 97 and
+15; bytes per check-in 5 to 9,540 with median 266 against 108 to 73,955 with median
+504. The reading holds and is stated from the new numbers: the absence of a name is
+true of 9 of 10 true positives and 10 of 11 false positives, so it cannot be the
+rule.
+
+`scripts/check_summary_claims.py` derives the four rows and the reading sentence
+from the audit file and requires them on the page. Proved by restoring the old
+named-destination row: the guard reports it and names the file.
