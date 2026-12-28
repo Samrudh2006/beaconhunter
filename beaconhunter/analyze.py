@@ -874,8 +874,18 @@ def analyze_capture(
         warnings.append("%d packet block(s) declared more bytes than they carried"
                         % scan["truncated_records"])
     if total and not parsed:
-        warnings.append("no frame could be parsed: unsupported link type %s"
-                        % ", ".join(str(t) for t in sorted(scan.get("linktypes") or [])))
+        kinds = sorted(scan.get("linktypes") or [])
+        unsupported = [t for t in kinds if not pkt.supported_linktype(t)]
+        if unsupported:
+            warnings.append("no frame could be parsed: unsupported link type %s"
+                            % ", ".join(str(t) for t in unsupported))
+        else:
+            # The link layer was read and the frames simply carried nothing this
+            # engine scores. Saying "unsupported link type" here claimed a hole the
+            # decoder does not have.
+            warnings.append(
+                "no frame could be parsed: link type %s is read, but none of the %d frame(s) "
+                "carried IPv4 or IPv6 TCP/UDP" % (", ".join(str(t) for t in kinds), total))
     if quic_unparsed:
         warnings.append("%d UDP flow(s) to a QUIC port did not parse as QUIC and were not"
                         " fingerprinted" % quic_unparsed)

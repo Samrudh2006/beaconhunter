@@ -1192,3 +1192,37 @@ image, `llms.txt` and `results/figures.json` - is regenerated from it.
 This is the same shape as the two changes to the flow table that were measured and
 rejected, and it ships because it cleared the spread rather than because it seemed
 obviously good.
+
+## The "unsupported link type" that was Ethernet
+
+A sweep of malformed and odd captures through the CLI - an empty file, a header with
+no packets, a pcapng whose block length disagrees with its tail, a record that claims
+more bytes than the file holds, and an Ethernet frame carrying no IP - found the exit
+codes and the truncation warnings right, and one wrong sentence. A capture of
+Ethernet frames with an ARP ethertype printed "no frame could be parsed: unsupported
+link type 1". Link type 1 is Ethernet: the decoder reads it, and the frames carried
+nothing it scores. The message claimed a hole the tool does not have, which is the
+failure this repository has a rule against - a wrong reason is worse than no reason.
+
+`packet.supported_linktype()` now answers whether the link layer is one the decoder
+reads, and the warning splits on it: an unread link type is named as unsupported,
+and a read one says "link type 1 is read, but none of the 2 frame(s) carried IPv4 or
+IPv6 TCP/UDP". `tests/test_unparsed_reason.py` holds both halves - the ARP case must
+not mention an unsupported link type, and a USB-capture link type must still be
+called unsupported.
+
+## Measured and rejected: unpack_from in packet.parse
+
+`parse()` read four uint16 fields per packet by slicing the frame first and unpacking
+the slice. `struct.unpack_from(data, offset)` does it without the copy, which is the
+same shape as the pcapng win above, so it was tried:
+
+| | runs | mean |
+|---|---|---|
+| before | 18.14, 17.85, 17.83 s | 17.94 s |
+| after | 17.87, 18.25, 18.15 s | 18.09 s |
+
+Inside the run-to-run spread and slightly the wrong way, so it does not ship. The
+reason is probably that `struct` already caches compiled formats and a four-byte
+slice is a small, cheap allocation next to the `Packet` tuple that follows it: the
+copy the pcapng change removed was a whole `read(4)` call, not a slice. Reverted.

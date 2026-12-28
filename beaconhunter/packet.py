@@ -139,6 +139,21 @@ def _mac_and_offset(linktype: int, data: bytes) -> Optional[tuple[int, int]]:
     return None
 
 
+SUPPORTED_LINKTYPES = (pcap.LINKTYPE_ETHERNET, pcap.LINKTYPE_LINUX_SLL,
+                       pcap.LINKTYPE_LINUX_SLL2, pcap.LINKTYPE_NULL,
+                       pcap.LINKTYPE_LOOP, pcap.LINKTYPE_RAW)
+
+
+def supported_linktype(linktype: int) -> bool:
+    """Whether the link layer is one this decoder reads at all.
+
+    The warning that no frame could be parsed used to blame the link type for any
+    capture that produced nothing, which said "unsupported link type 1" about
+    Ethernet frames carrying ARP: a hole the tool does not have, reported as one.
+    """
+    return linktype in SUPPORTED_LINKTYPES
+
+
 def skip_reason(linktype: int, data: bytes) -> str:
     """Why parse() would refuse this frame, in one word, for the coverage count.
 
