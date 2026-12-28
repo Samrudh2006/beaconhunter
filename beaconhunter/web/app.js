@@ -133,6 +133,22 @@ async function boot() {
   // the corpus on the left is pre-analysed and labelled as such, and one click
   // opens it, but a landing page that already shows someone else's capture
   // reads as if it were the answer to their file.
+  //
+  // The exception is a visitor who came for the demo (?sample). A cold tab waits
+  // about a minute for the Python runtime, so the published result for the same
+  // capture goes up first from the committed run file and the engine recomputes it
+  // underneath. The page says which of the two is in front of them. This runs after
+  // resolveApi(), because before it the capture path still points at the live API
+  // and the committed file 404s.
+  if (new URLSearchParams(location.search).has("sample")) {
+    state.provenance = "published";
+    try {
+      await openCapture("elastic-dns-tunnel-iodine");
+    } catch (err) {
+      state.provenance = null;   // no committed result to show: the engine run alone
+    }
+    loadSampleCapture({ quiet: true });
+  }
 }
 
 function renderCorpus() {
@@ -973,15 +989,7 @@ async function loadSampleCapture(opts) {
 }
 const sampleBtn = $("#sample-btn");
 if (sampleBtn) sampleBtn.onclick = () => loadSampleCapture();
-const sampleParam = new URLSearchParams(location.search).has("sample");
-if (sampleParam) {
-  // A cold visitor waits about a minute for the Python runtime. So the published
-  // result for the same capture goes on screen first, from the committed run file, and
-  // the engine recomputes it underneath; the page says which one is in front of them.
-  state.provenance = "published";
-  openCapture("elastic-dns-tunnel-iodine").catch(() => {});
-  setTimeout(() => loadSampleCapture({ quiet: true }), 300);
-}
+if (new URLSearchParams(location.search).has("sample")) setTimeout(() => loadSampleCapture(), 300);
 $("#help-btn").onclick = () => toggleHelp();
 $("#drawer-close").onclick = closeDrawer;
 $("#file-input").onchange = (e) => { if (e.target.files[0]) analyseFile(e.target.files[0]); };
