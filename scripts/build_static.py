@@ -14,6 +14,7 @@ numbers on the site are the numbers in the results.
 import json
 import os
 import re
+import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -182,6 +183,34 @@ def main() -> None:
         page = page.replace('"%s"' % asset, '"%s?c=%s"' % (asset, stamp))
     with open(page_path, "w", encoding="utf-8") as fh:
         fh.write(page)
+
+    # The landing page and the facts page load their own stylesheet and scripts, and
+    # they were the last unstamped assets in the repository: a returning visitor got
+    # yesterday's theme.css against today's page, which is how a palette change can
+    # ship and be invisible. Same treatment as the console.
+    landing = os.path.join(ROOT, "docs")
+    for name in ("index.html", "facts.html"):
+        path = os.path.join(landing, name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        changed = False
+        for asset in ("theme.css", "system.js", "mech.js", "icons.js"):
+            target = os.path.join(landing, asset)
+            if not os.path.exists(target):
+                continue
+            with open(target, "rb") as fh:
+                digest = hashlib.sha256(fh.read()).hexdigest()[:12]
+            for pattern in ('"%s"' % asset, '"%s?c=' % asset):
+                if pattern.startswith('"%s?c=' % asset):
+                    page = re.sub(r'"%s\?c=[0-9a-f]+"' % re.escape(asset), '"%s?c=%s"' % (asset, digest), page)
+                else:
+                    page = page.replace(pattern, '"%s?c=%s"' % (asset, digest))
+            changed = True
+        if changed:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(page)
 
     with open(os.path.join(OUT, "engine.json"), "w") as fh:
         json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha,

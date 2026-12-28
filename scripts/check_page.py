@@ -73,7 +73,9 @@ def main() -> int:
         ref = match.group(1)
         if ref.startswith(("http://", "https://", "mailto:", "data:")):
             continue
-        target = os.path.join(os.path.dirname(PAGE), ref.split("#")[0])
+        # A stamped asset carries ?c=<hash> so a deploy is a new URL; the file on disk
+        # is still the file, so the query and fragment are not part of the path.
+        target = os.path.join(os.path.dirname(PAGE), ref.split("#")[0].split("?")[0])
         if not os.path.exists(target):
             problems.append("page references %s, which does not exist" % ref)
 

@@ -1,7 +1,11 @@
 
-:root{--paper:#f4efe4;--card:#fffdf6;--ink:#17150f;--soft:#33322a;--muted:#6a675c;--line:#ded6c6;--line2:#bcb09a;--accent:#24543c;--ochre:#8a5a2b;--brick:#8a2f1d;
-  --paper:#f7f4ec; --card:#fffdf8; --ink:#14140e; --soft:#33322a; --muted:#67665c;
-  --line:#ddd6c8; --line2:#b9ae98; --accent:#1b3a6b; --ochre:#8a5a2b; --brick:#8a2f1d;
+:root{
+  /* Palette: cobalt and pale blue, light - the same family as the console, because the
+     page and the console are one product. Ground #eef3fb, card #ffffff, ink #0b1a2b,
+     rule #cfdcee, accent cobalt #1d4ed8; amber #9a6700 for a measured caveat and
+     #b42318 for the one state that means "flagged". */--paper:#eef3fb;--card:#ffffff;--ink:#0b1a2b;--soft:#24384f;--muted:#55677e;--line:#cfdcee;--line2:#b7c8e0;--accent:#1d4ed8;--ochre:#9a6700;--brick:#b42318;
+  --paper:#eef3fb; --card:#ffffff; --ink:#0b1a2b; --soft:#24384f; --muted:#55677e;
+  --line:#cfdcee; --line2:#b7c8e0; --accent:#1d4ed8; --ochre:#9a6700; --brick:#b42318;
   --sans:'Archivo',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,monospace; --te:'Gurajada',sans-serif;
 }
