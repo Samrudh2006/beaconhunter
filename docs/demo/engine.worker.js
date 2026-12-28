@@ -69,17 +69,24 @@ json.dumps(r)
   if (m.type === "detector") {
     try {
       const spec = JSON.stringify(m.spec);
+      // Both buttons run the rule against the capture in this tab. "Validate"
+      // used to return matches: 0 without evaluating anything, so the page told a
+      // visitor "Valid. 0 match(es) in this capture" about a capture it had not
+      // looked at. A number describing a run that did not happen is the one thing
+      // this console cannot print.
       const out = await pyodide.runPythonAsync(`
 import json
 spec = json.loads(${JSON.stringify(spec)})
 problems = detector.validate(spec)
-result = {"problems": problems, "matches": 0, "hits": []}
-if not problems and "${m.action}" == "run":
+result = {"problems": problems, "matches": None, "hits": []}
+if not problems:
     if LAST is None:
-        result["problems"] = ["no capture loaded yet: analyse one first"]
+        result["note"] = "no capture is loaded, so the rule was checked but not run against traffic"
     else:
-        result = detector.run(spec, detector.rows_from_result(LAST))
+        rows = detector.rows_from_result(LAST)
+        result = detector.run(spec, rows)
         result["problems"] = []
+        result["absent"] = detector.absent_fields(spec, rows)
 json.dumps(result)
 `);
       postMessage({ type: "detector", result: JSON.parse(out) });

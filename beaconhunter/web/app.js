@@ -1046,12 +1046,19 @@ function labRender(result) {
     return;
   }
   if (typeof result.matches === "number" && result.hits) {
+    const absent = result.absent || [];
     const lines = result.hits.slice(0, 8).map((h) =>
       `  ${(h.score ?? 0).toFixed(1)}  ${h.client || ""} -> ${h.server || ""}:${h.server_port || ""}  ${h.method || ""}`);
-    labSay(`Valid. ${result.matches} match(es) in this capture.\n` + lines.join("\n"));
+    // A rule can name a real field this capture's rows never carry - a DNS row has
+    // no server_port - and then it cannot match, which is a different answer from
+    // "nothing here". Say which one it is.
+    const head = absent.length
+      ? `Valid, but no row in this capture carries ${absent.join(", ")}, so the rule cannot match here.`
+      : `Valid. ${result.matches} match(es) in this capture.`;
+    labSay(head + "\n" + lines.join("\n"));
     return;
   }
-  labSay("Valid: the engine knows every field and operator in this rule.");
+  labSay("Valid: the engine knows every field and operator in this rule." + (result.note ? " " + result.note + "." : ""));
 }
 
 function labBoot() {

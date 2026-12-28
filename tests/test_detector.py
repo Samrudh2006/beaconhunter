@@ -146,7 +146,9 @@ class ConsolePanelTests(unittest.TestCase):
             worker = fh.read()
         self.assertIn("from beaconhunter import analyze, detector", worker)
         self.assertIn("detector.validate(spec)", worker)
-        self.assertIn("detector.run(spec, detector.rows_from_result(LAST))", worker)
+        self.assertIn("detector.rows_from_result(LAST)", worker)
+        self.assertIn("detector.run(spec, rows)", worker)
+        self.assertIn("detector.absent_fields(spec, rows)", worker)
 
     def test_the_panel_offers_a_download_and_a_commit_command_not_a_commit(self):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -154,3 +156,37 @@ class ConsolePanelTests(unittest.TestCase):
             app = fh.read()
         self.assertIn("git add detectors/", app)
         self.assertNotIn("api.github.com", app)
+
+
+class AbsentFieldTests(unittest.TestCase):
+    """A rule that names a real field the capture never carries cannot match.
+
+    The field list is the union over the three detectors: a DNS-tunnel row has
+    queries and entropy and no server_port at all. Before this, such a rule
+    validated and then reported zero matches, which reads as "your rule is fine
+    and the traffic is clean" when the rule could not look.
+    """
+
+    def test_a_dns_row_does_not_carry_server_port(self):
+        from beaconhunter import analyze as analyze_module, detector
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        capture = os.path.join(root, "docs", "demo", "captures", "dns-tunnel-iodine.pcap")
+        rows = detector.rows_from_result(analyze_module.analyze_capture(capture))
+        spec = {"name": "port-rule", "description": "d", "severity": "low", "match": "all",
+                "conditions": [{"field": "server_port", "op": "eq", "value": 53}]}
+        self.assertEqual(detector.absent_fields(spec, rows), ["server_port"])
+        self.assertEqual(detector.run(spec, rows)["matches"], 0)
+
+    def test_a_field_the_rows_carry_is_not_called_absent(self):
+        from beaconhunter import detector
+        rows = [{"score": 70.0, "method": "dns"}]
+        spec = {"name": "score-rule", "description": "d", "severity": "low", "match": "all",
+                "conditions": [{"field": "score", "op": "gte", "value": 50}]}
+        self.assertEqual(detector.absent_fields(spec, rows), [])
+        self.assertEqual(detector.run(spec, rows)["matches"], 1)
+
+    def test_no_rows_means_nothing_to_call_absent(self):
+        from beaconhunter import detector
+        spec = {"name": "port-rule", "description": "d", "severity": "low", "match": "all",
+                "conditions": [{"field": "server_port", "op": "eq", "value": 53}]}
+        self.assertEqual(detector.absent_fields(spec, []), [])

@@ -167,6 +167,32 @@ def run(spec: dict, rows: Iterable[dict]) -> dict:
     }
 
 
+def named_fields(spec: dict) -> list[str]:
+    """Every field a spec names, in the order it names them, without duplicates."""
+    seen: list[str] = []
+    for condition in spec.get("conditions") or []:
+        field = condition.get("field")
+        if field and field not in seen:
+            seen.append(field)
+    return seen
+
+
+def absent_fields(spec: dict, rows: Iterable[dict]) -> list[str]:
+    """Fields the spec names that no row in this capture carries.
+
+    FIELDS above is the union over the three detectors. A DNS-tunnel row carries
+    queries, entropy and unique_names; it carries no server_port at all. A spec
+    naming server_port therefore validates - the field is real - and then matches
+    nothing on that capture, which reads to a reader as "my rule is fine and the
+    traffic is clean" when the truth is that the rule could not look. This names
+    the gap instead of leaving it to be inferred from a zero.
+    """
+    rows = list(rows)
+    if not rows:
+        return []
+    return [field for field in named_fields(spec) if not any(field in row for row in rows)]
+
+
 def rows_from_result(result: dict) -> list[dict]:
     """The rows a spec is evaluated against: findings first, then raw candidates."""
     rows: list[dict] = []
