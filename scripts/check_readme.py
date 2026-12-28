@@ -227,6 +227,35 @@ def main() -> int:
             c.equal("quic captures", m.group(2), str(summary["totals"]["captures"]))
             c.equal("corpus captures", m.group(3), str(summary["totals"]["captures_in_corpus"]))
 
+    # --- the false positives, per capture and per gigabyte ---------------
+    # A count of 11 depends on how much benign traffic the corpus happens to hold,
+    # so the README states the rate as well, and both come from the same file.
+    rate = load("results", "fp_rate.json")
+    benign = rate["benign"]
+    m = c.find(r"they cost the number its shine: (\d+), (\d+) and (\d+) beacon findings",
+               "CIC finding counts")
+    if m:
+        cic = [cap for cap in ev["captures"] if cap["id"].startswith("cic-ids2017")]
+        cic.sort(key=lambda cap: cap["id"])
+        stated = [m.group(1), m.group(2), m.group(3)]
+        actual = [str(sum(1 for b in cap.get("beacons", []) if b.get("score", 0) >= 55))
+                  for cap in cic]
+        c.equal("CIC beacon findings", ", ".join(stated), ", ".join(actual))
+    m = c.find(r"precision ([0-9.]+), (\d+) TP / (\d+) FP / (\d+) FN", "combined row in prose")
+    if m:
+        c.equal("prose precision", m.group(1), "%.3f" % ev["combined"]["precision"])
+        c.equal("prose tp", m.group(2), str(ev["combined"]["tp"]))
+        c.equal("prose fp", m.group(3), str(ev["combined"]["fp"]))
+        c.equal("prose fn", m.group(4), str(ev["combined"]["fn"]))
+    m = c.find(r"Over the (\d+) captures the corpus labels benign - (\d+) MB of traffic", "rate sentence")
+    if m:
+        c.equal("benign capture count", m.group(1), str(benign["capture_count"]))
+        c.equal("benign megabytes", m.group(2), "%d" % round(benign["bytes"] / 1e6))
+    m = c.find(r"the tool makes (\d+) findings: \*\*([0-9.]+) findings per gigabyte", "rate")
+    if m:
+        c.equal("benign findings", m.group(1), str(benign["findings"]))
+        c.equal("findings per gb", m.group(2), "%.1f" % benign["findings_per_gb"])
+
     # --- the test count ------------------------------------------------
     # The count lives in the README and in the suite, and CI ran two checks that
     # could disagree about which of them was authoritative. It is read here from

@@ -1,0 +1,56 @@
+{
+ "thresholds": {
+  "beacon": 55.0,
+  "session": 50.0
+ },
+ "benign": {
+  "captures": [
+   "cic-ids2017-monday-prefix",
+   "cic-ids2017-tuesday-prefix",
+   "cic-ids2017-wednesday-prefix",
+   "mta-2026-08-06-initial-download",
+   "mta-2026-11-25-web-server",
+   "mta-2026-12-04-web-server"
+  ],
+  "bytes": 751156661,
+  "findings": 9,
+  "false_positives": 9,
+  "gb": 0.751,
+  "findings_per_gb": 12.0,
+  "false_positives_per_gb": 12.0,
+  "capture_count": 6
+ },
+ "malware": {
+  "captures": [
+   "mta-2024-06-17-matanbuchus",
+   "mta-2026-01-22-remcos",
+   "mta-2026-01-29-njrat",
+   "mta-2026-02-02-ghostweaver",
+   "mta-2026-03-12-remcos",
+   "mta-2026-05-22-netsupport",
+   "mta-2026-05-27-netsupport",
+   "mta-2026-08-06-remcos",
+   "mta-2026-08-12-two-rats",
+   "mta-2026-09-08-xworm",
+   "mta-2026-09-15-meshagent",
+   "mta-2026-09-30-cncmachinerms",
+   "mta-2026-11-12-cncmachinerms",
+   "mta-2026-11-16-netsupport",
+   "mta-2026-12-01-downthedrain",
+   "mta-2026-12-09-smartapesg",
+   "mta-2026-12-10-downthedrain"
+  ],
+  "bytes": 725854666,
+  "findings": 30,
+  "false_positives": 2,
+  "gb": 0.726,
+  "findings_per_gb": 41.3,
+  "false_positives_per_gb": 2.8,
+  "capture_count": 17
+ },
+ "corpus": {
+  "bytes": 1477011327,
+  "captures": 23
+ },
+ "note": "The benign side is traffic with no labelled command and control in it, not a quiet office network: three of the six captures are CIC-IDS2017 working-hours prefixes, which carry scans and attacks. A rate from 24 captures is a measurement of this corpus, not a prediction about another network. The DNS-tunnel capture is not counted here: it belongs to the other detector."
+}

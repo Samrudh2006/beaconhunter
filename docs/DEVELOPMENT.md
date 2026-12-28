@@ -782,3 +782,31 @@ Re-ran `comparison.run` afterwards: the published numbers are unchanged (4/22
 endpoints, 272 false positives, precision 0.014, recall 0.182), because both fixes are
 inert at RITA's defaults. That is the check that matters - a validation pass that
 moved the published figures would have been a different, larger landing.
+
+### A false-positive count that is also a rate (28 December 2026)
+
+Precision 0.656 says how many of the findings on these 24 captures were real. It says
+nothing about how much noise to expect from a given amount of traffic, because the
+count depends on how much benign traffic the corpus happens to hold. Two of the
+sentences that carried that count had also gone stale: the README said the CIC
+captures cost "8, 3 and 0 beacon findings" and took the row to "0.618 (21 TP / 13 FP /
+1 FN)" when the committed results say 7, 2 and 0 and 0.656 (21 TP / 11 FP / 1 FN).
+
+Both are fixed, and the rate is now a measured figure.
+`scripts/measure_fp_rate.py` recomputes it from the per-capture results and writes
+`results/fp_rate.json`; `scripts/check_fp_rate.py` refuses a stale file, and
+`check_readme.py` reads the sentence and compares it with the same file.
+
+**The number:** over the 6 captures the corpus labels benign - 751 MB of traffic with
+no labelled command and control in it - the tool makes 9 findings, which is **12.0
+findings per gigabyte scanned**. The 2 remaining false positives sit inside malware
+captures and are not part of that rate.
+
+**What it does not say:** three of those six captures are CIC-IDS2017 working-hours
+prefixes, which carry scans and attacks, so this is a rate over "traffic with no C2 in
+it" rather than over a quiet office network; and 751 MB is not a network. The page
+states both limits next to the number.
+
+Proved the new checks bite: changing 12.0 to 13.0 in the README makes check_readme
+fail with "findings per gb: README says '13.0', results say '12.0'", and restoring it
+passes with 26 checks, up from 22. Guard floor 13 -> 14.
