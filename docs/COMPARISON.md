@@ -7,11 +7,12 @@ for this problem, so the honest question is not "does BeaconHunter work" but
 ## Why this is a port, not the RITA binary
 
 RITA v5 is a Go program that imports captures into MongoDB and analyses them
-there. In the environment this project was built in there is no root, no
-MongoDB, and no Zeek or Suricata; `go install github.com/activecm/rita/v5@latest`
+there (RITA v5 at `bf1a126`, 2026-11-17). In this build environment - checked
+2026-12-29 - there is no root, no MongoDB, and no Zeek or Suricata; `go install github.com/activecm/rita/v5@latest`
 would produce a binary that cannot ingest a pcap without a database to write
 to. Rather than fake a run, the beacon scorer was ported line by line and
-validated against RITA's own unit-test vectors.
+validated against RITA's own unit-test vectors (v5 at `bf1a126`, 2026-11-17;
+the 24 vectors re-run on every CI run).
 
 - Source: `activecm/rita`, `analysis/beacons.go`, branch `main`, commit
   `bf1a12609b1d693fd0bef95061535d72f8d0203d` (2026-11-17), plus the defaults in
@@ -49,7 +50,7 @@ python3 -m comparison.run --captures captures --out comparison/results.json
 Identical inputs to BeaconHunter's evaluation: the same 24 captures, the same
 labels from each capture's publisher, the same benign captures.
 
-The unit is RITA's: one `(source, destination)` host pair, fed one timestamp
+The unit is RITA's (v5 at `bf1a126`, 2026-11-17): one `(source, destination)` host pair, fed one timestamp
 and one client-byte count per connection, with the capture's own time span as
 the dataset window. A pair is flagged at RITA's `base` threshold of 50. A
 labelled C2 endpoint counts as detected when a flagged pair's destination is
@@ -81,16 +82,17 @@ when a capture where exactly one tool found the C2 has no row at all.
   captures** — which is what most public malware-traffic samples are — and
   that a pure periodicity score over host pairs is noisy on server-side
   traffic unless it is scoped to a monitored host.
-- It does **not** show BeaconHunter is a better product than RITA. The port
+- Our reading: it does **not** show BeaconHunter is a better product than RITA. The port
   lacks RITA's whitelisting, internal-IP filtering, long collection windows
-  and its UI; those are exactly the controls that would remove most of the
+  and its UI (RITA v5 at `bf1a126`, 2026-11-17); those are exactly the controls that would remove most of the
   232 false positives on the scan captures. A RITA deployment over weeks of
-  internal traffic is a different measurement from this one.
+  internal traffic is a different measurement from this one. This is our
+  reading, not a finding.
 - The histogram and duration subscores are now proven equal to RITA's fixtures on
   all 24 vectors, after two fixes the vectors found: parameterising the settings
   the port had hardcoded, and adding RITA's three-hour floor on bimodal analysis.
-  Re-running the comparison after those fixes gives the same numbers in the table
-  above, because both fixes are inert at RITA's defaults.
-- RITA's model assumes repeated connections and at least six hours of data.
-  Judging it on 4–30 minute infection captures is a fair test of *this*
-  corpus, not a fair test of RITA in its intended deployment.
+  Both fixes are inert at RITA's defaults.
+- RITA's model (v5 at `bf1a126`, 2026-11-17; the six hours is RITA's own
+documented floor) assumes repeated connections and at least six hours of data.
+  In our judgement, judging it on 4–30 minute infection captures is a fair
+  test of *this* corpus, not a fair test of RITA in its intended deployment.
