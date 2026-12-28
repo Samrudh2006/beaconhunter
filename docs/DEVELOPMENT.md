@@ -995,3 +995,43 @@ Proved against the old file: with the previous banner in place the guard fails w
 properties - the drawing changes when a figure changes, the figures are the
 committed ones, a hand-edited figure is rejected, and an alt text that disagrees
 with the image is rejected. Guard floor 17 -> 18.
+
+## llms.txt was three corpus generations behind, and contradicted itself
+
+The file a language model reads was the least accurate thing in the repository. It
+described an 18-capture corpus with 19 labelled endpoints, and its own precision
+and recall figures for that corpus - 0.581 / 0.947 in sample and 0.567 / 0.895
+held out - while `results/eval.json` says 24 captures, 22 endpoints and
+0.656 / 0.955. The throughput bullet inside the same file had been updated when
+the engine got faster, so the file disagreed with itself: 1,803,589 packets in the
+corpus bullet, 2,603,094 in the throughput bullet. A reader had no way to tell
+which half of it to believe.
+
+Nothing caught it because nothing read the file. `check_throughput.py` looked at
+`llms.txt` for one rate and found the current one; the detection figures were
+hand-written and unchecked, exactly like the header image.
+
+The whole file is generated now by `scripts/render_llms.py` from
+`results/eval.json`, `results/bench.json`, `results/holdout.json` and
+`comparison/results.json`, into `docs/llms.txt` and `docs/demo/llms.txt` (the two
+had drifted apart too, the demo copy still on the old corpus's throughput). The
+only prose kept as text is what no result file backs, and each such line says so:
+the external-capture measurement, the JA3 note, the reproduction commands. The
+`--check` mode is picked up by `check_all.py` as a guard.
+
+Two figures had no recorded source and got one on the way through:
+
+- The DNS bullet said "no DNS flags on the three control captures", which is true
+  and reads as a clean sheet. `results/eval.json` counts 3 benign false positives
+  at the DNS cutoff and used to say nothing about where they were. `evaluate.py`
+  now records them per capture - `benign_flags`, with domain and score - so the
+  line can be checked: one flag on the Monday CIC-IDS2017 prefix at 55.7 and two on
+  the Tuesday prefix at 59.2 and 52.2, all `amazonaws.com`, none on the three
+  publisher controls. `tests/test_dns_flags.py` holds the count and the names
+  together.
+- The DNS cutoff the evaluation scores at (50) was a literal in `evaluate.py`
+  while two pages stated it in prose. It is `DNS_CUTOFF`, recorded in the eval, and
+  the generated file states the recorded one.
+
+Proved against the committed file: with the previous `llms.txt` in place,
+`render_llms.py --check` fails and names the file. Guard floor 18 -> 19.

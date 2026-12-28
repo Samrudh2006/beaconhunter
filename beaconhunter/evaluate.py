@@ -6,6 +6,10 @@ the detector's score when deciding what is true.
 
 from __future__ import annotations
 
+# The DNS tunnel cutoff the evaluation scores at. Recorded in results/eval.json so
+# the pages can state it instead of each one carrying its own copy of the number.
+DNS_CUTOFF = 50.0
+
 import hashlib
 import json
 import os
@@ -246,11 +250,16 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     denom = combined.get("endpoints_total", 0)
     combined["recall"] = round(combined["endpoints_matched"] / denom, 3) if denom else 0.0
 
-    dns = {"captures": 0, "detected": 0, "top_score": 0.0, "benign_false_positives": 0}
+    # The count alone said "3 benign false positives" and left a reader to guess
+    # which captures they were on; the pages then said "no DNS flags on the three
+    # control captures", which is true and reads as a clean sheet. The flags are
+    # named per capture now so the sentence can be checked against this file.
+    dns = {"cutoff": DNS_CUTOFF, "captures": 0, "detected": 0, "top_score": 0.0,
+           "benign_false_positives": 0, "benign_flags": {}}
     for cap in per_capture:
         if cap["status"] != "ok":
             continue
-        tunnels = [t for t in cap["result"].get("dns_tunnels", []) if t["score"] >= 50]
+        tunnels = [t for t in cap["result"].get("dns_tunnels", []) if t["score"] >= DNS_CUTOFF]
         if cap["kind"] == "dnstunnel":
             dns["captures"] += 1
             hit = any(t["domain"] == cap.get("tunnel_domain") for t in tunnels)
@@ -258,6 +267,9 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
             dns["top_score"] = max([dns["top_score"]] + [t["score"] for t in cap["result"].get("dns_tunnels", [])[:1]])
         elif cap["kind"] == "benign":
             dns["benign_false_positives"] += len(tunnels)
+            if tunnels:
+                dns["benign_flags"][cap["id"]] = [
+                    {"domain": t["domain"], "score": t["score"]} for t in tunnels]
 
     index = []
     for cap in per_capture:

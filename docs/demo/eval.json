@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6060a634fd6f91f31d04ae50cc51fa5075fba879"
+  "commit": "369d5d000ca0e4bba5a4b8c720639c5ef5d5db8e"
  },
  "combined": {
   "tp": 21,
@@ -233,10 +233,29 @@
   "recall": 0.955
  },
  "dns": {
+  "cutoff": 50.0,
   "captures": 1,
   "detected": 1,
   "top_score": 76.7,
-  "benign_false_positives": 3
+  "benign_false_positives": 3,
+  "benign_flags": {
+   "cic-ids2017-monday-prefix": [
+    {
+     "domain": "amazonaws.com",
+     "score": 55.7
+    }
+   ],
+   "cic-ids2017-tuesday-prefix": [
+    {
+     "domain": "amazonaws.com",
+     "score": 59.2
+    },
+    {
+     "domain": "amazonaws.com",
+     "score": 52.2
+    }
+   ]
+  }
  },
  "sessions": {
   "tp": 18,
