@@ -1035,3 +1035,33 @@ Two figures had no recorded source and got one on the way through:
 
 Proved against the committed file: with the previous `llms.txt` in place,
 `render_llms.py --check` fails and names the file. Guard floor 18 -> 19.
+
+## The landing page's tiles were the old numbers, beside a generated block of the new ones
+
+`docs/index.html` and `docs/facts.html` each carry a JSON-LD block that
+`scripts/build_static.py` rewrites from `results/` on every build, and above it
+the visible tiles and table rows, which were written by hand. The generated half
+was current and the visible half was not, so the page said both things at once:
+
+- the per-detector tile said `beacons 6 TP / 13 FP held out`; `results/holdout.json`
+  says 9 TP, 11 FP, 13 FN, and the folds sum to exactly that;
+- the RITA tile said `232 flags · precision 0.009`; `comparison/results.json` says
+  272 unmatched flags at precision 0.014;
+- the DNS row said `no DNS flags on the three control captures`, which is true and
+  reads as a clean sheet: the eval counts 3 benign false positives, all
+  `amazonaws.com` on the Monday and Tuesday CIC-IDS2017 prefixes.
+
+That last one is the kind of sentence this repository has a rule against - an empty
+or clean-looking result has to name the net that produced it - so the row names the
+flags and the captures they are on now.
+
+`scripts/check_summary_claims.py` derives each of those claims from the file that
+owns it and requires it on the page: the corpus row from the manifest and the
+bench, the held-out beacon row from `results/holdout.json`, the RITA flags and
+precision from `comparison/results.json`, and the DNS flags from the per-capture
+record the eval now keeps. It also refuses the clean-sheet phrasing anywhere on the
+three summary surfaces, so it cannot come back.
+
+Proved against the previous pages: the guard reports all five - the missing held-out
+row, both RITA numbers, the missing DNS count and domain, and the refused sentence.
+Guard floor 19 -> 20.

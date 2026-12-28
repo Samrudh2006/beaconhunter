@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""The summary rows on the landing page and the facts page, against their result files.
+
+Both pages carry a generated JSON-LD block that build_static.py rewrites from
+results/, and above it a hand-written row of tiles and a hand-written table. The
+generated half was right and the visible half was not: the landing page's
+per-detector tile said "beacons 6 TP / 13 FP held out" while
+results/holdout.json says 9 TP / 11 FP / 13 FN, and its RITA tile said
+"232 flags, precision 0.009" while comparison/results.json says 272 flags at
+0.014. A visitor read the wrong one.
+
+So each claim here is derived from the file that owns it and required to appear:
+
+  - the corpus row on facts.html, from data/manifest.json and results/bench.json
+  - the held-out beacon row on the landing page, from results/holdout.json
+  - the RITA flags and precision on the landing page, from comparison/results.json
+  - the DNS row on facts.html, from the per-capture benign flags in results/eval.json
+
+and the phrasing that read as a clean sheet - "no DNS flags on the three control
+captures" - is refused anywhere it would come back, because it is true and leaves
+out the three flags the eval counts.
+
+    python3 scripts/check_summary_claims.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LANDING = os.path.join(ROOT, "docs", "index.html")
+FACTS = os.path.join(ROOT, "docs", "facts.html")
+REFUSED = "no DNS flags on the three control captures"
+
+
+def load(rel: str) -> dict:
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def text(path: str) -> str:
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def main() -> int:
+    manifest = load("data/manifest.json")
+    bench = load("results/bench.json")["totals"]
+    hold = load("results/holdout.json")["held_out"]["beacons"]
+    rita = load("comparison/results.json")
+    dns = load("results/eval.json")["dns"]
+    landing, facts = text(LANDING), text(FACTS)
+
+    kinds = [c.get("kind") for c in manifest["captures"]]
+    problems = []
+
+    def want(page: str, name: str, body: str, needle: str, why: str) -> None:
+        if needle not in body:
+            problems.append("%s does not carry %r (%s)" % (name, needle, why))
+
+    corpus = "%d public captures: %d malware, %d benign, %d DNS tunnel; %s packets, %s flows" % (
+        len(kinds), kinds.count("malware"), kinds.count("benign"), kinds.count("dnstunnel"),
+        format(bench["packets"], ","), format(bench["flows"], ","))
+    want(facts, "docs/facts.html", facts, corpus, "data/manifest.json + results/bench.json")
+
+    want(landing, "docs/index.html", landing,
+         "beacons %d TP / %d FP / %d FN held out" % (hold["tp"], hold["fp"], hold["fn"]),
+         "results/holdout.json held_out.beacons")
+
+    tile = re.search(r"(\d+) flags &middot; precision ([\d.]+)", landing)
+    if not tile:
+        problems.append("docs/index.html has no RITA tile of the form 'N flags &middot; precision X'")
+    else:
+        if int(tile.group(1)) != rita["false_positives"]:
+            problems.append("docs/index.html RITA tile says %s flags, comparison/results.json says %d"
+                            % (tile.group(1), rita["false_positives"]))
+        if tile.group(2) != "%.3f" % rita["precision"]:
+            problems.append("docs/index.html RITA tile says precision %s, comparison/results.json "
+                            "says %.3f" % (tile.group(2), rita["precision"]))
+
+    flags = dns.get("benign_flags", {})
+    counted = sum(len(rows) for rows in flags.values())
+    if counted != dns["benign_false_positives"]:
+        problems.append("results/eval.json names %d benign DNS flags but counts %d"
+                        % (counted, dns["benign_false_positives"]))
+    want(facts, "docs/facts.html", facts,
+         "%d DNS flags at that cutoff" % dns["benign_false_positives"],
+         "results/eval.json dns.benign_false_positives")
+    for domain in sorted({row["domain"] for rows in flags.values() for row in rows}):
+        if domain not in facts:
+            problems.append("docs/facts.html does not name %s, a benign DNS flag in "
+                            "results/eval.json" % domain)
+
+    for name, body in (("docs/facts.html", facts), ("docs/index.html", landing),
+                       ("docs/llms.txt", text(os.path.join(ROOT, "docs", "llms.txt")))):
+        if REFUSED in body:
+            problems.append("%s still says %r, which leaves out the %d flags the eval counts"
+                            % (name, REFUSED, dns["benign_false_positives"]))
+
+    if problems:
+        for line in problems:
+            print("PROBLEM " + line, file=sys.stderr)
+        return 1
+    print("summary rows match their result files (corpus %d captures, beacons held out %d/%d/%d, "
+          "RITA %d flags at %.3f, %d benign DNS flags named)"
+          % (len(kinds), hold["tp"], hold["fp"], hold["fn"], rita["false_positives"],
+             rita["precision"], dns["benign_false_positives"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
