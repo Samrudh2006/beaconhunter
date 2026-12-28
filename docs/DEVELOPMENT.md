@@ -1226,3 +1226,49 @@ Inside the run-to-run spread and slightly the wrong way, so it does not ship. Th
 reason is probably that `struct` already caches compiled formats and a four-byte
 slice is a small, cheap allocation next to the `Packet` tuple that follows it: the
 copy the pcapng change removed was a whole `read(4)` call, not a slice. Reverted.
+
+## The positive canary: proving the detector still finds the thing
+
+Every guard in this repository until now checked that the tool does not say
+something false. None checked that it still says the true thing, and this tool is
+the one where that gap bites hardest: its published numbers are mostly about what it
+does not flag - 12.0 findings per GB on benign traffic, 0 of 25 popular domains,
+no DNS flags on the publisher controls. A detector that stops matching keeps every
+one of those green, because a detector that finds nothing also finds no false
+positives.
+
+`scripts/check_detection_canary.py` reads `bench/positive-detection.json` and
+requires each canary capture to still produce the alerts it is known to produce,
+naming the mechanism that carried each one:
+
+- the iodine DNS tunnel the demo ships and the corpus uses, byte-identical in both
+  places - the real capture, 438 packets, one finding: `pirate.sea` at 76.7 from the
+  DNS tunnel detector, the same score `results/eval.json` publishes;
+- the constructed beacon fixture the demo loads - one finding on `203.0.113.9` at
+  70.1 from the beacon detector. A fixture proves the rule still fires and nothing
+  else, and the entry says so;
+- a real njRAT infection (not in the repository) - two beacon alerts at 68.0 and
+  61.7 on two ports of one C2 address and a session alert at 50.0, so two different
+  detectors are covered by real traffic. It runs when the capture is on the machine,
+  in either of the two places the project puts captures, and the output says plainly
+  when it did not run rather than reporting a pass for work it did not do.
+
+The whole check is 1.8 seconds, so it sits in the ordinary guard pass, and the
+detection job in CI runs it where the corpus is cached.
+
+Demonstrated failing three ways, because a canary nobody has seen fail is a number
+rather than a guard.
+
+1. A wrong expectation: publishing 80.0 for the iodine tunnel fails with the alerts
+   it did produce named - "the DNS tunnel detector no longer reports pirate.sea at
+   80.0 ... the alerts it did produce were: dns_tunnel pirate.sea 76.7".
+2. A known-wrong input: pointing the same canary at the benign CIC-IDS2017 Monday
+   prefix, whose answer is known - no iodine tunnel, seven ordinary beacons and the
+   amazonaws.com DNS flag at 55.7 - goes red and lists exactly those, so the message
+   separates "you gave me the wrong capture" from "the detector broke" without
+   claiming to know which.
+3. The case this exists for: scaling the DNS detector's score by 0.4 so nothing
+   crosses the cutoff gives "the alerts it did produce were: none" - while
+   `check_summary_claims.py`, the guard that compares published numbers to committed
+   files, stays green. That is the blind spot a canary fills. `tests/test_detection_canary.py` derives every
+expectation from the file that owns it, so the record cannot drift from the results.

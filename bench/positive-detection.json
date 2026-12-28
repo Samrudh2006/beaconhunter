@@ -1,0 +1,41 @@
+{
+ "_comment": "Captures whose verdict is known, and the alerts they must still produce. Every other guard in this repository proves the tool does not say something false; these prove it still says the true thing. A rules change that stops matching keeps a suite of negative tests green, because a detector that finds nothing also finds no false positives.",
+ "canaries": [
+  {
+   "id": "dns-tunnel-iodine",
+   "file": "docs/demo/captures/dns-tunnel-iodine.pcap",
+   "committed": true,
+   "what": "the iodine DNS tunnel the demo and the corpus both use, byte-identical in both places",
+   "mechanism": "DNS tunnel detector",
+   "expect": [
+    {"detector": "dns_tunnel", "target": "pirate.sea", "score": 76.7}
+   ],
+   "note": "the domain comes from data/manifest.json tunnel_domain for capture elastic-dns-tunnel-iodine, the score from results/eval.json dns.top_score; the guard checks both against this entry"
+  },
+  {
+   "id": "beacon-fixture",
+   "file": "examples/sample-beacon.pcap",
+   "committed": true,
+   "what": "the constructed sample the demo loads: one host checking in on a fixed interval",
+   "mechanism": "beacon detector",
+   "expect": [
+    {"detector": "beacon", "target": "203.0.113.9", "score": 70.1}
+   ],
+   "note": "a fixture, not evidence: it proves the beacon rule still fires, and nothing else"
+  },
+  {
+   "id": "mta-2026-01-29-njrat",
+   "file": "2026-01-29-njRAT-infection-with-MassLogger.pcap",
+   "corpus_id": "mta-2026-01-29-njrat",
+   "committed": false,
+   "what": "a real njRAT infection: two ports on one C2 address, caught by two different detectors",
+   "mechanism": "beacon detector on 10042 and 7492, session detector on 7492",
+   "expect": [
+    {"detector": "beacon", "target": "104.248.130.195:10042", "score": 68.0},
+    {"detector": "beacon", "target": "104.248.130.195:7492", "score": 61.7},
+    {"detector": "session", "target": "104.248.130.195:7492", "score": 50.0}
+   ],
+   "note": "the capture is not in the repository; the expectations are copied from results/captures/mta-2026-01-29-njrat.json, which is"
+  }
+ ]
+}
