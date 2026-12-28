@@ -84,8 +84,12 @@ def _count(n) -> str:
 _SKIP_LABELS = {
     "not_tcp_or_udp": "not TCP or UDP",
     "fragment": "fragment",
-    "ipv6_unparsed": "IPv6 not parsed",
     "unreadable_link": "unreadable link layer",
+    "truncated_header": "truncated header",
+    "malformed_header": "malformed header",
+    "not_ipv6": "not IPv6",
+    "not_ipv4": "not IPv4",
+    "not_ip": "not IP",
 }
 
 

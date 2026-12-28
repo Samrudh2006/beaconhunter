@@ -810,3 +810,27 @@ states both limits next to the number.
 Proved the new checks bite: changing 12.0 to 13.0 in the README makes check_readme
 fail with "findings per gb: README says '13.0', results say '12.0'", and restoring it
 passes with 26 checks, up from 22. Guard floor 13 -> 14.
+
+### "IPv6 not parsed" was a false reason on the page (28 December 2026)
+
+The coverage block named the reason it skipped each frame, and for IPv6 frames that
+reason was always `ipv6_unparsed`. The engine parses IPv6: the base header, then
+hop-by-hop, routing and destination-options headers, then a fragment header, then TCP
+or UDP. So the label told an analyst the tool has a hole it does not have, on a page
+whose whole argument is that its numbers can be trusted.
+
+On the CIC Monday capture it covered 754 frames. Classifying them the way `parse()`
+actually decides gives 827 not-TCP-or-UDP (ICMPv6 and hop-by-hop frames that do not
+carry TCP or UDP) and 36 fragments, and no frame is labelled unparsed IPv6 any more.
+The total on that capture is unchanged at 2,996 skipped frames: the net is the same
+size, it is just described honestly.
+
+**Detection numbers did not move** - 21 TP / 11 FP / 1 FN, precision 0.656, recall
+0.955 - which is the point: those frames were already being read, and only the sentence
+about them was wrong.
+
+`tests/test_ipv6_coverage.py` builds the frames: an IPv6 TCP frame must parse, an
+ICMPv6 frame must be not-TCP-or-UDP rather than unparsed IPv6, a short IPv6 frame must
+be a truncated header, a non-first fragment must be a fragment, and a hop-by-hop frame
+carrying TCP must parse. The old label is asserted absent from the source, so it cannot
+come back quietly.

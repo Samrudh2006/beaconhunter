@@ -167,9 +167,36 @@ def skip_reason(linktype: int, data: bytes) -> str:
             return "not_tcp_or_udp"
         return "truncated_header"
     if ethertype == 0x86DD:
+        # IPv6 is parsed, so "IPv6 not parsed" was never a true reason: it was the
+        # label for every IPv6 frame that failed, and it told a reader the tool
+        # cannot read IPv6 at all. The reasons below mirror what parse() decides, so
+        # the coverage block names the real one.
         if len(data) < offset + 40:
             return "truncated_header"
-        return "ipv6_unparsed"
+        if data[offset] >> 4 != 6:
+            return "not_ipv6"
+        nxt = data[offset + 6]
+        l4 = offset + 40
+        hops = 0
+        while nxt in (0, 43, 60) and hops < 4 and len(data) >= l4 + 8:
+            nxt_len = (data[l4 + 1] + 1) * 8
+            nxt = data[l4]
+            l4 += nxt_len
+            hops += 1
+        if nxt == 44:
+            if len(data) < l4 + 8:
+                return "truncated_header"
+            if struct.unpack("!H", data[l4 + 2:l4 + 4])[0] & 0xFFF8:
+                return "fragment"
+            nxt = data[l4]
+            l4 += 8
+        if nxt not in (6, 17):
+            return "not_tcp_or_udp"
+        if nxt == 6 and len(data) < l4 + 20:
+            return "truncated_header"
+        if nxt == 17 and len(data) < l4 + 8:
+            return "truncated_header"
+        return "malformed_header"
     return "not_ip"
 
 
