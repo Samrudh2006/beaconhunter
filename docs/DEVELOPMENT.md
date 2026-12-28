@@ -954,3 +954,44 @@ committed bench says 82.5", "states 19.37 s total", and "the same measurement is
 with 2 different values". The README's cost sentence states 82.5 MB/s and 342.3 MB now
 rather than 82 and 342, because a rounded figure beside a precise one is the same
 failure with smaller numbers. Guard floor 16 -> 17.
+
+## The header image said a number the results did not
+
+The README banner states three measurements, and it was the one surface in the
+repository where those numbers were typed by hand. It said `0.618 / 0.955` for
+precision and recall. The committed eval says 21 TP / 11 FP / 1 FN, which is
+0.656 and 0.955, and every other surface - the README's own alt text, the table
+under the banner, `docs/facts.html`, `docs/FALSE-POSITIVES.md`,
+`docs/COMPARISON.md`, the JSON-LD on two pages - said 0.656. The 0.618 is a real
+earlier value: it is what the combined row read when the CIC captures first joined
+the corpus and cost 13 false positives instead of 11. The engine got better, the
+results file moved, and the picture did not, because nothing compared the two.
+
+That is the same defect as the four throughput figures, on the surface with the
+widest audience: a reader with images on saw one number in the banner and another
+in the table directly beneath it, and a reader with images off was told the right
+one. It survived every guard because `check_throughput.py` reads throughput out of
+the SVGs and no guard read anything else out of them.
+
+The image is generated now. `scripts/header.py` draws it from `results/eval.json`
+and `results/bench.json` - precision and recall computed from the counts rather
+than copied, megabytes, seconds and rate from the bench, and the detected count
+from the eval - into `docs/img/beaconhunter-header.svg`. The palette lives in that
+script, so a recolour is one edit in one place, the same rule the pages follow.
+`docs/logos/header.svg`, the dark banner nothing loaded, is gone: it was the old
+design's generator output, and a second copy of an image is a second thing to
+drift.
+
+`scripts/check_header.py` is the guard, and it makes two comparisons rather than
+one. It regenerates the image and requires the committed file to be identical,
+which catches a stale figure and a hand edit with the same check. Then it reads
+the figures out of the README's alt text and requires them to equal the results,
+because the alt text is what a reader without images gets and the two audiences
+must not be told different numbers.
+
+Proved against the old file: with the previous banner in place the guard fails with
+"the image is not what scripts/header.py draws from results/: the image says
+0.618 / 0.955, the results say 0.656 / 0.955". `tests/test_header.py` holds four
+properties - the drawing changes when a figure changes, the figures are the
+committed ones, a hand-edited figure is rejected, and an alt text that disagrees
+with the image is rejected. Guard floor 17 -> 18.

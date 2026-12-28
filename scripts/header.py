@@ -1,60 +1,110 @@
-"""Draw the README header: the mark, the name, and a typed command line.
+#!/usr/bin/env python3
+"""Draw the README header image from the result files, so its numbers cannot drift.
 
-The typing is a clip-path animation; with animation disabled the clip stays
-full width, so the header still reads as a static banner.
+The header is the first thing anyone sees of this project, and it states three
+measurements: precision and recall on the held-out captures, the megabytes put
+through the engine and how long it took, and how many malware captures were
+detected. Those are exactly the numbers that move when the corpus or the engine
+changes, and until now they were typed into the SVG by hand while every other
+surface read them from results/. The image said precision 0.618 for as long as
+the committed eval said 0.656: a reader with images on saw one number in the
+banner and a different one in the table directly under it.
+
+So the image is generated now. This script reads results/eval.json and
+results/bench.json and writes docs/img/beaconhunter-header.svg;
+scripts/check_header.py regenerates it in memory and fails if the committed file
+differs by one byte, which catches both a stale figure and a hand edit.
+
+    python3 scripts/header.py            # write the header
+    python3 scripts/header.py --check    # exit non-zero if it is out of date
 """
 
+from __future__ import annotations
+
+import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "docs", "logos", "header.svg")
+OUT = os.path.join(ROOT, "docs", "img", "beaconhunter-header.svg")
 
-CMD = "$ python -m beaconhunter analyze 2026-11-16-netsupport.pcap"
-RESULT = "3 findings  ·  1 labelled C2 flagged  ·  score 91.6 / 100"
+W, H = 940, 240
 
-W, H = 880, 250
+# One palette, the same cobalt the pages use. Written here rather than in the SVG
+# so a recolour is one edit in one place, like the numbers.
+GROUND = "#eef3fb"
+INK = "#0b1a2b"
+ACCENT = "#1d4ed8"
+RULE = "#cfdcee"
+MUTED = "#55677e"
+CARD = "#ffffff"
+SANS = "'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif"
+MONO = "'JetBrains Mono',ui-monospace,Menlo,monospace"
 
 
-def main():
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="BeaconHunter - C2 detection over real packet captures">
-  <rect width="{W}" height="{H}" rx="12" fill="#0b0f14"/>
-  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="#1f2b38"/>
+def figures() -> dict:
+    """The three claims the header makes, each read from the file that owns it."""
+    with open(os.path.join(ROOT, "results", "eval.json"), encoding="utf-8") as fh:
+        combined = json.load(fh)["combined"]
+    with open(os.path.join(ROOT, "results", "bench.json"), encoding="utf-8") as fh:
+        totals = json.load(fh)["totals"]
 
-  <g transform="translate(36 34)">
-    <rect width="56" height="56" rx="12" fill="#111821"/>
-    <g transform="scale(2.3333)">
-      <circle cx="12" cy="12" r="8.4" fill="none" stroke="#2dd4bf" stroke-width="2.4"/>
-      <circle cx="12" cy="12" r="2.2" fill="#2dd4bf"/>
-      <path d="M12 12 L17.2 6.8" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="18.2" cy="5.8" r="3.1" fill="#fbbf24"/>
-    </g>
+    tp, fp, fn = combined["tp"], combined["fp"], combined["fn"]
+    return {
+        "precision": "%.3f" % (tp / (tp + fp)),
+        "recall": "%.3f" % (tp / (tp + fn)),
+        "megabytes": "{:,.1f}".format(totals["megabytes"]),
+        "seconds": "%g" % totals["seconds"],
+        "rate": "%.1f" % totals["megabytes_per_second"],
+        "detected": combined["captures_detected"],
+        "malware": combined["malware_captures"],
+    }
+
+
+def render(values: dict | None = None) -> str:
+    v = values or figures()
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="BeaconHunter: precision {v["precision"]} and recall {v["recall"]} on held-out captures, {v["megabytes"]} MB through the engine in {v["seconds"]} s, {v["detected"]} of {v["malware"]} malware captures detected">
+  <rect width="{W}" height="{H}" fill="{GROUND}"/>
+  <rect x="0" y="0" width="{W}" height="3" fill="{ACCENT}"/>
+  <text x="40" y="58" fill="{INK}" font-size="34" font-weight="700" letter-spacing="-1" font-family="{SANS}">BeaconHunter</text>
+  <text x="40" y="82" fill="{MUTED}" font-size="13.5" font-family="{SANS}">C2 beacon, session, DNS-tunnel and JA3 detection over a capture you already have.</text>
+  <g font-family="{MONO}">
+        <rect x="40" y="100" width="276" height="104" fill="{CARD}" stroke="{RULE}"/>
+    <text x="60" y="152" fill="{INK}" font-size="30" font-weight="700">{v["precision"]} / {v["recall"]}</text>
+    <text x="60" y="176" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">PRECISION / RECALL</text>
+    <text x="60" y="192" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">HELD-OUT CAPTURES</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.15s" fill="freeze"/>
+    <rect x="332" y="100" width="276" height="104" fill="{CARD}" stroke="{RULE}"/>
+    <text x="352" y="152" fill="{INK}" font-size="38" font-weight="700">{v["megabytes"]} MB</text>
+    <text x="352" y="176" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">THROUGH THE ENGINE IN {v["seconds"]} s</text>
+    <text x="352" y="192" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">{v["rate"]} MB/s, ONE CORE</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.5s" fill="freeze"/>
+    <rect x="624" y="100" width="276" height="104" fill="{CARD}" stroke="{RULE}"/>
+    <text x="644" y="152" fill="{ACCENT}" font-size="38" font-weight="700">{v["detected"]} of {v["malware"]}</text>
+    <text x="644" y="176" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">MALWARE CAPTURES DETECTED</text>
+    <text x="644" y="192" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">ONE IS MISSED</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.85s" fill="freeze"/>
   </g>
-
-  <text x="110" y="62" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="600" fill="#e2e9f2">BeaconHunter</text>
-  <text x="110" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#93a4b8">C2 beacon, session, DNS-tunnel and JA3 detection over real packet captures</text>
-
-  <rect x="36" y="120" width="{W - 72}" height="94" rx="8" fill="#111821" stroke="#1f2b38"/>
-  <circle cx="54" cy="136" r="4" fill="#f87171" opacity="0.55"/>
-  <circle cx="68" cy="136" r="4" fill="#fbbf24" opacity="0.55"/>
-  <circle cx="82" cy="136" r="4" fill="#4ade80" opacity="0.55"/>
-
-  <clipPath id="typed"><rect x="52" y="146" width="{W - 104}" height="24">
-    <animate attributeName="width" values="0;{W - 104};{W - 104};0" keyTimes="0;0.55;0.92;1" dur="7s" repeatCount="indefinite"/>
-  </rect></clipPath>
-  <g clip-path="url(#typed)">
-    <text x="52" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#2dd4bf">{CMD}</text>
-  </g>
-  <rect x="52" y="148" width="9" height="17" fill="#2dd4bf">
-    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.51;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-
-  <text x="52" y="196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#93a4b8">{RESULT}</text>
+  <text x="40" y="228" fill="{MUTED}" font-size="11.5" font-family="{MONO}">every figure comes from a committed result file in this repository · samrudh2006.github.io/beaconhunter/</text>
 </svg>
 '''
-    with open(OUT, "w") as fh:
+
+
+def main() -> int:
+    svg = render()
+    if "--check" in sys.argv:
+        with open(OUT, encoding="utf-8") as fh:
+            if fh.read() != svg:
+                print("docs/img/beaconhunter-header.svg is out of date with the result files",
+                      file=sys.stderr)
+                return 1
+        print("header image matches results/eval.json and results/bench.json")
+        return 0
+    with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(svg)
-    print("logos/header.svg %d bytes" % len(svg))
+    print("docs/img/beaconhunter-header.svg %d bytes" % len(svg))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
