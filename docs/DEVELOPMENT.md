@@ -907,3 +907,19 @@ Proved both halves: removing the stamp from `theme.css` fails with "loads theme.
 bare URL; it needs ?c=7b28e1306770", and writing a wrong stamp fails with "stamps
 theme.css as ?c=deadbeef1234 but the file hashes to 7b28e1306770". 11 references across
 5 built pages, guard floor 15 -> 16.
+
+### One click has to land on a result (28 December 2026)
+
+The primary call to action opened `/demo/`, which is the console in its empty state: the
+visitor had to load a capture before anything happened. That is not a demo, it is a
+tool with a landing page in front of it, and a click auditor sweeping the projects was
+right to mark it.
+
+`Use now` opens `/demo/?sample` now. The console has acted on `?sample` for a while - it
+loads the bundled Elastic DNS-tunnel capture and runs the real engine on it in the tab -
+and the landing page simply was not asking for it. The visitor lands on a run in
+progress: the overlay names the file and the engine's own progress line counts seconds
+while Pyodide starts.
+
+`check_page.py` fails if that link goes back to a bare `/demo/`, because the failure is
+one hand-edit away and looks like nothing from the source.

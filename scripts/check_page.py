@@ -69,6 +69,15 @@ def main() -> int:
         problems.append("the combined counts are not stated in prose on the page (%s)" % counts)
 
     # Assets the page references must exist beside it.
+    # One click has to land on a result, not on an idle console. The primary call to
+    # action opens the demo with ?sample, which makes the console load the bundled
+    # capture and run the engine; a plain /demo/ is the empty state. This is one
+    # hand-edit away from regressing, which is why it is checked here.
+    cta = re.search(r'<a href="([^"]*)"[^>]*>\s*Use now\s*</a>', page)
+    if cta and "demo" in cta.group(1) and "sample" not in cta.group(1):
+        problems.append("the Use now link opens %s, which lands on an idle console; it "
+                        "needs ?sample so the click runs the engine" % cta.group(1))
+
     for match in re.finditer(r'(?:href|src)="([^"#][^"]*)"', page):
         ref = match.group(1)
         if ref.startswith(("http://", "https://", "mailto:", "data:")):
