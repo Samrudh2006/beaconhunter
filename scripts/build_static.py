@@ -11,9 +11,9 @@ Run it after ``python -m beaconhunter eval`` and ``scripts/bench.py`` so the
 numbers on the site are the numbers in the results.
 """
 
+import hashlib
 import json
 import os
-import re
 import re
 import shutil
 
@@ -25,6 +25,40 @@ DESCRIPTION = ("C2 beacon detector over packet captures: parses pcap and pcapng,
                "check-ins, sustained sessions, DNS tunnelling and TLS fingerprints, and ranks the "
                "flows that behave like command and control.")
 
+
+
+ASSET_SUFFIXES = (".css", ".js", ".svg", ".png", ".ico", ".woff2", ".woff")
+STAMPED_PAGES = ("index.html", "facts.html", os.path.join("demo", "index.html"))
+LOCAL_ASSET = re.compile(r'(href|src)="([^"#?:]+(\.(?:css|js|svg|png|ico|woff2?)))"')
+
+
+def stamp_pages() -> None:
+    """Stamp every local asset reference in every built page with its content hash.
+
+    One pass for all three pages, because doing it per page is how the landing page
+    ended up unstamped while the console was stamped.
+    """
+    for name in STAMPED_PAGES:
+        page_path = os.path.join(ROOT, "docs", name)
+        if not os.path.exists(page_path):
+            continue
+        base = os.path.dirname(page_path)
+        with open(page_path, encoding="utf-8") as fh:
+            page = fh.read()
+
+        def stamp(match):
+            attribute, ref, suffix = match.group(1), match.group(2), match.group(3)
+            target = os.path.join(base, ref)
+            if not os.path.exists(target) or os.path.isdir(target):
+                return match.group(0)
+            with open(target, "rb") as fh:
+                digest = hashlib.sha256(fh.read()).hexdigest()[:12]
+            return '%s="%s?c=%s"' % (attribute, ref, digest)
+
+        stamped = LOCAL_ASSET.sub(stamp, page)
+        if stamped != page:
+            with open(page_path, "w", encoding="utf-8") as fh:
+                fh.write(stamped)
 
 
 def _external_property() -> dict | None:
@@ -171,46 +205,11 @@ def main() -> None:
     for rel in ("app.js", "engine.worker.js", "style.css"):
         with open(os.path.join(OUT, rel), "rb") as fh:
             code.update(fh.read())
-    # The console's own scripts and stylesheet need the same treatment as the
-    # engine bundle: the page is fetched fresh but app.js was cached by URL, so a
-    # returning visitor ran yesterday's console against today's page. Stamping the
-    # console hash into each local asset reference makes a deploy a new URL.
-    stamp = code.hexdigest()[:12]
-    page_path = os.path.join(OUT, "index.html")
-    with open(page_path, encoding="utf-8") as fh:
-        page = fh.read()
-    for asset in ("app.js", "icons.js", "style.css", "engine.worker.js"):
-        page = page.replace('"%s"' % asset, '"%s?c=%s"' % (asset, stamp))
-    with open(page_path, "w", encoding="utf-8") as fh:
-        fh.write(page)
-
-    # The landing page and the facts page load their own stylesheet and scripts, and
-    # they were the last unstamped assets in the repository: a returning visitor got
-    # yesterday's theme.css against today's page, which is how a palette change can
-    # ship and be invisible. Same treatment as the console.
-    landing = os.path.join(ROOT, "docs")
-    for name in ("index.html", "facts.html"):
-        path = os.path.join(landing, name)
-        if not os.path.exists(path):
-            continue
-        with open(path, encoding="utf-8") as fh:
-            page = fh.read()
-        changed = False
-        for asset in ("theme.css", "system.js", "mech.js", "icons.js"):
-            target = os.path.join(landing, asset)
-            if not os.path.exists(target):
-                continue
-            with open(target, "rb") as fh:
-                digest = hashlib.sha256(fh.read()).hexdigest()[:12]
-            for pattern in ('"%s"' % asset, '"%s?c=' % asset):
-                if pattern.startswith('"%s?c=' % asset):
-                    page = re.sub(r'"%s\?c=[0-9a-f]+"' % re.escape(asset), '"%s?c=%s"' % (asset, digest), page)
-                else:
-                    page = page.replace(pattern, '"%s?c=%s"' % (asset, digest))
-            changed = True
-        if changed:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(page)
+    # Every local asset a built page loads is stamped with its content hash, so a
+    # deploy is a new URL and a returning visitor cannot run yesterday's stylesheet
+    # against today's page. This was done for the console first and the landing page
+    # last, which is exactly how a palette change ships and is invisible.
+    stamp_pages()
 
     with open(os.path.join(OUT, "engine.json"), "w") as fh:
         json.dump({"zip": "beaconhunter.zip", "sha256": engine_sha,

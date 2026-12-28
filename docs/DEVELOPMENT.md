@@ -888,3 +888,22 @@ Detection numbers unchanged at 21 TP / 11 FP / 1 FN.
 
 `tests/test_link_reasons.py` builds each frame and asserts its reason, including the two
 that must stay "unreadable": a 10-byte frame and an unknown link type.
+
+### A guard for the bare asset URL (28 December 2026)
+
+The console was stamped and the landing page was not, which is how a palette change can
+ship and be invisible: the visitor's browser keeps yesterday's stylesheet against
+today's page. `scripts/check_asset_stamps.py` closes it. Every local asset reference on
+every built page must carry `?c=<sha256 of the file, 12 characters>`, and the stamp must
+still match the file - a stale stamp is the same failure one step later, because it is
+the URL the visitor already has cached.
+
+`build_static.py` now stamps all three pages in one pass rather than one page at a time,
+which is what let the landing page fall behind in the first place. The console's
+stylesheet and scripts each carry their own hash now, not one shared console hash, so a
+change to `style.css` alone gives the stylesheet a new URL.
+
+Proved both halves: removing the stamp from `theme.css` fails with "loads theme.css by
+bare URL; it needs ?c=7b28e1306770", and writing a wrong stamp fails with "stamps
+theme.css as ?c=deadbeef1234 but the file hashes to 7b28e1306770". 11 references across
+5 built pages, guard floor 15 -> 16.
