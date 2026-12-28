@@ -739,3 +739,31 @@ of as four examples.
 
 **What is still not checked:** the "why" column, which is prose about mechanism. No
 result file can confirm it, and it is reviewed by reading.
+
+### RITA's own vectors, transcribed, and what they say about the port (28 December 2026)
+
+The comparison carried a caveat: the histogram and duration subscores were a
+line-by-line port that had never been checked against RITA's fixtures, because the
+fixtures were "large and were not transcribed". They are 1,440 lines of Go, of which
+the two functions' cases are about 450, and they are transcribed now into
+[`comparison/rita_vectors.json`](../comparison/rita_vectors.json) from the same commit
+`COMPARISON.md` names - 13 duration cases and 11 histogram cases, inputs and expected
+outputs only.
+
+**What it says.** On every case that uses the settings this port ships with, it
+matches RITA exactly: 9 of 9 duration cases, 2 of 2 histogram cases. Every other
+vector varies a setting the port hardcodes, so it cannot match: `beacon_time_span` of
+5, 8 or 10 hours instead of 24, `min_hours_for_bimodal_analysis` of 1 or 6 instead of
+11, `min_hours_threshold` and `ideal_consistency_hours` below 1. Two of those cases
+are invalid-parameter cases where RITA returns an error and the port, with its fixed
+defaults, returns a score.
+
+**What that means for the comparison.** The numbers published against RITA are
+computed with the settings the port hardcodes, which are RITA's own defaults, so they
+are the right numbers for a default deployment. They would be the wrong numbers for a
+deployment that tuned `beacon_time_span`, and that is now a sentence on the page
+rather than an implication.
+
+`tests/test_rita_vectors.py` pins the split: the comparable cases must all match, and
+the count of comparable cases is asserted, so parameterising the port has to move that
+number deliberately. Parameterising it is the obvious next step and it is not done.

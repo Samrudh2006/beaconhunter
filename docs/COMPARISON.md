@@ -24,9 +24,19 @@ validated against RITA's own unit-test vectors.
   (`1,2,…,10` → 1.0; perfect 60 s intervals → 1.0; 98–102 s intervals → 0.995),
   and the weighted total is scaled to the 0–100 range RITA's documented
   thresholds (50 / 70 / 90) assume.
-- Not validated against golden vectors: the histogram and duration subscores.
-  They are a line-by-line port, but RITA's test fixtures for those are large
-  and were not transcribed.
+- Validated against RITA's own fixtures, and the limit is measured:
+  [`comparison/rita_vectors.json`](../comparison/rita_vectors.json) transcribes
+  every case from `TestGetDurationScore` and `TestGetHistogramScore` at the
+  commit above - 13 duration cases and 11 histogram cases. The port matches
+  **9 of 9** duration cases and **2 of 2** histogram cases that use the settings
+  it ships with (`min_hours_threshold` 6, `ideal_consistency_hours` 12,
+  `beacon_time_span` 24, `min_hours_for_bimodal_analysis` 11). The other 13
+  vectors vary a setting the port hardcodes - a `beacon_time_span` of 5, 8 or 10
+  hours, a bimodal threshold of 1 or 6 - and cannot match, because the port has
+  no way to be told about them. A RITA deployment that changes those settings
+  would not get this port's numbers, and
+  [`tests/test_rita_vectors.py`](../tests/test_rita_vectors.py) fails if the
+  comparable cases ever stop matching.
 
 Reproduce:
 
@@ -76,8 +86,10 @@ when a capture where exactly one tool found the C2 has no row at all.
   and its UI; those are exactly the controls that would remove most of the
   232 false positives on the scan captures. A RITA deployment over weeks of
   internal traffic is a different measurement from this one.
-- It does **not** validate the histogram or duration subscores against RITA's
-  own fixtures; only the timestamp subscore is proven equal to RITA's tests.
+- The histogram and duration subscores are proven equal to RITA's fixtures only
+  for the settings this port hardcodes; 13 of RITA's 24 vectors use other
+  settings and are not comparable. That limit is a property of the port, not of
+  the fixtures, and parameterising the port would remove it.
 - RITA's model assumes repeated connections and at least six hours of data.
   Judging it on 4–30 minute infection captures is a fair test of *this*
   corpus, not a fair test of RITA in its intended deployment.
