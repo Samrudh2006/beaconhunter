@@ -6,8 +6,8 @@
     </clipPath>
   </defs>
   <g clip-path="url(#suite-shield)">
-    <rect x="7"    y="0" width="16.7" height="64" fill="#f0a726"/>
-    <rect x="23.7" y="0" width="16.7" height="64" fill="#2dd4bf"/>
-    <rect x="40.4" y="0" width="17"   height="64" fill="#8fa0b5"/>
+    <rect x="7"    y="0" width="16.7" height="64" fill="#9a6700"/>
+    <rect x="23.7" y="0" width="16.7" height="64" fill="#1d4ed8"/>
+    <rect x="40.4" y="0" width="17"   height="64" fill="#b7c8e0"/>
   </g>
 </svg>
