@@ -24,19 +24,19 @@ validated against RITA's own unit-test vectors.
   (`1,2,…,10` → 1.0; perfect 60 s intervals → 1.0; 98–102 s intervals → 0.995),
   and the weighted total is scaled to the 0–100 range RITA's documented
   thresholds (50 / 70 / 90) assume.
-- Validated against RITA's own fixtures, and the limit is measured:
+- Validated against RITA's own fixtures, all of them:
   [`comparison/rita_vectors.json`](../comparison/rita_vectors.json) transcribes
   every case from `TestGetDurationScore` and `TestGetHistogramScore` at the
-  commit above - 13 duration cases and 11 histogram cases. The port matches
-  **9 of 9** duration cases and **2 of 2** histogram cases that use the settings
-  it ships with (`min_hours_threshold` 6, `ideal_consistency_hours` 12,
-  `beacon_time_span` 24, `min_hours_for_bimodal_analysis` 11). The other 13
-  vectors vary a setting the port hardcodes - a `beacon_time_span` of 5, 8 or 10
-  hours, a bimodal threshold of 1 or 6 - and cannot match, because the port has
-  no way to be told about them. A RITA deployment that changes those settings
-  would not get this port's numbers, and
-  [`tests/test_rita_vectors.py`](../tests/test_rita_vectors.py) fails if the
-  comparable cases ever stop matching.
+  commit above - 13 duration cases and 11 histogram cases - and the port
+  reproduces **24 of 24** exactly, including the cases that expect an error.
+  Getting there needed two fixes, both found by the vectors rather than by
+  reading the Go: the port hardcoded RITA's settings, so it could not be told
+  about a `beacon_time_span` of 5, 8 or 10 hours or a threshold below one, and
+  both functions now take them as parameters defaulting to RITA's own values;
+  and RITA refuses bimodal analysis below three hours of data, which the port
+  did not, so on RITA's own vector for that case it scored 1.0 where RITA scores
+  0. [`tests/test_rita_vectors.py`](../tests/test_rita_vectors.py) runs all 24 on
+  every run.
 
 Reproduce:
 
@@ -86,10 +86,11 @@ when a capture where exactly one tool found the C2 has no row at all.
   and its UI; those are exactly the controls that would remove most of the
   232 false positives on the scan captures. A RITA deployment over weeks of
   internal traffic is a different measurement from this one.
-- The histogram and duration subscores are proven equal to RITA's fixtures only
-  for the settings this port hardcodes; 13 of RITA's 24 vectors use other
-  settings and are not comparable. That limit is a property of the port, not of
-  the fixtures, and parameterising the port would remove it.
+- The histogram and duration subscores are now proven equal to RITA's fixtures on
+  all 24 vectors, after two fixes the vectors found: parameterising the settings
+  the port had hardcoded, and adding RITA's three-hour floor on bimodal analysis.
+  Re-running the comparison after those fixes gives the same numbers in the table
+  above, because both fixes are inert at RITA's defaults.
 - RITA's model assumes repeated connections and at least six hours of data.
   Judging it on 4–30 minute infection captures is a fair test of *this*
   corpus, not a fair test of RITA in its intended deployment.

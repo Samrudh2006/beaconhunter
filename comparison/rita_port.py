@@ -157,10 +157,16 @@ def _cv_score(freq_list: list[int]) -> float:
     return 0.0 if cv > 1.0 else min(1.0, round(1.0 - cv, 3))
 
 
-def _bimodal_score(freq: dict[int, int], total_bars: int) -> float:
+def _bimodal_score(freq: dict[int, int], total_bars: int,
+                   outlier_removal: int = BIMODAL_OUTLIER_REMOVAL,
+                   min_hours: int = BIMODAL_MIN_HOURS_SEEN) -> float:
     if not freq or total_bars <= 0:
         return 0.0
-    min_hours = BIMODAL_MIN_HOURS_SEEN if BIMODAL_MIN_HOURS_SEEN >= 6 else 11
+    if min_hours < 3:
+        # RITA refuses bimodal analysis below three hours of data: with fewer bars
+        # any two bins can look like two modes. Its own vector for this case expects
+        # a score of 0, and this port scored 1.0 until it was checked against them.
+        return 0.0
     if total_bars < min_hours:
         return 0.0
     largest = second = 0
@@ -169,16 +175,27 @@ def _bimodal_score(freq: dict[int, int], total_bars: int) -> float:
             second, largest = largest, v
         elif v > second:
             second = v
-    adjusted = max(total_bars - BIMODAL_OUTLIER_REMOVAL, 1)
+    adjusted = max(total_bars - outlier_removal, 1)
     return min(1.0, round((largest + second) / adjusted, 3))
 
 
-def histogram_score(ts_list: list[float], dataset_min: float, dataset_max: float) -> tuple[float, dict]:
+def histogram_score(ts_list: list[float], dataset_min: float, dataset_max: float,
+                    beacon_time_span: int = BEACON_TIME_SPAN,
+                    modal_sensitivity: float = MODE_SENSITIVITY,
+                    bimodal_outlier_removal: int = BIMODAL_OUTLIER_REMOVAL,
+                    min_hours_for_bimodal: int = BIMODAL_MIN_HOURS_SEEN) -> tuple[float, dict]:
+    """RITA's getHistogramScore.
+
+    The four settings are parameters because RITA's own test vectors change them, and
+    a port that hardcodes them can only ever be checked against the vectors that
+    happen to use its constants. Defaults are RITA's defaults, so a caller that says
+    nothing gets the published behaviour.
+    """
     if not ts_list:
         raise ValueError("empty timestamp list")
     if dataset_max <= dataset_min:
         raise ValueError("invalid dataset time range")
-    edges = _histogram_bins(dataset_min, dataset_max)
+    edges = _histogram_bins(dataset_min, dataset_max, beacon_time_span)
     hist = [0] * (len(edges) - 1)
     for ts in sorted(ts_list):
         idx = 0
@@ -188,19 +205,30 @@ def histogram_score(ts_list: list[float], dataset_min: float, dataset_max: float
                 break
             idx = j
         hist[idx] += 1
-    freq, total_bars, longest = _frequency_counts(hist, MODE_SENSITIVITY)
-    score = max(_cv_score(hist), _bimodal_score(freq, total_bars))
+    freq, total_bars, longest = _frequency_counts(hist, modal_sensitivity)
+    score = max(_cv_score(hist),
+                _bimodal_score(freq, total_bars, bimodal_outlier_removal, min_hours_for_bimodal))
     return score, {"bars": total_bars, "longest_run": longest, "hist": hist}
 
 
 def duration_score(dataset_min: float, dataset_max: float, hist_min: float, hist_max: float,
-                   total_bars: int, longest_run: int) -> tuple[float, dict]:
+                   total_bars: int, longest_run: int,
+                   min_hours_threshold: int = DURATION_MIN_HOURS_SEEN,
+                   ideal_consistency_hours: int = DURATION_IDEAL_HOURS_SEEN) -> tuple[float, dict]:
+    """RITA's getDurationScore.
+
+    Both thresholds are parameters for the same reason as above: RITA's vectors set
+    them to values below one to check that it refuses them, and a port that hardcodes
+    them cannot reproduce that refusal.
+    """
+    if min_hours_threshold < 1 or ideal_consistency_hours < 1:
+        raise ValueError("invalid thresholds: %r, %r" % (min_hours_threshold, ideal_consistency_hours))
     if dataset_max <= dataset_min or hist_max <= hist_min:
         return 0.0, {"reason": "invalid range"}
-    if total_bars < DURATION_MIN_HOURS_SEEN:
-        return 0.0, {"reason": "fewer than %d hours of data" % DURATION_MIN_HOURS_SEEN}
+    if total_bars < min_hours_threshold:
+        return 0.0, {"reason": "fewer than %d hours of data" % min_hours_threshold}
     coverage = min(1.0, math.ceil((hist_max - hist_min) / (dataset_max - dataset_min) * 1000) / 1000)
-    consistency = min(1.0, math.ceil(longest_run / DURATION_IDEAL_HOURS_SEEN * 1000) / 1000)
+    consistency = min(1.0, math.ceil(longest_run / ideal_consistency_hours * 1000) / 1000)
     return max(coverage, consistency), {"coverage": coverage, "consistency": consistency}
 
 

@@ -767,3 +767,18 @@ rather than an implication.
 `tests/test_rita_vectors.py` pins the split: the comparable cases must all match, and
 the count of comparable cases is asserted, so parameterising the port has to move that
 number deliberately. Parameterising it is the obvious next step and it is not done.
+
+**Correction, same evening: the port was wrong twice, and now matches all 24.**
+The first transcription showed 9 of 9 duration cases and 2 of 2 histogram cases
+matching, with 13 vectors "not comparable" because they vary settings the port
+hardcoded. That was the wrong way round: RITA's settings are part of its function
+signature, so a port that cannot be told about them is not a port of that function.
+Both take them as parameters now, defaulting to RITA's values, and checking the 13
+cases that became comparable found a real bug - RITA refuses bimodal analysis below
+three hours of data, and the port scored 1.0 where RITA scores 0 on its own vector for
+that case. With both fixed the port reproduces **24 of 24** vectors exactly.
+
+Re-ran `comparison.run` afterwards: the published numbers are unchanged (4/22
+endpoints, 272 false positives, precision 0.014, recall 0.182), because both fixes are
+inert at RITA's defaults. That is the check that matters - a validation pass that
+moved the published figures would have been a different, larger landing.
