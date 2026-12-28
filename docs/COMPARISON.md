@@ -52,14 +52,18 @@ that IP.
 | RITA v5 scoring (port) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
 | BeaconHunter (beacons + sessions) | 55 / 50 | 21 / 22 | 16 / 17 | 11 | **0.656** | **0.955** |
 
-Per capture, where the two disagree:
+Per capture, where the two disagree. Every row names its captures in a comment the
+guard reads, every address in a cell is one that tool matched as a labelled C2, and
+`scripts/check_comparison_table.py` fails when a row and the results stop agreeing or
+when a capture where exactly one tool found the C2 has no row at all.
 
 | capture | RITA port | BeaconHunter | why |
 |---|---|---|---|
-| NetSupport + unidentified RAT (2026-05-27) | found `89.110.110.119` | found `89.110.110.119` and `185.163.47.217` | both see the multi-connection RAT; BeaconHunter also scores the second C2 |
-| DowntheDRAIN (2026-12-01) | found `83.141.88.113` | missed | RITA's connection-count model fits the repeated HTTP POSTs; BeaconHunter's beacon detector needs a fixed interval and its session detector needs more packets per flow |
-| XWorm, Remcos 08-06, CNCmachineRMS, MeshAgent | missed | found | these are single long-lived connections; RITA requires ≥ 4 connections per pair before it scores anything, BeaconHunter scores packets inside one connection |
-| week-long web-server scans (2026-11-25, 12-04) | 111 and 113 pairs flagged | 0 | RITA has no notion of a monitored host and flags inbound scanners as beacons; BeaconHunter only scores outbound flows from the detected host and penalises destinations contacted on many ports |
+| NetSupport + unidentified RAT (2026-05-27) <!-- captures: mta-2026-05-27-netsupport --> | found `89.110.110.119`, flagged 2 pairs, 1 of them benign | found `89.110.110.119` at 72.4 and `185.163.47.217` at 80.0 | both see the multi-connection RAT; BeaconHunter also scores the second C2 |
+| DowntheDRAIN (2026-12-01, 2026-12-10) <!-- captures: mta-2026-12-01-downthedrain, mta-2026-12-10-downthedrain --> | found `83.141.88.113` on both | found `83.141.88.113` on both, as a sustained session - 55.0 on 97 packets over 4m46s, 90.0 on the second capture | the same endpoint reached by different arithmetic: RITA on repeated connections, BeaconHunter on session shape. BeaconHunter's beacon detector alone scores it below the cutoff, because the POSTs are not on a fixed interval |
+| Remcos (01-22, 03-12, 08-06), njRAT, GhostWeaver, NetSupport (05-22, 11-16), two rats, XWorm, MeshAgent, CNCmachineRMS (09-30, 11-12), SmartApeSG <!-- captures: mta-2026-01-22-remcos, mta-2026-03-12-remcos, mta-2026-08-06-remcos, mta-2026-01-29-njrat, mta-2026-02-02-ghostweaver, mta-2026-05-22-netsupport, mta-2026-11-16-netsupport, mta-2026-08-12-two-rats, mta-2026-09-08-xworm, mta-2026-09-15-meshagent, mta-2026-09-30-cncmachinerms, mta-2026-11-12-cncmachinerms, mta-2026-12-09-smartapesg --> | missed all thirteen | found the labelled C2 in all thirteen | these are short captures built on a single long-lived connection; RITA needs at least four connections per pair before it scores anything, and BeaconHunter scores the packets inside one connection |
+| Matanbuchus (2024-06-17) <!-- captures: mta-2024-06-17-matanbuchus --> | found `34.130.217.52` | missed the labelled C2. Its top finding is 194.67.193.206 at 78.1, a false positive that stays flagged, with the reason written out in [`FALSE-POSITIVES.md`](FALSE-POSITIVES.md) | the one capture where RITA's connection-count model sees the C2 and BeaconHunter's shape tests do not. The finding it does produce is published as a false positive rather than tuned away |
+| week-long web-server scans (2026-11-25, 12-04) and the CIC-IDS2017 Wednesday prefix <!-- captures: mta-2026-11-25-web-server, mta-2026-12-04-web-server, cic-ids2017-wednesday-prefix --> | 111, 113 and 6 pairs flagged, none of them a labelled C2 | 0 findings on all three | RITA has no notion of a monitored host and flags inbound scanners as beacons; BeaconHunter only scores outbound flows from the detected host and penalises destinations contacted on many ports |
 
 ## What this comparison does and does not show
 

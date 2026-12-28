@@ -707,3 +707,35 @@ One wording fix came out of it: the console said these frames "could not be read
 and most of them were read perfectly well and are simply outside the detector's
 scope. Both surfaces say "not scored" now, because a frame the engine chose not to
 score is not a frame it failed on.
+
+### A comparison table that had stopped being true (28 December 2026)
+
+`docs/COMPARISON.md` carried a per-capture table, written by hand from a run of the
+RITA port. One row said BeaconHunter missed the DowntheDRAIN stealer on the 2026-12-01
+capture. It does not miss it: the session detector scores `83.141.88.113:8133` at
+55.0 against a cutoff of 50, on 97 packets over 4m46s, and the README has been saying
+so in two places. Two documents in the same repository disagreed about the tool's own
+output, and nothing noticed for as long as the row existed, because nothing recomputed
+it.
+
+The row is corrected and the table is now checked.
+`scripts/check_comparison_table.py` recomputes every claim in it from
+`results/eval.json` and `comparison/results.json`:
+
+- every row names its captures in a comment the guard reads, so a row cannot drift
+  onto a capture the data no longer says that about;
+- an address in backticks must be a labelled C2 that tool actually matched, and the
+  word "missed" is only allowed when it matched none;
+- every malware capture where exactly one of the two tools matched a labelled C2 must
+  appear in some row, because a disagreement left out of the table is the same lie as
+  one written wrongly.
+
+**Proved on the old claim:** putting the word "missed" back in that cell makes the
+guard fail with "the table says BeaconHunter missed it; it matched ['83.141.88.113']"
+on both DowntheDRAIN captures. The table also grew from four rows to five and now
+covers all twenty captures where the two tools' verdicts differ, which is how the
+thirteen single-connection captures RITA cannot score got named individually instead
+of as four examples.
+
+**What is still not checked:** the "why" column, which is prose about mechanism. No
+result file can confirm it, and it is reviewed by reading.
