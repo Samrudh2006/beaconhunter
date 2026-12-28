@@ -1,0 +1,298 @@
+{
+ "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
+ "tool": "beaconhunter",
+ "version": "1.0.1",
+ "measurement_generated": "2026-12-28",
+ "engine_commit": "369d5d000ca0e4bba5a4b8c720639c5ef5d5db8e",
+ "figures": [
+  {
+   "name": "Combined precision",
+   "value": "0.656",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.precision"
+   ],
+   "computed": 0.656,
+   "note": "per flagged finding, at beacon 55 / session 50",
+   "derivable": true
+  },
+  {
+   "name": "Combined recall",
+   "value": "0.955",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.recall"
+   ],
+   "computed": 0.955,
+   "note": "per labelled C2 endpoint",
+   "derivable": true
+  },
+  {
+   "name": "Combined true positives",
+   "value": "21",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.tp"
+   ],
+   "computed": 21,
+   "note": "24 captures, 22 labelled endpoints",
+   "derivable": true
+  },
+  {
+   "name": "Combined false positives",
+   "value": "11",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.fp"
+   ],
+   "computed": 11,
+   "note": "nine of them on the three benign CIC-IDS2017 prefixes",
+   "derivable": true
+  },
+  {
+   "name": "Combined false negatives",
+   "value": "1",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.fn"
+   ],
+   "computed": 1,
+   "note": "one labelled endpoint missed",
+   "derivable": true
+  },
+  {
+   "name": "Labelled C2 endpoints found",
+   "value": "21 of 22",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.endpoints_matched",
+    "combined.endpoints_total"
+   ],
+   "computed": [
+    21,
+    22
+   ],
+   "note": "the recall denominator",
+   "derivable": true
+  },
+  {
+   "name": "Malware captures detected",
+   "value": "16 of 17",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.captures_detected",
+    "combined.malware_captures"
+   ],
+   "computed": [
+    16,
+    17
+   ],
+   "note": "17 malware captures in the corpus",
+   "derivable": true
+  },
+  {
+   "name": "Held-out F1",
+   "value": "0.778",
+   "file": "results/eval.json",
+   "keys": [
+    "combined.precision",
+    "combined.recall"
+   ],
+   "computed": [
+    0.656,
+    0.955
+   ],
+   "note": "computed from precision and recall; no field holds it",
+   "derivable": false
+  },
+  {
+   "name": "Corpus megabytes through the engine",
+   "value": "1,477.1 MB",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.megabytes"
+   ],
+   "computed": 1477.1,
+   "note": "24 captures, one core",
+   "derivable": true
+  },
+  {
+   "name": "Corpus packets",
+   "value": "2,603,094",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.packets"
+   ],
+   "computed": 2603094,
+   "note": "the same 24 captures",
+   "derivable": true
+  },
+  {
+   "name": "Corpus flows",
+   "value": "504,864",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.flows"
+   ],
+   "computed": 504864,
+   "note": "bidirectional flow table",
+   "derivable": true
+  },
+  {
+   "name": "Engine run time",
+   "value": "17.9 s",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.seconds"
+   ],
+   "computed": 17.9,
+   "note": "whole corpus, one core, Python 3.10",
+   "derivable": true
+  },
+  {
+   "name": "Throughput",
+   "value": "82.5 MB/s",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.megabytes_per_second"
+   ],
+   "computed": 82.5,
+   "note": "same run",
+   "derivable": true
+  },
+  {
+   "name": "Median capture time",
+   "value": "0.234",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.median_capture_seconds"
+   ],
+   "computed": 0.234,
+   "note": "half the captures finish faster than this",
+   "derivable": true
+  },
+  {
+   "name": "Peak memory",
+   "value": "342.3 MB",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.peak_memory_mb"
+   ],
+   "computed": 342.3,
+   "note": "resident, whole corpus",
+   "derivable": true
+  },
+  {
+   "name": "Findings per GB on benign traffic",
+   "value": "12.0",
+   "file": "results/fp_rate.json",
+   "keys": [
+    "benign.findings_per_gb"
+   ],
+   "computed": 12.0,
+   "note": "9 findings over 751 MB of traffic the project did not choose",
+   "derivable": true
+  },
+  {
+   "name": "Benign findings",
+   "value": "9",
+   "file": "results/fp_rate.json",
+   "keys": [
+    "benign.findings"
+   ],
+   "computed": 9,
+   "note": "six benign captures, three of them publisher controls",
+   "derivable": true
+  },
+  {
+   "name": "Held-out beacon precision",
+   "value": "0.450",
+   "file": "results/holdout.json",
+   "keys": [
+    "held_out.beacons.precision"
+   ],
+   "computed": 0.45,
+   "note": "24 folds, cutoff 55 chosen in every fold",
+   "derivable": true
+  },
+  {
+   "name": "Held-out beacon recall",
+   "value": "0.409",
+   "file": "results/holdout.json",
+   "keys": [
+    "held_out.beacons.recall"
+   ],
+   "computed": 0.409,
+   "note": "same folds",
+   "derivable": true
+  },
+  {
+   "name": "RITA port: endpoints matched",
+   "value": "4 of 22",
+   "file": "comparison/results.json",
+   "keys": [
+    "endpoints_matched",
+    "endpoints_total"
+   ],
+   "computed": [
+    4,
+    22
+   ],
+   "note": "RITA v5 scoring rule ported and run on the same corpus",
+   "derivable": true
+  },
+  {
+   "name": "RITA port: unmatched flags",
+   "value": "272",
+   "file": "comparison/results.json",
+   "keys": [
+    "false_positives"
+   ],
+   "computed": 272,
+   "note": "flags with no labelled endpoint behind them",
+   "derivable": true
+  },
+  {
+   "name": "RITA port: precision",
+   "value": "0.014",
+   "file": "comparison/results.json",
+   "keys": [
+    "precision"
+   ],
+   "computed": 0.014,
+   "note": "same corpus, different units and filtering",
+   "derivable": true
+  },
+  {
+   "name": "Telemetry-gated false positives",
+   "value": "6",
+   "file": "results/telemetry_gate.json",
+   "keys": [
+    "gated.fp"
+   ],
+   "computed": 6,
+   "note": "a measured rule, not a shipped detector change",
+   "derivable": true
+  },
+  {
+   "name": "Telemetry-gated precision",
+   "value": "0.778",
+   "file": "results/telemetry_gate.json",
+   "keys": [
+    "gated.precision"
+   ],
+   "computed": 0.778,
+   "note": "same rule",
+   "derivable": true
+  },
+  {
+   "name": "External published names found",
+   "value": "4 of 15",
+   "file": "results/external.json",
+   "keys": [],
+   "computed": null,
+   "note": "sum over the rows: 5 Malware Traffic Analysis captures, 15 published labels, each row's found and labelled",
+   "derivable": false
+  }
+ ]
+}
