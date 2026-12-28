@@ -1,0 +1,162 @@
+[
+ {
+  "measured": "2026-12-29",
+  "id": "clearfake-windows-2026-11-13",
+  "packets": 51294,
+  "flows": 95,
+  "duration_s": 391.8,
+  "findings": 2,
+  "labels": [
+   {
+    "label": "socket.hollowick.cc",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "edge.wickenfell.cc",
+    "found": true,
+    "score": 62.6,
+    "detector": "beacon"
+   },
+   {
+    "label": "we.datanode.in.net",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "reg.datanode.in.net",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "brunchusher.global",
+    "found": false,
+    "score": null,
+    "detector": null
+   }
+  ],
+  "found": 1,
+  "labelled": 5,
+  "precision": 0.5,
+  "unmatched_finding_score": 50.0
+ },
+ {
+  "measured": "2026-12-29",
+  "id": "clearfake-macos-2026-11-12",
+  "packets": 17831,
+  "flows": 155,
+  "duration_s": 1625.4,
+  "findings": 0,
+  "labels": [
+   {
+    "label": "zhxnmxcm.lol",
+    "found": false,
+    "score": null,
+    "detector": null
+   }
+  ],
+  "found": 0,
+  "labelled": 1,
+  "precision": null,
+  "unmatched_finding_score": null
+ },
+ {
+  "measured": "2026-12-29",
+  "id": "amos-macos-2026-10-02",
+  "packets": 27893,
+  "flows": 759,
+  "duration_s": 1175.6,
+  "findings": 1,
+  "labels": [
+   {
+    "label": "152.42.143.45",
+    "found": true,
+    "score": 55.0,
+    "detector": "session"
+   },
+   {
+    "label": "199.91.221.4",
+    "found": false,
+    "score": 40.0,
+    "detector": "session"
+   },
+   {
+    "label": "193.233.210.226",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "delta-canvas.com",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "lake-90.com",
+    "found": false,
+    "score": null,
+    "detector": null
+   },
+   {
+    "label": "loop-88.com",
+    "found": false,
+    "score": null,
+    "detector": null
+   }
+  ],
+  "found": 1,
+  "labelled": 6,
+  "precision": 1.0,
+  "unmatched_finding_score": null
+ },
+ {
+  "measured": "2026-12-29",
+  "id": "smartapesg-2026-12-09",
+  "packets": 95775,
+  "flows": 73,
+  "duration_s": 1081.9,
+  "findings": 2,
+  "labels": [
+   {
+    "label": "92.118.234.152",
+    "found": true,
+    "score": 55.0,
+    "detector": "session"
+   },
+   {
+    "label": "45.84.222.15",
+    "found": true,
+    "score": 58.0,
+    "detector": "beacon"
+   }
+  ],
+  "found": 2,
+  "labelled": 2,
+  "precision": 1.0,
+  "unmatched_finding_score": null
+ },
+ {
+  "measured": "2026-12-29",
+  "id": "smartapesg-2026-12-02",
+  "packets": 4724,
+  "flows": 1,
+  "duration_s": 9175.5,
+  "findings": 2,
+  "labels": [
+   {
+    "label": "sunflowersacristy.org",
+    "found": false,
+    "score": null,
+    "detector": null
+   }
+  ],
+  "found": 0,
+  "labelled": 1,
+  "precision": 0.0,
+  "unmatched_finding_score": 70.0
+ }
+]

@@ -32,6 +32,7 @@ if _ROOT not in _sys.path:
     _sys.path.insert(0, _ROOT)
 
 import argparse
+from datetime import date as _date
 import json
 import os
 import sys
@@ -102,6 +103,7 @@ def measure(path: str, entry: dict) -> dict:
     best_miss = max([f["score"] for f in findings if not any(
         r["label"] in (f["name"], f["server"]) for r in rows)] or [0.0])
     return {
+        "measured": _date.today().isoformat(),
         "id": entry["id"],
         "packets": result["packets_total"],
         "flows": result["flows"],
@@ -121,6 +123,7 @@ def main() -> int:
     ap.add_argument("--dir", default="/tmp/beaconhunter-external")
     ap.add_argument("--only", action="append")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--out", help="write the result to this path, the file the pages read")
     args = ap.parse_args()
 
     with open(args.manifest) as fh:
@@ -134,6 +137,15 @@ def main() -> int:
             print("%s: capture not available" % entry["id"], file=sys.stderr)
             continue
         out.append(measure(path, entry))
+    if args.out:
+        # The pages state this measurement, so it needs a committed file the way
+        # every other published figure has one; printing it and keeping nothing is
+        # how the published number went stale while the manifest grew.
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(out, indent=1) + "\n")
+        print("wrote %s: %d of %d published names found across %d capture(s)"
+              % (args.out, sum(r["found"] for r in out),
+                 sum(r["labelled"] for r in out), len(out)))
     if args.json:
         print(json.dumps(out, indent=1))
         return 0

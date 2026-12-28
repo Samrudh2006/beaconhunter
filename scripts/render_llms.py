@@ -40,6 +40,12 @@ def render() -> str:
     bench = load("results/bench.json")
     hold = load("results/holdout.json")
     rita = load("comparison/results.json")
+    ext = load("results/external.json")
+    ext_n = len(ext)
+    ext_labels = sum(r["labelled"] for r in ext)
+    ext_found = sum(r["found"] for r in ext)
+    ext_rate = (ext_found / ext_labels) if ext_labels else 0.0
+    ext_dates = ", ".join(sorted({r["measured"] for r in ext if r.get("measured")}))
     with open(os.path.join(ROOT, "data", "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
 
@@ -98,13 +104,13 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - Each detector alone at the same cutoffs: beacon {pub_b['tp']} TP, {pub_b['fp']} FP, {pub_b['fn']} FN (precision {pub_b['precision']:.3f}, recall {pub_b['recall']:.3f}); session {pub_s['tp']} TP, {pub_s['fp']} FP, {pub_s['fn']} FN (precision {pub_s['precision']:.3f}, recall {pub_s['recall']:.3f}).
 - RITA v5 scoring port on the same corpus: {rita['endpoints_matched']} of {rita['endpoints_total']} endpoints, {rita['false_positives']} unmatched flags, precision {rita['precision']:.3f}, recall {rita['recall']:.3f}.
 - DNS tunnelling: the one labelled domain in the corpus, cutoff {dns_cutoff}. {dns_line}
-- External captures, not in the corpus: 3 Malware Traffic Analysis captures measured 2026-12-23, 12 published C2 names. 3 of 12 names found: a quarter. The nine misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. This measurement has no committed result file; `scripts/external_check.py` prints it.
+- External captures, not in the corpus: {ext_n} Malware Traffic Analysis captures measured {ext_dates}, {ext_labels} published C2 names. {ext_found} of {ext_labels} names found ({ext_rate:.3f} of the published labels). The misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. results/external.json carries each label and the score of its closest candidate.
 - Throughput: {totals['megabytes']:,.1f} MB, {totals['packets']:,} packets, one CPU, Python {python}. {totals['seconds']:g} s total, {totals['megabytes_per_second']:.1f} MB/s, median capture {totals['median_capture_seconds']:.2f} s, peak memory {totals['peak_memory_mb']:g} MB.
 
 ## What it does not do
 
 - The corpus number is tuned on the corpus: both cutoffs were chosen by looking at the same {captures} captures, and the folds pick the same two again, so the held-out row is not independent evidence about the choice of cutoff.
-- On three external captures the tool finds 3 of 12 published names. A detector built on timing and session structure cannot reach one-shot payload delivery.
+- On {ext_n} external captures the tool finds {ext_found} of {ext_labels} published names. A detector built on timing and session structure cannot reach one-shot payload delivery.
 - The {benign} benign captures are three publisher traces and three CIC-IDS2017 working-hour prefixes, not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign, and the {dns['benign_false_positives']} DNS flags above are what a cutoff of {dns_cutoff} on query structure alone costs on ordinary cloud traffic.
 - The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.
 - The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.

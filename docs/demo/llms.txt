@@ -19,13 +19,13 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - Each detector alone at the same cutoffs: beacon 9 TP, 11 FP, 13 FN (precision 0.450, recall 0.409); session 18 TP, 0 FP, 4 FN (precision 1.000, recall 0.818).
 - RITA v5 scoring port on the same corpus: 4 of 22 endpoints, 272 unmatched flags, precision 0.014, recall 0.182.
 - DNS tunnelling: the one labelled domain in the corpus, cutoff 50. 1 of 1 found, top score 76.7; 3 DNS flags at that cutoff on benign captures - cic-ids2017-monday-prefix: amazonaws.com at 55.7; cic-ids2017-tuesday-prefix: amazonaws.com at 59.2, amazonaws.com at 52.2 - and none on the three publisher control captures.
-- External captures, not in the corpus: 3 Malware Traffic Analysis captures measured 2026-12-23, 12 published C2 names. 3 of 12 names found: a quarter. The nine misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. This measurement has no committed result file; `scripts/external_check.py` prints it.
+- External captures, not in the corpus: 5 Malware Traffic Analysis captures measured 2026-12-29, 15 published C2 names. 4 of 15 names found (0.267 of the published labels). The misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. results/external.json carries each label and the score of its closest candidate.
 - Throughput: 1,477.1 MB, 2,603,094 packets, one CPU, Python 3.10. 17.9 s total, 82.5 MB/s, median capture 0.23 s, peak memory 342.3 MB.
 
 ## What it does not do
 
 - The corpus number is tuned on the corpus: both cutoffs were chosen by looking at the same 24 captures, and the folds pick the same two again, so the held-out row is not independent evidence about the choice of cutoff.
-- On three external captures the tool finds 3 of 12 published names. A detector built on timing and session structure cannot reach one-shot payload delivery.
+- On 5 external captures the tool finds 4 of 15 published names. A detector built on timing and session structure cannot reach one-shot payload delivery.
 - The 6 benign captures are three publisher traces and three CIC-IDS2017 working-hour prefixes, not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign, and the 3 DNS flags above are what a cutoff of 50 on query structure alone costs on ordinary cloud traffic.
 - The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.
 - The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.

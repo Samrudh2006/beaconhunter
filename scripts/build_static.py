@@ -77,7 +77,9 @@ def _external_property() -> dict | None:
         return None
     with open(path) as fh:
         rows = json.load(fh)
-    found = sum(1 for row in rows if row.get("found"))
+    # "found" is a count of published names matched in that capture, not a flag:
+    # summing 1 per row counted captures with a hit and under-reported the labels.
+    found = sum(row.get("found") or 0 for row in rows)
     labels = sum(len(row.get("labels") or []) for row in rows)
     if not labels:
         return None

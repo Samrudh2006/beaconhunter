@@ -53,6 +53,7 @@ def main() -> int:
     rita = load("comparison/results.json")
     dns = load("results/eval.json")["dns"]
     landing, facts = text(LANDING), text(FACTS)
+    readme = text(os.path.join(ROOT, "README.md"))
 
     kinds = [c.get("kind") for c in manifest["captures"]]
     problems = []
@@ -89,6 +90,15 @@ def main() -> int:
     want(facts, "docs/facts.html", facts,
          "%d DNS flags at that cutoff" % dns["benign_false_positives"],
          "results/eval.json dns.benign_false_positives")
+    ext = load("results/external.json")
+    ext_found = sum(row.get("found") or 0 for row in ext)
+    ext_labels = sum(row.get("labelled", 0) for row in ext)
+    for name, body in (("docs/facts.html", facts), ("README.md", readme),
+                       ("docs/llms.txt", text(os.path.join(ROOT, "docs", "llms.txt"))),
+                       ("docs/EXTERNAL.md", text(os.path.join(ROOT, "docs", "EXTERNAL.md")))):
+        want(name, name, body, "%d of %d" % (ext_found, ext_labels),
+             "results/external.json")
+
     for domain in sorted({row["domain"] for rows in flags.values() for row in rows}):
         if domain not in facts:
             problems.append("docs/facts.html does not name %s, a benign DNS flag in "

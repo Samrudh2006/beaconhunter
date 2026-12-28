@@ -1,11 +1,11 @@
 # External checks
 
-Captures that are **not** part of the 18-capture corpus, measured on their own.
+Captures that are **not** part of the 24-capture corpus, measured on their own.
 These figures are never folded into the corpus numbers and never appear in the
 README results table: each one names its dataset, its date and the command that
 reproduces it, because a number without those three is not a measurement.
 
-The corpus itself is a fixed set of 18 public captures with published IOCs. An
+The corpus itself is a fixed set of 24 public captures with published IOCs. An
 external check exists to find out where the method stops working, and to keep
 that answer honest when a capture arrives that the corpus does not represent.
 
@@ -17,6 +17,32 @@ which labels a finding matched and what the closest miss scored:
 ```bash
 python scripts/external_check.py --dir /tmp/beaconhunter-external
 ```
+
+## The current measurement, all five captures
+
+Measured 2026-12-29 by `python scripts/external_check.py --dir /tmp/external --out results/external.json`.
+`results/external.json` is the record: one row per capture, one entry per published
+label with the score of its closest candidate. **4 of 15 published names found**
+across 5 captures.
+
+| capture | measured | names found | precision |
+|---|---|---|---|
+| `clearfake-windows-2026-11-13` | 2026-12-29 | 1 of 5 | 0.500 |
+| `clearfake-macos-2026-11-12` | 2026-12-29 | 0 of 1 | no finding above the cutoff |
+| `amos-macos-2026-10-02` | 2026-12-29 | 1 of 6 | 1.000 |
+| `smartapesg-2026-12-09` | 2026-12-29 | 2 of 2 | 1.000 |
+| `smartapesg-2026-12-02` | 2026-12-29 | 0 of 1 | 0.000 |
+
+Two things changed since this page's first version, which is why the numbers above
+are not the "3 of 12" it used to state. The manifest grew from three captures to
+five, and the 2026-12-09 SmartApeSG capture - measured 1 of 2 when it was written up
+below - now scores 2 of 2: `45.84.222.15` reaches 58.0 on the beacon detector where
+it used to score 11.7, after the session and timing work that followed. A published
+figure that improves is as worth restating as one that gets worse.
+
+The per-capture sections below are the write-ups from when each capture was
+measured; where a result has moved since, the table above and
+`results/external.json` stand.
 
 ## 2026-12-09 SmartApeSG ClickFix, post-infection activity (Windows)
 
