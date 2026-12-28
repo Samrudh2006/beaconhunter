@@ -144,6 +144,12 @@ async function boot() {
     state.provenance = "published";
     try {
       await openCapture("elastic-dns-tunnel-iodine");
+      // Open on the detector that actually found something, the same rule an upload
+      // follows. Landing on an empty Beacons tab while the finding sits one tab over is
+      // the same failure as landing on an idle console.
+      const d = state.data || {};
+      setTab(d.flagged_dns ? "dns" : d.flagged_sessions ? "sessions" : "beacons");
+      renderCapture();
     } catch (err) {
       state.provenance = null;   // no committed result to show: the engine run alone
     }
