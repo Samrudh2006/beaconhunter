@@ -103,7 +103,8 @@
     0.955
    ],
    "note": "computed from precision and recall; no field holds it",
-   "derivable": false
+   "derivable": false,
+   "hub_name": "Leave-one-capture-out F1"
   },
   {
    "name": "Corpus megabytes through the engine",
@@ -117,6 +118,18 @@
    "derivable": true
   },
   {
+   "name": "Corpus captures",
+   "value": "24",
+   "file": "results/bench.json",
+   "keys": [
+    "totals.captures"
+   ],
+   "computed": 24,
+   "note": "the corpus the cutoffs were tuned on",
+   "derivable": true,
+   "hub_name": "Captures evaluated"
+  },
+  {
    "name": "Corpus packets",
    "value": "2,603,094",
    "file": "results/bench.json",
@@ -125,7 +138,8 @@
    ],
    "computed": 2603094,
    "note": "the same 24 captures",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Packets parsed"
   },
   {
    "name": "Corpus flows",
@@ -136,38 +150,40 @@
    ],
    "computed": 504864,
    "note": "bidirectional flow table",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Flows parsed"
   },
   {
    "name": "Engine run time",
-   "value": "17.9 s",
+   "value": "17.82 s",
    "file": "results/bench.json",
    "keys": [
     "totals.seconds"
    ],
-   "computed": 17.9,
+   "computed": 17.82,
    "note": "whole corpus, one core, Python 3.10",
    "derivable": true
   },
   {
    "name": "Throughput",
-   "value": "82.5 MB/s",
+   "value": "82.9 MB/s",
    "file": "results/bench.json",
    "keys": [
     "totals.megabytes_per_second"
    ],
-   "computed": 82.5,
+   "computed": 82.9,
    "note": "same run",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Throughput megabytes per second"
   },
   {
    "name": "Median capture time",
-   "value": "0.234",
+   "value": "0.223",
    "file": "results/bench.json",
    "keys": [
     "totals.median_capture_seconds"
    ],
-   "computed": 0.234,
+   "computed": 0.223,
    "note": "half the captures finish faster than this",
    "derivable": true
   },
@@ -310,7 +326,8 @@
    "keys": [],
    "computed": null,
    "note": "sum over the rows: 5 Malware Traffic Analysis captures, 15 published labels, each row's found and labelled",
-   "derivable": false
+   "derivable": false,
+   "hub_name": "External captures, published C2 names found"
   }
  ]
 }

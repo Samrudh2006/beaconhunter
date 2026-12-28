@@ -70,6 +70,22 @@ def _iter_pcap(fh: BinaryIO, magic: int, stats: dict | None = None) -> Iterator[
 
 MAX_BLOCK = 0x4000000  # 64 MiB: larger than any real pcapng block
 
+# Compiled structs, cached per byte order. The pcapng reader runs these three
+# formats once per block - millions of times over the corpus - and building the
+# format string and slicing the buffer for each one was measurable in the profile
+# (struct.unpack was the fourth largest entry). The cache is keyed by byte order
+# because a section header block can flip it.
+_STRUCTS: dict = {}
+
+
+def _structs(endian: str):
+    cached = _STRUCTS.get(endian)
+    if cached is None:
+        cached = _STRUCTS[endian] = (struct.Struct(endian + "II"),      # block head
+                                     struct.Struct(endian + "IIIII"),   # enhanced packet block
+                                     struct.Struct(endian + "I"))       # block length, tail
+    return cached
+
 
 def _iter_pcapng(fh: BinaryIO, stats: dict | None = None) -> Iterator[Record]:
     """Read a pcapng file from its first block.
@@ -89,7 +105,8 @@ def _iter_pcapng(fh: BinaryIO, stats: dict | None = None) -> Iterator[Record]:
             if head and stats is not None:
                 stats["truncated_tail"] = True
             return
-        block_type, block_len = struct.unpack(endian + "II", head)
+        head_fmt, epb_fmt, len_fmt = _structs(endian)
+        block_type, block_len = head_fmt.unpack(head)
         if first and block_type != PCAPNG_SHB:
             raise PcapError("pcapng file does not start with a section header block")
         if block_type == PCAPNG_SHB:
@@ -120,19 +137,18 @@ def _iter_pcapng(fh: BinaryIO, stats: dict | None = None) -> Iterator[Record]:
                     stats["truncated_tail"] = True
                 return
             continue
-        body = fh.read(body_len)
-        if len(body) < body_len:
+        # Body and trailing length in one read: the tail is part of the block, and
+        # asking for it separately cost one buffered read per packet.
+        chunk = fh.read(body_len + 4)
+        if len(chunk) < body_len + 4:
             if stats is not None:
                 stats["truncated_tail"] = True
             return
-        trailer = fh.read(4)
-        if len(trailer) < 4:
-            if stats is not None:
-                stats["truncated_tail"] = True
-            return
-        if struct.unpack(endian + "I", trailer)[0] != block_len:
+        tail_len = len_fmt.unpack_from(chunk, body_len)[0]
+        if tail_len != block_len:
             raise PcapError("pcapng block length mismatch (%d at the head, %d at the tail)"
-                            % (block_len, struct.unpack(endian + "I", trailer)[0]))
+                            % (block_len, tail_len))
+        body = chunk[:body_len]
         if block_type == 0x00000001:  # Interface Description Block
             if len(body) < 8:
                 continue
@@ -155,7 +171,7 @@ def _iter_pcapng(fh: BinaryIO, stats: dict | None = None) -> Iterator[Record]:
         if block_type == 0x00000006:  # Enhanced Packet Block
             if len(body) < 20:
                 continue
-            iface, ts_hi, ts_lo, caplen, _origlen = struct.unpack(endian + "IIIII", body[:20])
+            iface, ts_hi, ts_lo, caplen, _origlen = epb_fmt.unpack_from(chunk, 0)
             if iface >= len(interfaces):
                 continue
             linktype, _snaplen, nano = interfaces[iface]

@@ -94,6 +94,8 @@ SPEC = [
      "computed from precision and recall; no field holds it", False),
     ("Corpus megabytes through the engine", "results/bench.json", ["totals.megabytes"], _mb,
      "24 captures, one core", True),
+    ("Corpus captures", "results/bench.json", ["totals.captures"], _plain,
+     "the corpus the cutoffs were tuned on", True),
     ("Corpus packets", "results/bench.json", ["totals.packets"], _comma,
      "the same 24 captures", True),
     ("Corpus flows", "results/bench.json", ["totals.flows"], _comma,
@@ -143,6 +145,19 @@ EXTRA = [
 ]
 
 
+# The hub's label for a figure, where the hub names the same quantity. Written out
+# rather than matched fuzzily: a fuzzy match paired "Flows parsed" with "Corpus
+# packets", and a wrong mapping is worse than a missing one.
+HUB = {
+    "Corpus captures": "Captures evaluated",
+    "Corpus packets": "Packets parsed",
+    "Corpus flows": "Flows parsed",
+    "Held-out F1": "Leave-one-capture-out F1",
+    "Throughput": "Throughput megabytes per second",
+    "External published names found": "External captures, published C2 names found",
+}
+
+
 def figures() -> list:
     out = []
     cache = {}
@@ -150,9 +165,12 @@ def figures() -> list:
         document = cache.setdefault(rel, load(rel))
         values = [resolve(document, key) for key in keys]
         value = formatter(values if len(values) > 1 else values[0])
-        out.append({"name": name, "value": value, "file": rel, "keys": keys,
-                    "computed": values if len(values) > 1 else values[0],
-                    "note": note, "derivable": derivable})
+        entry = {"name": name, "value": value, "file": rel, "keys": keys,
+                 "computed": values if len(values) > 1 else values[0],
+                 "note": note, "derivable": derivable}
+        if name in HUB:
+            entry["hub_name"] = HUB[name]
+        out.append(entry)
     for name, rel, value, note in EXTRA:
         rows = load(rel)
         if rel == "results/external.json":
@@ -168,8 +186,11 @@ def figures() -> list:
         elif rel == "results/destination_class_audit.json":
             counts, cdn = rows["counts"], rows["cdn_range"]
             value = "%d of %d" % (cdn["fp_in_cdn_range"], counts["fp"])
-        out.append({"name": name, "value": value, "file": rel, "keys": [],
-                    "computed": None, "note": note, "derivable": False})
+        entry = {"name": name, "value": value, "file": rel, "keys": [],
+                 "computed": None, "note": note, "derivable": False}
+        if name in HUB:
+            entry["hub_name"] = HUB[name]
+        out.append(entry)
     return out
 
 

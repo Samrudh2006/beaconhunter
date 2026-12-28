@@ -1156,3 +1156,39 @@ rule.
 `scripts/check_summary_claims.py` derives the four rows and the reading sentence
 from the audit file and requires them on the page. Proved by restoring the old
 named-destination row: the guard reports it and names the file.
+
+## The pcapng reader: three reads per packet became two, and the format strings stopped being built per block
+
+`cProfile` over the largest capture in the corpus put `pcap._iter_pcapng` first by
+tottime, ahead of `packet.parse`, with `struct.unpack` fourth overall. Reading the
+code, every block did three things it did not need to: it built a format string
+(`endian + "IIIII"`) on every call, sliced `body[:20]` before unpacking, and asked
+the file for the trailing block length as a separate `read(4)` - one extra buffered
+read per packet, 227,933 of them in that capture.
+
+So: the three formats are compiled once per byte order and cached, `unpack_from`
+reads them out of the buffer instead of a copy being sliced first, and the body and
+its trailing length are read together in one `read(body_len + 4)`.
+
+Measured, three runs each, whole corpus, one core:
+
+| | runs | mean |
+|---|---|---|
+| before | 18.17, 18.04, 18.38 s | 18.20 s |
+| after | 17.43, 17.77, 18.00 s | 17.73 s |
+
+2.6% on the mean, and no run of the patched reader was slower than any run of the
+old one (the slowest patched run, 18.00 s, is faster than the fastest old run,
+18.04 s). The run-to-run spread measured here was 1.9% before and 3.3% after, so
+the two distributions were compared rather than the means alone.
+
+The corpus signature is identical: `beaconhunter eval` regenerated from the corpus
+and stripped of `elapsed_s`, `timing` and the engine commit compares equal to the
+committed `results/eval.json`, so nothing about a finding moved. `results/bench.json`
+is regenerated from the patched code (17.82 s, 82.9 MB/s, median capture 0.22 s), and
+every surface that states throughput - the README prose, the facts table, the header
+image, `llms.txt` and `results/figures.json` - is regenerated from it.
+
+This is the same shape as the two changes to the flow table that were measured and
+rejected, and it ships because it cleared the spread rather than because it seemed
+obviously good.
