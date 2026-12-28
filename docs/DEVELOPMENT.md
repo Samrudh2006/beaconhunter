@@ -1065,3 +1065,36 @@ three summary surfaces, so it cannot come back.
 Proved against the previous pages: the guard reports all five - the missing held-out
 row, both RITA numbers, the missing DNS count and domain, and the refused sentence.
 Guard floor 19 -> 20.
+
+## A local green that was narrower than the CI job it stood for
+
+On commit c735858 the detection job went red at `python scripts/stamp_facts.py
+--check` - "facts page cites stale result content" - while `scripts/check_all.py`
+on the same commit printed "20 guards, floor 20, all pass". Both were telling the
+truth. `check_all` enumerates guards by filename: every `check_*.py`, and every
+`render_*.py` that answers `--check`. `stamp_facts.py` is named for what it builds
+rather than what it checks, so it was never in the set, and neither was
+`measure_telemetry_gate.py`. The workflows run both. A local run therefore checked
+21 of the 23 things CI checks and called the result "all guards pass", which is the
+same shape as a skip that reads as a pass: the claim was true and narrower than the
+reader would assume.
+
+That landing also changed `results/`, and the facts page carries a digest of the
+result content it was derived from, so the stamp was genuinely stale. It is
+restamped from 52 result files at content 5cb337a5, and the page now says so.
+
+Two changes, so the gap cannot reopen silently:
+
+- `check_all.py` runs `stamp_facts.py --check` and `measure_telemetry_gate.py
+  --check` explicitly, with the reason written beside them.
+- `scripts/check_ci_parity.py` reads every workflow, takes each `python scripts/<x>.py`
+  line that is a check - a `--check` flag, or a `check_` name - and requires
+  `check_all` to run it. A check that cannot run in this environment has to be
+  declared with the reason, and the declaration is tested: `build_sbom.py --check`
+  validates with `cyclonedx-python-lib`, which is installed in CI and not here, and
+  the guard fails the moment that import starts working without the declaration
+  being dropped.
+
+Proved: with `stamp_facts.py` taken out of `check_all`'s list, the parity guard
+reports "stamp_facts.py runs in tests.yml but not in scripts/check_all.py, so a
+local green is narrower than the CI job". Guard floor 20 -> 23.

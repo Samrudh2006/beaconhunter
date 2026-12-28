@@ -56,6 +56,16 @@ def guards() -> list:
     for path in _python_files("render_*.py"):
         if _supports(path, "--check"):
             found.append((path, ["--check"]))
+    # Two checks the workflows run that the globs above miss, because their names
+    # say what they build rather than what they check. Before they were here, a
+    # local "all guards pass" was a narrower claim than the CI job it stood in
+    # for: stamp_facts.py --check failed in CI on a commit this run called green.
+    # scripts/check_ci_parity.py reads the workflows and fails if that happens
+    # again, so the next such script is caught by a guard rather than by CI.
+    for name in ("stamp_facts.py", "measure_telemetry_gate.py"):
+        path = os.path.join(ROOT, "scripts", name)
+        if os.path.exists(path) and (path, ["--check"]) not in found:
+            found.append((path, ["--check"]))
     return found
 
 
