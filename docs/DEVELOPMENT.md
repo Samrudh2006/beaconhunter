@@ -864,3 +864,27 @@ Proved it bites: appending one sentence to this file saying the task agent wrote
 page makes the guard fail with `docs/DEVELOPMENT.md:845 names 'agent'`, and removing it
 passes again. Guard floor 14 -> 15.
 <!-- agent-names-ok:end -->
+
+### The biggest skip reason was not a skip reason either (28 December 2026)
+
+With IPv6 and ICMP named correctly, the largest single reason on the CIC Monday capture
+was "unreadable link layer" at 2,133 frames. Read one and the label is false: every one
+of them is a frame whose Ethernet header parsed perfectly. Measured by ethertype:
+
+| what it actually is | frames |
+|---|---:|
+| ARP | 1,677 |
+| 802.3 LLC/SNAP carrying Cisco discovery | 448 |
+| LLDP | 8 |
+
+So the tool was telling an analyst it could not read the link layer, when what it could
+not read was an IP header that was not there. Those three are separate reasons now -
+`arp`, `llc_snap`, `not_ip` - and `unreadable_link` is reserved for a frame that is
+genuinely too short or a link type the reader does not know.
+
+The whole reason table for that capture now reads: **1,677 ARP, 801 ICMP, 448 LLC/SNAP,
+36 fragments, 26 not TCP or UDP, 8 not IP** - 2,996 frames, the same total as before.
+Detection numbers unchanged at 21 TP / 11 FP / 1 FN.
+
+`tests/test_link_reasons.py` builds each frame and asserts its reason, including the two
+that must stay "unreadable": a 10-byte frame and an unknown link type.

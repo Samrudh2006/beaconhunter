@@ -84,6 +84,8 @@ def _count(n) -> str:
 _SKIP_LABELS = {
     "not_tcp_or_udp": "not TCP or UDP",
     "icmp": "ICMP (not scored)",
+    "arp": "ARP",
+    "llc_snap": "802.3 LLC/SNAP",
     "fragment": "fragment",
     "unreadable_link": "unreadable link layer",
     "truncated_header": "truncated header",

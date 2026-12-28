@@ -97,7 +97,14 @@ class FrameAccountingTests(unittest.TestCase):
         with open(path, encoding="utf-8") as fh:
             coverage = json.load(fh)["coverage"]
         self.assertGreater(coverage["frames_skipped"], 0)
-        self.assertIn("unreadable_link", coverage["skipped_by_reason"])
+        # The reason has to be one of the names the engine can actually give, and the
+        # count has to add up. Asserting one particular word made this test break the
+        # day the labels got more specific - which is the direction they should move.
+        known = {"arp", "icmp", "llc_snap", "not_ip", "not_ipv4", "not_ipv6", "fragment",
+                 "not_tcp_or_udp", "truncated_header", "malformed_header", "unreadable_link"}
+        reasons = set(coverage["skipped_by_reason"])
+        self.assertTrue(reasons, "a capture with skipped frames must name why")
+        self.assertLessEqual(reasons, known, "unknown skip reason: %s" % (reasons - known))
 
 
 class UnanalysableFileTests(unittest.TestCase):

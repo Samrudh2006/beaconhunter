@@ -149,6 +149,17 @@ def skip_reason(linktype: int, data: bytes) -> str:
     """
     layer = _mac_and_offset(linktype, data)
     if layer is None:
+        # "unreadable link layer" was the label for every Ethernet frame that did not
+        # carry IP, and on real corporate traffic that is mostly ARP, Cisco discovery
+        # and 802.3 LLC/SNAP - frames whose link layer read perfectly well. Reading the
+        # ethertype here costs two bytes and names the real reason.
+        if linktype == pcap.LINKTYPE_ETHERNET and len(data) >= 14:
+            ethertype = struct.unpack("!H", data[12:14])[0]
+            if ethertype <= 1500:
+                return "llc_snap"      # 802.3 length field: LLC/SNAP, not decoded
+            if ethertype == 0x0806:
+                return "arp"
+            return "not_ip"
         return "unreadable_link"
     ethertype, offset = layer
     if ethertype == 0x0800:
