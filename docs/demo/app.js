@@ -995,7 +995,10 @@ async function loadSampleCapture(opts) {
 }
 const sampleBtn = $("#sample-btn");
 if (sampleBtn) sampleBtn.onclick = () => loadSampleCapture();
-if (new URLSearchParams(location.search).has("sample")) setTimeout(() => loadSampleCapture(), 300);
+// ?sample is handled inside boot(), after the API path is resolved: it opens the
+// published result first and then runs the engine quietly underneath it. Starting a
+// second, loud run from here is how the demo ended up with an overlay covering the
+// result it had just shown.
 $("#help-btn").onclick = () => toggleHelp();
 $("#drawer-close").onclick = closeDrawer;
 $("#file-input").onchange = (e) => { if (e.target.files[0]) analyseFile(e.target.files[0]); };
