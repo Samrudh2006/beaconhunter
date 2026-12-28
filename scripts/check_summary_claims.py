@@ -90,6 +90,31 @@ def main() -> int:
     want(facts, "docs/facts.html", facts,
          "%d DNS flags at that cutoff" % dns["benign_false_positives"],
          "results/eval.json dns.benign_false_positives")
+    live = load("results/live.json")
+    kinds_by_id = {c["id"]: c.get("kind") for c in manifest["captures"]}
+    latencies = [c["first_finding_at_capture_s"] for c in live["captures"]
+                 if kinds_by_id.get(c["id"]) == "malware"
+                 and c.get("first_finding_at_capture_s") is not None]
+    lo, hi = min(latencies), max(latencies)
+    want("docs/index.html", "docs/index.html", landing,
+         "%d s to %s s on malware" % (round(lo), format(round(hi), ",")),
+         "results/live.json first_finding_at_capture_s, malware captures")
+    want("docs/index.html", "docs/index.html", landing,
+         "%d seconds</b> and <b>%s seconds</b>" % (round(lo), format(round(hi), ",")),
+         "the same latency, in the sentence under the tiles")
+
+    audit = load("results/destination_class_audit.json")
+    counts, cdn = audit["counts"], audit["cdn_range"]
+    want("docs/index.html", "docs/index.html", landing,
+         "%d of %d &middot; %d of %d covered" % (cdn["fp_in_cdn_range"], counts["fp"],
+                                                 cdn["tp_in_cdn_range"], counts["tp"]),
+         "results/destination_class_audit.json cdn_range against the finding counts")
+    want("docs/FALSE-POSITIVES.md", "docs/FALSE-POSITIVES.md",
+         text(os.path.join(ROOT, "docs", "FALSE-POSITIVES.md")),
+         "| %d of %d | %d of %d |" % (cdn["tp_in_cdn_range"], counts["tp"],
+                                      cdn["fp_in_cdn_range"], counts["fp"]),
+         "the same CDN row on the false-positive page")
+
     ext = load("results/external.json")
     ext_found = sum(row.get("found") or 0 for row in ext)
     ext_labels = sum(row.get("labelled", 0) for row in ext)

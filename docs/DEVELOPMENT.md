@@ -1098,3 +1098,34 @@ Two changes, so the gap cannot reopen silently:
 Proved: with `stamp_facts.py` taken out of `check_all`'s list, the parity guard
 reports "stamp_facts.py runs in tests.yml but not in scripts/check_all.py, so a
 local green is narrower than the CI job". Guard floor 20 -> 23.
+
+## Two more tiles that had a result file behind them and did not match it
+
+The last two visible figures on the landing page were checked against the files
+that own them, and both were stale:
+
+- **"67 s to 1,849 s on malware"** - the latency of the first finding on a malware
+  capture. `results/live.json` records `first_finding_at_capture_s` per capture; over
+  the malware captures that produce a finding the range is **45 s to 4,228 s** (70
+  minutes), and re-running `scripts/live_check.py` reproduces it exactly, parity
+  unchanged at 7 of 24 captures with identical endpoint sets.
+- **"1 of 13 · 0 of 9 covered"** - the CDN range filter that was measured and
+  refused. `results/destination_class_audit.json` says the filter covers **1 of 11
+  false positives and 0 of 10 true positives**, and re-running
+  `scripts/destination_class_audit.py` reproduces that byte for byte. The 9 / 13 came
+  from the 18-capture corpus the section was written on.
+
+The same 9 / 13 was in the table in `docs/FALSE-POSITIVES.md` that the tile is a
+summary of. Its header counts, its port row and its three destination-class rows are
+current now (10 and 11, from the audit file); the four rows that cannot be
+recomputed from a committed file - TLS or HTTP seen, destination named, connections
+per destination, bytes per check-in - are marked and say what measurement they come
+from and that they are queued for recomputation. Keeping the old denominators under
+a new header would have been a table that contradicts itself, which is worse than a
+marked row.
+
+Both figures are in `results/figures.json` now (27 figures), and
+`scripts/check_summary_claims.py` derives them from `results/live.json` and
+`results/destination_class_audit.json` and requires them on the page. Proved by
+putting the old tile text back: the guard reports both, naming the file each number
+should have come from.

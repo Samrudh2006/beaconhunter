@@ -239,10 +239,10 @@ section.stats{display:flex;flex-wrap:wrap}
       <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.656 / 0.955 held out</div></li>
       <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 9 TP / 11 FP / 13 FN held out</div></li>
       <li class="beat"><p>But the beacon detector is the small one.</p></li>
-      <li><div><h3>Live path</h3><p>a finding lands as each connection closes, not at the end of the file.</p></div><div class="proof">67 s to 1,849 s on malware</div></li>
+      <li><div><h3>Live path</h3><p>a finding lands as each connection closes, not at the end of the file.</p></div><div class="proof">45 s to 4,228 s on malware</div></li>
       <li><div><h3>Port, not a verdict</h3><p>the RITA scoring rule is ported and measured, with its own limits named.</p></div><div class="proof">272 flags &middot; precision 0.014</div></li>
       <li class="beat"><p>Now the part it decided not to do.</p></li>
-      <li><div><h3>Refused suppression</h3><p>a CDN range filter was measured against the findings, then refused.</p></div><div class="proof">1 of 13 &middot; 0 of 9 covered</div></li>
+      <li><div><h3>Refused suppression</h3><p>a CDN range filter was measured against the findings, then refused.</p></div><div class="proof">1 of 11 &middot; 0 of 10 covered</div></li>
       <li><div><h3>Sigma in CI</h3><p>the export is parsed by the official toolchain, so it cannot rot.</p></div><div class="proof">.github/workflows/sigma.yml &middot; sigma-cli</div></li>
     </ol>
   </div></section>
@@ -255,7 +255,7 @@ section.stats{display:flex;flex-wrap:wrap}
     <p>The same captures were replayed through the live path, which emits a finding as each connection
       closes rather than at the end of the file. Of the 16 captures in <span class="mono">results/live.json</span>,
       nine produce a finding: eight of the twelve malware captures, and two of the three benign ones. On the
-      malware captures the first finding lands between <b>67 seconds</b> and <b>1,849 seconds</b> (31 minutes)
+      malware captures the first finding lands between <b>45 seconds</b> and <b>4,228 seconds</b> (70 minutes)
       into the capture; on the two week-long benign server captures it lands at <b>6,144</b> and
       <b>8,842 seconds</b> - 1.7 and 2.5 hours - which is the false-positive cost stated as time, since a
       sensor that says nothing for two and a half hours and then flags a web server has spent an analyst's

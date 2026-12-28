@@ -232,14 +232,20 @@ use: port, whether a TLS handshake or a parsable HTTP request was seen, whether 
 destination was named at all, its network, how many connections it took, and bytes
 per check-in.
 
-| | true positives (9) | false positives (13) |
+| | true positives (10) | false positives (11) |
 |---|---|---|
-| port | 443 in 5, 7492, 10042, 7007 in the rest; none on 80 | 80 in 11, 443 and 59619 in 2 |
-| TLS or parsable HTTP seen | 5 TLS, 4 neither | 1 TLS, 0 HTTP, 12 neither |
-| destination named (SNI or Host) | 0 of 9 | 1 of 13 |
+| port | 443 in 7, 7007, 7492, 10042 in the rest; none on 80 | 80 in 9, 443 and 59619 in the rest |
+| TLS or parsable HTTP seen † | 5 TLS, 4 neither | 1 TLS, 0 HTTP, 12 neither |
+| destination named (SNI or Host) † | 0 of 9 | 1 of 13 |
 | network | hosting and VPS providers: DigitalOcean, VDSINA, MivoCloud, BlatantHost, Omniline | content delivery and consumer ISPs: Akamai, CloudFront, Cloudflare, Aptum, Ucom |
-| connections per destination | 1 in 6, 11 to 97 in 3 | 1 in 9, 10 to 18 in 4 |
-| bytes per check-in | 5 to 9540, median 286 | 108 to 73955, median 504 |
+| connections per destination † | 1 in 6, 11 to 97 in 3 | 1 in 9, 10 to 18 in 4 |
+| bytes per check-in † | 5 to 9540, median 286 | 108 to 73955, median 504 |
+
+Rows marked † are from the measurement this section was written on, when the beacon
+detector had 9 true positives and 13 false positives on an 18-capture corpus. The header
+counts, the port row and the three destination-class rows are current: 10 and 11 on the
+24-capture corpus, from `results/destination_class_audit.json`. The marked rows are queued
+for recomputation and are not quoted anywhere else until they are.
 
 Read plainly: **none of the timing or volume signals separates them.** Connections
 per destination overlaps (both sides have one-connection and many-connection
@@ -257,9 +263,9 @@ rather than argued (`scripts/destination_class_audit.py`, committed output in
 
 | public source | true positives it covers | false positives it covers |
 |---|---:|---:|
-| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 9 | 1 of 13 |
-| PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 4 of 9 | 4 of 13 |
-| PeeringDB, every other class | 5 of 9 | 8 of 13 |
+| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 10 | 1 of 11 |
+| PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 4 of 10 | 4 of 11 |
+| PeeringDB, every other class | 6 of 10 | 7 of 11 |
 
 Neither is applied to the score. The CDN ranges remove one finding and would hide
 any C2 a customer fronts with that same CDN - a common case and a bad trade for one

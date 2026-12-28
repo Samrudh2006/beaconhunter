@@ -131,6 +131,12 @@ SPEC = [
 # still published, still carry the file they come from, and the guard requires the
 # value to appear where it is explained - it just cannot resolve a single key.
 EXTRA = [
+    ("First finding latency on malware captures", "results/live.json", "45 s to 4,228 s",
+     "min and max of first_finding_at_capture_s over the malware captures that produce a "
+     "finding; a range over rows, not a field"),
+    ("CDN range filter coverage", "results/destination_class_audit.json", "1 of 11",
+     "false positives the Cloudflare and Fastly ranges cover, and 0 of 10 true positives: the "
+     "rule was measured and refused"),
     ("External published names found", "results/external.json", "4 of 15",
      "sum over the rows: 5 Malware Traffic Analysis captures, 15 published labels, "
      "each row's found and labelled"),
@@ -153,6 +159,15 @@ def figures() -> list:
             found = sum(row.get("found") or 0 for row in rows)
             labelled = sum(row.get("labelled") or 0 for row in rows)
             value = "%d of %d" % (found, labelled)
+        elif rel == "results/live.json":
+            kinds = {c["id"]: c.get("kind") for c in load("data/manifest.json")["captures"]}
+            seconds = [c["first_finding_at_capture_s"] for c in rows["captures"]
+                       if kinds.get(c["id"]) == "malware"
+                       and c.get("first_finding_at_capture_s") is not None]
+            value = "%d s to %s s" % (round(min(seconds)), format(round(max(seconds)), ","))
+        elif rel == "results/destination_class_audit.json":
+            counts, cdn = rows["counts"], rows["cdn_range"]
+            value = "%d of %d" % (cdn["fp_in_cdn_range"], counts["fp"])
         out.append({"name": name, "value": value, "file": rel, "keys": [],
                     "computed": None, "note": note, "derivable": False})
     return out

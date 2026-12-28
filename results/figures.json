@@ -286,6 +286,24 @@
    "derivable": true
   },
   {
+   "name": "First finding latency on malware captures",
+   "value": "45 s to 4,228 s",
+   "file": "results/live.json",
+   "keys": [],
+   "computed": null,
+   "note": "min and max of first_finding_at_capture_s over the malware captures that produce a finding; a range over rows, not a field",
+   "derivable": false
+  },
+  {
+   "name": "CDN range filter coverage",
+   "value": "1 of 11",
+   "file": "results/destination_class_audit.json",
+   "keys": [],
+   "computed": null,
+   "note": "false positives the Cloudflare and Fastly ranges cover, and 0 of 10 true positives: the rule was measured and refused",
+   "derivable": false
+  },
+  {
    "name": "External published names found",
    "value": "4 of 15",
    "file": "results/external.json",
