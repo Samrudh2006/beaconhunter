@@ -21,8 +21,8 @@
 
 | The page, with the measured strip | Running a capture in the tab |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/bh-hero-1440.png" alt="BeaconHunter landing page at 1440" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/bh-run-1440.png" alt="The browser console after running the bundled capture" width="640"> |
-| What a visitor sees: the one-line claim, and directly under it the four numbers the tool is judged on - precision 0.656, recall 0.955, held-out precision 0.656, and 11 false positives named on the page. Read from `results/eval.json` and `results/holdout.json`. | The console on a real capture: flows ranked, the score beside each, and the components that produced it. The same engine, compiled to run in the tab rather than a port of it. Captured from <https://samrudh2006.github.io/beaconhunter/>, not from a local build. |
+| <img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/bh-hero.png" alt="The BeaconHunter landing page" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/bh-run.png" alt="The console after Use now, showing the published result for the bundled capture" width="640"> |
+| What a visitor sees: the one-line claim, and directly under it the four numbers the tool is judged on - precision 0.656, recall 0.955, held-out precision 0.656, and 11 false positives named on the page. Read from `results/eval.json` and `results/holdout.json`. | The console on a real capture: flows ranked, the score beside each, and the components that produced it. The same engine, compiled to run in the tab rather than a port of it. Captured from <https://samrudh2006.github.io/beaconhunter/> and its demo, not from a local build, and re-taken after the palette change so the pictures match the page. |
 
 ## Architecture
 
