@@ -53,8 +53,14 @@ SPAN = re.compile(r"<!--\s*agent-names-ok:start\s*-->.*?<!--\s*agent-names-ok:en
 
 
 def masked(text: str) -> str:
-    """The text with exempt spans blanked out, keeping line numbers intact."""
-    return SPAN.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+    """The text with exempt spans blanked out, same length, so offsets still line up.
+
+    The first version replaced a span with its newlines alone, which shifted every
+    offset after it: the scan then reported line numbers that pointed at other text and
+    applied the exception window to the wrong characters, so a document that used the
+    words in their security sense was reported as naming an agent.
+    """
+    return SPAN.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
 
 
 def surfaces():
