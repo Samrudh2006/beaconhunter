@@ -243,3 +243,9 @@ kbd{background:#f6f9fe;border:1px solid var(--line);border-radius:4px;padding:1p
 .lab-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .lab-out { margin: 0; padding: 12px; border-radius: 10px; background: #e7eefa; border: 1px solid var(--line, #cfdcee); color: #24384f; font-size: 12px; line-height: 1.5; min-height: 120px; white-space: pre-wrap; }
 @media (max-width: 860px) { .lab-body { grid-template-columns: 1fr; } }
+
+/* Provenance: which of the two results for one capture is on screen. The accent marks
+   the tab-computed one, because that is the moment something happened here. */
+.capture-note.provenance{border-left:3px solid var(--accent);background:var(--panel)}
+.capture-note.provenance b{display:block;margin-bottom:2px}
+.capture-note.provenance span{color:var(--muted);font-size:var(--fs-12)}

@@ -293,6 +293,7 @@ function renderCapture() {
     </div>
     ${warnStrip(d)}
     ${discountNote(d)}
+    ${provenanceNote(d)}
     ${coverageNote(d)}
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Search host, port, SNI, reason…  ( / )" value="${esc(state.q)}">
@@ -367,6 +368,21 @@ const SKIP_LABELS = {
   not_ipv4: "not IPv4",
   not_ip: "not IP",
 };
+
+function provenanceNote(d) {
+  // Two results for one capture, and the reader has to know which one is on screen:
+  // the published number from the committed run file, or the same capture computed in
+  // this tab a moment ago. Saying it is the difference between a demo and a claim.
+  if (!state.provenance) return "";
+  const what = state.provenance === "published"
+    ? `<b>the published result, from the committed run file</b>
+       <span>This is the number the repository publishes for this capture. The engine is
+       starting in this tab and will recompute it here; the page will say when it has.</span>`
+    : `<b>computed in this tab, just now</b>
+       <span>The same capture the published result describes, run through the same engine
+       in your browser. Nothing was uploaded.</span>`;
+  return `<div class="capture-note provenance" role="status">${what}</div>`;
+}
 
 function coverageNote(d) {
   // An empty ranking is an answer only if the reader can see the net that
@@ -820,14 +836,17 @@ function renderReplayUI() {
 }
 
 /* ----------------------------------------------------------------- upload */
-async function analyseFile(file) {
+async function analyseFile(file, opts) {
+  const quiet = !!(opts && opts.quiet);
   const name = file.name.replace(/[^A-Za-z0-9._-]/g, "_");
   const drop = $("#drop");
-  drop.classList.add("on");
-  drop.innerHTML = `<div class="drop-card"><b>Analysing ${esc(file.name)}</b><span id="drop-status">starting engine…</span></div>`;
+  if (!quiet) {
+    drop.classList.add("on");
+    drop.innerHTML = `<div class="drop-card"><b>Analysing ${esc(file.name)}</b><span id="drop-status">starting engine…</span></div>`;
+  }
   const t0 = performance.now();
   const timer = setInterval(() => {
-    const el = $("#drop-status");
+    const el = quiet ? $("#engine-pill") : $("#drop-status");
     if (!el) return;
     const secs = ((performance.now() - t0) / 1000).toFixed(0);
     // The first run in a tab loads a Python runtime and the engine bundle, and that
@@ -835,7 +854,8 @@ async function analyseFile(file) {
     const phase = state.engine === "ready" ? "running the engine"
       : state.engine === "error" ? "engine failed to load"
       : "loading the engine - the first run in a tab takes about a minute";
-    el.textContent = `${phase} · ${secs}s · the file never leaves this tab`;
+    el.textContent = quiet ? `engine ${phase} · ${secs}s`
+      : `${phase} · ${secs}s · the file never leaves this tab`;
   }, 250);
   try {
     startEngine();
@@ -855,7 +875,10 @@ async function analyseFile(file) {
       : data.flagged_sessions ? "sessions"
       : data.flagged_dns ? "dns" : "beacons";
     state.selected = null; state.q = ""; state.filter = "all";
+    if (quiet) clearInterval(timer);
+    state.provenance = "tab";
     resetReplay(); renderSidebar(); renderCapture();
+    setEngine("ready", "the engine ran in this tab");
     toast(`Analysed ${file.name}: ${data.flagged_beacons} beacons, ${data.flagged_sessions} sessions, ${data.flagged_dns} DNS`, "ok");
   } catch (err) {
     if (err && err.kind === "analyse") {
@@ -937,20 +960,28 @@ document.addEventListener("keydown", (e) => {
 });
 
 $("#load-btn").onclick = () => $("#file-input").click();
-async function loadSampleCapture() {
+async function loadSampleCapture(opts) {
   const name = "dns-tunnel-iodine.pcap";
   try {
     const res = await fetch("captures/" + name, { cache: "no-cache" });
     if (!res.ok) throw new Error(name + " -> " + res.status);
     const buf = await res.arrayBuffer();
-    await analyseFile(new File([buf], name, { type: "application/vnd.tcpdump.pcap" }));
+    await analyseFile(new File([buf], name, { type: "application/vnd.tcpdump.pcap" }), opts);
   } catch (err) {
     toast("Sample capture not available: " + err.message, "bad");
   }
 }
 const sampleBtn = $("#sample-btn");
 if (sampleBtn) sampleBtn.onclick = () => loadSampleCapture();
-if (new URLSearchParams(location.search).has("sample")) setTimeout(loadSampleCapture, 300);
+const sampleParam = new URLSearchParams(location.search).has("sample");
+if (sampleParam) {
+  // A cold visitor waits about a minute for the Python runtime. So the published
+  // result for the same capture goes on screen first, from the committed run file, and
+  // the engine recomputes it underneath; the page says which one is in front of them.
+  state.provenance = "published";
+  openCapture("elastic-dns-tunnel-iodine").catch(() => {});
+  setTimeout(() => loadSampleCapture({ quiet: true }), 300);
+}
 $("#help-btn").onclick = () => toggleHelp();
 $("#drawer-close").onclick = closeDrawer;
 $("#file-input").onchange = (e) => { if (e.target.files[0]) analyseFile(e.target.files[0]); };
