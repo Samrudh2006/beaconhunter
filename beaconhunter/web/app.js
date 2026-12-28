@@ -828,7 +828,14 @@ async function analyseFile(file) {
   const t0 = performance.now();
   const timer = setInterval(() => {
     const el = $("#drop-status");
-    if (el) el.textContent = `${state.engine} · ${((performance.now() - t0) / 1000).toFixed(0)}s · the file never leaves this tab`;
+    if (!el) return;
+    const secs = ((performance.now() - t0) / 1000).toFixed(0);
+    // The first run in a tab loads a Python runtime and the engine bundle, and that
+    // takes about a minute. Saying so is the difference between "working" and "hung".
+    const phase = state.engine === "ready" ? "running the engine"
+      : state.engine === "error" ? "engine failed to load"
+      : "loading the engine - the first run in a tab takes about a minute";
+    el.textContent = `${phase} · ${secs}s · the file never leaves this tab`;
   }, 250);
   try {
     startEngine();
