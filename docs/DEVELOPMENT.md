@@ -923,3 +923,34 @@ while Pyodide starts.
 
 `check_page.py` fails if that link goes back to a bare `/demo/`, because the failure is
 one hand-edit away and looks like nothing from the source.
+
+### One throughput, three values, on four surfaces (29 December 2026)
+
+The soc-suite hub's drift check caught this repository stating its own throughput twice
+with two different numbers, and following it down found three:
+
+| where | stated |
+|---|---|
+| `results/bench.json`, the JSON-LD blocks, the README prose | 17.9 s, 82.5 MB/s |
+| `docs/facts.html` table, README header alt text | 19.37 s, 76.2 MB/s |
+| the README header image itself (`docs/img/beaconhunter-header.svg`) | 19.15 s, 77.1 MB/s |
+| `docs/llms.txt` | 14.02 s, 47.7 MB/s over an 18-capture corpus |
+
+All four are the same benchmark with the same method; the three older ones are earlier
+runs, left behind when the engine got faster. The `llms.txt` one is the worst: it is a
+different corpus as well, 668.7 MB and 18 captures, so it was not just stale but
+describing a measurement that no longer exists.
+
+`scripts/check_throughput.py` enforces one value now, on the surfaces that state the
+*current* measurement - the README, the landing page, the facts page, `llms.txt` and
+every SVG in `docs/img` and `docs/logos`. Every `N MB/s`, `N s total`, `median capture N
+s` and `peak memory N MB` must match `results/bench.json`, and more than one distinct
+rate on those surfaces is itself a failure. `docs/DEVELOPMENT.md` is deliberately not
+checked: it is the dated log, and the slower numbers in it are what was measured on the
+day.
+
+Proved by restoring the old facts row: the guard fails with "states 76.2 MB/s; the
+committed bench says 82.5", "states 19.37 s total", and "the same measurement is stated
+with 2 different values". The README's cost sentence states 82.5 MB/s and 342.3 MB now
+rather than 82 and 342, because a rounded figure beside a precise one is the same
+failure with smaller numbers. Guard floor 16 -> 17.

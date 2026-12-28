@@ -132,14 +132,16 @@ def main() -> int:
         c.equal("flows", m.group(2), "%.0f" % flows_k)
         c.equal("megabytes", m.group(3), "%.0f" % totals["megabytes"])
 
+    # The sentence states the measured figures to one decimal, not rounded: a page that
+    # says 82 MB/s beside a facts table that says 82.5 is two values for one number.
     m = c.find(r"analysed in ([\d.]+) seconds on one core \(([\d.]+) MB/s, ([\d.]+) k packets/s, "
-               r"peak memory (\d+) MB\)", "cost sentence")
+               r"peak memory ([\d.]+) MB\)", "cost sentence")
     if m:
-        c.equal("seconds", m.group(1), "%.1f" % totals["seconds"])
-        c.equal("megabytes per second", m.group(2), "%.0f" % totals["megabytes_per_second"])
+        c.equal("seconds", m.group(1), "%g" % totals["seconds"])
+        c.equal("megabytes per second", m.group(2), "%.1f" % totals["megabytes_per_second"])
         c.equal("thousand packets per second", m.group(3),
                 "%.0f" % (totals["packets_per_second"] / 1000))
-        c.equal("peak memory", m.group(4), "%.0f" % totals["peak_memory_mb"])
+        c.equal("peak memory", m.group(4), "%g" % totals["peak_memory_mb"])
 
     # --- held-out table, the combined row first -----------------------------
     combined = hold["held_out_combined"]
