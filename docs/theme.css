@@ -31,7 +31,8 @@ nav .src{border:1px solid var(--line2);padding:6px 13px;color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .lede{color:var(--soft);font-size:16px;max-width:46ch;margin:0 0 22px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 18px;font:500 13.5px/1 var(--sans);border:1px solid var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 18px;font:500 13.5px/1 var(--sans);border:1px solid var(--accent)}
+.btn:hover{background:#1a44bd;text-decoration:none}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 .btn:hover{text-decoration:none}
 .inst{margin-top:20px;border:1px solid var(--line);background:var(--card);padding:12px 14px;font:12px/1.9 var(--mono);color:var(--soft)}
@@ -110,4 +111,4 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   .pbar span{white-space:nowrap}
 }
 
-.topbar{border-top-color:var(--brick)}
+.topbar{border-top-color:var(--accent)}
