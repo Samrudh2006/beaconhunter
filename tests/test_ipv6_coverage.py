@@ -42,8 +42,20 @@ class Ipv6Coverage(unittest.TestCase):
         self.assertIsNotNone(parsed, "an IPv6 TCP frame must parse")
         self.assertEqual(parsed.dport, 443)
 
-    def test_icmpv6_is_not_tcp_or_udp_rather_than_ipv6_unparsed(self):
+    def test_icmpv6_is_named_icmp_rather_than_unparsed_ipv6(self):
         frame = ethernet(ipv6(b"\x80\x00\x00\x00", 58))
+        self.assertIsNone(packet.parse(1.0, 1, frame))
+        self.assertEqual(packet.skip_reason(1, frame), "icmp")
+
+    def test_icmpv4_is_named_icmp_too(self):
+        header = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 28, 0, 0, 64, 1, 0,
+                             bytes([10, 0, 0, 1]), bytes([10, 0, 0, 2]))
+        frame = ethernet(header + b"\x08\x00\x00\x00", ethertype=0x0800)
+        self.assertIsNone(packet.parse(1.0, 1, frame))
+        self.assertEqual(packet.skip_reason(1, frame), "icmp")
+
+    def test_a_protocol_with_no_parser_is_not_called_icmp(self):
+        frame = ethernet(ipv6(b"\x00" * 8, 50))   # ESP
         self.assertIsNone(packet.parse(1.0, 1, frame))
         self.assertEqual(packet.skip_reason(1, frame), "not_tcp_or_udp")
 

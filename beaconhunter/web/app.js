@@ -356,6 +356,7 @@ function renderUnanalysable(reason) {
 // have to check whether they mean the same thing.
 const SKIP_LABELS = {
   not_tcp_or_udp: "not TCP or UDP",
+  icmp: "ICMP (not scored)",
   fragment: "fragment",
   unreadable_link: "unreadable link layer",
   truncated_header: "truncated header",

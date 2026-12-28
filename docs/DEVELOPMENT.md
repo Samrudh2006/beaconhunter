@@ -834,3 +834,10 @@ ICMPv6 frame must be not-TCP-or-UDP rather than unparsed IPv6, a short IPv6 fram
 be a truncated header, a non-first fragment must be a fragment, and a hop-by-hop frame
 carrying TCP must parse. The old label is asserted absent from the source, so it cannot
 come back quietly.
+
+**And the biggest bucket was two statements in one number.** With the IPv6 label gone,
+827 frames on the CIC Monday capture sat in "not TCP or UDP", which mixed ICMPv6
+neighbour discovery with a protocol the tool has no parser for. Nobody expects a beacon
+detector to score ICMP, and an analyst could not tell that from the number. ICMP is its
+own reason now: on that capture the 827 becomes **801 ICMP** and **26 not TCP or UDP**,
+with the total still 2,996 skipped frames. Detection numbers again unchanged.

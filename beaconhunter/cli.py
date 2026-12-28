@@ -83,6 +83,7 @@ def _count(n) -> str:
 # The same reasons the engine records, in the words a terminal reader can act on.
 _SKIP_LABELS = {
     "not_tcp_or_udp": "not TCP or UDP",
+    "icmp": "ICMP (not scored)",
     "fragment": "fragment",
     "unreadable_link": "unreadable link layer",
     "truncated_header": "truncated header",

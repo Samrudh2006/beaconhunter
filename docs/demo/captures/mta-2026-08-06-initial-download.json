@@ -12,7 +12,7 @@
  "duration_s": 2.3,
  "elapsed_s": 0.0,
  "timing": {
-  "ingest_s": 0.006,
+  "ingest_s": 0.005,
   "scoring_s": 0.001,
   "total_s": 0.007
  },
@@ -131,7 +131,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "151aafcde37f9fe736ba71f0681e3d627be772b3"
+  "commit": "e0e5d059a3cbb63becb34574aaedebe61c790896"
  },
  "linktypes": [
   1

@@ -164,7 +164,7 @@ def skip_reason(linktype: int, data: bytes) -> str:
             return "fragment"
         proto = data[offset + 9]
         if proto not in (6, 17):
-            return "not_tcp_or_udp"
+            return "icmp" if proto in (1, 58) else "not_tcp_or_udp"
         return "truncated_header"
     if ethertype == 0x86DD:
         # IPv6 is parsed, so "IPv6 not parsed" was never a true reason: it was the
@@ -191,7 +191,11 @@ def skip_reason(linktype: int, data: bytes) -> str:
             nxt = data[l4]
             l4 += 8
         if nxt not in (6, 17):
-            return "not_tcp_or_udp"
+            # ICMP is the bulk of this bucket on real traffic, and it is a different
+            # statement from "a protocol with no parser": nobody expects a beacon
+            # detector to score ICMPv6 neighbour discovery. An analyst reading one
+            # number could not tell the two apart.
+            return "icmp" if nxt in (1, 58) else "not_tcp_or_udp"
         if nxt == 6 and len(data) < l4 + 20:
             return "truncated_header"
         if nxt == 17 and len(data) < l4 + 8:
