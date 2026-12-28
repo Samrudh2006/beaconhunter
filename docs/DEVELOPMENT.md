@@ -841,3 +841,24 @@ neighbour discovery with a protocol the tool has no parser for. Nobody expects a
 detector to score ICMP, and an analyst could not tell that from the number. ICMP is its
 own reason now: on that capture the 827 becomes **801 ICMP** and **26 not TCP or UDP**,
 with the total still 2,996 skipped frames. Detection numbers again unchanged.
+
+### No agent name on any surface a reader sees (28 December 2026)
+
+The identity guard covers commits. The same rule applies to the pages: a reader must
+not be told an agent wrote the report, held the key or produced the finding.
+`scripts/check_no_agent_names.py` scans 32 user-facing surfaces - the README, the
+decision log, the citation file, every markdown and HTML page under `docs/`, the
+console's own JavaScript - for instinct, claude, copilot, openai, anthropic, gpt, llm,
+bot and agent.
+
+**Result: none.** Every hit the first pass produced was the word in its security sense,
+and each is an exception phrase rather than a file: "user agent" is an HTTP header
+`http.py` parses, MeshAgent is a malware family in the corpus, "monitoring agent" and
+"backup agent" are examples of software a host may legitimately poll, "bot management"
+is a publisher's own label for a server, and "llms.txt" is the machine-readable summary
+file. The exceptions are matched inside a whitespace-normalised window, so a phrase
+wrapped across two lines still counts.
+
+Proved it bites: appending one sentence to this file saying the task agent wrote the
+page makes the guard fail with `docs/DEVELOPMENT.md:845 names 'agent'`, and removing it
+passes again. Guard floor 14 -> 15.
