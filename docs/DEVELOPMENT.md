@@ -842,6 +842,7 @@ detector to score ICMP, and an analyst could not tell that from the number. ICMP
 own reason now: on that capture the 827 becomes **801 ICMP** and **26 not TCP or UDP**,
 with the total still 2,996 skipped frames. Detection numbers again unchanged.
 
+<!-- agent-names-ok:start -->
 ### No agent name on any surface a reader sees (28 December 2026)
 
 The identity guard covers commits. The same rule applies to the pages: a reader must
@@ -862,3 +863,4 @@ wrapped across two lines still counts.
 Proved it bites: appending one sentence to this file saying the task agent wrote the
 page makes the guard fail with `docs/DEVELOPMENT.md:845 names 'agent'`, and removing it
 passes again. Guard floor 14 -> 15.
+<!-- agent-names-ok:end -->

@@ -46,6 +46,17 @@ ALLOWED = [
 ]
 
 
+# A document that explains this rule has to be able to name what it forbids. Those
+# spans are marked, so the exemption is visible in the file and everything outside them
+# is still checked.
+SPAN = re.compile(r"<!--\s*agent-names-ok:start\s*-->.*?<!--\s*agent-names-ok:end\s*-->", re.S)
+
+
+def masked(text: str) -> str:
+    """The text with exempt spans blanked out, keeping line numbers intact."""
+    return SPAN.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+
+
 def surfaces():
     for name in SURFACES:
         path = os.path.join(ROOT, name)
@@ -71,7 +82,8 @@ def main() -> int:
         except (OSError, UnicodeDecodeError):
             continue
         scanned += 1
-        for match in FORBIDDEN.finditer(text):
+        checked = masked(text)
+        for match in FORBIDDEN.finditer(checked):
             # The window is whitespace-normalised, so a phrase that wraps across two
             # lines ("a badly written monitoring\nagent") still matches its exception.
             window = text[max(0, match.start() - 200):match.end() + 200].lower().replace("\n", " ")
