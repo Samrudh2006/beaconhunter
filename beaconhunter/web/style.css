@@ -193,7 +193,10 @@ kbd{background:#f6f9fe;border:1px solid var(--line);border-radius:4px;padding:1p
 
 /* ------------------------------------------------------------- responsive */
 @media (max-width:980px){
-  .layout{grid-template-columns:1fr}
+  /* One column means two rows, and a min-height on the grid then stretches both of them
+     past their content: the capture strip ended 141px above the panel it sits over, which
+     reads as a hole in the page. The panes are content-height on a phone; the page scrolls. */
+  .layout{grid-template-columns:1fr;min-height:0}
   .side{border-right:none;border-bottom:1px solid var(--line);max-height:260px}
   .detail{padding:var(--s4)}
   .corpus{order:3;width:100%;justify-content:flex-start}
