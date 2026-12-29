@@ -1,9 +1,14 @@
-"""The charts must state the corpus they were drawn from, and it must be this one.
+"""Every published drawing that states a corpus size must state this corpus.
 
 The precision/recall chart carried "on the 18-capture corpus" through two corpus
-changes - 18 captures became 24 - because the number was typed into the title
-instead of read from the results. This test fails the moment a published drawing
-states a corpus size that results/eval.json disagrees with.
+changes, because the number was typed into the title instead of read from the
+results. This walks every SVG the site publishes, not just the one that was wrong,
+so the same claim cannot come back through a new drawing.
+
+Prose is deliberately out of scope: a document may describe what an older corpus
+gave ("at the time of that measurement", "the 18-capture corpus gave zero") and
+that is a record, not a claim about today. A drawing has no such history - it is
+shown as current.
 """
 
 from __future__ import annotations
@@ -14,28 +19,25 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHARTS = ROOT / "docs" / "demo" / "charts"
-TITLED = ("precision-recall.svg", "mobile/precision-recall.svg")
+DOCS = ROOT / "docs"
 
 
-class ChartTitles(unittest.TestCase):
+class DrawingCorpusClaims(unittest.TestCase):
     def setUp(self):
         self.captures = len(json.loads((ROOT / "results" / "eval.json").read_text())["captures"])
 
-    def test_every_titled_chart_states_the_committed_corpus_size(self):
+    def test_every_published_drawing_states_the_committed_corpus_size(self):
         examined = 0
-        for name in TITLED:
-            path = CHARTS / name
-            self.assertTrue(path.exists(), "%s is missing" % name)
-            svg = path.read_text()
-            found = re.findall(r"(\d+)-capture corpus", svg)
-            self.assertTrue(found, "%s states no corpus size" % name)
-            for number in found:
+        wrong = []
+        for path in sorted(DOCS.rglob("*.svg")):
+            text = path.read_text(errors="ignore")
+            for number in re.findall(r"(\d+)-capture corpus", text):
                 examined += 1
-                self.assertEqual(int(number), self.captures,
-                                 "%s says %s captures, results/eval.json has %d"
-                                 % (name, number, self.captures))
-        self.assertGreater(examined, 0, "no corpus size examined")
+                if int(number) != self.captures:
+                    wrong.append("%s says %s captures, results/eval.json has %d"
+                                 % (path.relative_to(ROOT), number, self.captures))
+        self.assertEqual([], wrong, "\n".join(wrong))
+        self.assertGreater(examined, 0, "no drawing states a corpus size, so nothing was checked")
 
 
 if __name__ == "__main__":
