@@ -15,6 +15,7 @@ import contextlib
 import io
 import os
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -108,6 +109,12 @@ class Wrapper(unittest.TestCase):
         self.assertTrue(os.path.exists(path), "scripts/gate.sh is missing")
         mode = os.stat(path).st_mode
         self.assertTrue(mode & stat.S_IXUSR, "scripts/gate.sh is not executable")
+        # The worktree bit is not what a clone gets: the mode has to be in the index, or
+        # a fresh clone lands with a wrapper nobody can run - which is how this was found.
+        listing = subprocess.run(["git", "ls-files", "-s", "scripts/gate.sh"],
+                                 cwd=check_all.ROOT, capture_output=True, text=True).stdout
+        self.assertTrue(listing.startswith("100755"),
+                        "scripts/gate.sh is committed without the executable bit: %r" % listing)
 
     def test_the_wrapper_captures_the_status_instead_of_piping_it(self):
         with open(os.path.join(check_all.ROOT, "scripts", "gate.sh"), encoding="utf-8") as fh:

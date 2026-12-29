@@ -24,7 +24,9 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RUN_DIR="${GATE_DIR:-${TMPDIR:-/tmp}/bh-gate}"
+# Per repository: two checkouts on one box must not share a run, a log or a state
+# file, or one clone's green reads as another's.
+RUN_DIR="${GATE_DIR:-${TMPDIR:-/tmp}/bh-gate-$(printf '%s' "$ROOT" | cksum | cut -d' ' -f1)}"
 LOG="$RUN_DIR/gate.log"
 STATE="$RUN_DIR/state"
 CODE="$RUN_DIR/exit"
