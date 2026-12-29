@@ -140,9 +140,12 @@ var pre=document.createElement('pre');pre.id='m';pre.textContent='MEASURE'+JSON.
 """
 
 
-def measure(page: pathlib.Path, width: int, height: int = 900) -> dict:
+def measure(page: pathlib.Path, width: int, height: int = 900, theme: str | None = None) -> dict:
     html = page.read_text()
-    injected = html.replace("</body>", "<script>%s</script></body>" % JS)
+    forced = ""
+    if theme:
+        forced = ("<script>document.documentElement.setAttribute('data-theme','%s')</script>" % theme)
+    injected = html.replace("</body>", forced + "<script>%s</script></body>" % JS)
     tmp = page.parent / "_measure.html"
     tmp.write_text(injected)
     try:
@@ -220,10 +223,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--page", default="docs/index.html")
     ap.add_argument("--width", type=int, default=1440)
     ap.add_argument("--height", type=int, default=900)
+    ap.add_argument("--theme", default=None, help="force data-theme light or dark before measuring")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    result = measure(pathlib.Path(args.page), args.width, args.height)
+    result = measure(pathlib.Path(args.page), args.width, args.height, args.theme)
     if args.json:
         print(json.dumps(result, indent=1))
     elif args.summary:

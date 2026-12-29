@@ -3,7 +3,7 @@
 <title>BeaconHunter - C2 detection measured on traffic it did not choose</title>
 <meta name="description" content="BeaconHunter finds C2 beacons, sustained sessions and DNS tunnels in packet captures, with precision and recall measured on 24 public captures, 6 of them benign.">
 <link rel="stylesheet" href="fonts/fonts.css?c=ac05500df791">
-<link rel="stylesheet" href="theme.css?c=43459dea7a64">
+<link rel="stylesheet" href="theme.css?c=578f50695024">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?c=d182bd8ecb46">
 <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
 .syssearch li a b{display:block;font:500 13px/1.3 var(--sans)}
 .syssearch li a span{display:block;font:400 11px/1.4 var(--mono);color:var(--muted);margin-top:4px}
 .syssearch .hint{font:400 11px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin:8px 0 0}
-html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded7c6;--muted:#a49c8b;--line:#2f2b27;--line2:#4a453f;--accent:#9DB6DE;--ochre:#D9A86F;--brick:#E08A5C}
+html[data-theme="dark"]{--cta-ink:#141210;--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded7c6;--muted:#a49c8b;--line:#2f2b27;--line2:#4a453f;--accent:#9DB6DE;--ochre:#D9A86F;--brick:#E08A5C}
 @media (max-width:720px){.sys-theme,.searchbtn{width:30px;height:30px;margin-left:8px}.syssearch{padding-top:9vh}}
 .hero{padding:40px 0 24px}
 .hero .panel{margin-top:24px}
@@ -238,7 +238,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
       <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 24 public captures, six of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
       <p style="max-width:78ch;margin:16px 0 0;font:13px/1.6 var(--mono);color:var(--muted)">Upload a file, and <a href="https://samrudh2006.github.io/soc-suite/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">the SOC workspace page</a> runs the same engine in your browser and keeps nothing. The hosted case workspace that used to sit behind this link is offline while its backend is suspended.</p>
-      <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font:500 13px/1 var(--sans);padding:12px 16px;background:var(--accent);color:#fff;text-decoration:none;border-radius:2px">Use now</a></p>
+      <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font:500 13px/1 var(--sans);padding:12px 16px;background:var(--accent);color:var(--cta-ink);text-decoration:none;border-radius:2px">Use now</a></p>
       <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
     </div>
     <figure class="shot">

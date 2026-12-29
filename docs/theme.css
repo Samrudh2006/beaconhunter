@@ -3,7 +3,7 @@
   /* Palette: cobalt and pale blue, light - the same family as the console, because the
      page and the console are one product. Ground #eef3fb, card #ffffff, ink #0b1a2b,
      rule #cfdcee, accent cobalt #1d4ed8; amber #9a6700 for a measured caveat and
-     #b42318 for the one state that means "flagged". */--paper:#eef3fb;--card:#ffffff;--ink:#0b1a2b;--soft:#24384f;--muted:#55677e;--line:#cfdcee;--line2:#b7c8e0;--accent:#1d4ed8;--ochre:#9a6700;--brick:#b42318;
+     #b42318 for the one state that means "flagged". */--paper:#eef3fb;--card:#ffffff;--ink:#0b1a2b;--soft:#24384f;--muted:#55677e;--line:#cfdcee;--line2:#b7c8e0;--accent:#1d4ed8; --cta-ink:#ffffff;--ochre:#9a6700;--brick:#b42318;
   --paper:#eef3fb; --card:#ffffff; --ink:#0b1a2b; --soft:#24384f; --muted:#55677e;
   --line:#cfdcee; --line2:#b7c8e0; --accent:#1d4ed8; --ochre:#9a6700; --brick:#b42318;
   --sans:'Archivo',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
