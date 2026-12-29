@@ -136,6 +136,19 @@ canvas{width:100%;height:110px;display:block}
    finding it sits under is still a finding. */
 .declared{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-left:3px solid var(--accent);background:var(--panel-2);color:var(--text);font:var(--fs-12)/1.5 var(--mono)}
 .declared-chip{display:inline-block;margin-left:var(--s2);padding:0 var(--s1);border:1px solid var(--accent);border-radius:4px;color:var(--accent);font:var(--fs-10) var(--mono);text-transform:uppercase;letter-spacing:.4px;vertical-align:1px;cursor:help}
+/* Declarations: the same note the CLI prints, in the same words. It reads as information,
+   never as a verdict - no green, no strikethrough, nothing that looks like a dismissal. */
+.decl-block{padding:var(--s2) var(--s3) var(--s3);border-top:1px solid var(--line);margin-top:auto}
+.decl-block .group-label{margin:0 0 var(--s1)}
+.decl-state{margin:0;color:var(--muted);font-size:var(--fs-11);line-height:1.5}
+.decl-source{margin:var(--s1) 0 0;color:var(--dim);font:var(--fs-10)/1.5 var(--mono);overflow-wrap:anywhere}
+.decl-actions{display:flex;flex-wrap:wrap;gap:var(--s1);align-items:center;margin-top:var(--s2)}
+.decl-remember{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font:var(--fs-10) var(--mono)}
+.decl-summary{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-left:3px solid var(--accent);background:var(--panel-2)}
+.decl-summary p{margin:0;font-size:var(--fs-12);color:var(--text)}
+.decl-summary .decl-kind{margin:var(--s2) 0 0;color:var(--muted);font:var(--fs-11) var(--mono)}
+.decl-rows{margin:var(--s1) 0 0;padding-left:var(--s4);font:var(--fs-11)/1.6 var(--mono);color:var(--text)}
+.decl-rows span{color:var(--muted)}
 .reasons{margin:var(--s2) 0 0;padding-left:var(--s4);color:#24384f;font-size:var(--fs-12)}
 .reasons li{margin:2px 0}
 .bars{display:grid;gap:6px;margin-top:var(--s2)}

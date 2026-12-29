@@ -111,6 +111,8 @@ async function resolveApi() {
 
 async function boot() {
   loadCases();
+  restoreDeclarations();
+  renderDeclarations();
   await resolveApi();
   const [index, ev] = await Promise.all([
     fetch(API.index).then((r) => r.json()).catch(() => ({ captures: [] })),
@@ -243,8 +245,111 @@ function findings() {
     det: "dns", id: t.domain, score: t.score, tier: t.tier, time: t.first_seen,
     label: `${t.client} → ${t.domain}`, port: 53, context: `${t.queries} queries`, raw: t,
   }));
-  return out.sort((a, b) => (a.time || 0) - (b.time || 0));
+  return out.sort((a, b) => (a.time || 0) - (b.time || 0))
+    .map((f) => Object.assign(f, { raw: annotate(f.raw) }));
 }
+/* ------------------------------------------------------------------ declared
+   A declarations file names hosts and destinations the operator knows are theirs. The
+   rules are the CLI's, in the same words: a match is annotated with who declared it and
+   when, and nothing else happens - no score, no band, no row order, no count. The file is
+   read in this tab, like the capture; nothing is uploaded. */
+const DECL_EXAMPLE = "operator-infrastructure.json";
+const DECL_REMEMBER_KEY = "bh.declarations";
+function parseDeclarations(text, source) {
+  let data;
+  try { data = JSON.parse(text); } catch (err) { throw new Error("not JSON: " + err.message); }
+  if (data && !Array.isArray(data)) data = data.declared || data.entries || null;
+  if (!Array.isArray(data)) throw new Error("expected a list, or an object with a declared list");
+  const entries = [];
+  data.forEach((row, i) => {
+    if (!row || typeof row !== "object") throw new Error("entry " + (i + 1) + " is not an object");
+    const host = String(row.host || "").trim();
+    const destination = String(row.destination || "").trim();
+    if (!host && !destination) throw new Error("entry " + (i + 1) + " needs a host, a destination, or both");
+    entries.push({ host, destination, note: String(row.note || "").trim(),
+                   declared_on: String(row.declared_on || "").trim() });
+  });
+  return { entries, source: source || "declarations.json" };
+}
+function matchDeclaration(row) {
+  const decl = state.declared;
+  if (!decl || !decl.entries.length || !row) return null;
+  const host = row.client || row.host || "";
+  const destination = row.server || row.domain || row.qname || "";
+  for (const entry of decl.entries) {
+    if (entry.host && entry.host !== host) continue;
+    if (entry.destination && entry.destination !== destination) continue;
+    return entry;
+  }
+  return null;
+}
+function annotate(row) {
+  const hit = matchDeclaration(row);
+  return hit ? Object.assign({}, row, { declared: Object.assign({}, hit, { source: state.declared.source }) }) : row;
+}
+function declaredSummary(d) {
+  const decl = state.declared;
+  if (!decl || !decl.entries.length) return "";
+  const kinds = [["beacons", "beacon"], ["sessions", "session"], ["dns_tunnels", "dns tunnel"]];
+  let total = 0;
+  let named = 0;
+  const sections = [];
+  for (const [key, kind] of kinds) {
+    const flagged = (d[key] || []).filter((r) => (r.score || 0) >= (key === "beacons" ? 50 : key === "dns_tunnels" ? 45 : 50));
+    const hits = flagged.filter((r) => matchDeclaration(r));
+    total += flagged.length;
+    named += hits.length;
+    if (!hits.length) continue;
+    sections.push(`<p class="decl-kind">declared, annotated and not suppressed (${kind}):</p>
+      <ul class="decl-rows">${hits.map((r) => `<li>${esc((r.client || r.host || "?") + " -> " + (r.server || r.domain || "?"))} <span>declared by the operator on ${esc((matchDeclaration(r).declared_on) || "an unrecorded date")}, from ${esc(decl.source)} - annotated, not suppressed</span></li>`).join("")}</ul>`);
+  }
+  // The same sentence the CLI prints, in the same words, because the person comparing the
+  // two surfaces is the person this feature is for.
+  return `<div class="decl-summary" role="note">
+    <p><b>${total} finding(s) flagged, ${named} of them on infrastructure you declared (${esc(decl.source)})</b></p>
+    ${sections.join("")}
+  </div>`;
+}
+function renderDeclarations() {
+  const stateEl = $("#decl-state");
+  const sourceEl = $("#decl-source");
+  const remember = $("#decl-remember");
+  if (!stateEl) return;
+  const decl = state.declared;
+  if (!decl || !decl.entries.length) {
+    stateEl.textContent = "No declarations file. Every finding keeps its score and its place; nothing is annotated.";
+    sourceEl.textContent = "";
+    if (remember) remember.checked = false;
+    return;
+  }
+  stateEl.textContent = `${decl.entries.length} declaration(s) from ${decl.source}, ` +
+    (decl.remembered ? "remembered in this tab (session storage) until it is closed."
+                     : "in memory for this page only - a reload forgets it.");
+  sourceEl.textContent = decl.entries.map((e) => [e.host, e.destination].filter(Boolean).join(" -> ")).join(", ");
+  if (remember) remember.checked = !!decl.remembered;
+}
+async function useDeclarations(decl, remember) {
+  state.declared = { entries: decl.entries, source: decl.source, remembered: !!remember };
+  if (remember) {
+    try { sessionStorage.setItem(DECL_REMEMBER_KEY, JSON.stringify({ entries: decl.entries, source: decl.source })); } catch (e) { /* storage off */ }
+  } else {
+    try { sessionStorage.removeItem(DECL_REMEMBER_KEY); } catch (e) { /* storage off */ }
+  }
+  renderDeclarations();
+  if (state.data) renderCapture();
+}
+function restoreDeclarations() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DECL_REMEMBER_KEY) || "null");
+    if (saved && Array.isArray(saved.entries)) {
+      state.declared = { entries: saved.entries, source: saved.source || DECL_EXAMPLE, remembered: true };
+      return true;
+    }
+  } catch (e) { /* nothing remembered, or storage off */ }
+  state.declared = { entries: [], source: "", remembered: false };
+  return false;
+}
+
 const keyOf = (f) => `${state.meta.id}|${f.det}|${f.id}`;
 function caseOf(f) { return state.cases[keyOf(f)] || { status: "new" }; }
 
@@ -316,6 +421,7 @@ function renderCapture() {
       ${verdictChip(meta.id)}
       <button class="ghost" id="export-json" title="Download this capture's full analysis as JSON - the file beaconhunter export --json-path reads">${icon("export", 12)} export analysis</button>
     </div>
+    ${declaredSummary(d)}
     ${warnStrip(d)}
     ${discountNote(d)}
     ${provenanceNote(d)}
@@ -1021,6 +1127,31 @@ document.addEventListener("keydown", (e) => {
   if (k === "e" || k === "E") exportTicket(f);
 });
 
+$("#decl-btn").onclick = () => $("#decl-input").click();
+$("#decl-input").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    await useDeclarations(parseDeclarations(await file.text(), file.name), $("#decl-remember").checked);
+    toast("declarations read from " + file.name, "ok");
+  } catch (err) {
+    toast("declarations file: " + err.message, "bad");
+  }
+  e.target.value = "";
+};
+$("#decl-example").onclick = async () => {
+  try {
+    const res = await fetch(DECL_EXAMPLE, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    await useDeclarations(parseDeclarations(await res.text(), DECL_EXAMPLE), $("#decl-remember").checked);
+  } catch (err) {
+    toast("example declarations: " + err.message, "bad");
+  }
+};
+$("#decl-remember").onchange = (e) => {
+  if (!state.declared || !state.declared.entries.length) return;
+  useDeclarations({ entries: state.declared.entries, source: state.declared.source }, e.target.checked);
+};
 $("#load-btn").onclick = () => $("#file-input").click();
 async function loadSampleCapture(opts) {
   const name = "dns-tunnel-iodine.pcap";

@@ -7,7 +7,7 @@
 <link rel="icon" href="suite-mark.svg?c=65dba04c96e1" type="image/svg+xml">
 <link rel="icon" href="suite-favicon-32.png?c=15f6870f9bc5" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="suite-favicon-180.png?c=a0b023566e5f">
-<link rel="stylesheet" href="style.css?c=ad040549e12f">
+<link rel="stylesheet" href="style.css?c=635302cfecf2">
 <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {
@@ -118,6 +118,17 @@
       <h2>Captures</h2>
       <span class="stored-badge" title="These verdicts were computed ahead of time by this engine on the published corpus, not in your browser now.">pre-analysed</span>
     </div>
+    <div class="decl-block" id="decl-block">
+      <div class="group-label">Declarations</div>
+      <p class="decl-state" id="decl-state">No declarations file. Every finding keeps its score and its place; nothing is annotated.</p>
+      <p class="decl-source" id="decl-source"></p>
+      <div class="decl-actions">
+        <button id="decl-btn" class="ghost" title="Read a declarations file in this tab; it is never uploaded">Load declarations</button>
+        <button id="decl-example" class="ghost" title="Load the example file: three hosts from the published captures">Use example</button>
+        <label class="decl-remember" title="Keep the declarations for this browser tab only; closing the tab forgets them"><input type="checkbox" id="decl-remember"> remember for this tab</label>
+      </div>
+      <input id="decl-input" type="file" accept=".json,application/json" hidden>
+    </div>
     <div id="your-captures"></div>
     <ul id="capture-list" class="captures"></ul>
     <div class="side-foot" id="source-note">Public captures, labelled by their publisher. Your uploads are analysed in the browser and never leave it.</div>
@@ -174,6 +185,6 @@
 </footer>
 <script src="icons.js?c=e10285416286"></script>
 <script src="tabs.js?c=d7ea74e7634f"></script>
-<script src="app.js?c=7cd147aa38c6"></script>
+<script src="app.js?c=434693a8c947"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+{
+ "declared": [
+  {
+   "host": "10.0.2.30",
+   "note": "our own analysis host",
+   "declared_on": "2026-12-30"
+  },
+  {
+   "host": "192.168.10.16",
+   "note": "our own vulnerability scanner",
+   "declared_on": "2026-12-30"
+  },
+  {
+   "host": "10.1.29.101",
+   "note": "our own test workstation",
+   "declared_on": "2026-12-30"
+  }
+ ]
+}
