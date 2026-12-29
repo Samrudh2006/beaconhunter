@@ -57,7 +57,14 @@ def section(data):
         '    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">'
         "numbers from <code>results/declared.json</code>, written by "
         "<code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the "
-        "note, and their detection block and pattern are byte-identical with and without it.</p>")
+        "note, and their detection block and pattern are byte-identical with and without it. "
+        "This one is a determinism claim, not a timing, so a spread would mean nothing: the "
+        "measurement was run %d times and %s, sha256 <code>%s</code>. Every number above that "
+        "varies between runs carries a median and a spread instead.</p>"
+        % (data["runs"],
+           "the two files are byte-identical" if data["identical_across_runs"]
+           else "the two runs disagreed",
+           data["sha256"][:16]))
     lines.append("  </div></section>")
     lines.append(END)
     return "\n".join(lines)

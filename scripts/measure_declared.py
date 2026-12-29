@@ -17,6 +17,7 @@ CLI run on a real capture, so a reader can repeat it:
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import subprocess
@@ -150,6 +151,24 @@ def export_unchanged(plain, annotated):
 
 
 def measure():
+    """Measure twice, and publish whether the two agree.
+
+    The declaration claim is deterministic - annotating every finding moves nothing - so a
+    spread would be meaningless and a single run would leave the reader to guess whether it
+    was repeated at all. Two runs and a digest turn "it is deterministic" into a checked
+    fact: the same bytes, twice.
+    """
+    first = measure_once()
+    second = measure_once()
+    same = json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
+    digest = hashlib.sha256(json.dumps(first, sort_keys=True).encode("utf-8")).hexdigest()
+    first["runs"] = 2
+    first["identical_across_runs"] = same
+    first["sha256"] = digest
+    return first
+
+
+def measure_once():
     captures = capture_paths()
     totals_plain = {"beacons": 0, "sessions": 0, "dns": 0}
     totals_declared = {"beacons": 0, "sessions": 0, "dns": 0}
@@ -204,6 +223,9 @@ def main():
     args = ap.parse_args()
 
     measured = measure()
+    print("two runs, %s; sha256 %s"
+          % ("identical" if measured["identical_across_runs"] else "DIFFERENT",
+             measured["sha256"][:16]))
     print("%d captures, %d findings annotated, %d with identical counts, %d with a changed ranking"
           % (measured["captures"], measured["findings_annotated"],
              measured["captures_with_identical_counts"], measured["ranking_changes"]))
@@ -216,6 +238,8 @@ def main():
         print("  " + line)
 
     problems = []
+    if not measured["identical_across_runs"]:
+        problems.append("two runs of the same measurement disagreed: this claim is not deterministic")
     if measured["ranking_changes"]:
         problems.append("declaring changed the ranking in %d capture(s)" % measured["ranking_changes"])
     if measured["captures_with_identical_counts"] != measured["captures"]:

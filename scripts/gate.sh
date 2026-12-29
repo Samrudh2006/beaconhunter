@@ -116,6 +116,7 @@ regen() {
     "scripts/render_figures.py" \
     "scripts/stamp_facts.py --write" \
     "scripts/render_llms.py" \
+    "scripts/render_declared_section.py --write" \
     "scripts/build_static.py" \
     "scripts/stamp_data_commit.py" \
     "scripts/check_test_count.py --write"; do

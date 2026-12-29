@@ -32,7 +32,10 @@
   "dns": 3,
   "sessions": 18
  },
+ "identical_across_runs": true,
  "measured_at": "2026-12-30",
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
- "ranking_changes": 0
+ "ranking_changes": 0,
+ "runs": 2,
+ "sha256": "fe704194e6d5e263f947095bddae917ae240e747c6fe3230cc5c2aebdd32ba7f"
 }

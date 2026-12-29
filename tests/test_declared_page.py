@@ -67,5 +67,21 @@ class DeclaredMeasurement(unittest.TestCase):
                 self.assertNotIn("findings " + word, block)
 
 
+    def test_the_claim_is_proven_deterministic_rather_than_asserted(self):
+        self.assertEqual(2, self.data["runs"], "the measurement was not repeated")
+        self.assertTrue(self.data["identical_across_runs"],
+                        "two runs of the same measurement disagreed")
+        self.assertEqual(64, len(self.data["sha256"]), "no digest of the measured file")
+
+    def test_the_page_states_that_this_number_is_a_determinism_claim(self):
+        with open(PAGE, encoding="utf-8") as fh:
+            page = fh.read()
+        block = page.split("<!-- declared:start -->", 1)[1].split("<!-- declared:end -->", 1)[0]
+        self.assertIn("determinism claim", block,
+                      "the section does not say why this figure has no spread")
+        self.assertIn(self.data["sha256"][:16], block,
+                      "the section does not carry the digest the two runs agreed on")
+
+
 if __name__ == "__main__":
     unittest.main()
