@@ -64,9 +64,9 @@ def guards() -> list:
     explicit = [
         ("stamp_facts.py", ["--check"]),
         ("measure_telemetry_gate.py", ["--check"]),
-        # Read the pictures and the figures from the working tree, not from
-        # origin/main: a picture edited but not yet committed is the one at risk.
-        ("check_svg_claims.py", ["--repo", ".", "--ref", "WORKTREE"]),
+        # The shared SVG check reads HEAD, so a picture's numbers are checked as the
+        # commit states them; docs/svg-claims.json names the figures it draws.
+        ("check_svg_claims.py", ["--repo", "."]),
     ]
     # check_staged.py is deliberately not here: it exists for the moment before a
     # commit, and in a clean sweep it would have nothing to compare. It runs from
