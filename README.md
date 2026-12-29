@@ -244,12 +244,12 @@ python scripts/build_static.py
 
 Measured on 24 public captures: 17 malware-traffic infections (each with its own published IOC write-up), 6 benign captures (three publisher controls and three CSE-CIC-IDS2017 working-hours captures), 1 DNS tunnel capture. The timing bench runs on all 24: 2.60 M packets, 505 k flows, 1477 MB, analysed in 17.82 seconds on one core (82.9 MB/s, 146 k packets/s, peak memory 342.3 MB). Most of that time is the two week-long web-server captures; a single infection capture of 20 to 70 MB is scored in under a third of a second. The timings come from [`scripts/bench.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/bench.py) and are committed in [`results/bench.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/bench.json). Where that time goes was profiled rather than guessed: over the same 24 captures and 2603094 packets, decoding packets is 33.4% of the run, the flow table 26.0%, reading records 24.8% and the detectors 15.7% ([`scripts/profile_stages.py`](https://github.com/Samrudh2006/beaconhunter/blob/main/scripts/profile_stages.py), [`results/profile.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/profile.json)). Profiling costs about a factor of two, so those are shares of a profiled run and not the throughput above. The detectors are the cheapest part, which is the opposite of where a detector project usually spends its time.
 
-| detector | threshold | true positives | false positives | precision | recall | captures hit |
-|---|---:|---:|---:|---:|---:|---:|
-| periodic beacons | 55 | 10 | 11 | **0.476** | 0.409 | 8 / 17 |
-| sustained sessions | 50 | 18 | 0 | **1.000** | 0.818 | 15 / 17 |
-| both detectors | – | 21 | 11 | **0.656** | **0.955** | 16 / 17 |
-| DNS tunnelling | 50 | 1 | 3 | **1.000** | 1.000 | 1 / 1 |
+| detector | threshold | true positives | false positives | precision | recall | captures hit | read from |
+|---|---:|---:|---:|---:|---:|---:|---|
+| periodic beacons | 55 | 10 | 11 | **0.476** | 0.409 | 8 / 17 | counted across the 24 per-capture results; `results/eval.json` carries no beacon aggregate yet |
+| sustained sessions | 50 | 18 | 0 | **1.000** | 0.818 | 15 / 17 | `results/eval.json` -> `sessions` |
+| both detectors | – | 21 | 11 | **0.656** | **0.955** | 16 / 17 | `results/eval.json` -> `combined` |
+| DNS tunnelling | 50 | 1 | 3 | **1.000** | 1.000 | 1 / 1 | `results/eval.json` -> `dns` |
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
 
