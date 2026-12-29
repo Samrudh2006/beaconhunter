@@ -29,7 +29,9 @@ DESCRIPTION = ("C2 beacon detector over packet captures: parses pcap and pcapng,
 
 ASSET_SUFFIXES = (".css", ".js", ".svg", ".png", ".ico", ".woff2", ".woff")
 STAMPED_PAGES = ("index.html", "facts.html", os.path.join("demo", "index.html"))
-LOCAL_ASSET = re.compile(r'(href|src)="([^"#?:]+(\.(?:css|js|svg|png|ico|woff2?)))"')
+# An already-stamped reference has to match too, or a file that changes after its first
+# stamp keeps the old hash for ever and browsers go on serving the old file.
+LOCAL_ASSET = re.compile(r'(href|src)="([^"#?:]+(\.(?:css|js|svg|png|ico|woff2?)))(?:\?c=[0-9a-f]+)?"')
 
 
 def stamp_pages() -> None:

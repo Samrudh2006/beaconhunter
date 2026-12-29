@@ -37,7 +37,7 @@ function over(fg,bg){var a=fg.a;return [fg.r*a+bg[0]*(1-a),fg.g*a+bg[1]*(1-a),fg
 function effBg(el){var chain=[];var n=el;while(n&&n.nodeType===1){var c=parse(getComputedStyle(n).backgroundColor);if(c&&c.a>0)chain.push(c);if(c&&c.a>=1)break;n=n.parentElement}
  var base=[255,255,255];for(var i=chain.length-1;i>=0;i--){base=over(chain[i],base)}return base}
 function name(el){var c=(el.className||'').toString().split(' ').filter(Boolean).slice(0,2).join('.');return el.tagName.toLowerCase()+(c?'.'+c:'')}
-var out={contrast:[],gaps:[],cards:[],imgs:[],height:document.documentElement.scrollHeight,width:window.innerWidth,examined:{text:0,panels:0,containers:0},samples:[],cover:[]};
+var out={contrast:[],gaps:[],cards:[],imgs:[],height:document.documentElement.scrollHeight,width:window.innerWidth,examined:{text:0,panels:0,containers:0},samples:[],cover:[],typeScale:{}};
 var all=document.querySelectorAll('body *');
 for(var i=0;i<all.length;i++){var el=all[i];
  var tag=el.tagName.toLowerCase(); if(['script','style','svg','path','noscript','option'].indexOf(tag)>=0)continue;
@@ -48,6 +48,7 @@ for(var i=0;i<all.length;i++){var el=all[i];
  var fg=parse(cs.color); if(!fg)continue;
  var bg=effBg(el); var fgc=over(fg,bg);
  var size=parseFloat(cs.fontSize); var weight=parseInt(cs.fontWeight)||400;
+ var tk=size+'/'+weight; out.typeScale[tk]=(out.typeScale[tk]||0)+1;
  var large = size>=24 || (size>=18.66 && weight>=700);
  var cr=ratio(fgc,bg); var need=large?3:4.5;
  if(out.samples.length<6)out.samples.push({sel:name(el),ratio:Math.round(cr*100)/100,size:size,weight:weight,fg:cs.color,bg:'rgb('+bg.map(Math.round).join(',')+')'});
@@ -142,6 +143,8 @@ def summary(result: dict) -> str:
     for i in result["imgs"]:
         lines.append("  %s alt=%r loaded=%s w=%d" % (i["src"], i["alt"], i["loaded"], i["w"]))
     ex = result.get("examined", {})
+    ts = result.get("typeScale", {})
+    lines.append("type scale: %d distinct size/weight pairs for %d text elements: %s" % (len(ts), ex.get("text", 0), ", ".join("%s x%d" % (k, v) for k, v in sorted(ts.items(), key=lambda kv: -kv[1]))))
     lines.append("examined: %d text elements, %d panels, %d images" % (ex.get("text", 0), ex.get("panels", 0), len(result["imgs"])))
     for smp in result.get("samples", []):
         lines.append("  sample %-24s %5.2f:1 %s on %s (%spx/%s)" % (smp["sel"], smp["ratio"], smp["fg"], smp["bg"], smp["size"], smp["weight"]))
