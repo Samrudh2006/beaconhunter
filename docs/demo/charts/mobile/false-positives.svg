@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" aria-label="Flagged findings per capture, split into true and false positives">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" aria-label="Flagged findings per capture, split into true and false positives. Captures: cic-ids2017-monday-prefix, cic-ids2017-tuesday-prefix, mta-2024-06-17-matanbuchus, mta-2026-01-29-njrat, mta-2026-03-12-remcos, mta-2026-05-22-netsupport, mta-2026-05-27-netsupport, mta-2026-08-06-remcos, mta-2026-09-08-xworm, mta-2026-11-16-netsupport, mta-2026-12-09-smartapesg">
 <rect width="360" height="450" fill="#0c1a2e"/>
 <text x="0" y="20" fill="#e8eefb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600">Where the false positives come from</text>
 <text x="0" y="38" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9.5">21 flagged: 11 false, 10 true</text>
-<text x="0" y="85" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">cic-ids2017-monday-prefix</text>
+<g><title>cic-ids2017-monday-prefix</title><text x="0" y="85" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">cic-ids2017-monday-pre…</text></g>
 <rect x="142.0" y="76" width="150.0" height="12" fill="#E08A5C"/>
 <text x="297.0" y="85" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">7</text>
-<text x="0" y="115" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">cic-ids2017-tuesday-prefix</text>
+<g><title>cic-ids2017-tuesday-prefix</title><text x="0" y="115" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">cic-ids2017-tuesday-pr…</text></g>
 <rect x="142.0" y="106" width="42.9" height="12" fill="#E08A5C"/>
 <text x="189.9" y="115" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">2</text>
-<text x="0" y="145" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2024-06-17-matanbuchus</text>
+<g><title>mta-2024-06-17-matanbuchus</title><text x="0" y="145" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2024-06-17-matanbu…</text></g>
 <rect x="142.0" y="136" width="42.9" height="12" fill="#E08A5C"/>
 <text x="189.9" y="145" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">2</text>
-<text x="0" y="175" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-01-29-njrat</text>
+<g><title>mta-2026-01-29-njrat</title><text x="0" y="175" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-01-29-njrat</text></g>
 <rect x="142.0" y="166" width="42.9" height="12" fill="#7FD1B9"/>
 <text x="189.9" y="175" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">2</text>
-<text x="0" y="205" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-03-12-remcos</text>
+<g><title>mta-2026-03-12-remcos</title><text x="0" y="205" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-03-12-remcos</text></g>
 <rect x="142.0" y="196" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="205" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
-<text x="0" y="235" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-05-22-netsupport</text>
+<g><title>mta-2026-05-22-netsupport</title><text x="0" y="235" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-05-22-netsupp…</text></g>
 <rect x="142.0" y="226" width="42.9" height="12" fill="#7FD1B9"/>
 <text x="189.9" y="235" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">2</text>
-<text x="0" y="265" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-05-27-netsupport</text>
+<g><title>mta-2026-05-27-netsupport</title><text x="0" y="265" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-05-27-netsupp…</text></g>
 <rect x="142.0" y="256" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="265" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
-<text x="0" y="295" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-08-06-remcos</text>
+<g><title>mta-2026-08-06-remcos</title><text x="0" y="295" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-08-06-remcos</text></g>
 <rect x="142.0" y="286" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="295" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
-<text x="0" y="325" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-09-08-xworm</text>
+<g><title>mta-2026-09-08-xworm</title><text x="0" y="325" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-09-08-xworm</text></g>
 <rect x="142.0" y="316" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="325" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
-<text x="0" y="355" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-11-16-netsupport</text>
+<g><title>mta-2026-11-16-netsupport</title><text x="0" y="355" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-11-16-netsupp…</text></g>
 <rect x="142.0" y="346" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="355" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
-<text x="0" y="385" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-12-09-smartapesg</text>
+<g><title>mta-2026-12-09-smartapesg</title><text x="0" y="385" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9">mta-2026-12-09-smartap…</text></g>
 <rect x="142.0" y="376" width="21.4" height="12" fill="#7FD1B9"/>
 <text x="168.4" y="385" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
 <rect x="0" y="424" width="9" height="9" fill="#E08A5C"/>

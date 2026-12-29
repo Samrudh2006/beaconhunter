@@ -45,7 +45,7 @@ def render(width: int, out_path) -> tuple[int, int, int]:
     row_h, top = (26, 64) if width > 500 else (30, 74)
     height = top + row_h * len(order) + 46
     label_w, bar_w = (300, 330) if width > 500 else (142, 150)
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="Flagged findings per capture, split into true and false positives">' % (width, height, width, height),
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="Flagged findings per capture, split into true and false positives. Captures: %s">' % (width, height, width, height, esc(", ".join(order))),
            '<rect width="%d" height="%d" fill="%s"/>' % (width, height, BG),
            '<text x="0" y="20" fill="%s" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600">Where the false positives come from</text>' % INK,
            '<text x="0" y="38" fill="%s" font-family="ui-monospace,monospace" font-size="9.5">%s</text>' % (
@@ -57,7 +57,12 @@ def render(width: int, out_path) -> tuple[int, int, int]:
     for i, cap in enumerate(order):
         y = top + i * row_h
         fp, tp = per[cap]["fp"], per[cap]["tp"]
-        out.append('<text x="0" y="%d" fill="%s" font-family="ui-monospace,monospace" font-size="10">%s</text>' % (y + 11, MUTED, esc(cap[:38])))
+        # A capture name is a thing a reader can go and check, so a name that does not
+        # fit is marked as cut rather than silently shortened, and the whole name
+        # travels in the row's <title> and in the drawing's aria-label.
+        shown = cap if width > 500 else (cap[:22] + "\u2026" if len(cap) > 23 else cap)
+        out.append('<g><title>%s</title><text x="0" y="%d" fill="%s" font-family="ui-monospace,monospace" font-size="%d">%s</text></g>'
+                   % (esc(cap), y + 11, MUTED, 9, esc(shown)))
         x = label_w
         if fp:
             w = max(fp * scale, 2)
