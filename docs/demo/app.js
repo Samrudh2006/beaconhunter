@@ -537,7 +537,7 @@ function renderTable() {
     return `<tr data-i="${i}" class="${state.selected === i ? "sel" : ""}">
       <td data-label="score"><span class="score ${esc(f.tier)}">${num(f.score)}</span></td>
       <td data-label="detector">${esc(f.det)}</td>
-      <td data-label="flow" class="mono">${esc(f.label)}</td>
+      <td data-label="flow" class="mono">${esc(f.label)}${f.raw.declared ? ` <span class="declared-chip" title="${esc(declaredLine(f.raw))}">declared</span>` : ""}</td>
       <td data-label="port" class="mono">${f.port}</td>
       <td data-label="evidence" class="mono">${esc(extra)}</td>
       <td data-label="context">${esc((f.context || "").slice(0, 46))}</td>
@@ -606,6 +606,21 @@ function renderTls(wrap) {
 }
 
 /* ----------------------------------------------------------------- detail */
+/* The operator's declared infrastructure, said in the console the way the CLI and the
+   exports say it. The annotation is added and nothing else moves: the score, the band,
+   the position in the ranking and every count on screen come from fields this never
+   touches. A reader who could mistake it for a dismissal is the failure mode, so the
+   line ends by saying it is not one. */
+function declaredLine(raw) {
+  const d = raw && raw.declared;
+  if (!d) return "";
+  const when = d.declared_on || "an unrecorded date";
+  const from = d.source || "a declarations file";
+  const who = d.note ? " · " + d.note : "";
+  return "declared by the operator on " + when + ", from " + from + " - annotated, not suppressed" + who;
+}
+window.bhDeclaredLine = declaredLine;
+
 function renderDetail() {
   const panel = $("#detail-panel");
   if (!panel || state.tab === "overview") { if (panel) panel.innerHTML = ""; return; }
@@ -634,11 +649,13 @@ function renderDetail() {
       <dt>queries</dt><dd>${f.raw.queries} for ${f.raw.unique_names} unique names</dd>
       <dt>labels</dt><dd>mean ${num(f.raw.mean_subdomain_len)} chars · entropy ${num(f.raw.mean_entropy, 2)}</dd>
       <dt>record types</dt><dd>${(100 * f.raw.txt_share).toFixed(0)}% TXT/NULL/CNAME</dd>`;
+  const declared = declaredLine(f.raw);
   panel.innerHTML = `<div class="panel">
     <div class="panel-head">
       <h3>${esc(f.label)}${f.det !== "dns" ? ":" + f.port : ""} · ${num(f.score)} / 100 · ${esc(f.tier)}</h3>
       ${statusBadge(f)}
     </div>
+    ${declared ? `<p class="declared" role="note">${esc(declared)}</p>` : ""}
     <dl class="kv">${facts}
       ${(state.data && state.data.coverage) ? `<dt>net</dt><dd>this capture scored ${(state.data.coverage.candidates_scored || 0).toLocaleString("en-US")} candidate destination${state.data.coverage.candidates_scored === 1 ? "" : "s"} and flagged ${findings().length}</dd>` : ""}
     </dl>

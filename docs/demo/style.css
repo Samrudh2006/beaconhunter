@@ -131,6 +131,11 @@ picture{display:block}
 .kv dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
 canvas{width:100%;height:110px;display:block}
 .reasons.discounted{color:#9a6700}
+/* Declared infrastructure: annotated, never suppressed. It reads as a note, not a
+   verdict - a rule and a tint, no green tick and no strikethrough - because the
+   finding it sits under is still a finding. */
+.declared{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-left:3px solid var(--accent);background:var(--panel-2);color:var(--text);font:var(--fs-12)/1.5 var(--mono)}
+.declared-chip{display:inline-block;margin-left:var(--s2);padding:0 var(--s1);border:1px solid var(--accent);border-radius:4px;color:var(--accent);font:var(--fs-10) var(--mono);text-transform:uppercase;letter-spacing:.4px;vertical-align:1px;cursor:help}
 .reasons{margin:var(--s2) 0 0;padding-left:var(--s4);color:#24384f;font-size:var(--fs-12)}
 .reasons li{margin:2px 0}
 .bars{display:grid;gap:6px;margin-top:var(--s2)}
