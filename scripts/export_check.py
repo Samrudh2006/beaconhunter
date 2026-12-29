@@ -26,6 +26,7 @@ from beaconhunter import analyze, asn, evaluate, export  # noqa: E402
 
 BEACON = analyze.FLAG_THRESHOLD
 SESSION = analyze.SESSION_FLAG_THRESHOLD
+DNS = 50.0  # the cutoff the DNS tunnel detector is scored at in the evaluation
 
 
 def main() -> int:
@@ -56,6 +57,10 @@ def main() -> int:
                                          min_score=0.0)
         findings = [b for b in result["beacons"] if b["score"] >= BEACON]
         findings += [s for s in result["sessions"] if s["score"] >= SESSION]
+        # DNS tunnel findings were never exported here, so "39 of 39 validate" was
+        # true of the two kinds that worked and silent about the one that did not:
+        # the firewall rule came out with an empty dst_ip and the validator said so.
+        findings += [d for d in result["dns_tunnels"] if d["score"] >= DNS]
         for finding in findings:
             row = export.export({**finding, "sensor": entry["id"]})
             checked += 1

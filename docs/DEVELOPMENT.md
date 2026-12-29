@@ -332,9 +332,13 @@ its RFC 3339 timestamps and the address and port inside its pattern:
 
 | step | findings |
 |---|---:|
-| flagged findings exported from 24 captures | 39 |
-| passed both validators | 39 |
+| flagged findings exported from 24 captures | 43 |
+| passed both validators | 43 |
 | failed | 0 |
+
+(The numbers here moved from 39 to 43 when the exporter learned to export DNS
+tunnel findings - see "The exporter could not export a DNS tunnel" below. Until
+then this table counted the two kinds of finding that worked.)
 
 [`results/export.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/export.json) holds the run and its failure list,
 which is empty here and is the bug list when it is not.
@@ -1272,3 +1276,34 @@ rather than a guard.
    `check_summary_claims.py`, the guard that compares published numbers to committed
    files, stays green. That is the blind spot a canary fills. `tests/test_detection_canary.py` derives every
 expectation from the file that owns it, so the record cannot drift from the results.
+
+## The exporter could not export a DNS tunnel, and the measurement never tried one
+
+`scripts/export_check.py` said 39 findings exported from 24 captures, 39 valid, 0
+failed, and the documents quote it. It was true of the two kinds it looked at:
+beacons and sessions. DNS tunnel findings were never in the list, and when one was
+handed to the exporter it failed its own validator -
+
+    the rule does not match the finding it was generated from
+    pattern is not in the emitted subset
+
+- because `sigma_rule` writes a firewall rule with `dst_ip` and `dst_port`, and a
+tunnel finding has neither: it is a host asking thousands of questions under one
+name. So the rule came out with an empty address and a port of 0, and the STIX
+indicator carried `ipv4-addr:value = ''`.
+
+Found by exporting the demo's own capture through the console's new "export
+analysis" button and feeding that file to `beaconhunter export --json-path`, which
+is exactly the path a reader would take.
+
+The exporter is shape-aware now. A tunnel finding gets a DNS rule - logsource
+`dns`, `query|endswith: '.pirate.sea'`, `attack.t1071.004` - and a STIX
+`domain-name:value` indicator, and the validators read both shapes back and check
+them against the finding, including that a different domain does not match.
+
+`export_check.py` exports DNS tunnel findings too, so the number covers the tool
+rather than the parts that worked: **43 findings exported from 24 captures, 43 valid,
+0 failed** (39 + the 4 DNS tunnel findings the corpus produces - the iodine capture
+and the three CNA/amazonaws.com flags on the CIC prefixes). `tests/test_export.py`
+holds the tunnel path: the rule validates, it is a DNS rule on the name, the
+indicator is the name, and another domain does not match it.

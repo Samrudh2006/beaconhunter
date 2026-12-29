@@ -102,3 +102,44 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(row["stix_problems"], [])
         self.assertIn("title:", row["sigma"])
         self.assertEqual(row["stix"]["type"], "bundle")
+
+class DnsTunnelExportTest(unittest.TestCase):
+    """A tunnel finding is a name, not an address and a port.
+
+    The exporter wrote a firewall rule for every finding, so a DNS tunnel came out
+    with an empty dst_ip and a port of 0 and its own validator rejected it - while
+    the committed measurement said every exported finding validated, because the
+    measurement never exported a tunnel.
+    """
+
+    FINDING = {
+        "client": "10.0.2.30",
+        "domain": "pirate.sea",
+        "queries": 222,
+        "sample_names": ["vaaaakardli.pirate.sea", "yrbi02.pirate.sea"],
+        "score": 76.7,
+        "tier": "high",
+        "reasons": ["222 queries for 222 unique names in 24s", "100% of queries use a fresh subdomain"],
+    }
+
+    def test_the_rule_validates_against_its_own_finding(self):
+        out = export.export(self.FINDING)
+        self.assertEqual(out["sigma_problems"], [])
+        self.assertEqual(out["stix_problems"], [])
+
+    def test_the_rule_is_a_dns_rule_on_the_tunnelled_name(self):
+        text = export.export(self.FINDING)["sigma"]
+        self.assertIn("category: dns", text)
+        self.assertIn("query|endswith: '.pirate.sea'", text)
+        self.assertIn("attack.t1071.004", text)
+        self.assertNotIn("dst_ip", text)
+
+    def test_the_indicator_is_the_name(self):
+        bundle = export.export(self.FINDING)["stix"]
+        self.assertEqual(bundle["objects"][0]["pattern"], "[domain-name:value = 'pirate.sea']")
+
+    def test_a_different_domain_does_not_match(self):
+        text = export.export(self.FINDING)["sigma"]
+        other = dict(self.FINDING, domain="example.invalid", sample_names=["a.example.invalid"])
+        self.assertEqual(export.validate_sigma(text, other), ["the rule does not match the finding it was generated from"])
+

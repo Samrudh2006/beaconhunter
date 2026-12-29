@@ -56,6 +56,9 @@ def sigma_rule(finding: dict, *, product: str = "beaconhunter") -> str:
     not a detector, and pretending otherwise would ship a rule that fires on
     every connection to that address whatever its shape.
     """
+    domain = finding.get("domain")
+    if domain and not finding.get("server"):
+        return _sigma_dns_rule(finding, domain, product=product)
     server = finding.get("server", "")
     port = int(finding.get("server_port", finding.get("port", 0)) or 0)
     client = finding.get("client", "")
@@ -84,6 +87,44 @@ def sigma_rule(finding: dict, *, product: str = "beaconhunter") -> str:
         "level: %s" % _level(score),
         "tags:",
         "  - attack.t1071.001",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _sigma_dns_rule(finding: dict, domain: str, *, product: str = "beaconhunter") -> str:
+    """A Sigma rule for a DNS tunnel: the queries under one name, at a DNS logsource.
+
+    A tunnel finding has no destination address and no port - it is a host asking
+    thousands of questions under one name - so the firewall rule the beacon exporter
+    writes came out with an empty dst_ip and a port of 0, and the validator said so:
+    "the rule does not match the finding it was generated from". This is the rule
+    that shape actually describes.
+    """
+    client = finding.get("client", "")
+    score = float(finding.get("score", 0.0))
+    suffix = domain if domain.startswith(".") else "." + domain
+    title = "BeaconHunter dns_tunnel under %s" % domain
+    lines = [
+        "title: %s" % _quote(title),
+        "id: %s" % uuid.uuid5(STIX_NAMESPACE, "sigma|dns|%s|%s" % (client, domain)),
+        "status: experimental",
+        "description: %s" % _quote(
+            "Flagged from host %s with a score of %.1f. %s"
+            % (client or "unknown", score,
+               "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "author: %s" % _quote(product),
+        "date: %s" % _now()[:10].replace("-", "/"),
+        "logsource:",
+        "  category: dns",
+        "detection:",
+        "  selection_domain:",
+        "    query|endswith: %s" % _quote(suffix),
+        "  condition: selection_domain",
+        "falsepositives:",
+        "  - a service under this name the monitored host legitimately resolves often",
+        "level: %s" % _level(score),
+        "tags:",
+        "  - attack.t1071.004",
     ]
     return "\n".join(lines) + "\n"
 
@@ -150,7 +191,7 @@ def _selection(text: str) -> dict:
     fields: dict = {}
     inside = False
     for raw in text.splitlines():
-        if raw.strip() == "selection_destination:":
+        if raw.strip() in ("selection_destination:", "selection_domain:"):
             inside = True
             continue
         if inside:
@@ -162,12 +203,22 @@ def _selection(text: str) -> dict:
 
 
 def _matches(selection: dict, finding: dict) -> bool:
+    suffix = selection.get("query|endswith")
+    if suffix:
+        # The finding carries the tunnelled name and a sample of the queries under
+        # it; the rule is about the queries, so either has to end with the suffix.
+        names = [finding.get("domain", "")] + list(finding.get("sample_names") or [])
+        bare = suffix[1:] if suffix.startswith(".") else suffix
+        return any(name == bare or name.endswith(suffix) for name in names if name)
     server = finding.get("server")
     port = int(finding.get("server_port", finding.get("port", 0)) or 0)
     return selection.get("dst_ip") == server and selection.get("dst_port") == port
 
 
 def stix_indicator(finding: dict) -> dict:
+    domain = finding.get("domain")
+    if domain and not finding.get("server"):
+        return _stix_domain_indicator(finding, domain)
     server = finding.get("server", "")
     port = int(finding.get("server_port", finding.get("port", 0)) or 0)
     score = float(finding.get("score", 0.0))
@@ -193,6 +244,31 @@ def stix_indicator(finding: dict) -> dict:
     }
 
 
+def _stix_domain_indicator(finding: dict, domain: str) -> dict:
+    """A tunnel is a name, not an address: the indicator is the domain."""
+    score = float(finding.get("score", 0.0))
+    now = _now()
+    identifier = "indicator--%s" % uuid.uuid5(
+        STIX_NAMESPACE, "stix|dns|%s|%s" % (finding.get("client", ""), domain))
+    return {
+        "type": "indicator",
+        "spec_version": STIX_SPEC,
+        "id": identifier,
+        "created": now,
+        "modified": now,
+        "name": "BeaconHunter dns_tunnel under %s" % domain,
+        "description": ("Flagged with a score of %.1f from host %s. %s"
+                        % (score, finding.get("client", ""),
+                           "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "indicator_types": ["malicious-activity"],
+        "pattern": "[domain-name:value = '%s']" % domain,
+        "pattern_type": "stix",
+        "valid_from": now,
+        "confidence": int(max(0, min(100, round(score)))),
+        "labels": ["c2", "dns_tunnel"],
+    }
+
+
 def stix_bundle(finding: dict) -> dict:
     indicator = stix_indicator(finding)
     return {
@@ -204,6 +280,9 @@ def stix_bundle(finding: dict) -> dict:
 
 STIX_PATTERN = re.compile(
     r"^\[ipv4-addr:value = '([0-9.]+)' AND network-traffic:dst_port = (\d+)\]$")
+# A DNS tunnel is a name rather than an address and a port, so its indicator is a
+# domain-name pattern. The subset is still closed: these two shapes and no others.
+STIX_DOMAIN_PATTERN = re.compile(r"^\[domain-name:value = '([^'\]]+)'\]$")
 
 
 def validate_stix(bundle: dict, finding: dict) -> list[str]:
@@ -228,14 +307,19 @@ def validate_stix(bundle: dict, finding: dict) -> list[str]:
         value = indicator.get(key, "")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", str(value)):
             problems.append("%s is not an RFC 3339 UTC timestamp" % key)
-    match = STIX_PATTERN.match(str(indicator.get("pattern", "")))
-    if not match:
-        problems.append("pattern is not in the emitted subset")
-    else:
+    pattern = str(indicator.get("pattern", ""))
+    match = STIX_PATTERN.match(pattern)
+    domain_match = STIX_DOMAIN_PATTERN.match(pattern)
+    if match:
         if match.group(1) != finding.get("server"):
             problems.append("pattern address does not match the finding")
         if int(match.group(2)) != int(finding.get("server_port", finding.get("port", 0)) or 0):
             problems.append("pattern port does not match the finding")
+    elif domain_match:
+        if domain_match.group(1) != finding.get("domain"):
+            problems.append("pattern domain does not match the finding")
+    else:
+        problems.append("pattern is not in the emitted subset")
     if indicator.get("pattern_type") != "stix":
         problems.append("pattern_type is not stix")
     return problems
@@ -245,7 +329,10 @@ def export(finding: dict) -> dict:
     """Both formats for one finding, with their validation results."""
     rule = sigma_rule(finding)
     bundle = stix_bundle(finding)
-    decoy = {**finding, "server": "192.0.2.1", "server_port": 65000}
+    if finding.get("domain") and not finding.get("server"):
+        decoy = {**finding, "domain": "example.invalid", "sample_names": ["a.example.invalid"]}
+    else:
+        decoy = {**finding, "server": "192.0.2.1", "server_port": 65000}
     return {
         "finding_id": finding.get("id") or hashlib.sha1(
             ("%s|%s|%s" % (finding.get("client"), finding.get("server"),
