@@ -14,7 +14,7 @@ import pathlib
 import tempfile
 import unittest
 
-from beaconhunter import analyze, declared
+from beaconhunter import analyze, declared, export
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "examples" / "sample-beacon.pcap"
@@ -87,6 +87,38 @@ class AnnotationChangesNothing(unittest.TestCase):
         self.assertEqual(0, result["declared"]["findings_annotated"])
         self.assertEqual([b["score"] for b in self.plain["beacons"]],
                          [b["score"] for b in result["beacons"]])
+
+
+class TheExportCarriesIt(unittest.TestCase):
+    """The export is the artefact that travels, so the note has to travel with it."""
+
+    def setUp(self):
+        self.plain = analyze.analyze_capture(str(FIXTURE), min_score=50.0)
+        self.decl = declarations([{"host": self.plain["monitored_hosts"][0],
+                                   "note": "the analyst's own workstation",
+                                   "declared_on": "2026-12-29"}])
+        self.annotated = analyze.analyze_capture(str(FIXTURE), min_score=50.0, declared=self.decl)
+
+    def test_the_sigma_description_names_the_declaration(self):
+        rule = export.sigma_rule(self.annotated["beacons"][0])
+        self.assertIn("Declared infrastructure: the analyst", rule)
+        self.assertIn("declared 2026-12-29", rule)
+        self.assertIn("annotated, not suppressed", rule)
+        self.assertNotIn("median Declared", rule, "the note is glued onto the sentence before it")
+
+    def test_an_undeclared_rule_carries_no_note(self):
+        self.assertNotIn("Declared infrastructure", export.sigma_rule(self.plain["beacons"][0]))
+
+    def test_the_detection_block_is_unchanged(self):
+        a = export.sigma_rule(self.plain["beacons"][0])
+        b = export.sigma_rule(self.annotated["beacons"][0])
+        block = lambda text: text[text.index("detection:"):text.index("falsepositives:")]
+        self.assertEqual(block(a), block(b), "the annotation changed what the rule matches")
+
+    def test_the_export_dict_carries_the_declaration_and_still_validates(self):
+        bundle = export.export(self.annotated["beacons"][0])
+        self.assertEqual("the analyst's own workstation", bundle["declared"]["note"])
+        self.assertEqual([], bundle["sigma_problems"])
 
 
 class Loading(unittest.TestCase):

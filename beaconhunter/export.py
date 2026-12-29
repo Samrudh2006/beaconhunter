@@ -48,6 +48,36 @@ def _level(score: float) -> str:
     return "low"
 
 
+def _declared_note(finding: dict) -> str:
+    """The operator's declaration, carried into whatever this finding becomes.
+
+    An annotation that lives only in the terminal is lost the moment the finding is
+    exported as a rule or a bundle - and the export is the artefact that travels to
+    another team. It goes in the description, never in the detection block: the rule
+    must match exactly what it matched before, or the annotation would have changed
+    what fires.
+    """
+    note = finding.get("declared") or {}
+    if not note:
+        return ""
+    who = note.get("note") or "declared infrastructure"
+    when = note.get("declared_on") or "no date given"
+    source = note.get("source") or "a declarations file"
+    return ("Declared infrastructure: %s (declared %s, from %s). This rule is annotated, "
+            "not suppressed." % (who, when, source))
+
+
+def _description(finding: dict, client: str, score: float) -> str:
+    """The rule's description, with the operator's declaration appended if there is one."""
+    text = ("Flagged from host %s with a score of %.1f. %s"
+            % (client or "unknown", score,
+               "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded"))
+    note = _declared_note(finding)
+    if note:
+        text = text.rstrip(".") + ". " + note
+    return text
+
+
 def sigma_rule(finding: dict, *, product: str = "beaconhunter") -> str:
     """A Sigma rule for one flagged destination on one host.
 
@@ -69,10 +99,7 @@ def sigma_rule(finding: dict, *, product: str = "beaconhunter") -> str:
         "title: %s" % _quote(title),
         "id: %s" % uuid.uuid5(STIX_NAMESPACE, "sigma|%s|%s|%s" % (client, server, port)),
         "status: experimental",
-        "description: %s" % _quote(
-            "Flagged from host %s with a score of %.1f. %s"
-            % (client or "unknown", score,
-               "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "description: %s" % _quote(_description(finding, client, score)),
         "author: %s" % _quote(product),
         "date: %s" % _now()[:10].replace("-", "/"),
         "logsource:",
@@ -108,10 +135,7 @@ def _sigma_dns_rule(finding: dict, domain: str, *, product: str = "beaconhunter"
         "title: %s" % _quote(title),
         "id: %s" % uuid.uuid5(STIX_NAMESPACE, "sigma|dns|%s|%s" % (client, domain)),
         "status: experimental",
-        "description: %s" % _quote(
-            "Flagged from host %s with a score of %.1f. %s"
-            % (client or "unknown", score,
-               "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "description: %s" % _quote(_description(finding, client, score)),
         "author: %s" % _quote(product),
         "date: %s" % _now()[:10].replace("-", "/"),
         "logsource:",
@@ -339,6 +363,7 @@ def export(finding: dict) -> dict:
                            finding.get("server_port"))).encode()).hexdigest()[:16],
         "sigma": rule,
         "stix": bundle,
+        "declared": finding.get("declared") or None,
         "sigma_problems": validate_sigma(rule, finding, decoys=[decoy]),
         "stix_problems": validate_stix(bundle, finding),
     }
