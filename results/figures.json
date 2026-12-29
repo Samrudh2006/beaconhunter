@@ -2,7 +2,7 @@
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "beaconhunter",
  "version": "1.0.1",
- "measurement_generated": "2026-12-28",
+ "measurement_generated": "2026-12-29",
  "engine_commit": "26d67048116ee8fe836fffbefc575dbd78b35fa5",
  "figures": [
   {

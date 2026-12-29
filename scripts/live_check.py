@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -82,6 +83,7 @@ def run(captures_dir: str, manifest_path: str, popular_path, asn_path, limit=Non
     matched = sum(1 for r in rows if not r["batch_only"] and not r["live_only"])
     return {
         "generated": time.strftime("%Y-%m-%d"),
+        "commit": _git_commit(),
         "captures_dir": captures_dir,
         "captures_measured": len(rows),
         "captures_missing": missing,
@@ -97,6 +99,14 @@ def run(captures_dir: str, manifest_path: str, popular_path, asn_path, limit=Non
         "captures": rows,
         "engine": analyze.engine_identity(),
     }
+
+
+def _git_commit() -> str:
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
 
 
 def main() -> int:

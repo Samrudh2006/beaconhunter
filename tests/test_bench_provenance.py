@@ -16,6 +16,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BENCH = ROOT / "results" / "bench.json"
+LIVE = ROOT / "results" / "live.json"
 
 
 class BenchProvenance(unittest.TestCase):
@@ -37,6 +38,26 @@ class BenchProvenance(unittest.TestCase):
         median = sorted(runs)[len(runs) // 2]
         self.assertAlmostEqual(self.bench["totals"]["seconds"], median, delta=0.05,
                                msg="published seconds are not the median run")
+
+
+class LivePathProvenance(unittest.TestCase):
+    """The live-path latency is quoted on the page; it must name its engine too."""
+
+    def test_the_live_replay_names_the_commit(self):
+        live = json.loads(LIVE.read_text())
+        self.assertIn("commit", live, "results/live.json carries no commit")
+        self.assertTrue(live["commit"], "results/live.json carries an empty commit")
+
+    def test_every_latency_is_a_positive_offset_or_absent(self):
+        live = json.loads(LIVE.read_text())
+        examined = 0
+        for row in live["captures"]:
+            value = row.get("first_finding_at_capture_s")
+            if value is None:
+                continue
+            examined += 1
+            self.assertGreater(value, 0, "%s reports a first finding at %s s" % (row["id"], value))
+        self.assertGreater(examined, 0, "no latency examined")
 
 
 if __name__ == "__main__":

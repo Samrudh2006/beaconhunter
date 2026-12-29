@@ -1,5 +1,6 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
+ "commit": "17eca8c",
  "captures_dir": "/tmp/corpus",
  "captures_measured": 24,
  "captures_missing": [],
@@ -10,7 +11,7 @@
  },
  "totals": {
   "packets": 2603094,
-  "seconds": 38.08
+  "seconds": 28.41
  },
  "captures": [
   {
@@ -25,8 +26,8 @@
    "live_only": [
     "23.221.24.37:443"
    ],
-   "packets_per_second": 114512.3,
-   "elapsed_s": 0.31,
+   "packets_per_second": 158394.3,
+   "elapsed_s": 0.22,
    "first_finding_at_capture_s": 67.01,
    "hosts": 1,
    "destinations": 39,
@@ -47,8 +48,8 @@
     "104.248.130.195:7492"
    ],
    "live_only": [],
-   "packets_per_second": 134165.7,
-   "elapsed_s": 0.02,
+   "packets_per_second": 191194.0,
+   "elapsed_s": 0.01,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 6,
@@ -69,8 +70,8 @@
     "142.250.114.94:443",
     "142.251.151.119:443"
    ],
-   "packets_per_second": 119917.7,
-   "elapsed_s": 0.22,
+   "packets_per_second": 166282.4,
+   "elapsed_s": 0.16,
    "first_finding_at_capture_s": 94.87,
    "hosts": 1,
    "destinations": 28,
@@ -89,8 +90,8 @@
     "193.178.170.155:443"
    ],
    "live_only": [],
-   "packets_per_second": 140720.4,
-   "elapsed_s": 0.5,
+   "packets_per_second": 201651.7,
+   "elapsed_s": 0.35,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 16,
@@ -120,8 +121,8 @@
     "23.194.131.55:443",
     "23.219.89.33:443"
    ],
-   "packets_per_second": 149504.9,
-   "elapsed_s": 0.34,
+   "packets_per_second": 209557.6,
+   "elapsed_s": 0.24,
    "first_finding_at_capture_s": 74.14,
    "hosts": 1,
    "destinations": 75,
@@ -143,8 +144,8 @@
    "live_only": [
     "23.215.55.132:80"
    ],
-   "packets_per_second": 135520.4,
-   "elapsed_s": 0.33,
+   "packets_per_second": 194145.1,
+   "elapsed_s": 0.23,
    "first_finding_at_capture_s": 396.02,
    "hosts": 1,
    "destinations": 64,
@@ -163,7 +164,7 @@
    ],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 151218.7,
+   "packets_per_second": 211130.7,
    "elapsed_s": 0.0,
    "first_finding_at_capture_s": 1849.41,
    "hosts": 1,
@@ -179,8 +180,8 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 158442.6,
-   "elapsed_s": 0.26,
+   "packets_per_second": 226858.2,
+   "elapsed_s": 0.18,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 22,
@@ -199,7 +200,7 @@
    ],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 130014.5,
+   "packets_per_second": 175012.4,
    "elapsed_s": 0.0,
    "first_finding_at_capture_s": 291.68,
    "hosts": 1,
@@ -215,8 +216,8 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 161368.2,
-   "elapsed_s": 0.14,
+   "packets_per_second": 233976.6,
+   "elapsed_s": 0.1,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 5,
@@ -239,8 +240,8 @@
     "44.203.10.190:443",
     "50.63.8.175:443"
    ],
-   "packets_per_second": 156440.3,
-   "elapsed_s": 0.21,
+   "packets_per_second": 229830.0,
+   "elapsed_s": 0.14,
    "first_finding_at_capture_s": 78.64,
    "hosts": 1,
    "destinations": 7,
@@ -261,8 +262,8 @@
     "151.101.182.172:80",
     "54.171.217.6:443"
    ],
-   "packets_per_second": 122403.2,
-   "elapsed_s": 0.96,
+   "packets_per_second": 169809.6,
+   "elapsed_s": 0.69,
    "first_finding_at_capture_s": 45.03,
    "hosts": 1,
    "destinations": 42,
@@ -289,8 +290,8 @@
     "23.219.89.37:443",
     "40.90.67.15:443"
    ],
-   "packets_per_second": 130844.5,
-   "elapsed_s": 0.23,
+   "packets_per_second": 184825.5,
+   "elapsed_s": 0.16,
    "first_finding_at_capture_s": 527.69,
    "hosts": 1,
    "destinations": 84,
@@ -305,8 +306,8 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 157231.7,
-   "elapsed_s": 0.25,
+   "packets_per_second": 217691.3,
+   "elapsed_s": 0.18,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 17,
@@ -321,8 +322,8 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 151882.5,
-   "elapsed_s": 0.01,
+   "packets_per_second": 209142.2,
+   "elapsed_s": 0.0,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 3,
@@ -349,8 +350,8 @@
     "203.161.44.208:80",
     "203.161.44.208:8080"
    ],
-   "packets_per_second": 104952.8,
-   "elapsed_s": 6.28,
+   "packets_per_second": 145959.0,
+   "elapsed_s": 4.52,
    "first_finding_at_capture_s": 6144.27,
    "hosts": 256,
    "destinations": 298,
@@ -381,8 +382,8 @@
     "203.161.44.208:80",
     "203.161.44.208:8080"
    ],
-   "packets_per_second": 106056.1,
-   "elapsed_s": 5.93,
+   "packets_per_second": 152207.4,
+   "elapsed_s": 4.13,
    "first_finding_at_capture_s": 8842.49,
    "hosts": 256,
    "destinations": 314,
@@ -397,7 +398,7 @@
    "live_endpoints": [],
    "batch_only": [],
    "live_only": [],
-   "packets_per_second": 193828.4,
+   "packets_per_second": 257767.0,
    "elapsed_s": 0.0,
    "first_finding_at_capture_s": null,
    "hosts": 0,
@@ -425,8 +426,8 @@
     "192.229.211.108:80",
     "23.47.194.66:80"
    ],
-   "packets_per_second": 131444.1,
-   "elapsed_s": 0.24,
+   "packets_per_second": 180037.3,
+   "elapsed_s": 0.17,
    "first_finding_at_capture_s": 176.44,
    "hosts": 1,
    "destinations": 53,
@@ -561,8 +562,8 @@
     "72.21.91.29:80",
     "91.189.89.198:123"
    ],
-   "packets_per_second": 27666.6,
-   "elapsed_s": 8.24,
+   "packets_per_second": 35354.0,
+   "elapsed_s": 6.45,
    "first_finding_at_capture_s": 418.95,
    "hosts": 10,
    "destinations": 508,
@@ -676,8 +677,8 @@
     "91.189.89.198:123",
     "98.139.225.35:443"
    ],
-   "packets_per_second": 25130.7,
-   "elapsed_s": 9.2,
+   "packets_per_second": 31993.9,
+   "elapsed_s": 7.23,
    "first_finding_at_capture_s": 429.7,
    "hosts": 11,
    "destinations": 511,
@@ -704,8 +705,8 @@
     "54.200.60.113:443",
     "72.21.91.29:80"
    ],
-   "packets_per_second": 49611.7,
-   "elapsed_s": 3.37,
+   "packets_per_second": 66119.0,
+   "elapsed_s": 2.53,
    "first_finding_at_capture_s": 121.14,
    "hosts": 8,
    "destinations": 53,
@@ -724,8 +725,8 @@
     "45.84.222.15:443"
    ],
    "live_only": [],
-   "packets_per_second": 135571.5,
-   "elapsed_s": 0.71,
+   "packets_per_second": 190573.9,
+   "elapsed_s": 0.5,
    "first_finding_at_capture_s": null,
    "hosts": 1,
    "destinations": 26,
@@ -744,8 +745,8 @@
    "live_only": [
     "17.253.12.37:123"
    ],
-   "packets_per_second": 138786.2,
-   "elapsed_s": 0.33,
+   "packets_per_second": 207864.1,
+   "elapsed_s": 0.22,
    "first_finding_at_capture_s": 4227.59,
    "hosts": 1,
    "destinations": 41,
@@ -760,6 +761,6 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "86f4760eeb4844d2a078faa7a9ce0c2edfaf8265"
+  "commit": "17eca8c251ff1ec62e759b68ea717e3b4167934b"
  }
 }
