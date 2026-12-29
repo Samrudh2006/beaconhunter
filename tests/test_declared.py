@@ -121,6 +121,49 @@ class TheExportCarriesIt(unittest.TestCase):
         self.assertEqual([], bundle["sigma_problems"])
 
 
+class TheStixBundleCarriesItToo(unittest.TestCase):
+    """The bundle is the machine-readable half of the export, so it carries the note."""
+
+    def setUp(self):
+        self.plain = analyze.analyze_capture(str(FIXTURE), min_score=50.0)
+        self.decl = declarations([{"host": self.plain["monitored_hosts"][0],
+                                   "note": "the analyst's own workstation",
+                                   "declared_on": "2026-12-29"}])
+        self.annotated = analyze.analyze_capture(str(FIXTURE), min_score=50.0, declared=self.decl)
+
+    def test_the_indicator_carries_the_declaration_as_a_custom_property(self):
+        indicator = export.stix_bundle(self.annotated["beacons"][0])["objects"][0]
+        note = indicator.get("x_beaconhunter_declared")
+        self.assertIsNotNone(note, "the indicator carries no declaration")
+        self.assertEqual("the analyst's own workstation", note["note"])
+        self.assertEqual("annotated, not suppressed", note["treatment"])
+
+    def test_an_undeclared_indicator_carries_nothing(self):
+        indicator = export.stix_bundle(self.plain["beacons"][0])["objects"][0]
+        self.assertNotIn("x_beaconhunter_declared", indicator)
+        self.assertNotIn("Declared infrastructure", indicator["description"])
+
+    def test_what_the_indicator_says_about_the_network_is_unchanged(self):
+        a = export.stix_bundle(self.plain["beacons"][0])["objects"][0]
+        b = export.stix_bundle(self.annotated["beacons"][0])["objects"][0]
+        self.assertEqual(a["pattern"], b["pattern"])
+        self.assertEqual(a["id"], b["id"])
+        self.assertEqual(a["confidence"], b["confidence"])
+        self.assertEqual(a["labels"], b["labels"])
+
+    def test_a_tunnel_indicator_carries_it_as_well(self):
+        finding = {"client": "10.0.0.5", "domain": "pirate.sea", "score": 76.7, "method": "dns",
+                   "declared": {"host": "10.0.0.5", "destination": None, "note": "our resolver",
+                                "declared_on": "2026-12-29", "source": "mine.json"}}
+        indicator = export.stix_bundle(finding)["objects"][0]
+        self.assertEqual("our resolver", indicator["x_beaconhunter_declared"]["note"])
+        self.assertIn("Declared infrastructure", indicator["description"])
+
+    def test_the_bundle_still_validates(self):
+        bundle = export.stix_bundle(self.annotated["beacons"][0])
+        self.assertEqual([], export.validate_stix(bundle, self.annotated["beacons"][0]))
+
+
 class Loading(unittest.TestCase):
     def test_a_file_loads_and_keeps_its_source_name(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:

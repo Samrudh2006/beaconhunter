@@ -239,6 +239,23 @@ def _matches(selection: dict, finding: dict) -> bool:
     return selection.get("dst_ip") == server and selection.get("dst_port") == port
 
 
+def _stix_declared(finding: dict) -> dict:
+    """The declaration as STIX custom properties, or nothing when there is none."""
+    note = finding.get("declared") or {}
+    if not note:
+        return {}
+    return {
+        "x_beaconhunter_declared": {
+            "host": note.get("host"),
+            "destination": note.get("destination"),
+            "note": note.get("note") or "",
+            "declared_on": note.get("declared_on") or "",
+            "source": note.get("source") or "",
+            "treatment": "annotated, not suppressed",
+        }
+    }
+
+
 def stix_indicator(finding: dict) -> dict:
     domain = finding.get("domain")
     if domain and not finding.get("server"):
@@ -256,16 +273,25 @@ def stix_indicator(finding: dict) -> dict:
         "created": now,
         "modified": now,
         "name": "BeaconHunter %s to %s:%d" % (finding.get("method", "beacon"), server, port),
-        "description": ("Flagged with a score of %.1f from host %s. %s"
-                        % (score, finding.get("client", ""),
-                           "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "description": _stix_description(finding, score),
         "indicator_types": ["malicious-activity"],
         "pattern": "[ipv4-addr:value = '%s' AND network-traffic:dst_port = %d]" % (server, port),
         "pattern_type": "stix",
         "valid_from": now,
         "confidence": int(max(0, min(100, round(score)))),
         "labels": ["c2", finding.get("method", "beacon")],
+        **_stix_declared(finding),
     }
+
+
+def _stix_description(finding: dict, score: float) -> str:
+    text = ("Flagged with a score of %.1f from host %s. %s"
+            % (score, finding.get("client", ""),
+               "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded"))
+    note = _declared_note(finding)
+    if note:
+        text = text.rstrip(".") + ". " + note
+    return text
 
 
 def _stix_domain_indicator(finding: dict, domain: str) -> dict:
@@ -281,15 +307,14 @@ def _stix_domain_indicator(finding: dict, domain: str) -> dict:
         "created": now,
         "modified": now,
         "name": "BeaconHunter dns_tunnel under %s" % domain,
-        "description": ("Flagged with a score of %.1f from host %s. %s"
-                        % (score, finding.get("client", ""),
-                           "; ".join(finding.get("reasons", [])[:2]) or "no reasons recorded")),
+        "description": _stix_description(finding, score),
         "indicator_types": ["malicious-activity"],
         "pattern": "[domain-name:value = '%s']" % domain,
         "pattern_type": "stix",
         "valid_from": now,
         "confidence": int(max(0, min(100, round(score)))),
         "labels": ["c2", "dns_tunnel"],
+        **_stix_declared(finding),
     }
 
 
