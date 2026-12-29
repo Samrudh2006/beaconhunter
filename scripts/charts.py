@@ -50,7 +50,8 @@ def precision_recall(ev):
     w, h = 760, 250
     left, right, top = 108, 96, 52
     row_h = (h - top - 34) / len(rows)
-    body = [text(0, 22, "Detector precision and recall on the 18-capture corpus", 13, TEXT, SANS, weight="600")]
+    body = [text(0, 22, "Detector precision and recall on the %d-capture corpus" % len(ev["captures"]),
+              13, TEXT, SANS, weight="600")]
     body.append(text(0, 40, "precision is per flagged finding, recall is per labelled C2 endpoint", 10.5, MUTED))
     body.append(text(w - right, top - 12, "1.00", 9, MUTED, anchor="end"))
     for i, (name, p, r, sub) in enumerate(rows):
@@ -200,7 +201,7 @@ def precision_recall_m(ev):
     w = 360
     h = 52 + 58 * len(rows) + 24
     b = [text(0, 18, "Detector precision and recall", 12.5, TEXT, SANS, weight="600")]
-    b.append(text(0, 34, "18-capture corpus, per finding and per endpoint", 9.5, MUTED))
+    b.append(text(0, 34, "%d-capture corpus, per finding and per endpoint" % len(ev["captures"]), 9.5, MUTED))
     for i, (name, p, r, sub) in enumerate(rows):
         y = 52 + i * 58
         b.append(text(0, y, name, 11, TEXT))

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img">
 <rect width="760" height="250" fill="#111821"/>
-<text x="0" y="22" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e2e9f2" text-anchor="start" font-weight="600">Detector precision and recall on the 18-capture corpus</text>
+<text x="0" y="22" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" fill="#e2e9f2" text-anchor="start" font-weight="600">Detector precision and recall on the 24-capture corpus</text>
 <text x="0" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#93a4b8" text-anchor="start" font-weight="400">precision is per flagged finding, recall is per labelled C2 endpoint</text>
 <text x="664" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#93a4b8" text-anchor="end" font-weight="400">1.00</text>
 <text x="0" y="67.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#e2e9f2" text-anchor="start" font-weight="400">beacons</text>

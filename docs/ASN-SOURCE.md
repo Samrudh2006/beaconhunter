@@ -53,7 +53,9 @@ four ways, before any weight changes.
 
 1. Benign 54 MB download: must stop scoring, or not start.
 2. Labelled C2 flows: must keep scoring.
-3. Precision and recall on the 18-capture corpus: must not fall below the committed 1.000 and 1.000.
+3. Precision and recall on the 24-capture corpus: must not fall below the committed values in
+   `results/eval.json` at the shipped cutoffs. They are read from that file rather than written
+   here, because the last time they were written here they were two corpora out of date.
 4. The category has to do the work, not the AS number: report the per-ASN
    breakdown for the flows it moves, so a result that is really "one ASN in the
    corpus" cannot be mistaken for a general rule.
