@@ -65,26 +65,39 @@ def main(argv: list[str] | None = None) -> int:
 
     intended = list(args.intends)
     if args.intends_all:
-        # Everything a commit would carry: the working tree's changes and the index's.
-        # Asking only the working tree meant a fully staged tree examined nothing, which
-        # is the state a pre-commit run is always in.
-        changed = git("diff", "--name-only").splitlines()
-        changed += git("diff", "--cached", "--name-only").splitlines()
-        for path in changed:
-            if path not in intended:
-                intended.append(path)
-    if not intended:
-        # Bare invocation happens in the repo-wide check sweep. Say what was examined rather
-        # than only that there was nothing to say: with --intends-all an empty list means the
-        # working tree matches HEAD, which is the one case where nothing can have been skipped.
-        if args.intends_all:
-            print("0 file(s) differ from HEAD in the working tree, so no edit could have been "
-                  "skipped by the stat cache; run this with --intends-all before a commit to "
-                  "check the files that do")
-            return 0
-        print("no files named as intended; run this before a commit with --intends or "
-              "--intends-all")
+        # Everything a commit would carry, staged or not. `git diff --name-only` is the wrong
+        # base: once the work is staged it is empty, so a pre-commit hook built on it compares
+        # nothing and passes. That bug was in the shipped version of this file.
+        changed = git("diff", "HEAD", "--name-only").splitlines()
+        intended.extend(p for p in changed if p not in intended)
+    if not intended and not args.intends_all:
+        # Bare invocation happens in the repo-wide check sweep, where there is no commit to
+        # check. Rather than reporting nothing to do (the "0 checks, ok" failure mode), compare
+        # every tracked file against its index blob, which is never zero files of work.
+        tracked = git("ls-files").splitlines()
+        if not tracked:
+            print("STAGING: examined no files at all - this is not a pass", file=sys.stderr)
+            return 1
+        skipped = []
+        for path in tracked:
+            staged_blob = git("ls-files", "-s", "--", path).split()[1]
+            if blob(path) != staged_blob:
+                skipped.append(path)
+        for path in skipped[:20]:
+            print("STAGING: %s differs from the index; a commit now would not include it" % path,
+                  file=sys.stderr)
+        if skipped:
+            print("STAGING: %d of %d tracked file(s) differ from the index"
+                  % (len(skipped), len(tracked)), file=sys.stderr)
+            return 1
+        print("%d tracked file(s) examined, each identical to its index blob" % len(tracked))
         return 0
+    if not intended:
+        # --intends-all with an empty list: the tree is identical to HEAD, so there is nothing to
+        # commit. Say so and fail, because a hook that passes here is a hook that never ran.
+        print("STAGING: --intends-all named no files: the tree matches HEAD, so there is nothing "
+              "to check and nothing to commit", file=sys.stderr)
+        return 1
 
     # core.checkStat=false is the setting that makes this environment dangerous: git stops
     # comparing file sizes when it looks at the stat cache, so a same-size edit is invisible to

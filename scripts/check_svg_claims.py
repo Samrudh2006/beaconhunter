@@ -54,12 +54,7 @@ def git(repo: str, *args: str) -> str:
 
 
 def figures_of(repo: str, ref: str = "origin/main") -> list[dict]:
-    """The owning entries, read at a ref so a stale checkout cannot answer for it.
-
-    WORKTREE reads the files on disk instead. That mode is what a local guard pass
-    uses: a picture edited but not yet committed is exactly the one that has to be
-    checked, and reading origin/main would answer for yesterday's file.
-    """
+    """The owning entries, read at a ref so a stale checkout cannot answer for it."""
     for path in ("results/figures.json", "figures.json"):
         if ref == "WORKTREE":
             try:
@@ -99,6 +94,11 @@ def svg_text(repo: str, path: str, ref: str = "origin/main") -> str:
     return re.sub(r"\s+", " ", TAG.sub(" ", raw)).strip()
 
 
+def svg_flat(fragment: str) -> str:
+    """The words a reader sees in one part of a drawing."""
+    return re.sub(r"\s+", " ", TAG.sub(" ", fragment)).strip()
+
+
 def norm(number: str) -> str:
     """The number as a value, so 0.000 and 0 are the same number.
 
@@ -129,6 +129,44 @@ def drawn_numbers(text: str) -> list[tuple[str, str]]:
         context = " ".join(text[max(0, match.start() - 40):match.end() + 60].split())
         found.append((match.group(0), context))
     return found
+
+
+GROUP = re.compile(r"<g\b[^>]*>(.*?)</g>", re.S)
+
+
+def groups_of(text: str) -> list[str]:
+    """The picture's groups, each with its own text, so a number can be bound to a label.
+
+    A number that exists in figures.json but is drawn under the wrong label is the failure the
+    README check calls "right number, wrong column", one layer out. Four lanes had already built
+    that binding into their own header checks; it belongs here, where every lane gets it.
+    """
+    out = [svg_flat(inner) for inner in GROUP.findall(text)]
+    return out or [text]
+
+
+def claim_of(entry) -> tuple[str, str | None, float]:
+    """A claim is a figure name, or an object naming the label it is drawn with and a scale."""
+    if isinstance(entry, str):
+        return entry, None, 1.0
+    name = entry.get("figure") or entry.get("name")
+    label = entry.get("label")
+    scale = float(entry.get("scale", 1.0) or 1.0)
+    return name, label, scale
+
+
+def scaled_value(value, scale: float) -> str | None:
+    """The number a picture should draw for a value stored in another unit."""
+    match = NUMBER.search(str(value))
+    if match is None:
+        return None
+    try:
+        number = float(match.group(0).replace(",", ""))
+    except ValueError:
+        return None
+    drawn = number * scale
+    text = ("%.6f" % drawn).rstrip("0").rstrip(".")
+    return text or "0"
 
 
 def pin_of(repo: str, other: str) -> str | None:
@@ -203,8 +241,10 @@ def check(repo: str, strict_unowned: bool, ref: str = "origin/main") -> tuple[li
                                 % (path, len(drawn), drawn[0][0]))
             continue
         shown = set()
+        groups = groups_of(text)
         examined += len(named) + len(drawn)
-        for name in named:
+        for claim in named:
+            name, label, scale = claim_of(claim)
             entry = resolve_claim(name, by_name, repo)
             if entry is None:
                 problems.append("UNOWNED %s: claims %r, which results/figures.json does not "
@@ -212,14 +252,39 @@ def check(repo: str, strict_unowned: bool, ref: str = "origin/main") -> tuple[li
                 continue
             want = numbers_in(entry["value"])
             headline = NUMBER.search(str(entry["value"]))
+            expected = scaled_value(entry["value"], scale)
             drawn_set = {norm(n) for n, _ in drawn}
-            # The headline number is the one the picture is claiming. A value that explains
-            # itself ("0.9883 of the 2,477 attacks that carry a payload") is not required to
-            # draw its explanation, but the number itself must be there.
-            if headline is None or norm(headline.group(0)) not in drawn_set:
+            if headline is None:
+                problems.append("STALE %s: claims %r = %r, which holds no number"
+                                % (path, name, entry["value"]))
+                continue
+            if expected is None:
+                problems.append("STALE %s: claims %r = %r, which cannot be scaled"
+                                % (path, name, entry["value"]))
+                continue
+            shown.add(norm(expected))
+            if label:
+                # The number must sit in the same group as the label it is claimed under. A
+                # figure found elsewhere in the picture is drawn away from its label, which is
+                # a different defect from a stale one and reads differently.
+                wanted_label = " ".join(str(label).split()).lower()
+                holding = [g for g in groups if wanted_label in " ".join(g.split()).lower()]
+                if not holding:
+                    problems.append("UNLABELLED %s: claims %r under the label %r, which the "
+                                    "picture does not draw" % (path, name, label))
+                    continue
+                if not any(norm(expected) in {norm(n) for n, _ in drawn_numbers(g)}
+                           for g in holding):
+                    elsewhere = norm(expected) in drawn_set
+                    problems.append(
+                        "WRONG LABEL %s: %r is drawn, but not with %r%s"
+                        % (path, entry["value"], label,
+                           " - it sits under a different label" if elsewhere
+                           else " - the picture draws something else there"))
+                    continue
+            elif norm(expected) not in drawn_set:
                 problems.append("STALE %s: claims %r = %r and does not draw %r"
-                                % (path, name, entry["value"],
-                                   headline.group(0) if headline else entry["value"]))
+                                % (path, name, entry["value"], expected))
             shown |= want
         for number, context in drawn:
             if norm(number) not in shown:
@@ -232,11 +297,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", default=".", help="one repository to check")
     ap.add_argument("--repos-dir", default="", help="check every clone under this directory")
+    ap.add_argument("--ref", default="origin/main",
+                    help="ref to read the SVGs and figures at; WORKTREE reads the files on disk")
     ap.add_argument("--strict-unowned", action="store_true",
                     help="also fail on a number no figure owns")
-    ap.add_argument("--ref", default="origin/main",
-                    help="the ref to read the SVGs and figures at; WORKTREE reads the files on "
-                         "disk, which is what a local guard pass wants")
     args = ap.parse_args(argv)
 
     repos = []
@@ -252,8 +316,13 @@ def main(argv: list[str] | None = None) -> int:
     for repo in repos:
         name = os.path.basename(repo.rstrip("/"))
         if not figures_of(repo):
-            print("skip  %s: no results/figures.json at origin/main, so nothing can own a drawn "
-                  "number" % name)
+            # Cannot decide is not a pass. This branch used to print skip and exit 0, which is
+            # the "0 checks, ok" shape: a repository whose figures could not be read looked
+            # clean. Say it cannot decide and fail, unless there is simply no claims file, which
+            # prints its own advisory below.
+            print("  - CANNOT DECIDE %s: no results/figures.json at origin/main, so nothing can "
+                  "own a drawn number" % name)
+            failures += 1
             continue
         problems, svg_count, has_claims, examined = check(repo, args.strict_unowned, args.ref)
         stale = [p for p in problems if p.startswith("STALE")]

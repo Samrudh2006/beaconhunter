@@ -178,7 +178,10 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         })
 
     # Session detector, measured separately from the beacon ranking.
-    session_metrics = {"tp": 0, "fp": 0, "fn": 0, "endpoints_matched": 0, "endpoints_total": 0,
+    # The cutoff is part of what a row means: the README states it beside the row's
+    # numbers, so the file the row names carries it rather than leaving it to prose.
+    session_metrics = {"threshold": 50.0,
+                       "tp": 0, "fp": 0, "fn": 0, "endpoints_matched": 0, "endpoints_total": 0,
                        "captures_detected": 0, "malware_captures": 0}
     for cap in per_capture:
         if cap["status"] != "ok":
@@ -208,7 +211,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     session_metrics["recall"] = round(session_metrics["endpoints_matched"] / denom, 3) if denom else 0.0
 
     # Combined view: an endpoint is covered if either detector flags it.
-    combined = {"tp": 0, "fp": 0, "fn": 0, "captures_detected": 0, "malware_captures": 0, "endpoints": []}
+    combined = {"threshold": 55.0, "tp": 0, "fp": 0, "fn": 0, "captures_detected": 0,
+                "malware_captures": 0, "endpoints": []}
     for cap in per_capture:
         if cap["status"] != "ok":
             continue

@@ -64,14 +64,14 @@ def guards() -> list:
     explicit = [
         ("stamp_facts.py", ["--check"]),
         ("measure_telemetry_gate.py", ["--check"]),
-        # The staging check needs the list of files a commit intends to change; with
-        # no list it can only report that it has nothing to say, which reads as a
-        # pass. --intends-all is the honest sweep-time form.
-        ("check_staged.py", ["--intends-all"]),
         # Read the pictures and the figures from the working tree, not from
         # origin/main: a picture edited but not yet committed is the one at risk.
         ("check_svg_claims.py", ["--repo", ".", "--ref", "WORKTREE"]),
     ]
+    # check_staged.py is deliberately not here: it exists for the moment before a
+    # commit, and in a clean sweep it would have nothing to compare. It runs from
+    # .githooks/pre-commit instead, where the list it needs exists.
+    found = [(path, extra) for path, extra in found if not path.endswith("check_staged.py")]
     by_path = {path: extra for path, extra in found}
     for name, extra in explicit:
         path = os.path.join(ROOT, "scripts", name)

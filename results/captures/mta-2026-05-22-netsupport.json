@@ -10,11 +10,11 @@
  "start_ts": 1779480028.791,
  "end_ts": 1779481502.474,
  "duration_s": 1473.7,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.243,
-  "scoring_s": 0.055,
-  "total_s": 0.298
+  "ingest_s": 0.189,
+  "scoring_s": 0.043,
+  "total_s": 0.233
  },
  "monitored_hosts": [
   "10.5.22.101"
@@ -1253,7 +1253,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "369d5d000ca0e4bba5a4b8c720639c5ef5d5db8e"
+  "commit": "26d67048116ee8fe836fffbefc575dbd78b35fa5"
  },
  "linktypes": [
   1
