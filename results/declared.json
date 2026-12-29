@@ -1,0 +1,38 @@
+{
+ "captures": 24,
+ "captures_with_identical_counts": 24,
+ "cli": {
+  "capture": "monday-prefix.pcap",
+  "declarations_file": "operator-infrastructure.json",
+  "declared_host": "192.168.10.16",
+  "lines": [
+   "  8 finding(s) flagged, 6 of them on infrastructure you declared (operator-infrastructure.json)",
+   "  declared, annotated and not suppressed (beacon):",
+   "    192.168.10.16 -> 64.34.226.94  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed",
+   "    192.168.10.16 -> 23.194.108.45  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed",
+   "    192.168.10.16 -> 65.39.202.99  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed"
+  ]
+ },
+ "combined_precision": 0.656,
+ "combined_recall": 0.955,
+ "export": {
+  "sigma_carries_declaration": true,
+  "sigma_rule_unchanged_apart_from_the_note": true,
+  "stix_carries_declaration": true,
+  "stix_pattern_unchanged": true
+ },
+ "findings_annotated": 177,
+ "flagged_after": {
+  "beacons": 21,
+  "dns": 3,
+  "sessions": 18
+ },
+ "flagged_before": {
+  "beacons": 21,
+  "dns": 3,
+  "sessions": 18
+ },
+ "measured_at": "2026-12-30",
+ "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
+ "ranking_changes": 0
+}

@@ -86,7 +86,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
  .cut td{border:none;padding:2px 0;font-size:12px}
  .cut td:before{content:attr(data-label) ": ";color:var(--muted);font-family:var(--mono)}
 }
+/* The declared section quotes a real CLI run, and those lines are long. Wrapping keeps
+   the output readable instead of cutting it at the edge of a scroll box. */
+#declared .term{white-space:pre-wrap;overflow-wrap:anywhere}
 .term{margin:16px 0 0;background:#0c1a2e;color:#e8eefb;border:1px solid var(--line2);padding:16px;font:11px/1.7 var(--mono);white-space:pre;tab-size:2;overflow-x:auto;max-width:100%;min-width:0;contain:inline-size}
+/* On a phone the terminal blocks scroll sideways, which cuts the output at the edge of
+   the screen. Wrapping keeps every line readable; the desktop keeps its aligned columns. */
+@media (max-width:700px){.term{white-space:pre-wrap;overflow-wrap:anywhere}}
 .term b{color:#9DB6DE;font-weight:500}
 .term i{color:#93a4bd;font-style:normal}
 @media (max-width:900px){.hero{display:flex;flex-direction:column;gap:22px}.hero-copy{gap:12px}}
@@ -239,7 +245,7 @@ section.stats{display:flex;flex-wrap:wrap}
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap sys-wrap">
   <a class="brand" href="#top"><b>beaconhunter</b></a>
-  <nav><a href="./demo/">Demo</a><a href="#rule">What it scores</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
+  <nav><a href="./demo/">Demo</a><a href="#rule">What it scores</a><a href="#measured">Measured</a><a href="#declared">Declared</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
     <a class="src" href="https://github.com/Samrudh2006/beaconhunter">Source</a></nav>
 </div></header>
 
@@ -300,6 +306,22 @@ section.stats{display:flex;flex-wrap:wrap}
   
     <figure class="chart"><picture><source media="(max-width: 700px)" srcset="demo/charts/mobile/schedule-shape.svg"><img src="demo/charts/schedule-shape.svg?c=fb2f99d72a9f" alt="Scatter of every scored destination, median interval between check-ins across the bottom on a log scale from one second to one hour, number of check-ins up on a log scale, with the labelled command-and-control destinations marked in orange."></picture><figcaption>every scored destination by its schedule, from results/eval.json &middot; the interval is what separates them, not the port</figcaption></figure>
   </div></section>
+
+<!-- declared:start -->
+  <section id="declared"><div class="rtype">DECLARED</div><div>
+    <h2>Your own infrastructure, annotated and not suppressed</h2>
+    <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
+    <p class="declared-numbers">Measured on all 24 captures: <b>177</b> findings annotated, <b>24 of 24</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.656</b> and recall <b>0.955</b>, unchanged.</p>
+    <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
+  8 finding(s) flagged, 6 of them on infrastructure you declared (operator-infrastructure.json)
+  declared, annotated and not suppressed (beacon):
+    192.168.10.16 -&gt; 64.34.226.94  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
+    192.168.10.16 -&gt; 23.194.108.45  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
+    192.168.10.16 -&gt; 65.39.202.99  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
+<i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it.</p>
+  </div></section>
+<!-- declared:end -->
 
   <section id="measured"><div class="rtype">MEASURED</div><div>
     <h2>The measurement, and the benign traffic that set it</h2>
