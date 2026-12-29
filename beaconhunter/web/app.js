@@ -218,7 +218,9 @@ async function openCapture(id) {
     return;
   }
   state.meta = meta; state.data = data;
-  state.tab = "beacons"; state.selected = null; state.q = ""; state.filter = "all";
+  const counts = tabCounts(data);
+  state.tab = pickTab(counts); state.tabNote = tabNote(state.tab, counts);
+  state.selected = null; state.q = ""; state.filter = "all";
   resetReplay();
   renderSidebar();
   renderCapture();
@@ -338,6 +340,7 @@ function renderCapture() {
          ["dns", "DNS tunnels", "dns"], ["tls", "TLS / JA3", "tls"]].map(([k, label, ico]) =>
         `<button data-tab="${k}" class="${state.tab === k ? "active" : ""}">${icon(ico, 14)}<span>${label}</span></button>`).join("")}
     </div>
+    ${state.tabNote ? `<p class="note" id="tab-note">${esc(state.tabNote)}</p>` : ""}
     <div id="table-wrap"></div>
     <div id="detail-panel"></div>`;
 
@@ -479,6 +482,9 @@ function verdictChip(id) {
 
 function setTab(tab) {
   state.tab = tab;
+  state.tabNote = "";  // the reader chose this tab; the console stops explaining its own choice
+  const stale = $("#tab-note");
+  if (stale) stale.remove();
   const tb = document.querySelector(".toolbar");
   if (tb) tb.style.display = tab === "overview" ? "none" : "";
   const panel = $("#detail-panel");
@@ -911,9 +917,8 @@ async function analyseFile(file, opts) {
     state.meta = { id, family: file.name, kind: "upload" };
     state.data = data;
     // open on the detector that actually found something, so an upload never lands on an empty tab
-    state.tab = data.flagged_beacons ? "beacons"
-      : data.flagged_sessions ? "sessions"
-      : data.flagged_dns ? "dns" : "beacons";
+    const counts = tabCounts(data);
+    state.tab = pickTab(counts); state.tabNote = tabNote(state.tab, counts);
     state.selected = null; state.q = ""; state.filter = "all";
     if (quiet) clearInterval(timer);
     state.provenance = "tab";

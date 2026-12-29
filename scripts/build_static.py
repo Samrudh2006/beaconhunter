@@ -150,7 +150,7 @@ def write_facts_block(block: dict, path: str) -> None:
 
 def main() -> None:
     os.makedirs(os.path.join(OUT, "captures"), exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "icons.js", "engine.worker.js",
+    for name in ("index.html", "style.css", "app.js", "tabs.js", "icons.js", "engine.worker.js",
                  "suite-mark.svg", "suite-favicon-32.png", "suite-favicon-180.png"):
         shutil.copy(os.path.join(WEB, name), os.path.join(OUT, name))
     for name in ("index.json", "eval.json"):
@@ -204,7 +204,7 @@ def main() -> None:
     # in the hash too: a change to app.js or the worker has to change the URL, or
     # a returning visitor runs the old console against the new page.
     code = hashlib.sha256()
-    for rel in ("app.js", "engine.worker.js", "style.css"):
+    for rel in ("app.js", "tabs.js", "engine.worker.js", "style.css"):
         with open(os.path.join(OUT, rel), "rb") as fh:
             code.update(fh.read())
     # Every local asset a built page loads is stamped with its content hash, so a

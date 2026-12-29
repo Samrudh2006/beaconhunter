@@ -1307,3 +1307,33 @@ rather than the parts that worked: **43 findings exported from 24 captures, 43 v
 and the three CNA/amazonaws.com flags on the CIC prefixes). `tests/test_export.py`
 holds the tunnel path: the rule validates, it is a DNS rule on the name, the
 indicator is the name, and another domain does not match it.
+
+## The console opened every capture on a tab that could be empty
+
+The iodine capture's only finding is a DNS tunnel. Opening it put the reader on the
+Beacons tab, which is empty, so the panel said "No findings match this filter" while
+the verdict chip beside it said 1 finding. One click to a screen that reads as
+nothing found, on a capture that found something - worse than a missing feature,
+because it tells the reader the tool is empty.
+
+The rule that picks the tab lives in `beaconhunter/web/tabs.js` now, as a pure
+function, because the guard has to run the console's own code rather than a copy of
+it: counts per detector at the console's thresholds (beacon 45, session 50, DNS 45,
+the same ones `findings()` uses), the first tab in the drawn order with rows, and
+the note that says which tab it opened and why. An upload takes the same path now -
+it had its own inline version of this rule, which is how the pre-analysed captures
+came to keep the old one. A capture with no finding anywhere still opens on Beacons
+with the plain empty state, and choosing a tab by hand clears the note.
+
+`scripts/check_console_tabs.py` runs that function with node over all 24 pre-analysed
+captures the console ships: a capture with a finding must open on a tab that has
+rows, it must say so when another tab also has rows, and a capture with nothing must
+keep the empty state. It also fails if `app.js` stops calling the rule, so the guard
+cannot pass while the console does something else.
+
+Proved by putting the old order back (`["beacons"]`): 25 failures, including
+"elastic-dns-tunnel-iodine.json has 1 finding(s) but the console opens on beacons,
+which is empty". The first version of the guard had the same blind spot as the bug -
+it computed a capture's total from the tabs the rule walks, so a rule that forgot a
+detector made the capture look empty - and that is fixed too: the total covers every
+detector the console scores.

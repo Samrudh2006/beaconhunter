@@ -75,7 +75,7 @@ def main() -> int:
         with open(ZIP, "rb") as fh:
             shipped = digest(fh.read())
         code = hashlib.sha256()
-        for rel in ("app.js", "engine.worker.js", "style.css"):
+        for rel in ("app.js", "tabs.js", "engine.worker.js", "style.css"):
             with open(os.path.join(ROOT, "docs", "demo", rel), "rb") as fh:
                 code.update(fh.read())
         if meta.get("console_sha256") != code.hexdigest():
