@@ -30,14 +30,37 @@ PAGES = ("docs/index.html", "docs/facts.html", "docs/demo/index.html")
 TAG = re.compile(r'<meta name="beaconhunter-data" content="([0-9a-f]+)">')
 
 
-def data_commit() -> str:
+def is_shallow() -> bool:
     out = subprocess.run(
-        ["git", "-C", str(ROOT), "log", "-1", "--format=%h", "--", "results/"],
+        ["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+        capture_output=True, text=True,
+    ).stdout.strip()
+    return out == "true"
+
+
+def data_commit() -> str | None:
+    """The commit that last touched results/, or None when this clone cannot say.
+
+    A shallow clone has no history for results/, so `git log -- results/` returns the
+    clone's boundary commit whatever it touched - which made a `--depth 1` clone fail
+    this check against a stamp that was correct. A guard that cannot decide says so
+    rather than inventing a failure; CI fetches full history, so it decides there.
+    """
+    found = subprocess.run(
+        ["git", "-C", str(ROOT), "log", "-1", "--format=%H", "--", "results/"],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
-    if not out:
+    if not found:
         raise SystemExit("no commit touches results/; nothing to stamp")
-    return out
+    # A shallow clone's oldest commit is a boundary: git reports it for any path, so
+    # an answer that lands on it is not an answer. Deeper shallow history is fine -
+    # this repository's own clone is shallow and still names the right commit.
+    if is_shallow():
+        shallow_file = ROOT / ".git" / "shallow"
+        boundary = set(shallow_file.read_text().split()) if shallow_file.exists() else set()
+        if found in boundary:
+            return None
+    return found[:7]
 
 
 def main(argv: list[str]) -> int:
@@ -47,6 +70,10 @@ def main(argv: list[str]) -> int:
     want = data_commit()
     examined = 0
     problems = []
+    if want is None:
+        print("cannot decide: this is a shallow clone, so results/ has no history here; "
+              "the stamp is not checked. Fetch full history (git fetch --unshallow) to check it.")
+        return 0
     for name in PAGES:
         path = ROOT / name
         if not path.exists():
