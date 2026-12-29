@@ -116,6 +116,12 @@ def run_all(verbose: bool = True) -> int:
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
             continue
+        if result.returncode == 0 and (result.stdout or "").startswith("cannot decide:"):
+            # A guard that needs a browser cannot decide on a box without one. It says so
+            # rather than claiming a pass, and it is not counted as one: a sweep that
+            # counted it would report more guards than it actually examined.
+            print("skip %s  %s" % (name, (result.stdout or "").strip().splitlines()[0]))
+            continue
         ran += 1
         if result.returncode != 0:
             failures += 1
