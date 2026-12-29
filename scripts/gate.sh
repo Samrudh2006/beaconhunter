@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Run the gate so it can be started, watched and finished across separate calls.
+#
+# The problem this solves: check_all.py takes about a minute on a quiet box and more
+# when the machine is busy, so a caller with a hundred-second budget kills it - and a
+# gate killed by a timeout reports nothing. Worse, the natural workaround is to pipe it
+# through tail and read the pipe's status, which turns a red gate green. A gate people
+# skip is not a gate.
+#
+# So the gate runs as a background process whose output goes to a log, the return code
+# is captured on the next line of the wrapper, and a state file lets a second call
+# resume where the first stopped. check_all.py records each guard as it passes and
+# skips those on --resume; the first non-zero stops it, because that is the answer.
+#
+#   scripts/gate.sh                start the gate, or report the run already going
+#   scripts/gate.sh --status       exit with the gate's code (2 while it is still running)
+#   scripts/gate.sh --wait 90      poll for up to 90s, then report
+#   scripts/gate.sh --restart      kill any run, clear the state, start fresh
+#   scripts/gate.sh --log          print the log path and its last 20 lines
+#   GATE="python3 scripts/check_figures.py" scripts/gate.sh   run a single gate this way
+#
+# Exit codes: 0 green, the gate's own code when it failed, 2 when it has not finished.
+# 2 is deliberately not 0: an unfinished run is not a pass.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+RUN_DIR="${GATE_DIR:-${TMPDIR:-/tmp}/bh-gate}"
+LOG="$RUN_DIR/gate.log"
+STATE="$RUN_DIR/state"
+CODE="$RUN_DIR/exit"
+PIDFILE="$RUN_DIR/pid"
+GATE="${GATE:-python3 scripts/check_all.py --state $STATE --resume}"
+
+mkdir -p "$RUN_DIR"
+
+alive() {
+  [ -f "$PIDFILE" ] || return 1
+  local pid started now
+  read -r pid started < "$PIDFILE" || return 1
+  [ -n "$pid" ] || return 1
+  kill -0 "$pid" 2>/dev/null || return 1
+  # A bare pid is not an identity: pids are reused, and a stale pid file that happens to
+  # name some unrelated live process reads as "still running" forever. The kernel's start
+  # time for the process pins it - the same pid with a different start time is a different
+  # process.
+  now="$(awk '{print $22}' "/proc/$pid/stat" 2>/dev/null)"
+  [ -n "$now" ] && [ "$now" = "$started" ]
+}
+
+status() {
+  # The exit file is the truth, not the pid: a finished process can still answer kill -0
+  # while it is a zombie, and a wrapper that reported "running" for a finished gate would
+  # be as wrong as one that reported a pass it never saw.
+  if [ -f "$CODE" ]; then
+    local code
+    code="$(cat "$CODE")"
+    echo "finished: exit $code, log $LOG"
+    echo "  $(grep -E '^(all guards pass|[0-9]+ guard\(s\) failed|stopped at the first)' "$LOG" 2>/dev/null | tail -n 1)"
+    return "$code"
+  fi
+  if alive; then
+    echo "running: pid $(cut -d' ' -f1 "$PIDFILE"), log $LOG"
+    echo "  $(tail -n 1 "$LOG" 2>/dev/null)"
+    return 2
+  fi
+  echo "no gate has run here yet, or the last run was killed before it wrote a code: $RUN_DIR"
+  return 2
+}
+
+start() {
+  if alive; then
+    echo "already running: pid $(cut -d' ' -f1 "$PIDFILE")"
+    return 2
+  fi
+  : > "$LOG"
+  rm -f "$CODE"
+  cd "$ROOT" || return 1
+  # The gate runs in its own shell so its status is the shell's status: no pipe on the
+  # gate itself, ever, and the log is where the output goes. setsid puts it in its own
+  # session, so a caller that cleans up its process group on return does not kill the
+  # gate halfway through and leave a red-looking silence. The pid is recorded in this
+  # shell, not from inside a subshell, so killing it later kills the gate.
+  if command -v setsid >/dev/null 2>&1; then
+    setsid bash -c "$GATE > '$LOG' 2>&1; echo \$? > '$CODE'" < /dev/null > /dev/null 2>&1 &
+  else
+    bash -c "$GATE > '$LOG' 2>&1; echo \$? > '$CODE'" < /dev/null > /dev/null 2>&1 &
+  fi
+  echo "$! $(awk '{print $22}' "/proc/$!/stat" 2>/dev/null)" > "$PIDFILE"
+  echo "started: pid $(cut -d' ' -f1 "$PIDFILE"), log $LOG"
+  return 2
+}
+
+case "${1:---start}" in
+  --status)
+    status
+    ;;
+  --log)
+    echo "$LOG"
+    tail -n 20 "$LOG" 2>/dev/null
+    ;;
+  --wait)
+    limit="${2:-60}"
+    waited=0
+    while [ ! -f "$CODE" ] && alive && [ "$waited" -lt "$limit" ]; do
+      sleep 2
+      waited=$((waited + 2))
+    done
+    status
+    ;;
+  --restart)
+    if alive; then
+      kill "$(cut -d' ' -f1 "$PIDFILE")" 2>/dev/null
+      sleep 1
+    fi
+    rm -f "$STATE" "$CODE" "$PIDFILE" "$LOG"
+    start
+    ;;
+  --start)
+    start
+    ;;
+  *)
+    echo "usage: scripts/gate.sh [--start|--status|--wait SECONDS|--restart|--log]" >&2
+    exit 64
+    ;;
+esac

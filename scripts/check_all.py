@@ -104,13 +104,35 @@ def _tree_state() -> str:
         return ""
 
 
-def run_all(verbose: bool = True) -> int:
+def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = False) -> int:
     failures = 0
     ran = 0
+    # A sweep that cannot finish inside one call is a sweep people stop running, and a
+    # skipped sweep is how a red becomes a green. With --state each guard that passes is
+    # written down as it passes; --resume skips those and carries on, so a killed run is
+    # continued rather than restarted or abandoned.
+    green = set()
+    if state_path and resume and os.path.exists(state_path):
+        with open(state_path, encoding="utf-8") as fh:
+            green = {line.split(None, 1)[1].strip() for line in fh
+                     if line.startswith("ok ") and len(line.split(None, 1)) == 2}
+        print("resuming: %d guard(s) already green in this run" % len(green))
+
+    def record(word: str, name: str) -> None:
+        if not state_path:
+            return
+        with open(state_path, "a", encoding="utf-8") as fh:
+            fh.write("%s %s\n" % (word, name))
+            fh.flush()
+
     before = _tree_state()
     for path, extra in guards():
-        result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
+        if name in green:
+            print("skip %s  green earlier in this run" % name)
+            ran += 1
+            continue
+        result = _run(path, *extra)
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
             # a guard that needs a fixture or a run directory cannot be called
             # blind; say so instead of pretending it passed or failed
@@ -125,10 +147,16 @@ def run_all(verbose: bool = True) -> int:
         ran += 1
         if result.returncode != 0:
             failures += 1
+            record("fail", name)
             print("FAIL %s" % name, file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
-        elif verbose:
+            # The first non-zero is the answer; running the rest only delays the report.
+            print("\nstopped at the first failing guard. Fix it, then run again with --resume "
+                  "to pick up after the guards that already passed.", file=sys.stderr)
+            return 1
+        record("ok", name)
+        if verbose:
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
@@ -175,6 +203,10 @@ def run_all(verbose: bool = True) -> int:
     if failures:
         print("\n%d guard(s) failed" % failures, file=sys.stderr)
         return 1
+    if state_path and os.path.exists(state_path):
+        # A finished green run leaves no state behind: the next run is a fresh sweep, not
+        # a resumption of this one.
+        os.remove(state_path)
     print("\nall guards pass")
     return 0
 
@@ -306,10 +338,14 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="prove every page guard fails when a number is broken")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--state", metavar="PATH", default=None,
+                        help="record each guard as it passes, so a killed run can be resumed")
+    parser.add_argument("--resume", action="store_true",
+                        help="skip the guards this run's state file already records as green")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
-    return run_all(verbose=not args.quiet)
+    return run_all(verbose=not args.quiet, state_path=args.state, resume=args.resume)
 
 
 if __name__ == "__main__":
