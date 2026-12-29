@@ -123,10 +123,17 @@ for(var g=0;g<grids.length;g++){var gr=grids[g];var gcs=getComputedStyle(gr);
   if(k.paint&&empty>60)trail.push({sel:name(k.el),empty:empty})}
  // A label rail - one short word beside the content it labels - is the layout doing
  // its job, so it is not a column for this measure.
- var colB=[];
- for(var i=0;i<kids.length;i++){if(kids[i].text<=16&&!kids[i].visual)continue;colB.push(bottoms[i])}
- var imb=colB.length>1?Math.round(Math.max.apply(null,colB)-Math.min.apply(null,colB)):0;
- if(trail.length||imb>60)out.columns.push({grid:name(gr),cells:kids.length,trailing:trail,imbalance:imb})}
+ // Columns are compared within a row, never across rows: a multi-row grid measured
+ // column against column reports the distance between the rows, which no reader sees.
+ var rowsByTop={};
+ for(var i=0;i<kids.length;i++){if(kids[i].text<=16&&!kids[i].visual)continue;
+  var key=Math.round(kids[i].r.top/4)*4;rowsByTop[key]=rowsByTop[key]||[];rowsByTop[key].push(bottoms[i])}
+ var imb=0,rowNo=0;
+ var keys=Object.keys(rowsByTop).sort(function(a,b){return a-b});
+ for(var ri=0;ri<keys.length;ri++){var grp=rowsByTop[keys[ri]];if(grp.length<2)continue;
+  var d=Math.round(Math.max.apply(null,grp)-Math.min.apply(null,grp));
+  if(d>imb){imb=d;rowNo=ri+1}}
+ if(trail.length||imb>60)out.columns.push({grid:name(gr),cells:kids.length,trailing:trail,imbalance:imb,row:rowNo})}
 
 var pre=document.createElement('pre');pre.id='m';pre.textContent='MEASURE'+JSON.stringify(out)+'ENDMEASURE';document.body.appendChild(pre);
 })();
@@ -199,7 +206,7 @@ def summary(result: dict) -> str:
     lines.append("column balance: %d grid(s) examined, %d with a problem" % (result.get("gridsSeen", 0), len(cols)))
     for c in cols:
         lines.append("  %-28s %d cells, imbalance %d px, trailing %s"
-                     % (c["grid"], c["cells"], c["imbalance"], c["trailing"] or "none"))
+                     % (c["grid"], c["cells"], c["imbalance"], c.get("row", "-"), c["trailing"] or "none"))
     lines.append("elements not fully opaque: %d (text elements partially transparent: %d)" % (len(result.get("hidden", [])), result.get("textHidden", 0)))
     for h in result.get("hidden", []):
         lines.append("  %-30s opacity %.2f vis %s top %d h %d" % (h["sel"], h["opacity"], h["vis"], h["top"], h["h"]))
