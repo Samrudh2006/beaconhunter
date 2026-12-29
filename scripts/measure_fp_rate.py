@@ -26,7 +26,9 @@ import argparse
 import glob
 import json
 import os
+import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "results", "fp_rate.json")
@@ -79,6 +81,10 @@ def measure():
         group["capture_count"] = len(group["captures"])
     benign = groups["benign"]
     return {
+        # which code and which day produced this rate: it is quoted on the page and in
+        # the README, and a rate with no commit on it cannot be told from a stale one.
+        "commit": _git_commit(),
+        "generated": time.strftime("%Y-%m-%d"),
         "thresholds": {"beacon": BEACON_THRESHOLD, "session": SESSION_THRESHOLD},
         "benign": benign,
         "malware": groups["malware"],
@@ -93,6 +99,14 @@ def measure():
     }
 
 
+def _git_commit() -> str:
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if the committed file is stale")
@@ -104,7 +118,8 @@ def main():
             return 1
         with open(OUT) as fh:
             committed = json.load(fh)
-        if {k: v for k, v in committed.items() if k != "generated"} != measured:
+        if ({k: v for k, v in committed.items() if k not in ("generated", "commit")}
+                != {k: v for k, v in measured.items() if k not in ("generated", "commit")}):
             print("results/fp_rate.json no longer matches the results; re-run this script")
             return 1
         print("false-positive rate: %d findings on %s GB of benign traffic, %.1f per GB"

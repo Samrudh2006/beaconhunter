@@ -17,6 +17,8 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BENCH = ROOT / "results" / "bench.json"
 LIVE = ROOT / "results" / "live.json"
+EXTERNAL = ROOT / "results" / "external.json"
+FP_RATE = ROOT / "results" / "fp_rate.json"
 
 
 class BenchProvenance(unittest.TestCase):
@@ -58,6 +60,23 @@ class LivePathProvenance(unittest.TestCase):
             examined += 1
             self.assertGreater(value, 0, "%s reports a first finding at %s s" % (row["id"], value))
         self.assertGreater(examined, 0, "no latency examined")
+
+
+class OtherPublishedNumbers(unittest.TestCase):
+    """The external-capture result and the false-positive rate are quoted too."""
+
+    def test_external_rows_name_the_commit(self):
+        rows = json.loads(EXTERNAL.read_text())
+        self.assertTrue(rows, "results/external.json is empty")
+        missing = [r["id"] for r in rows if not r.get("commit")]
+        self.assertEqual([], missing, "these rows carry no commit: %s" % missing)
+
+    def test_fp_rate_names_the_commit_and_the_day(self):
+        rate = json.loads(FP_RATE.read_text())
+        self.assertTrue(rate.get("commit"), "results/fp_rate.json carries no commit")
+        self.assertRegex(rate.get("generated", ""), r"^\d{4}-\d{2}-\d{2}$")
+        self.assertIsNotNone(rate["benign"]["false_positives_per_gb"],
+                             "the false-positive rate is not stated")
 
 
 if __name__ == "__main__":

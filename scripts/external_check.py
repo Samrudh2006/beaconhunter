@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import os as _os
+import subprocess
 import sys as _sys
 
 # Run as `python scripts/external_check.py`, Python puts scripts/ on the path and not the
@@ -104,6 +105,7 @@ def measure(path: str, entry: dict) -> dict:
         r["label"] in (f["name"], f["server"]) for r in rows)] or [0.0])
     return {
         "measured": _date.today().isoformat(),
+        "commit": _git_commit(),
         "id": entry["id"],
         "packets": result["packets_total"],
         "flows": result["flows"],
@@ -115,6 +117,15 @@ def measure(path: str, entry: dict) -> dict:
         "precision": round(sum(1 for r in rows if r["found"]) / len(findings), 3) if findings else None,
         "unmatched_finding_score": round(best_miss, 1) if best_miss else None,
     }
+
+
+def _git_commit() -> str:
+    """The commit this row was measured on, so a published figure has provenance."""
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
 
 
 def main() -> int:

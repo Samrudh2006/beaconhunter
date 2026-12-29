@@ -29,7 +29,10 @@ def main() -> int:
     with open(path) as fh:
         committed = json.load(fh)
     measured = measure.measure()
-    if {k: v for k, v in committed.items() if k != "generated"} != measured:
+    # the commit and the date are provenance, not measurement
+    skip = ("generated", "commit")
+    if ({k: v for k, v in committed.items() if k not in skip}
+            != {k: v for k, v in measured.items() if k not in skip}):
         print("results/fp_rate.json no longer matches the results; run scripts/measure_fp_rate.py")
         return 1
     benign, malware = measured["benign"], measured["malware"]
