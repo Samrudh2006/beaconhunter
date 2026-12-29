@@ -9,7 +9,7 @@
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**507 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**508 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 

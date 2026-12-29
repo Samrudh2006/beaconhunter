@@ -102,6 +102,25 @@ class Resume(unittest.TestCase):
         self.assertIn("ok %s" % os.path.relpath(guard, check_all.ROOT), recorded,
                       "the guard that passed was not recorded before the next one ran")
 
+    def test_the_wrapper_can_regenerate_the_stamps_before_it_gates(self):
+        """A patch that changes page bytes invalidates a stamp that names those bytes, so
+        applying a patch and regenerating the stamps is one operation, not two."""
+        with open(os.path.join(check_all.ROOT, "scripts", "gate.sh"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("--regen", text, "the wrapper has no regeneration step")
+        for generator in ("stamp_facts.py --write", "build_static.py",
+                          "stamp_data_commit.py", "render_figures.py",
+                          "render_llms.py", "check_test_count.py --write"):
+            self.assertIn(generator, text, "%s is not in the regeneration step" % generator)
+        start = text.index("regen() {")
+        end = text.index("case \"${1:---start}\"")
+        for line in text[start:end].splitlines():
+            stripped = line.strip()
+            if stripped.startswith("python3 "):
+                self.assertNotIn("|", stripped,
+                                 "a regeneration step is piped, so its status is the pipe's: %r"
+                                 % stripped)
+
 
 class Wrapper(unittest.TestCase):
     def test_the_wrapper_exists_and_is_executable(self):

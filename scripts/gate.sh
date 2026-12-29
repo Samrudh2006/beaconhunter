@@ -16,6 +16,7 @@
 #   scripts/gate.sh --status       exit with the gate's code (2 while it is still running)
 #   scripts/gate.sh --wait 90      poll for up to 90s, then report
 #   scripts/gate.sh --restart      kill any run, clear the state, start fresh
+#   scripts/gate.sh --regen        regenerate every stamp, then start the gate
 #   scripts/gate.sh --log          print the log path and its last 20 lines
 #   GATE="python3 scripts/check_figures.py" scripts/gate.sh   run a single gate this way
 #
@@ -103,6 +104,34 @@ start() {
   return 2
 }
 
+# Every generator whose output a guard checks, in the order that settles: figures first,
+# then the stamps that name them, then the pages built from both, then the counts. A patch
+# that changes page bytes invalidates a stamp that names those bytes, so applying a patch
+# and regenerating the stamps is one operation - and it lives here, because it is
+# repo-local knowledge another lane cannot have.
+regen() {
+  cd "$ROOT" || return 1
+  local step code
+  for step in \
+    "scripts/render_figures.py" \
+    "scripts/stamp_facts.py --write" \
+    "scripts/render_llms.py" \
+    "scripts/build_static.py" \
+    "scripts/stamp_data_commit.py" \
+    "scripts/check_test_count.py --write"; do
+    echo "regen: python3 $step"
+    # Bare, no pipe: the step's own status is the status, and the first non-zero stops.
+    python3 $step
+    code=$?
+    if [ "$code" -ne 0 ]; then
+      echo "regen stopped: python3 $step exited $code" >&2
+      return "$code"
+    fi
+  done
+  echo "regen: every stamp regenerated"
+  return 0
+}
+
 case "${1:---start}" in
   --status)
     status
@@ -129,6 +158,15 @@ case "${1:---start}" in
     start
     ;;
   --start)
+    start
+    ;;
+  --regen)
+    regen
+    regen_code=$?
+    if [ "$regen_code" -ne 0 ]; then
+      echo "the gate was not started: regeneration failed" >&2
+      exit "$regen_code"
+    fi
     start
     ;;
   *)
