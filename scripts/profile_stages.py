@@ -25,7 +25,9 @@ import io
 import json
 import os
 import pstats
+import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -78,6 +80,8 @@ def run(captures: str) -> dict:
     stage_totals = {k: round(sum(r[k] for r in rows), 3)
                     for k in ("read", "decode", "flows", "scoring")}
     return {
+        "commit": _git_commit(),
+        "measured_at": time.strftime("%Y-%m-%d"),
         "what": "cumulative time per stage, profiled, over every capture in the corpus",
         "method": "cProfile around analyze.analyze_capture; read = pcap.iter_records, "
                   "decode = packet.parse, flows = flows.FlowTable.add, scoring = the rest "
@@ -93,25 +97,74 @@ def run(captures: str) -> dict:
     }
 
 
+def _git_commit() -> str:
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
+def merge_runs(fresh: dict) -> dict:
+    """Publish the median of the runs recorded so far, and how far they spread.
+
+    A profiled run of this corpus takes about 35 seconds and its stage shares move by
+    two or three points between runs on an unchanged box, so a single run cannot
+    support a one-decimal claim. Each invocation appends its run to the file; the
+    published figures are the median run's, and the spread travels beside them.
+    """
+    previous = []
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as fh:
+                previous = json.load(fh).get("runs_detail", [])
+        except (ValueError, OSError):
+            previous = []
+    runs = (previous + [{"total_s": fresh["total_s"], "share": fresh["share"]}])[-5:]
+    ordered = sorted(runs, key=lambda r: r["total_s"])
+    median = ordered[len(ordered) // 2]
+    spread = {}
+    for stage in ("read", "decode", "flows", "scoring"):
+        values = [r["share"][stage] for r in runs]
+        spread[stage] = round((max(values) - min(values)) * 100, 1)
+    fresh["runs"] = [r["total_s"] for r in runs]
+    fresh["runs_detail"] = runs
+    fresh["median_run_s"] = median["total_s"]
+    fresh["share_spread_pp"] = spread
+    fresh["share"] = median["share"]
+    return fresh
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--captures", default=os.environ.get("BH_CAPTURES", "/tmp/corpus"))
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    fresh = run(args.captures)
+    fresh = merge_runs(run(args.captures))
     if args.check:
         with open(OUT, encoding="utf-8") as fh:
             committed = json.load(fh)
-        if committed != fresh:
-            print("drift: results/profile.json no longer matches the engine")
-            return 1
-        print("profile matches the engine (%d captures)" % fresh["captures"])
-        return 0
+        problems = []
+        if committed.get("captures") != fresh["captures"]:
+            problems.append("captures: committed %s, this run %s" % (committed.get("captures"), fresh["captures"]))
+        if committed.get("packets") != fresh["packets"]:
+            problems.append("packets: committed %s, this run %s" % (committed.get("packets"), fresh["packets"]))
+        for stage, value in fresh["share"].items():
+            was = committed.get("share", {}).get(stage)
+            # shares move a point or two between runs; a structural change moves them further
+            if was is None or abs(was - value) > 0.03:
+                problems.append("%s share: committed %s, this run %s" % (stage, was, value))
+        for problem in problems:
+            print("drift: " + problem)
+        print("%d capture(s), %d stage share(s) compared, %d problem(s)"
+              % (fresh["captures"], len(fresh["share"]), len(problems)))
+        return 1 if problems else 0
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(fresh, fh, indent=1)
         fh.write("\n")
-    print("\ntotal %.1fs over %d captures, %d packets" % (fresh["total_s"], fresh["captures"], fresh["packets"]))
-    print("shares:", fresh["share"])
+    print("\nmedian run %.1fs over %d captures, %d packets; runs %s"
+          % (fresh["median_run_s"], fresh["captures"], fresh["packets"], fresh["runs"]))
+    print("shares:", fresh["share"], "spread pp:", fresh["share_spread_pp"])
     return 0
 
 
