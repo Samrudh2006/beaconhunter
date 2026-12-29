@@ -58,6 +58,9 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 .chart{margin:20px 0 0;border:1px solid var(--line);background:var(--card);padding:12px 12px 8px}
 .chart img{display:block;width:100%;height:auto}
 .chart figcaption{font:11px/1.55 var(--mono);color:var(--muted);margin-top:8px}
+.term{margin:16px 0 0;background:#0c1a2e;color:#e8eefb;border:1px solid var(--line2);padding:16px;overflow:auto;font:11px/1.7 var(--mono);white-space:pre;tab-size:2}
+.term b{color:#9DB6DE;font-weight:500}
+.term i{color:#93a4bd;font-style:normal}
 @media (max-width:900px){.hero{display:flex;flex-direction:column;gap:22px}.hero-copy{gap:12px}}
 
 /* --- mechanisms: one technique, one consequence, one proof --- */
@@ -304,6 +307,14 @@ section.stats{display:flex;flex-wrap:wrap}
     <h2>Run it on your own capture</h2>
     <p><code>python -m beaconhunter analyze capture.pcap</code> scores one capture and prints the findings with their components. <code>python -m beaconhunter eval --captures DIR</code> reproduces the table above from the committed per-capture results, and the nightly workflow re-derives every number in the README from the captures themselves.</p>
     <p>It fails honestly: a malformed capture, a missing intel table or an unsupported link type is reported with what it could not do, rather than producing an empty result that looks clean.</p>
+  
+    <pre class="term"><b>$ python -m beaconhunter analyze examples/sample-beacon.pcap</b>
+sample-beacon.pcap  (23m, 0.0 MB, 144 packets, 24 flows, 10.0.0.5)
+  coverage: 1 destination scored as check-in candidate
+  beacons (1 of 1 candidate destination at or above 55.0)
+  score  client          server           port method    events interval  jitter tier   context
+   70.1  10.0.0.5        203.0.113.9       443 reconnect     24     60.0    0.0% medium
+<i>one finding, 70.1, from a 144-packet fixture - the same engine the console runs</i></pre>
   </div></section>
 
   <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
