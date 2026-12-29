@@ -35,9 +35,14 @@ function tabNote(tab, counts) {
   if (!total) return "";
   var here = counts[tab] || 0;
   var others = TAB_ORDER.filter(function (k) { return k !== tab && (counts[k] || 0) > 0; });
-  if (!others.length) return "";
+  // Say it whenever the console did not open on the tab it opens by default, and
+  // whenever more than one tab has rows - the reader should never have to work out
+  // why they are looking at DNS tunnels.
+  if (tab === "beacons" && !others.length) return "";
   return "opened on " + TAB_LABEL[tab] + ": that is where " + here +
-    (here === 1 ? " finding is" : " findings are") + " in this capture";
+    (here === 1 ? " finding is" : " findings are") + " in this capture" +
+    (others.length ? " (" + others.map(function (k) { return TAB_LABEL[k]; }).join(" and ") +
+      " also " + (others.length === 1 ? "has rows" : "have rows") + ")" : "");
 }
 
 if (typeof module !== "undefined" && module.exports) {

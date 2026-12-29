@@ -92,9 +92,10 @@ def main() -> int:
                                 % (row["id"], row["total"], row["tab"]))
             others = [k for k in ("beacons", "sessions", "dns")
                       if k != row["tab"] and (row["counts"].get(k) or 0) > 0]
-            if others and not row["note"]:
-                problems.append("%s opens on %s without saying so, while %s also has rows"
-                                % (row["id"], row["tab"], ", ".join(others)))
+            if (others or row["tab"] != "beacons") and not row["note"]:
+                problems.append("%s opens on %s without saying so%s"
+                                % (row["id"], row["tab"],
+                                   (", while %s also has rows" % ", ".join(others)) if others else ""))
         elif row["tab"] != "beacons":
             problems.append("%s has no finding anywhere, so it must keep the plain empty state on "
                             "beacons, not open on %s" % (row["id"], row["tab"]))
