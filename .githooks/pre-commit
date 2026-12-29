@@ -8,3 +8,7 @@
 #   git config core.hooksPath .githooks    # once per clone; it was /dev/null in this one
 set -e
 python3 scripts/check_staged.py --intends-all
+# And the identity this commit would carry, before the commit exists rather than after the
+# push: a typo in the name is invisible until somebody reads the commit back, which is how
+# one reached the remote and had to be amended.
+python3 scripts/check_commit_identity.py --staged-identity
