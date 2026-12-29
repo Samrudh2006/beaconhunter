@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "beaconhunter", "web")
@@ -236,6 +237,14 @@ def main() -> None:
     # copy the site serves, so neither can quote yesterday's numbers.
     write_facts_block(block, os.path.join(WEB, "index.html"))
     write_facts_block(block, os.path.join(OUT, "index.html"))
+
+    # The pages name the commit their numbers came from. This runs here rather than
+    # by hand because this script regenerates docs/demo/index.html from a template
+    # that cannot carry the stamp itself: a build that skipped the stamp left the
+    # console page unstamped and the sweep red.
+    import subprocess as _subprocess
+    _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "stamp_data_commit.py")],
+                    check=False)
 
     print("static demo -> docs/demo (%d captures, engine %d KB); structured data from "
           "results/eval.json + results/bench.json" % (

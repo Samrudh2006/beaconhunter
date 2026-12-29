@@ -293,6 +293,8 @@ section.stats{display:flex;flex-wrap:wrap}
     <h2>The 13 false positives, named</h2>
     <p>Eleven are unnamed addresses on the CIC working hours that repeat on a fixed interval: <code>72.21.91.29</code>, <code>23.208.92.71</code>, <code>64.34.226.94</code>, <code>104.27.175.43</code>, <code>23.194.108.45</code>, <code>124.39.4.138</code>, <code>65.39.202.99</code>, <code>52.84.26.228</code>, <code>104.28.6.120</code>, <code>104.28.12.116</code>. Two more are Windows telemetry endpoints on the 2024-06-17 capture whose names never appear in their own traffic. None is malware.</p>
     <p>Two public classifications were measured against them and neither ships. The ranges Cloudflare and Fastly publish for themselves cover 1 of the 13 and 0 of the 10 true positives; PeeringDB's <code>Content</code> class holds 4 true positives for 4 false positives, because it calls a VPS host and a CDN edge the same thing. Suppressing CDN-fronted traffic to remove one finding would hide a C2 fronted by the same CDN, so the rule was measured and refused. The audit is committed as <code>scripts/destination_class_audit.py</code> with its output.</p>
+  
+    <figure class="chart"><img src="demo/charts/false-positives.svg?c=ce9e72e0918d" alt="Bar chart, one row per capture, split into false positives in orange and true positives in green: the CIC Monday working hours capture carries 7 false positives, the CIC Tuesday capture 2, Matanbuchus 2, and seven malware captures one true positive each." loading="lazy"><figcaption>every flagged finding by capture, split true and false, from results/destination_class_audit.json</figcaption></figure>
   </div></section>
 
   <section id="limits"><div class="rtype">LIMITS</div><div>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" width="760" height="396" role="img" aria-label="Flagged findings per capture, split into true and false positives">
+<rect width="760" height="396" fill="#0c1a2e"/>
+<text x="0" y="20" fill="#e8eefb" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600">Where the false positives come from</text>
+<text x="0" y="38" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9.5">21 flagged findings across 11 captures: 11 false, 10 true, from results/destination_class_audit.json</text>
+<text x="0" y="75" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">cic-ids2017-monday-prefix</text>
+<rect x="300.0" y="66" width="330.0" height="12" fill="#E08A5C"/>
+<text x="635.0" y="75" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">7</text>
+<text x="0" y="101" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">cic-ids2017-tuesday-prefix</text>
+<rect x="300.0" y="92" width="94.3" height="12" fill="#E08A5C"/>
+<text x="399.3" y="101" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">2</text>
+<text x="0" y="127" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2024-06-17-matanbuchus</text>
+<rect x="300.0" y="118" width="94.3" height="12" fill="#E08A5C"/>
+<text x="399.3" y="127" fill="#E08A5C" font-family="ui-monospace,monospace" font-size="9.5">2</text>
+<text x="0" y="153" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-01-29-njrat</text>
+<rect x="300.0" y="144" width="94.3" height="12" fill="#7FD1B9"/>
+<text x="399.3" y="153" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">2</text>
+<text x="0" y="179" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-03-12-remcos</text>
+<rect x="300.0" y="170" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="179" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<text x="0" y="205" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-05-22-netsupport</text>
+<rect x="300.0" y="196" width="94.3" height="12" fill="#7FD1B9"/>
+<text x="399.3" y="205" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">2</text>
+<text x="0" y="231" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-05-27-netsupport</text>
+<rect x="300.0" y="222" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="231" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<text x="0" y="257" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-08-06-remcos</text>
+<rect x="300.0" y="248" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="257" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<text x="0" y="283" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-09-08-xworm</text>
+<rect x="300.0" y="274" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="283" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<text x="0" y="309" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-11-16-netsupport</text>
+<rect x="300.0" y="300" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="309" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<text x="0" y="335" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="10">mta-2026-12-09-smartapesg</text>
+<rect x="300.0" y="326" width="47.1" height="12" fill="#7FD1B9"/>
+<text x="352.1" y="335" fill="#7FD1B9" font-family="ui-monospace,monospace" font-size="9.5">1</text>
+<rect x="0" y="370" width="9" height="9" fill="#E08A5C"/>
+<text x="14" y="378" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9.5">false positive</text>
+<rect x="110" y="370" width="9" height="9" fill="#7FD1B9"/>
+<text x="124" y="378" fill="#93a4bd" font-family="ui-monospace,monospace" font-size="9.5">true positive</text>
+</svg>
