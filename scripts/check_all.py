@@ -67,6 +67,8 @@ def guards() -> list:
         # The shared SVG check reads HEAD, so a picture's numbers are checked as the
         # commit states them; docs/svg-claims.json names the figures it draws.
         ("check_svg_claims.py", ["--repo", "."]),
+        # The pages name the commit their numbers came from; this fails when they lag results/.
+        ("stamp_data_commit.py", ["--check"]),
     ]
     # check_staged.py is deliberately not here: it exists for the moment before a
     # commit, and in a clean sweep it would have nothing to compare. It runs from
