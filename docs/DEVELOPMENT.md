@@ -1337,3 +1337,32 @@ which is empty". The first version of the guard had the same blind spot as the b
 it computed a capture's total from the tabs the rule walks, so a rule that forgot a
 detector made the capture look empty - and that is fixed too: the total covers every
 detector the console scores.
+
+## The three shared checks from soc-suite
+
+Installed in `scripts/`, each kept as it arrived unless this repository needed something
+different, and each wired only where it can actually check.
+
+`check_staged.py` runs in the sweep as `--intends-all`. It prints the `core.checkStat`
+value it read, then compares `git hash-object` against HEAD's blob per file, so a
+same-size edit that git's stat cache skipped is visible as "byte-identical to HEAD, so
+the commit cannot change it" instead of as a clean tree. With no files named it says it
+has nothing to say, which is why the sweep passes it the list.
+
+`check_svg_claims.py` runs as `--repo . --ref WORKTREE`. The shared script reads the SVGs
+and `results/figures.json` at `origin/main`, which answers for yesterday's file and would
+miss exactly the picture edited but not yet committed, so a WORKTREE mode was added and
+the sweep uses it. `docs/svg-claims.json` claims the six figures the README header draws.
+Proved by changing the drawn precision to 0.660: `STALE docs/img/beaconhunter-header.svg:
+claims 'Combined precision' = '0.656' and does not draw '0.656'` and the matching
+`UNCLAIMED`. The charts under `docs/charts` and `docs/demo/charts` stay advisory - 22
+SVGs, 13 numbers checked - and the check prints each unclaimed picture rather than
+counting it.
+
+`check_readme_numbers.py` is installed as `scripts/readme_numbers_report.py` and is not in
+the sweep. Its first run examined nothing and said so, and the reason is worth keeping:
+the README's results table names its source in the paragraph above it and its rows are
+aggregates no single field in `results/eval.json` holds, so there is nothing to point a
+row at. `docs/readme-check-findings.md` records that, and what would make it checkable.
+Wiring it now would put a check in the sweep that cannot check, which is the failure all
+three of these exist to catch.

@@ -56,17 +56,28 @@ def guards() -> list:
     for path in _python_files("render_*.py"):
         if _supports(path, "--check"):
             found.append((path, ["--check"]))
-    # Two checks the workflows run that the globs above miss, because their names
-    # say what they build rather than what they check. Before they were here, a
-    # local "all guards pass" was a narrower claim than the CI job it stood in
-    # for: stamp_facts.py --check failed in CI on a commit this run called green.
-    # scripts/check_ci_parity.py reads the workflows and fails if that happens
-    # again, so the next such script is caught by a guard rather than by CI.
-    for name in ("stamp_facts.py", "measure_telemetry_gate.py"):
+    # Checks the globs above miss or would run without the arguments they need,
+    # named with those arguments here. Before this list existed a local "all guards
+    # pass" was a narrower claim than the CI job it stood in for: stamp_facts.py
+    # --check failed in CI on a commit this run called green. check_ci_parity.py
+    # reads the workflows and fails if that happens again.
+    explicit = [
+        ("stamp_facts.py", ["--check"]),
+        ("measure_telemetry_gate.py", ["--check"]),
+        # The staging check needs the list of files a commit intends to change; with
+        # no list it can only report that it has nothing to say, which reads as a
+        # pass. --intends-all is the honest sweep-time form.
+        ("check_staged.py", ["--intends-all"]),
+        # Read the pictures and the figures from the working tree, not from
+        # origin/main: a picture edited but not yet committed is the one at risk.
+        ("check_svg_claims.py", ["--repo", ".", "--ref", "WORKTREE"]),
+    ]
+    by_path = {path: extra for path, extra in found}
+    for name, extra in explicit:
         path = os.path.join(ROOT, "scripts", name)
-        if os.path.exists(path) and (path, ["--check"]) not in found:
-            found.append((path, ["--check"]))
-    return found
+        if os.path.exists(path):
+            by_path[path] = extra
+    return sorted(by_path.items())
 
 
 def _floor() -> int:
