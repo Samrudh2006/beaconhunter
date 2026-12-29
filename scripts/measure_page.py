@@ -102,21 +102,30 @@ function lastPainted(el, limitBottom){var best=el.getBoundingClientRect().top;va
   if(!own.trim()&&!paints(k)&&!k.querySelector('img,svg,canvas,hr'))continue;
   var r=k.getBoundingClientRect();if(r.height<2)continue;if(r.bottom>best)best=r.bottom}
  return Math.min(best, limitBottom)}
-out.columns=[];
+out.columns=[];out.gridsSeen=0;
 var grids=document.querySelectorAll('main section, main, footer, .mech, .stats, .chain, .hero');
 for(var g=0;g<grids.length;g++){var gr=grids[g];var gcs=getComputedStyle(gr);
  if(gcs.display.indexOf('grid')<0&&gcs.display!=='flex')continue;
  var grr=gr.getBoundingClientRect();if(grr.width<200)continue;
  var kids=[],spanning=0;
+ // A grid with two or more tracks has columns whatever their widths, so nothing
+ // is skipped there. Only in a flex row is a child wider than two thirds of the
+ // row treated as spanning rather than sitting beside the others.
+ var tracks=(gcs.gridTemplateColumns||'').split(' ').filter(function(t){return t&&t!=='none'}).length;
  for(var i=0;i<gr.children.length;i++){var k=gr.children[i];var r=k.getBoundingClientRect();if(r.width<8||r.height<8)continue;
-  if(r.width>grr.width*0.66){spanning++;continue}
-  kids.push({el:k,r:r,paint:paints(k)})}
+  if(tracks<2&&r.width>grr.width*0.66){spanning++;continue}
+  kids.push({el:k,r:r,paint:paints(k),text:(k.innerText||'').trim().length,visual:!!k.querySelector('img,svg,table,pre')})}
  if(kids.length<2)continue;
+ out.gridsSeen++;
  var trail=[],bottoms=[];
  for(var i=0;i<kids.length;i++){var k=kids[i];var lp=lastPainted(k.el, k.r.bottom);var empty=Math.round(k.r.bottom-lp);
   bottoms.push(Math.round(lp));
   if(k.paint&&empty>60)trail.push({sel:name(k.el),empty:empty})}
- var imb=Math.round(Math.max.apply(null,bottoms)-Math.min.apply(null,bottoms));
+ // A label rail - one short word beside the content it labels - is the layout doing
+ // its job, so it is not a column for this measure.
+ var colB=[];
+ for(var i=0;i<kids.length;i++){if(kids[i].text<=16&&!kids[i].visual)continue;colB.push(bottoms[i])}
+ var imb=colB.length>1?Math.round(Math.max.apply(null,colB)-Math.min.apply(null,colB)):0;
  if(trail.length||imb>60)out.columns.push({grid:name(gr),cells:kids.length,trailing:trail,imbalance:imb})}
 
 var pre=document.createElement('pre');pre.id='m';pre.textContent='MEASURE'+JSON.stringify(out)+'ENDMEASURE';document.body.appendChild(pre);
@@ -187,7 +196,7 @@ def summary(result: dict) -> str:
     for cv in result.get("cover", []):
         lines.append("  %-26s box %4d px, content %4d px (%d%% of height, %d%% of width)" % (cv["sel"], cv["h"], cv["contentH"], cv["coverH"], cv["coverW"]))
     cols = result.get("columns", [])
-    lines.append("column balance: %d grid(s) with a problem" % len(cols))
+    lines.append("column balance: %d grid(s) examined, %d with a problem" % (result.get("gridsSeen", 0), len(cols)))
     for c in cols:
         lines.append("  %-28s %d cells, imbalance %d px, trailing %s"
                      % (c["grid"], c["cells"], c["imbalance"], c["trailing"] or "none"))
