@@ -245,6 +245,8 @@ def main() -> None:
     import subprocess as _subprocess
     _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "stamp_data_commit.py")],
                     check=False)
+    _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "render_eval_table.py")],
+                    check=False)
 
     print("static demo -> docs/demo (%d captures, engine %d KB); structured data from "
           "results/eval.json + results/bench.json" % (

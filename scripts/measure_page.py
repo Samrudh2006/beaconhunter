@@ -84,6 +84,41 @@ for(var i=0;i<secs2.length;i++){var e=secs2[i];var cs2=getComputedStyle(e);var o
 out.textHidden=0;var allT=document.querySelectorAll('body *');
 for(var i=0;i<allT.length;i++){var e2=allT[i];var t2='';for(var j2=0;j2<e2.childNodes.length;j2++){if(e2.childNodes[j2].nodeType===3)t2+=e2.childNodes[j2].nodeValue}
  if(t2.trim().length<2)continue;var c2=getComputedStyle(e2);if(parseFloat(c2.opacity)<1&&parseFloat(c2.opacity)>0)out.textHidden++}
+
+// Column balance. Two things are measured, both from dangle's definition:
+//   trailing emptiness - space below the last painted thing inside a column's own
+//     box, counted only when that box paints something (a background different from
+//     its parent's, or a border), because a transparent stretched item is a row of
+//     equal-height cells doing its job;
+//   column imbalance - the region where only the taller column of a grid has
+//     content. A child wider than two thirds of the grid spans columns and is not a
+//     column, so it is skipped.
+function paints(el){var cs=getComputedStyle(el);var bg=cs.backgroundColor;var par=el.parentElement?getComputedStyle(el.parentElement).backgroundColor:'';
+ var border=(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);
+ return (bg && bg!=='rgba(0, 0, 0, 0)' && bg!==par) || border>0}
+function lastPainted(el, limitBottom){var best=el.getBoundingClientRect().top;var kids=el.querySelectorAll('*');
+ for(var i=0;i<kids.length;i++){var k=kids[i];var cs=getComputedStyle(k);if(cs.display==='none'||cs.visibility==='hidden')continue;
+  var own='';for(var j=0;j<k.childNodes.length;j++){if(k.childNodes[j].nodeType===3)own+=k.childNodes[j].nodeValue}
+  if(!own.trim()&&!paints(k)&&!k.querySelector('img,svg,canvas,hr'))continue;
+  var r=k.getBoundingClientRect();if(r.height<2)continue;if(r.bottom>best)best=r.bottom}
+ return Math.min(best, limitBottom)}
+out.columns=[];
+var grids=document.querySelectorAll('main section, main, footer, .mech, .stats, .chain, .hero');
+for(var g=0;g<grids.length;g++){var gr=grids[g];var gcs=getComputedStyle(gr);
+ if(gcs.display.indexOf('grid')<0&&gcs.display!=='flex')continue;
+ var grr=gr.getBoundingClientRect();if(grr.width<200)continue;
+ var kids=[],spanning=0;
+ for(var i=0;i<gr.children.length;i++){var k=gr.children[i];var r=k.getBoundingClientRect();if(r.width<8||r.height<8)continue;
+  if(r.width>grr.width*0.66){spanning++;continue}
+  kids.push({el:k,r:r,paint:paints(k)})}
+ if(kids.length<2)continue;
+ var trail=[],bottoms=[];
+ for(var i=0;i<kids.length;i++){var k=kids[i];var lp=lastPainted(k.el, k.r.bottom);var empty=Math.round(k.r.bottom-lp);
+  bottoms.push(Math.round(lp));
+  if(k.paint&&empty>60)trail.push({sel:name(k.el),empty:empty})}
+ var imb=Math.round(Math.max.apply(null,bottoms)-Math.min.apply(null,bottoms));
+ if(trail.length||imb>60)out.columns.push({grid:name(gr),cells:kids.length,trailing:trail,imbalance:imb})}
+
 var pre=document.createElement('pre');pre.id='m';pre.textContent='MEASURE'+JSON.stringify(out)+'ENDMEASURE';document.body.appendChild(pre);
 })();
 """
@@ -151,6 +186,11 @@ def summary(result: dict) -> str:
     lines.append("section fill:")
     for cv in result.get("cover", []):
         lines.append("  %-26s box %4d px, content %4d px (%d%% of height, %d%% of width)" % (cv["sel"], cv["h"], cv["contentH"], cv["coverH"], cv["coverW"]))
+    cols = result.get("columns", [])
+    lines.append("column balance: %d grid(s) with a problem" % len(cols))
+    for c in cols:
+        lines.append("  %-28s %d cells, imbalance %d px, trailing %s"
+                     % (c["grid"], c["cells"], c["imbalance"], c["trailing"] or "none"))
     lines.append("elements not fully opaque: %d (text elements partially transparent: %d)" % (len(result.get("hidden", [])), result.get("textHidden", 0)))
     for h in result.get("hidden", []):
         lines.append("  %-30s opacity %.2f vis %s top %d h %d" % (h["sel"], h["opacity"], h["vis"], h["top"], h["h"]))

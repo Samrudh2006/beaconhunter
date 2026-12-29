@@ -50,15 +50,31 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 .hero h1{font:500 34px/1.18 var(--sans) !important;color:var(--ink) !important;opacity:1 !important;max-width:26ch !important;letter-spacing:-.02em}
 .hero{margin-top:0}
 /* the hero is two cells, not a column of paragraphs auto-placed into a grid */
-.hero-copy{display:flex;flex-direction:column;gap:14px}
+.hero-copy{display:flex;flex-direction:column;gap:12px}
 .hero-copy > *{margin:0}
 .hero-copy h1{margin:0 0 4px}
 .shot{margin:0;border:1px solid var(--line2);background:var(--card);box-shadow:0 1px 0 var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot{display:block}
 .shot img{display:block;width:100%;height:auto}
 .shot figcaption{font:11px/1.5 var(--mono);color:var(--muted);padding:8px 8px;border-top:1px solid var(--line)}
 .chart{margin:20px 0 0;border:1px solid var(--line);background:var(--card);padding:12px 12px 8px}
 .chart img{display:block;width:100%;height:auto}
 .chart figcaption{font:11px/1.55 var(--mono);color:var(--muted);margin-top:8px}
+.cut{width:100%;border-collapse:collapse;margin:20px 0 8px;font:13px/1.5 var(--sans)}
+.cut caption{caption-side:bottom;text-align:left;font:11px/1.5 var(--mono);color:var(--muted);padding-top:10px}
+.cut th,.cut td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cut thead th{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line2)}
+.cut tbody th{font-weight:700;color:var(--ink)}
+.cut td{font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+@media (max-width:700px){
+ .cut thead{display:none}
+ .cut,.cut tbody,.cut tr,.cut th,.cut td{display:block;width:auto}
+ .cut tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ .cut tbody th{border:none;padding:0 0 6px}
+ .cut td{border:none;padding:2px 0;font-size:12px}
+ .cut td:before{content:attr(data-label) ": ";color:var(--muted);font-family:var(--mono)}
+}
 .term{margin:16px 0 0;background:#0c1a2e;color:#e8eefb;border:1px solid var(--line2);padding:16px;font:11px/1.7 var(--mono);white-space:pre;tab-size:2;overflow-x:auto;max-width:100%;min-width:0;contain:inline-size}
 .term b{color:#9DB6DE;font-weight:500}
 .term i{color:#93a4bd;font-style:normal}
@@ -203,6 +219,9 @@ section.stats{display:flex;flex-wrap:wrap}
   .hero p:nth-of-type(3){grid-column:1;grid-row:3}
   .hero p:nth-of-type(4){grid-column:2;grid-row:2}
 }
+/* the hero's two cells end on the same line; the figure fills its cell and the
+   screenshot crops from the top rather than leaving 88 px of nothing beside the copy */
+.hero{align-items:start}
 </style><meta name="beaconhunter-data" content="6d09af8">
 </head>
 <body>
@@ -221,11 +240,10 @@ section.stats{display:flex;flex-wrap:wrap}
       <p style="max-width:78ch;margin:16px 0 0;font:13px/1.6 var(--mono);color:var(--muted)">Upload a file, and <a href="https://samrudh2006.github.io/soc-suite/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">the SOC workspace page</a> runs the same engine in your browser and keeps nothing. The hosted case workspace that used to sit behind this link is offline while its backend is suspended.</p>
       <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font:500 13px/1 var(--sans);padding:12px 16px;background:var(--accent);color:#fff;text-decoration:none;border-radius:2px">Use now</a></p>
       <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
-      <p style="font:12px/1.6 var(--mono);color:var(--muted)">24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-27</p>
     </div>
     <figure class="shot">
       <picture><source media="(max-width: 700px)" srcset="img/console-390.png"><img src="img/console.png?c=8f7d66292570" width="1280" height="900" alt="The BeaconHunter console on the sample capture: the capture list on the left, the iodine DNS tunnel open on the right with one finding scored 76.7, and the header reading 21 of 22 C2 endpoints, 16 of 17 captures hit, precision 0.66, 1 of 1 DNS tunnels."></picture>
-      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7</figcaption>
+      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-27</figcaption>
     </figure>
   </section>
 
@@ -274,8 +292,22 @@ section.stats{display:flex;flex-wrap:wrap}
 
   <section id="measured"><div class="rtype">MEASURED</div><div>
     <h2>The measurement, and the benign traffic that set it</h2>
-    <p>In sample, at the shipped cutoffs of beacon 55 and session 50: 21 true positives, 11 false positives, 1 false negative, precision <b>0.656</b> and recall <b>0.955</b>. Each detector alone: beacons 10 TP / 11 FP (0.476 / 0.409), sustained sessions 18 TP / 0 FP (1.000 / 0.818), DNS tunnelling 1 of 1 capture with 3 benign false positives.</p>
-    <p>Held out, leave one capture out and choose the cutoff on the other 23: 21 true positives, 11 false positives, 1 false negatives, precision <b>0.656</b>, recall <b>0.955</b>, F1 <b>0.778</b>. The beacon detector alone is 9 TP / 11 FP held out (0.450 / 0.409), which is the honest size of it: most of the recall in the combined row is the session detector.</p>
+    <p>At the shipped cutoffs the combined row is 21 true positives, 11 false positives, 1 false negative, precision <b>0.656</b> and recall <b>0.955</b>; chosen on the other twenty-three captures and repeated over 24 folds it is the same, F1 <b>0.778</b>. Every detector is scored alone first, then together. The table below is written from the result files by <span class="mono">scripts/render_eval_table.py</span>, so it cannot drift from them.</p>
+    <!-- eval-table:start -->
+    <table class="cut">
+      <caption>results/eval.json, results/holdout.json and comparison/results.json</caption>
+      <thead><tr><th scope="col">scored alone</th><th scope="col">cutoff</th><th scope="col">endpoints found</th><th scope="col">flags</th><th scope="col">precision</th><th scope="col">recall</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Beacon detector alone</th><td data-label="cutoff">55</td><td data-label="endpoints found">9 of 22 endpoints</td><td data-label="flags">10 true, 11 false</td><td data-label="precision">0.476</td><td data-label="recall">0.409</td></tr>
+      <tr><th scope="row">Sustained sessions alone</th><td data-label="cutoff">50</td><td data-label="endpoints found">18 of 22 endpoints</td><td data-label="flags">18 true, 0 false</td><td data-label="precision">1.000</td><td data-label="recall">0.818</td></tr>
+      <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">3 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
+      <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 11 false, 1 missed</td><td data-label="precision">0.656</td><td data-label="recall">0.955</td></tr>
+      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">24 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 11 false, 1 missed</td><td data-label="precision">0.656</td><td data-label="recall">0.955</td></tr>
+      <tr><th scope="row">RITA v5 scoring, ported</th><td data-label="cutoff">50</td><td data-label="endpoints found">4 of 22 endpoints</td><td data-label="flags">272 false</td><td data-label="precision">0.014</td><td data-label="recall">0.182</td></tr>
+      </tbody>
+    </table>
+    <!-- eval-table:end -->
+    <p>The beacon detector alone is the small one: most of the recall in the combined row is the session detector. The held-out row is the same numbers as the in-sample row, which is the point of publishing both.</p>
     <p>The nearest free tool is <a href="https://github.com/activecm/rita" style="color:inherit;text-decoration:underline;text-underline-offset:2px">RITA v5</a>, the established open-source beacon detector. It is a Go program that imports captures into MongoDB, which this build environment cannot run, so the comparison here is a line-by-line port of its <code>analysis/beacons.go</code> (commit <code>bf1a126</code>) validated against RITA's own test vectors. On the same labelled endpoints, at RITA's <code>base</code> threshold of 50, the port scores 4 of 22 endpoints and raises 272 flags on endpoints that were not the labelled command and control: precision 0.014, recall 0.182, against 0.656 and 0.955 here. That is a port, not RITA in its intended deployment - it has none of RITA's whitelists and none of its six-hour window - so it is a fair comparison of the scoring rule on this corpus and not a verdict on the tool. <a href="COMPARISON.md">docs/COMPARISON.md</a> sets out the differences and the numbers per capture.</p>
     <p>The same captures were replayed through the live path, which emits a finding as each connection
       closes rather than at the end of the file. Of the 16 captures in <span class="mono">results/live.json</span>,
