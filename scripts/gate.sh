@@ -43,6 +43,12 @@ alive() {
   # name some unrelated live process reads as "still running" forever. The kernel's start
   # time for the process pins it - the same pid with a different start time is a different
   # process.
+  # A finished process can sit as a zombie until its parent reaps it, and a zombie still
+  # answers kill -0 and still carries its start time. It is not running, and a wrapper
+  # that called it running would refuse every later start.
+  local state
+  state="$(awk '{print $3}' "/proc/$pid/stat" 2>/dev/null)"
+  [ "$state" = "Z" ] && return 1
   now="$(awk '{print $22}' "/proc/$pid/stat" 2>/dev/null)"
   [ -n "$now" ] && [ "$now" = "$started" ]
 }
@@ -68,6 +74,11 @@ status() {
 }
 
 start() {
+  # A finished run left its code behind; that is a result, not a reason to refuse a new
+  # run. Only a live process blocks a start.
+  if [ -f "$CODE" ] && ! alive; then
+    rm -f "$CODE" "$PIDFILE"
+  fi
   if alive; then
     echo "already running: pid $(cut -d' ' -f1 "$PIDFILE")"
     return 2

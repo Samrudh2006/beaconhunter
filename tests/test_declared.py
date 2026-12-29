@@ -14,7 +14,7 @@ import pathlib
 import tempfile
 import unittest
 
-from beaconhunter import analyze, declared, export
+from beaconhunter import analyze, cli, declared, export
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "examples" / "sample-beacon.pcap"
@@ -173,6 +173,38 @@ class Loading(unittest.TestCase):
         self.assertEqual(1, len(d.entries))
         self.assertTrue(d.source.endswith(".json"))
         self.assertIsNone(declared.load(None))
+
+
+    def test_the_terminal_names_each_declared_finding_beside_the_ranking(self):
+        """The count says how many; these lines say which ones, so a reader can check it."""
+        import contextlib
+        import io
+
+        rows = [{"client": "192.168.10.16", "server": "64.34.226.94", "score": 62.0,
+                 "tier": "medium",
+                 "declared": {"declared_on": "2026-12-29", "source": "operator.json"}},
+                {"client": "192.168.10.14", "server": "52.84.26.228", "score": 67.3,
+                 "tier": "medium"}]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli._declared_notes(rows, "beacon")
+        text = out.getvalue()
+        self.assertIn("192.168.10.16 -> 64.34.226.94", text)
+        self.assertIn("declared by the operator on 2026-12-29, from operator.json "
+                      "- annotated, not suppressed", text)
+        self.assertNotIn("52.84.26.228", text,
+                         "a finding that was not declared was named as declared")
+        # No score, no verdict word: the note sits beside the ranking, it does not restate it.
+        self.assertNotIn("62.0", text)
+
+    def test_an_undeclared_ranking_prints_no_declaration_lines(self):
+        import contextlib
+        import io
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli._declared_notes([{"client": "a", "server": "b", "score": 60.0}], "beacon")
+        self.assertEqual("", out.getvalue())
 
 
 if __name__ == "__main__":

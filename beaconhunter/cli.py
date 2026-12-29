@@ -189,18 +189,21 @@ def _print_capture(result: dict, min_score: float) -> None:
             print("  %5.1f  %-15s %-15s %5d %-9s %6d %8.1f %6.1f%% %-6s %s"
                   % (b["score"], b["client"], b["server"], b["server_port"], b["method"],
                      b["events"], b["interval_median"], b["jitter_pct"], b["tier"], ctx[:38]))
+    _declared_notes(beacons, "beacon")
     if sessions:
         print("  sustained sessions")
         for s in sessions[:6]:
             print("  %5.1f  %-15s %-15s %5d  %9s pkts  %8s  %s"
                   % (s["score"], s["client"], s["server"], s["server_port"], _count(s["packets"]),
                      _fmt_span(s["duration_s"]), "; ".join(s["reasons"][:2])[:60]))
+    _declared_notes(sessions, "session")
     if tunnels:
         print("  DNS tunnels")
         for t in tunnels[:5]:
             print("  %5.1f  %-15s %-30s %8s queries  %8s unique  %.1f%% TXT"
                   % (t["score"], t["client"], t["domain"], _count(t["queries"]), _count(t["unique_names"]),
                      100 * t["txt_share"]))
+    _declared_notes(tunnels, "dns tunnel")
     quic = result.get("quic") or {}
     if quic.get("flows"):
         versions = ", ".join(quic.get("versions") or []) or "unknown version"
@@ -212,6 +215,27 @@ def _print_capture(result: dict, min_score: float) -> None:
     if result.get("ja3s"):
         print("  server fingerprints (JA3S): %d distinct" % len(result["ja3s"]))
     print()
+
+
+def _declared_notes(rows, kind):
+    """The operator's declaration, said beside the findings it covers.
+
+    The two-count line above says how many findings sit on declared infrastructure; this
+    says which ones, in the row's own terms, so a reader can check the claim against the
+    table rather than take the count on trust. Nothing is removed and no score moves -
+    the note is printed after the ranking, not in place of it.
+    """
+    declared = [row for row in rows or [] if row.get("declared")]
+    if not declared:
+        return
+    print("  declared, annotated and not suppressed (%s):" % kind)
+    for row in declared:
+        note = row["declared"]
+        where = "%s -> %s" % (row.get("client") or row.get("host") or "?",
+                              row.get("server") or row.get("domain") or "?")
+        print("    %s  declared by the operator on %s, from %s - annotated, not suppressed"
+              % (where, note.get("declared_on") or "an unrecorded date",
+                 note.get("source") or "a declarations file"))
 
 
 DEMO_NOTE = (
