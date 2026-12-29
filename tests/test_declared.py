@@ -1,0 +1,104 @@
+"""Declared infrastructure annotates findings and changes no published number.
+
+The property that makes this feature safe is not that it works, it is that declaring
+a host cannot move a rate: the tool's whole argument is that a quiet number is a
+measured one, and a list nobody can audit from the page would break that. These tests
+hold the line - the same capture analysed with and without declarations must produce
+the same scores, the same flagged counts and the same ordering.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import tempfile
+import unittest
+
+from beaconhunter import analyze, declared
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIXTURE = ROOT / "examples" / "sample-beacon.pcap"
+
+
+def declarations(entries):
+    return declared.Declarations(entries, source="test.json")
+
+
+class Matching(unittest.TestCase):
+    def test_a_host_alone_matches_any_destination(self):
+        d = declarations([{"host": "10.0.0.5", "note": "workstation"}])
+        self.assertIsNotNone(d.match("10.0.0.5", "203.0.113.9"))
+        self.assertIsNone(d.match("10.0.0.6", "203.0.113.9"))
+
+    def test_a_destination_alone_matches_any_host(self):
+        d = declarations([{"destination": "203.0.113.9"}])
+        self.assertIsNotNone(d.match("10.9.9.9", "203.0.113.9"))
+        self.assertIsNone(d.match("10.9.9.9", "203.0.113.10"))
+
+    def test_a_pair_matches_only_together(self):
+        d = declarations([{"host": "10.0.0.5", "destination": "203.0.113.9"}])
+        self.assertIsNotNone(d.match("10.0.0.5", "203.0.113.9"))
+        self.assertIsNone(d.match("10.0.0.5", "203.0.113.10"))
+        self.assertIsNone(d.match("10.0.0.6", "203.0.113.9"))
+
+    def test_an_empty_entry_is_refused(self):
+        with self.assertRaises(ValueError):
+            declarations([{"note": "nothing to match"}])
+
+
+class AnnotationChangesNothing(unittest.TestCase):
+    def setUp(self):
+        self.plain = analyze.analyze_capture(str(FIXTURE), min_score=50.0)
+        self.decl = declarations([{"host": self.plain["monitored_hosts"][0],
+                                   "note": "the analyst's own workstation",
+                                   "declared_on": "2026-12-29"}])
+        self.annotated = analyze.analyze_capture(str(FIXTURE), min_score=50.0, declared=self.decl)
+
+    def test_scores_are_identical(self):
+        self.assertEqual([b["score"] for b in self.plain["beacons"]],
+                         [b["score"] for b in self.annotated["beacons"]])
+
+    def test_flagged_counts_are_identical(self):
+        self.assertEqual(self.plain["flagged_beacons"], self.annotated["flagged_beacons"])
+        self.assertEqual(self.plain["flagged_sessions"], self.annotated["flagged_sessions"])
+        self.assertEqual(self.plain["flagged_dns"], self.annotated["flagged_dns"])
+
+    def test_every_finding_is_still_there(self):
+        self.assertEqual(len(self.plain["beacons"]), len(self.annotated["beacons"]))
+        self.assertEqual([b["server"] for b in self.plain["beacons"]],
+                         [b["server"] for b in self.annotated["beacons"]])
+
+    def test_the_matching_finding_is_annotated_with_who_and_when(self):
+        hit = [b for b in self.annotated["beacons"] if b.get("declared")]
+        self.assertTrue(hit, "nothing was annotated")
+        note = hit[0]["declared"]
+        self.assertEqual("2026-12-29", note["declared_on"])
+        self.assertEqual("the analyst's own workstation", note["note"])
+        self.assertEqual("test.json", note["source"])
+
+    def test_the_artifact_carries_the_declared_list(self):
+        summary = self.annotated["declared"]
+        self.assertEqual(1, len(summary["entries"]))
+        self.assertIn("not suppressed", summary["note"])
+
+    def test_a_declaration_matching_nothing_changes_nothing(self):
+        d = declarations([{"destination": "198.51.100.7"}])
+        result = analyze.analyze_capture(str(FIXTURE), min_score=50.0, declared=d)
+        self.assertEqual(0, result["declared"]["findings_annotated"])
+        self.assertEqual([b["score"] for b in self.plain["beacons"]],
+                         [b["score"] for b in result["beacons"]])
+
+
+class Loading(unittest.TestCase):
+    def test_a_file_loads_and_keeps_its_source_name(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump([{"host": "10.0.0.5", "note": "mine"}], fh)
+            path = fh.name
+        d = declared.Declarations.load(path)
+        self.assertEqual(1, len(d.entries))
+        self.assertTrue(d.source.endswith(".json"))
+        self.assertIsNone(declared.load(None))
+
+
+if __name__ == "__main__":
+    unittest.main()

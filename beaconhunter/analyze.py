@@ -435,6 +435,7 @@ def analyze_capture(
     baseline: bool = False,
     anomaly: bool = False,
     enrich: bool = False,
+    declared=None,
 ) -> dict:
     started = time.time()
     ingest_started = time.perf_counter()
@@ -982,4 +983,8 @@ def analyze_capture(
         "tcp_flows": tcp_flows,
         "tcp_flows_with_handshake": tcp_with_handshake,
     }
+    if declared is not None:
+        # The operator's own infrastructure is annotated, never suppressed: a declared
+        # finding keeps its score and its place, so no published rate depends on a list.
+        declared.annotate(result)
     return result

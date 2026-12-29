@@ -14,7 +14,7 @@ import time
 from . import ingest, aggregate as aggregatemod
 from . import detector as detectormod
 from . import __version__
-from . import analyze, explain, asn, enrich as enrichmod, evaluate, export as exportmod, ionout, pcap, ticket as ticketmod, triage, watch as watchmod
+from . import analyze, declared as declaredmod, explain, asn, enrich as enrichmod, evaluate, export as exportmod, ionout, pcap, ticket as ticketmod, triage, watch as watchmod
 
 def data_dir() -> str:
     """Where the intel tables live: this repository's data/, or a user cache.
@@ -149,6 +149,19 @@ def _print_capture(result: dict, min_score: float) -> None:
         # where the detector found nothing, and the analyst cannot tell a
         # remembered benign from a miss.
         print("  %d finding(s) held back by a case marked benign" % result["suppressed"])
+    declared_summary = result.get("declared") or {}
+    if declared_summary:
+        # The count is printed twice on purpose: an operator who declares their own
+        # infrastructure still sees the whole number, and the declared part of it
+        # named separately rather than subtracted.
+        total_flagged = (result.get("flagged_beacons", 0) + result.get("flagged_sessions", 0)
+                         + result.get("flagged_dns", 0))
+        declared_flagged = sum(1 for key in ("beacons", "sessions", "dns_tunnels")
+                               for row in (result.get(key) or [])
+                               if row.get("declared") and row.get("score", 0) >= 50)
+        print("  %d finding(s) flagged, %d of them on infrastructure you declared%s"
+              % (total_flagged, declared_flagged,
+                 (" (%s)" % declared_summary.get("source")) if declared_summary.get("source") else ""))
     beacons = [b for b in result["beacons"] if b["score"] >= min_score]
     sessions = [s for s in result.get("sessions", []) if s["score"] >= 50]
     tunnels = [t for t in result.get("dns_tunnels", []) if t["score"] >= 50]
@@ -270,6 +283,7 @@ def cmd_analyze(args) -> int:
         print("beaconhunter: no popularity table at %s, so these scores are computed without "
               "the SNI and telemetry discount; `beaconhunter fetch-intel` downloads it"
               % DEFAULT_POPULAR, file=sys.stderr)
+    declared = declaredmod.load(getattr(args, "declared", None))
     results = []
     unreadable = 0
     for path in args.pcaps:
@@ -284,6 +298,7 @@ def cmd_analyze(args) -> int:
                 include_internal=args.include_internal,
                 baseline=args.baseline,
                 enrich=args.enrich,
+                declared=declared,
             )
         except pcap.PcapError as exc:
             print("beaconhunter: %s: %s" % (path, exc), file=sys.stderr)
@@ -854,6 +869,9 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--asn", default=DEFAULT_ASN if os.path.exists(DEFAULT_ASN) else None,
                    help="ip2asn TSV table (optionally .gz)")
     a.add_argument("--suppress", help="cases.json from `beaconhunter case`; suppressed findings are held back")
+    a.add_argument("--declared", metavar="PATH",
+                   help="JSON list of your own known-benign hosts and destinations; matches are "
+                        "annotated in the output and nothing is removed or re-scored")
     a.add_argument("--post", default="", metavar="URL",
                    help="post each finished capture to a case queue at this URL (off by default)")
     a.add_argument("--post-token-env", default=ingest.TOKEN_VAR, metavar="VAR",

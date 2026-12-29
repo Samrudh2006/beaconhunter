@@ -9,7 +9,7 @@
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**468 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**479 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -110,7 +110,7 @@ one, a directory, or a directory it follows - scores them, and writes findings
 and tickets. There is no database, no server and no dependency outside the
 Python standard library, so it runs where the captures are: a laptop, a
 container, or a CI job. What follows is a measurement of how well it does that
-on 18 public captures, not a feature list.
+on 24 public captures, not a feature list.
 
 ![A recorded session: analyse a capture, export the rule, write the ticket, decide the case, and the next run honouring that decision](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/demo/beaconhunter-session.gif)
 
@@ -119,6 +119,30 @@ One recorded terminal session, seven seconds, nothing edited:
 `analyze` on a capture, `export` the Sigma rule for the finding that crossed the
 line, writes the `ticket`, marks the endpoint benign with `case mark`, and shows
 the next `analyze --suppress` holding that finding back.
+
+### Your own infrastructure is annotated, not suppressed
+
+`analyze --declared my-infrastructure.json` takes a JSON list of the hosts and
+destinations you already know are yours:
+
+```json
+[
+  {"host": "10.20.4.7", "note": "backup server", "declared_on": "2026-12-29"},
+  {"destination": "storage.example.net", "note": "offsite backup", "declared_on": "2026-12-29"}
+]
+```
+
+A finding that matches keeps its score, keeps its place in the ranking, and gains a
+note saying who declared it and when. Nothing is removed, re-scored or hidden, the
+declared list travels inside the result so the artefact you hold contains the reason
+as well as the finding, and the run prints the flagged count twice - the whole number,
+and how much of it sits on infrastructure you declared.
+
+That is a deliberate limit rather than a missing feature. A list that removes alerts
+makes the headline rate depend on a file nobody can audit from the page; this tool's
+argument is that a quiet number has to be a measured one. `tests/test_declared.py`
+holds the line: the same capture analysed with and without declarations produces
+identical scores, identical flagged counts and identical ordering.
 
 **371 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
