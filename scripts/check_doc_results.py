@@ -82,6 +82,13 @@ def claims() -> list[tuple[str, str, list[str]]]:
             (live.get("parity") or {}).get("captures_with_identical_endpoint_sets", 0)),
     ]))
 
+    decl = load("results/declared.json")
+    out.append(("results/declared.json", "docs/facts.html", [
+        "%s findings annotated, %d of %d captures with identical flagged counts, %d ranking changes"
+        % (_num(decl.get("findings_annotated", 0)), decl.get("captures_with_identical_counts", 0),
+           decl.get("captures", 0), decl.get("ranking_changes", 0)),
+    ]))
+
     gate = load("results/telemetry_gate.json")
     gated = gate.get("gated", {})
     out.append(("results/telemetry_gate.json", "docs/FALSE-POSITIVES.md", [
