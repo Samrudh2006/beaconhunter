@@ -28,10 +28,10 @@ html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded
 .hero{display:block;padding:40px 0 26px}
 .hero .panel{margin-top:24px}
 .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:24px 0 6px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:14px 0}
-.node{flex:1 1 200px;padding:10px 18px;border-left:1px solid var(--line);position:relative}
+.node{flex:1 1 230px;padding:10px 16px;border-left:1px solid var(--line);position:relative}
 .node:first-child{border-left:none}
 .node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.node span{display:block;font:12.5px/1.5 var(--mono);margin-top:6px;color:var(--ink);word-break:break-all}
+.node span{display:block;font:12px/1.5 var(--mono);margin-top:6px;color:var(--ink);overflow-wrap:anywhere}
 .node i{display:block;font:11px/1.5 var(--mono);color:var(--muted);margin-top:4px;font-style:normal}
 .node:after{content:"\2192";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:13px;background:var(--paper);padding:0 2px}
 .node:last-child:after{display:none}
@@ -48,6 +48,17 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 /* hero h1 fix */
 .hero h1{font:500 34px/1.18 var(--sans) !important;color:var(--ink) !important;opacity:1 !important;max-width:26ch !important;letter-spacing:-.02em}
 .hero{margin-top:0}
+/* the hero is two cells, not a column of paragraphs auto-placed into a grid */
+.hero-copy{display:flex;flex-direction:column;gap:14px}
+.hero-copy > *{margin:0}
+.hero-copy h1{margin:0 0 2px}
+.shot{margin:0;border:1px solid var(--line2);background:var(--card);box-shadow:0 1px 0 var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font:11px/1.5 var(--mono);color:var(--muted);padding:7px 10px;border-top:1px solid var(--line)}
+.chart{margin:20px 0 0;border:1px solid var(--line);background:var(--card);padding:12px 12px 8px}
+.chart img{display:block;width:100%;height:auto}
+.chart figcaption{font:11px/1.55 var(--mono);color:var(--muted);margin-top:8px}
+@media (max-width:900px){.hero{display:flex;flex-direction:column;gap:22px}.hero-copy{gap:12px}}
 
 /* --- mechanisms: one technique, one consequence, one proof --- */
 .mech-hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;position:sticky;top:var(--hud-top,0);z-index:15;
@@ -60,11 +71,11 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 .mech-hud .live{margin-left:auto;text-transform:none;letter-spacing:0;color:var(--ink);white-space:nowrap}
 .mech-hud .narrow{display:none}
 .mech{list-style:none;margin:0;padding:0}
-.mech li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mech li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:4px 32px;padding:13px 0;border-bottom:1px solid var(--line)}
 .mech h3{font:600 24px/1.15 var(--sans);letter-spacing:-.01em;margin:0}
 .mech p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
 .mech .proof{font:11.5px/1.7 var(--mono);color:var(--muted);text-align:right;align-self:center}
-.mech .beat{padding:30px 0 26px}
+.mech .beat{padding:20px 0 16px}
 .mech .beat p{margin:0;font:600 clamp(20px,2.3vw,26px)/1.25 var(--sans);letter-spacing:-.01em;color:var(--ink);max-width:34ch}
 @media (max-width:820px){
  .mech li{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -198,22 +209,28 @@ section.stats{display:flex;flex-wrap:wrap}
 </div></header>
 
 <main class="wrap" id="top" tabindex="-1">
-<div class="chain" aria-label="the four facts a beacon finding is built from, drawn as a chain">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
+      <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 24 public captures, six of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
+      <p style="max-width:78ch;margin:14px 0 0;font:13px/1.6 var(--mono);color:var(--muted)">Upload a file, and <a href="https://samrudh2006.github.io/soc-suite/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">the SOC workspace page</a> runs the same engine in your browser and keeps nothing. The hosted case workspace that used to sit behind this link is offline while its backend is suspended.</p>
+      <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--accent);color:#fff;text-decoration:none;border-radius:2px">Use now</a></p>
+      <p class="cta-note" style="font:11.5px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
+      <p style="font:11.5px/1.6 var(--mono);color:var(--muted)">24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-27</p>
+    </div>
+    <figure class="shot">
+      <img src="img/console.png?c=8f7d66292570" width="1280" height="900" alt="The BeaconHunter console on the sample capture: the capture list on the left, the iodine DNS tunnel open on the right with one finding scored 76.7, and the header reading 21 of 22 C2 endpoints, 16 of 17 captures hit, precision 0.66, 1 of 1 DNS tunnels.">
+      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7</figcaption>
+    </figure>
+  </section>
+
+  <div class="chain" aria-label="the four facts a beacon finding is built from, drawn as a chain">
 <div class="node"><b>flow</b><span>10.1.22.101 &rarr; 185.14.92.102:443</span><i>one connection, 199 packets</i></div>
 <div class="node"><b>schedule</b><span>65 events, median gap 60.0 s</span><i>jitter 0.4% of the interval</i></div>
 <div class="node"><b>evidence</b><span>no SNI &middot; hosting ASN &middot; 240 B per check-in</span><i>nothing names the destination</i></div>
 <div class="node"><b>verdict</b><span>BEACON 85.1</span><i>above the 55 cutoff</i></div>
 </div>
-<p style="font:11px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is one real finding from the corpus (2026-08-06 Remcos), drawn as a chain. A finding needs a repeated schedule and the flow facts behind it; a schedule alone is printed with its components and can be read as ordinary traffic.</p>
-
-  <section class="hero">
-    <h1 style="font:500 34px/1.15 var(--sans);margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
-    <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 24 public captures, six of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
-    <p style="max-width:78ch;margin:14px 0 0;font:13px/1.6 var(--mono);color:var(--muted)">Upload a file, and <a href="https://samrudh2006.github.io/soc-suite/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">the SOC workspace page</a> runs the same engine in your browser and keeps nothing. The hosted case workspace that used to sit behind this link is offline while its backend is suspended.</p>
-    <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font:600 13px/1 var(--sans);padding:12px 18px;background:var(--accent);color:#fff;text-decoration:none;border-radius:2px">Use now</a></p>
-    <p class="cta-note" style="font:11.5px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
-    <p style="font:11.5px/1.6 var(--mono);color:var(--muted)">24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-27</p>
-  </section>
+  <p style="font:11px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is one real finding from the corpus (2026-08-06 Remcos), drawn as a chain. A finding needs a repeated schedule and the flow facts behind it; a schedule alone is printed with its components and can be read as ordinary traffic.</p>
 
   <section class="stats">
     <div class="stat"><b>0.656</b><span>precision on 32 flagged<br>findings, 21 TP / 11 FP</span></div>
@@ -226,6 +243,7 @@ section.stats{display:flex;flex-wrap:wrap}
     <h2>What it scores, and what it refuses</h2>
     <p>Five components make up a beacon score: regularity of the interval, volume of events, payload consistency, rarity of the destination for this host, and a per-host anomaly term. Penalties follow: fewer than eight events, coverage under 0.3, an interval over an hour, a destination contacted on five or more ports, and discounts for a name that belongs to a hyperscaler's own telemetry.</p>
     <p>Two things are refused before scoring rather than after: non-routable peers (link-local multicast, NTP by design) and findings whose client offered <code>h2</code> in its ALPN. That last one is a counted exclusion, not a filter: the capture result carries <code>exclusions.browser_stack.dropped</code>, and on the three CIC working-hours captures it drops 46 findings, 12 of which were above the cutoff. It costs a C2 that itself negotiates HTTP/2, and this corpus contains none.</p>
+    <figure class="chart"><img src="demo/charts/pipeline.svg?c=3a5b89168d24" alt="Pipeline diagram: pcap or pcapng into the record reader, then packet parsing, flows, the beacon, session, DNS and TLS detectors, and finally the scored finding." loading="lazy"><figcaption>the path a capture takes, drawn by scripts/charts.py from the module layout</figcaption></figure>
   </div></section>
 
   <section id="mechanisms"><div class="rtype">MECHANISMS</div><div>
@@ -262,6 +280,8 @@ section.stats{display:flex;flex-wrap:wrap}
       attention on nothing. A per-host-pair score computed over a finished dataset has no equivalent number:
       it is a property of the stream, not of the file.</p>
     <p>Six of the 24 captures are benign. Three are the publisher's own controls: two captures of a week of scans and probes against a web server, and one plain file download. Three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day. They are 2017 corporate traffic, which limits what the rate means, and they are the reason precision is 0.656 rather than the 0.9 the malware captures alone suggested.</p>
+  
+    <figure class="chart"><img src="demo/charts/per-capture.svg?c=4006a2d4f031" alt="Bar chart of labelled C2 endpoints per capture with the endpoints found, one row per capture, drawn from results/eval.json." loading="lazy"><figcaption>labelled C2 endpoints found per capture, from results/eval.json by scripts/charts.py</figcaption></figure>
   </div></section>
 
   <section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
@@ -276,6 +296,8 @@ section.stats{display:flex;flex-wrap:wrap}
     <p><b>22 endpoints is a small denominator.</b> One false positive moves precision by about two points; one missed endpoint moves recall by five. The corpus plan calls for 40 labelled endpoints, 30 malware captures and 20 benign before the number is worth quoting as a rate.</p>
     <p><b>The benign traffic is 2017.</b> Corporate working hours from eight years ago are not a modern network, and the ad-tech destinations that dominate the false positives have changed since.</p>
     <p><b>The held-out beacon row is 0.450.</b> Tuned on everything it is 0.476; the difference is the cost of choosing a cutoff, and it is published rather than smoothed.</p><p><b>A capture with no handshakes looks clean and is not.</b> Sessions are built from TCP handshake evidence, so a capture started mid-stream, trimmed, or reassembled into flows has no session boundaries: sixty-five check-ins to one address, sixty seconds apart, come back as <b>0 findings</b> with nothing said about the sessions that were never visible. The same traffic with a handshake and teardown per connection scores <b>69.0</b>, method reconnect. <code>scripts/measure_no_handshake.py</code> records all three shapes (<code>results/no_handshake.json</code>); the fixtures are constructed, not corpus traffic.</p>
+  
+    <figure class="chart"><img src="demo/charts/threshold-sweep.svg?c=699143f000a4" alt="Line chart of precision and recall against the beacon cutoff from 0 to 100, recomputed from the committed per-capture scores." loading="lazy"><figcaption>precision and recall against the cutoff, recomputed from the committed scores</figcaption></figure>
   </div></section>
 
   <section id="run"><div class="rtype">RUN</div><div>
