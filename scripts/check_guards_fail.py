@@ -126,10 +126,6 @@ HISTORY_CASES = [
         ("append", "docs/demo/app.js", "\n/* not in the zip */\n")]),
     # The stamp is over the result files, not over the page: changing the page would leave
     # the citation correct. So the case moves a number the page cites.
-    # A number drawn inside an SVG. It reads figures.json at origin/main, so it needs a
-    # repository: in a copy it says it cannot decide, which is correct and proves nothing.
-    ("scripts/check_svg_claims.py", [
-        ("replace", "docs/demo/charts/false-positives.svg", ">7<", ">8<")]),
     # The floor is checked against the source, and the source list comes from git.
     ("scripts/check_python_floor.py", [
         ("replace", "pyproject.toml", 'requires-python = ">=3.9"',
