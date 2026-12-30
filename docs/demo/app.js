@@ -417,7 +417,7 @@ function renderCapture() {
       <span class="chip">duration <b>${dur(d.duration_s)}</b></span>
       <span class="chip">hosts <b>${esc((d.monitored_hosts || []).join(", ") || "–")}</b></span>
       <span class="chip">findings <b>${flagged}</b></span>
-      ${d.timing ? `<span class="chip" title="measured on this capture, in this tab">ingest <b>${(d.timing.ingest_s || 0).toFixed(2)}s</b> · scoring <b>${(d.timing.scoring_s || 0).toFixed(2)}s</b></span>` : ""}
+      ${timingChip(d)}
       ${verdictChip(meta.id)}
       <button class="ghost" id="export-json" title="Download this capture's full analysis as JSON - the file beaconhunter export --json-path reads">${icon("export", 12)} export analysis</button>
     </div>
@@ -502,6 +502,16 @@ const SKIP_LABELS = {
   not_ipv4: "not IPv4",
   not_ip: "not IP",
 };
+
+function timingChip(d) {
+  // A timing is only evidence about the machine that produced it. The committed run file
+  // carries the maintainer's numbers, and this box's are a cold read on a loaded machine -
+  // 18.0 s beside a capture the reader did not run reads as a property of the capture, and
+  // they would compare it with their own. So the chip is shown only when the engine ran in
+  // this tab, where the number is about the reader's machine and they can act on it.
+  if (!d || !d.timing || state.provenance !== "tab") return "";
+  return `<span class="chip" title="measured in this tab, on this machine">ingest <b>${(d.timing.ingest_s || 0).toFixed(2)}s</b> · scoring <b>${(d.timing.scoring_s || 0).toFixed(2)}s</b></span>`;
+}
 
 function provenanceNote(d) {
   // Two results for one capture, and the reader has to know which one is on screen:

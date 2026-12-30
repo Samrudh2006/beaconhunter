@@ -286,6 +286,12 @@ def judge(observed, capture, pick_tab, route_tab):
     check((route.get("rows") or 0) >= 2,
           "route: the routed tab drew %s rows, so row 1 could not have been selected"
           % route.get("rows"))
+    # 1c. A committed result's timing is the maintainer's machine, not the reader's: it is not
+    # shown for the pre-analysed corpus, only for a capture the engine ran here.
+    check(route.get("timingChip") is False,
+          "route: the pre-analysed capture shows a timing chip (%r), which is a measurement of "
+          "the maintainer's machine shown beside a capture the reader did not run"
+          % route.get("timingChip"))
     check(route.get("hash") == route["fragment"],
           "route: the page rewrote the hash to %r" % route.get("hash"))
 

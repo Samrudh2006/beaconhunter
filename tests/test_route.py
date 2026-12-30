@@ -28,7 +28,7 @@ ROUTE_TAB = "dns"
 def case(name, fragment, capture_open=False, file="", empty=True, tab=None, tabs_active=1,
          selected=None, selected_count=0, rows=0, corpus=4, fresh=True, ready=True, faults=(),
          sel_bg=None, plain_bg=None, sel_bar=None, panel_top=None, panel_height=None,
-         panel_px=None, viewport_h=1000):
+         panel_px=None, viewport_h=1000, timing_chip=False):
     return {
         "name": name, "fragment": fragment, "url": "http://127.0.0.1:1/" + fragment,
         "ready": ready, "faults": list(faults), "fresh": fresh,
@@ -40,6 +40,7 @@ def case(name, fragment, capture_open=False, file="", empty=True, tab=None, tabs
         "selBg": sel_bg, "plainBg": plain_bg, "selBar": sel_bar,
         "panelTop": panel_top, "panelHeight": panel_height,
         "panelVisiblePx": panel_px, "viewportH": viewport_h,
+        "timingChip": timing_chip,
     }
 
 
@@ -154,6 +155,16 @@ class Fails(unittest.TestCase):
                                      plain_bg="rgba(0, 0, 0, 0)",
                                      sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset"))
         self.assertIn("no detail panel was drawn for the row the link selected", joined)
+
+    def test_a_timing_chip_on_a_capture_the_reader_did_not_run(self):
+        joined = problems(route=case("route", "#/console/cap-one/dns/1", capture_open=True,
+                                     file="one.pcap", empty=False, tab="dns", selected="1",
+                                     selected_count=1, rows=2, sel_bg="rgb(219, 230, 246)",
+                                     plain_bg="rgba(0, 0, 0, 0)",
+                                     sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset",
+                                     panel_top=544, panel_height=456, panel_px=456,
+                                     timing_chip=True))
+        self.assertIn("shows a timing chip", joined)
 
     def test_a_trailing_slash_that_changed_the_screen(self):
         joined = problems(**{"trailing-slash": case("trailing-slash", "#/console/cap-one/dns/1/",

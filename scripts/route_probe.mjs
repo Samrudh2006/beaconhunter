@@ -73,6 +73,7 @@ const SNAPSHOT = `(function(){
     selectedCount: document.querySelectorAll('#table-wrap tbody tr.sel').length,
     rows: document.querySelectorAll('#table-wrap tbody tr').length,
     corpus: document.querySelectorAll('#corpus .stat').length,
+    timingChip: !!document.querySelector('.chip[title^="measured in this tab"], .chip[title^="measured on this capture"]'),
     tableText: wrap ? (wrap.textContent || "").trim().slice(0, 120) : "",
     // What the selection looks like, not just that the class is on the row: a selected row
     // that renders at 1.07:1 against the page is a selection a reader cannot see.
