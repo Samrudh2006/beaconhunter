@@ -37,6 +37,11 @@ CALL = re.compile(r"python3?\s+scripts/([A-Za-z0-9_]+\.py)([^\n]*)")
 # being able to validate and exits non-zero, so running it here would be a red
 # build on every machine without the package. Each entry says why, and the
 # reason is checked below - an excuse that no longer holds is a failure.
+# The runner itself: tests.yml invokes it to run the whole suite with a profile, and it is
+# not a guard that check_all can run - it is check_all. Named here rather than special-cased
+# in the matcher so the exception is visible.
+RUNNER = "check_all.py"
+
 DECLARED = {
     "build_sbom.py": ("cyclonedx", "validates the SBOM with cyclonedx-python-lib, which CI installs"),
 }
@@ -52,6 +57,8 @@ def ci_checks() -> dict:
                 if not match:
                     continue
                 name, rest = match.group(1), match.group(2)
+                if name == RUNNER:
+                    continue          # the runner is not a guard; it runs them
                 if "--check" in rest or name.startswith("check_"):
                     found.setdefault(name, os.path.basename(path))
     return found

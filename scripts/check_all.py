@@ -82,6 +82,49 @@ def guards() -> list:
     return sorted(by_path.items())
 
 
+# A guard that cannot run in a given environment is named here, with the reason and the route
+# that runs it instead. Named, counted and printed - never silently dropped - because a guard
+# that disappears from a run is a green that covers less than it says. The ci profile is what
+# .github/workflows/tests.yml runs; the full profile is a local sweep.
+PROFILES = {
+    "full": {},
+    "ci": {
+        "scripts/check_route.py": (
+            "needs a Chrome binary, which the runner does not have",
+            "post-deploy by hand: scripts/check_route.py --url <the deployed demo>"),
+        "scripts/check_declared_console.py": (
+            "needs a Chrome binary, which the runner does not have",
+            "post-deploy by hand, beside check_route.py"),
+        "scripts/check_detection_canary.py": (
+            "needs the fetched corpus, which this job does not download",
+            "nightly.yml, which caches /tmp/bh-captures and fetches it"),
+        "scripts/check_readme_render.py": (
+            "makes HEAD requests to the cited URLs, and the job has no network budget for that",
+            "nightly.yml, which runs with network"),
+    },
+}
+
+
+def excluded_lines(profile: str, table: dict) -> list:
+    """The lines a profile prints for the guards it does not run, one per guard, by name."""
+    return ["skip %s  excluded from the %s profile: %s; runs in %s"
+            % (name, profile, why, route) for name, (why, route) in sorted(table.items())]
+
+
+def profile_exclusions(name: str, names) -> dict:
+    """The exclusions for a profile, refusing any that names a guard that is not there."""
+    if name not in PROFILES:
+        raise SystemExit("check_all: no profile called %r; known: %s"
+                         % (name, ", ".join(sorted(PROFILES))))
+    table = PROFILES[name]
+    missing = sorted(set(table) - set(names))
+    if missing:
+        raise SystemExit("check_all: the %s profile excludes %s, which is not a guard here. "
+                         "An exclusion that outlives its guard is an exemption nobody is "
+                         "checking." % (name, ", ".join(missing)))
+    return table
+
+
 def _floor() -> int:
     """The number of broken figures the self-test must reject in this repository.
 
@@ -104,7 +147,8 @@ def _tree_state() -> str:
         return ""
 
 
-def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = False) -> int:
+def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = False,
+            profile: str = "full") -> int:
     failures = 0
     ran = 0
     # A sweep that cannot finish inside one call is a sweep people stop running, and a
@@ -126,8 +170,14 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             fh.flush()
 
     before = _tree_state()
-    for path, extra in guards():
+    every = guards()
+    excluded = profile_exclusions(profile, [os.path.relpath(p, ROOT) for p, _x in every])
+    for line in excluded_lines(profile, excluded):
+        print(line)
+    for path, extra in every:
         name = os.path.relpath(path, ROOT)
+        if name in excluded:
+            continue
         if name in green:
             print("skip %s  green earlier in this run" % name)
             ran += 1
@@ -190,7 +240,13 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     # fewer checks. Raise the floor when a guard is added; a run below it fails.
     with open(CONFIG, encoding="utf-8") as fh:
         floor = int(json.load(fh).get("guard_floor", 0))
-    print("guards run: %d (floor %d)" % (ran, floor))
+    print("guards run: %d (floor %d), excluded by the %s profile: %d"
+          % (ran, floor, profile, len(excluded)))
+    expected = len(every) - len(excluded)
+    if profile != "full" and ran < expected:
+        failures += 1
+        print("FAIL only %d guard(s) ran, the %s profile has %d to run"
+              % (ran, profile, expected), file=sys.stderr)
     if ran < floor:
         failures += 1
         print("FAIL only %d guard(s) ran, the floor is %d" % (ran, floor), file=sys.stderr)
@@ -340,12 +396,15 @@ def main(argv=None) -> int:
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--state", metavar="PATH", default=None,
                         help="record each guard as it passes, so a killed run can be resumed")
+    parser.add_argument("--profile", default="full", choices=sorted(PROFILES),
+                        help="which environment this run is standing in: full (local) or ci")
     parser.add_argument("--resume", action="store_true",
                         help="skip the guards this run's state file already records as green")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
-    return run_all(verbose=not args.quiet, state_path=args.state, resume=args.resume)
+    return run_all(verbose=not args.quiet, state_path=args.state, resume=args.resume,
+                   profile=args.profile)
 
 
 if __name__ == "__main__":
