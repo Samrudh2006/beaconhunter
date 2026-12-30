@@ -104,7 +104,13 @@ footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   .shead h2{font-size:var(--fs-25)}
   section{padding:40px 0}
   .grid2{grid-template-columns:1fr}
-  nav a:not(.src){display:none}
+  /* The nav used to collapse to its one boxed link below 900px, so a phone visitor met a
+     header reading "Source" and had no way to reach Demo, Facts or the measured section.
+     That is not a collapse, it is a header that looks broken. Every link stays and the row
+     wraps, at the size the links already had, on as many rows as it needs. */
+  .topbar .wrap{height:auto;min-height:58px;padding:8px 0}
+  nav{flex-wrap:wrap;gap:6px 14px;width:100%;justify-content:flex-start}
+  nav .src{padding:6px 10px}
   pre{font-size:var(--fs-10);white-space:pre-wrap;overflow-wrap:anywhere}
   .inst,.mono{overflow-wrap:anywhere}
   .brand .te{display:none}
