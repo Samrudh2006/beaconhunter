@@ -7,8 +7,12 @@ compares them with the repository - so a Pages deploy that failed, lagged, or se
 copy would keep serving yesterday's numbers under today's URL and every local guard would be
 green, because every local guard reads the working tree.
 
-    python3 scripts/check_deployed.py                       # against the published site
-    python3 scripts/check_deployed.py --base file:///tmp/x   # against a copy, for the test
+    python3 scripts/verify_deployed.py                        # against the published site
+    python3 scripts/verify_deployed.py --base file:///tmp/x    # against a copy, for the test
+
+It is named verify_ rather than check_ on purpose: the local sweep runs every check_*.py and
+treats a non-zero exit as red, and a run straight after a commit is legitimately unverified
+(exit 3). It belongs after a deploy and in the nightly, not in the sweep that runs before one.
 
 Three comparisons, cheapest first:
   - the landing page's data stamp against the repository's results content
