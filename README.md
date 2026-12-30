@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/beaconhunter/actions"><img alt="CI" src="https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="tests: 587" src="https://img.shields.io/badge/tests-587-0f5c4a?style=flat-square">
+  <img alt="tests: 590" src="https://img.shields.io/badge/tests-590-0f5c4a?style=flat-square">
   <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0f5c4a?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f5c4a?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**587 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**590 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -504,11 +504,11 @@ held and how many are still stated as gaps.
 |---|---|
 | No ATT&CK mapping, on purpose | `test_every_covered_row_cites_a_function_that_exists` and `test_a_gap_must_say_what_it_would_take` - a technique id must cite a function that exists, and a gap must say what it would take |
 | 4 of 15 published labels outside the corpus | `scripts/external_check.py` - the measurement, with every label and its closest score in `results/external.json`; a world claim, dated 2026-12-30 rather than tested |
-| Interactive C2 is not a beacon | untested - a capture of a human-driven session that must score below the beacon cutoff, with the score stated |
-| Short polls are caught by the session detector, not the beacon detector | untested - a capture with a short-schedule poll to a host name, which this corpus has no example of |
+| Interactive C2 is not a beacon | untested - the corpus holds no capture of a human-driven session, so a test would need one built or published first; until then this is an observation, not a checked limit |
+| Short polls are caught by the session detector, not the beacon detector | untested - no capture in this corpus has a short-schedule poll to a host name, which is the case the claim is about; a test needs that capture, and inventing one would test the fixture rather than the corpus |
 | The telemetry discount costs a known detection | `scripts/measure_telemetry_gate.py` - 68.0 against 36.2 on AS396982, recomputed from the capture |
 | The new facts are worth five points of margin on two hosts | untested - the two bare-IP download hosts scored with and without the direction test, both numbers printed |
-| QUIC has no fingerprint here | untested - a QUIC flow that must produce no JA4, and a page that must not claim one |
+| QUIC has no fingerprint here | `test_the_header_reader_returns_no_fingerprint`, `test_the_quic_block_in_a_result_carries_no_fingerprint` and `test_no_quic_flow_row_is_fingerprinted` - the header reader has no fingerprint field, no committed result's QUIC block carries one, and every QUIC flow row is free of ja3 and ja4 |
 | DTLS is not parsed | untested - a DTLS ClientHello fixture that must produce no fingerprint and no parse claim |
 | JA3 is fragile on its own | untested - the 20 JA3s against 9 JA4s recomputed from the NetSupport capture rather than quoted |
 | One JA3 can hide several JA4s | untested - a test asserting ja4_distinct is counted in its own table for the capture with three behind two |

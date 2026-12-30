@@ -7,11 +7,16 @@ the QUIC offsets are asserted field by field.
 
 from __future__ import annotations
 
+import glob
 import hashlib
+import json
+import os
 import struct
 import unittest
 
 from beaconhunter import quic, tls
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def server_hello(version=0x0303, cipher=0x1301, extensions=(0x002B, 0x0033, 0x0000, 0x0A0A),
@@ -116,6 +121,53 @@ class QuicTest(unittest.TestCase):
         self.assertIsNone(quic.parse_header(b"\xc3\x00"))
         self.assertFalse(quic.looks_like_quic(b""))
 
+
+
+class QuicHasNoFingerprintTests(unittest.TestCase):
+    """The README's limit: "QUIC has no fingerprint here."
+
+    The handshake inside a QUIC Initial is encrypted with keys derived from the connection
+    ID, so there is nothing to fingerprint without decrypting it. The claim is an absence,
+    which is the kind that quietly stops being true: someone adds a JA4 to the QUIC path and
+    the sentence on the page is wrong with nothing to notice. Three assertions hold it - the
+    header reader returns no fingerprint field, the quic block in a result carries none, and
+    every committed capture that has QUIC traffic says in its own block that the flow is
+    scored on timing rather than a fingerprint.
+    """
+
+    def test_the_header_reader_returns_no_fingerprint(self):
+        fields = quic.QuicHeader._fields
+        self.assertNotIn("ja4", fields)
+        self.assertNotIn("fingerprint", fields)
+        self.assertEqual(fields, ("version", "version_name", "packet_type", "dcid", "scid",
+                                  "payload_offset"))
+
+    def test_the_quic_block_in_a_result_carries_no_fingerprint(self):
+        paths = sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json")))
+        self.assertGreater(len(paths), 20, "the committed capture results are missing")
+        seen = 0
+        for path in paths:
+            with open(path, encoding="utf-8") as fh:
+                block = (json.load(fh) or {}).get("quic")
+            if not block:
+                continue
+            seen += 1
+            self.assertNotIn("ja4", block, "%s carries a QUIC fingerprint" % os.path.basename(path))
+            self.assertNotIn("fingerprint", block, os.path.basename(path))
+            self.assertIn("not on a TLS fingerprint", block.get("note", ""),
+                          "%s does not say what it scores QUIC on" % os.path.basename(path))
+        self.assertGreater(seen, 0, "no committed result carries a QUIC block, so nothing was checked")
+
+    def test_no_quic_flow_row_is_fingerprinted(self):
+        checked = 0
+        for path in sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json"))):
+            with open(path, encoding="utf-8") as fh:
+                rows = ((json.load(fh) or {}).get("quic") or {}).get("by_server") or []
+            for row in rows:
+                checked += 1
+                self.assertNotIn("ja4", row)
+                self.assertNotIn("ja3", row)
+        self.assertGreater(checked, 0, "no QUIC flow row was examined")
 
 if __name__ == "__main__":
     unittest.main()
