@@ -168,9 +168,56 @@ def run(guard: str, extra: list, cwd: str) -> subprocess.CompletedProcess:
                           capture_output=True, text=True)
 
 
+def writes_sweep(guards: dict, shard: str = "1/1") -> int:
+    """Run every guard against the repository and fail if one of them changes it.
+
+    A guard that writes what it checks can make itself pass, and the write is invisible when
+    the bytes it writes happen to be the right ones - which is how one here went unnoticed
+    for weeks. This runs each guard and digests the tracked tree before and after it.
+
+    It runs against the repository rather than the copy, because a guard whose write depends
+    on git - a stamp read from the history - cannot be caught in a tree with no repository,
+    and that is exactly the writer this is for. The tree has to be clean to start with, which
+    the gate guarantees; anything a guard writes is put back from git and named.
+    """
+    tracked = [name for name in subprocess.run(["git", "ls-files"], cwd=ROOT,
+                                               capture_output=True,
+                                               check=True).stdout.decode().split("\n") if name]
+
+    def snapshot() -> dict:
+        return {name: digest(os.path.join(ROOT, name)) for name in tracked
+                if os.path.exists(os.path.join(ROOT, name))}
+
+    index, total = (int(part) for part in shard.split("/"))
+    chosen = [g for i, g in enumerate(sorted(guards)) if i % total == index - 1]
+    dirty = []
+    for guard in chosen:
+        before = snapshot()
+        run(guard, guards[guard], ROOT)
+        after = snapshot()
+        changed = sorted(set(before) ^ set(after)) + sorted(
+            name for name in set(before) & set(after) if before[name] != after[name])
+        if changed:
+            dirty.append((guard, changed))
+            subprocess.run(["git", "checkout", "--"] + changed, cwd=ROOT, capture_output=True)
+    for guard, changed in dirty:
+        print("FAIL %s changed %d file(s) it checks: %s"
+              % (guard, len(changed), ", ".join(changed[:4])), file=sys.stderr)
+    if dirty:
+        return 1
+    print("ok   %d of %d guard(s) run against the repository (shard %s), none changed it"
+          % (len(chosen), len(guards), shard))
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--shard", default="1/1",
+                        help="only this slice of the guard list, as K/N; for a runner with a "
+                             "call limit, not for the nightly, which runs the lot")
+    parser.add_argument("--writes", action="store_true",
+                        help="run every guard against the repository and fail if one changes it")
     args = parser.parse_args(argv)
     guards = guard_list()
     covered = [guard for guard, _mutations in CASES]
@@ -185,6 +232,9 @@ def main(argv: list[str]) -> int:
         print("%d of %d guard(s) have a case, %d without, ceiling %d"
               % (len(covered), len(guards), len(missing), ceiling))
         return 0
+
+    if args.writes:
+        return writes_sweep(guards, args.shard)
 
     problems = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
