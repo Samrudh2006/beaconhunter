@@ -1388,9 +1388,11 @@ this lane a guard: the declarations file-input probe was wired into
 and stays a manual probe (`scripts/console_decl_file.mjs`) with its four measured cases in
 its own header. The design lane hit the same stall on a different site the same night.
 A job that hangs is worse than a missing job, because it is a red nobody can read and the
-first response is to disable it. Until the stall is understood, browser-driven checks in
-this repository are manual probes or they are not written; the two that do run
-(`check_declared_console.py`, `measure_cta.py`) are fast and have never hung.
+first response is to disable it. Until the stall is understood, a browser-driven check that
+runs in the sweep has to bound the one call the stall hits. Three do run:
+`check_declared_console.py`, `measure_cta.py` and `check_route.py`; the last one wraps tab
+creation in a 20-second cutoff and three attempts, and answers `cannot decide` if all three
+lose, so the stall costs a skipped guard rather than a hung sweep.
 
 **Reading a git integrity check here.** A write in flight when the sandbox pauses can leave a
 loose object short, and the symptoms are misleading: `inflate: data stream error`, `unable to
@@ -1414,3 +1416,40 @@ The related lesson, which applies to any guard in this repository: a check that 
 an object will not inflate must say that, in those words. Another lane's README guard printed
 "does not resolve" when the real cause was a corrupt object, and that sends the next person
 looking for a missing file while the fault is a short object on disk.
+
+**The shareable route had no test, and the obvious test would have been a lie.** The console
+reads one route out of `location.hash` on boot - a capture, a tab and a row - and nothing in
+the page writes one back, so a link is the only way in and no test opened one. Writing that
+test the direct way produces the failure another lane shipped for eleven releases: navigating
+from a page to the same page with a different fragment is a *same-document* navigation, so the
+document never reloads, the route is never read, and an assertion made against the page already
+on screen passes while nothing was tested.
+
+`scripts/check_route.py` opens seven links in a real Chrome and `scripts/route_probe.mjs` drives
+it. Every case goes to `about:blank` first, and every case reports whether the document was
+really replaced: a sentinel is set on the window beforehand and has to be gone afterwards. The
+probe also measures the trap rather than describing it - its control repeats the fragment
+change without `about:blank` and reports the sentinel surviving. Today that control reads
+"document replaced: no (sentinel survived: yes)", which is the trap, present and caught.
+
+The expectations come from the corpus, not from the guard. It picks the first capture whose own
+tab and one other tab both have two rows - today `cic-ids2017-monday-prefix`, whose console tab
+is `beacons` and whose second tab is `dns` - and routes to `dns/1`, so the tab it asserts is not
+the tab the console would have chosen by itself. Two rows, because the route names row 1 and one
+row cannot tell "row 1 selected" from "no row selected". The seven cases: the route as a reader
+meets it, the same route with a trailing slash, an empty tab segment, the bare capture, no
+fragment, a lone `#`, and a capture id that is not in the corpus. 51 rule checks, 7.0 seconds.
+
+Three mutations, each applied to a copy and run, because a guard whose refusal has never been
+seen is unproven:
+
+| mutation | what the guard said |
+| --- | --- |
+| the parser needs five segments (`hash.length >= 5`) | 14 problems: the capture never opened, the tab is `None`, the routed tab drew 0 rows |
+| an empty segment becomes the tab (`setTab(hash[2] \|\| "")`) | 2 problems: `empty-segment` and `bare` both report the tab is `None` where the console's own pick is `beacons` |
+| the probe drops the `about:blank` step | 8 problems: five cases report the document was never replaced, and the state assertions read the *previous* case's page - `bare` shows a row selected that its link never named |
+
+The third is the one worth keeping. With the `about:blank` step removed, the first case still
+passed, because it was the only one that came from a blank document; the rest silently asserted
+against the page the previous case had left behind. That is exactly the shape of the eleven-release
+green.
