@@ -45,6 +45,8 @@ NO_CASE = {
     "scripts/check_route.py": "needs a Chrome binary",
     "scripts/check_declared_console.py": "needs a Chrome binary",
     "scripts/check_readme_render.py": "makes HEAD requests to cited URLs",
+    "scripts/check_deployed.py": "fetches the published site; its refusal is proved in "
+                                 "tests/test_deployed.py against a copy on disk",
     "scripts/check_detection_canary.py": "needs the fetched capture corpus",
 }
 

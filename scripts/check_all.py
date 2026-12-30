@@ -101,6 +101,9 @@ PROFILES = {
         "scripts/check_readme_render.py": (
             "makes HEAD requests to the cited URLs, and the job has no network budget for that",
             "nightly.yml, which runs with network"),
+        "scripts/check_deployed.py": (
+            "fetches the published site, and the job has no network budget for that",
+            "nightly.yml, which runs with network; or by hand after a deploy"),
     },
 }
 
