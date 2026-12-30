@@ -12,6 +12,14 @@
 # resume where the first stopped. check_all.py records each guard as it passes and
 # skips those on --resume; the first non-zero stops it, because that is the answer.
 #
+# What this does NOT promise, measured rather than assumed: that the gate outlives the
+# call that started it. In this sandbox a run started here and polled in the next call
+# survived that boundary once - the state file went from 9 guards green to 19 - and then
+# died without writing an exit code. Other lanes measured the kill outright. So the
+# reliable use is start and --wait inside one call, which is what every green reported
+# from this repository did; a gate that cannot finish in one call wants sharding, not
+# detachment. --resume still earns its place for a run killed mid-sweep by a timeout.
+#
 #   scripts/gate.sh                start the gate, or report the run already going
 #   scripts/gate.sh --status       exit with the gate's code (2 while it is still running)
 #   scripts/gate.sh --wait 90      poll for up to 90s, then report
