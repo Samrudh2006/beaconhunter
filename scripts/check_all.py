@@ -105,6 +105,24 @@ PROFILES = {
 }
 
 
+def floor_verdict(profile: str, ran: int, floor: int, expected: int) -> str:
+    """The line a short run has to print, or nothing.
+
+    The floor is the full sweep's invariant: 38 guards or the run is red. A profile that names
+    four guards as unable to run in its environment cannot also meet that floor, so it is held
+    to its own count instead - every guard it does not exclude must run. One function so the
+    rule can be tested without running thirty-eight guards.
+    """
+    if profile == "full":
+        if ran < floor:
+            return "FAIL only %d guard(s) ran, the floor is %d" % (ran, floor)
+        return ""
+    if ran < expected:
+        return ("FAIL only %d guard(s) ran, the %s profile has %d to run"
+                % (ran, profile, expected))
+    return ""
+
+
 def excluded_lines(profile: str, table: dict) -> list:
     """The lines a profile prints for the guards it does not run, one per guard, by name."""
     return ["skip %s  excluded from the %s profile: %s; runs in %s"
@@ -243,13 +261,15 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     print("guards run: %d (floor %d), excluded by the %s profile: %d"
           % (ran, floor, profile, len(excluded)))
     expected = len(every) - len(excluded)
-    if profile != "full" and ran < expected:
+    # The floor is the full sweep's invariant: 38 guards or the run is red. A profile that
+    # names four guards as unable to run here cannot also meet that floor, so it is held to
+    # its own count instead - every guard it does not exclude must run - and the floor line
+    # still prints, so the difference between "38 ran" and "34 ran and 4 were named" is on
+    # the verdict rather than in a reader's head.
+    complaint = floor_verdict(profile, ran, floor, expected)
+    if complaint:
         failures += 1
-        print("FAIL only %d guard(s) ran, the %s profile has %d to run"
-              % (ran, profile, expected), file=sys.stderr)
-    if ran < floor:
-        failures += 1
-        print("FAIL only %d guard(s) ran, the floor is %d" % (ran, floor), file=sys.stderr)
+        print(complaint, file=sys.stderr)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -

@@ -52,6 +52,19 @@ class Profiles(unittest.TestCase):
         self.assertEqual(table, check_all.PROFILES["ci"])
 
 
+class TheFloor(unittest.TestCase):
+    def test_the_full_profile_is_held_to_the_floor(self):
+        self.assertIn("the floor is 38", check_all.floor_verdict("full", 37, 38, 38))
+        self.assertEqual(check_all.floor_verdict("full", 38, 38, 38), "")
+
+    def test_a_profile_is_held_to_its_own_count_not_the_floor(self):
+        # The bug this function exists to prevent: a ci run of 34 guards against a floor of 38
+        # would read as a red build even though the four it skipped are named and routed.
+        self.assertEqual(check_all.floor_verdict("ci", 34, 38, 34), "")
+        self.assertIn("has 34 to run", check_all.floor_verdict("ci", 33, 38, 34))
+        self.assertNotIn("floor", check_all.floor_verdict("ci", 33, 38, 34))
+
+
 class TheVerdict(unittest.TestCase):
     def test_the_excluded_guards_are_printed_by_name(self):
         # The line itself, not a whole suite run: the point is that an excluded guard is
