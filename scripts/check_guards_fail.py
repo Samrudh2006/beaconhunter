@@ -128,6 +128,11 @@ HISTORY_CASES = [
     ("scripts/check_python_floor.py", [
         ("replace", "pyproject.toml", 'requires-python = ">=3.9"',
          'requires-python = ">=3.10"')]),
+    # A provenance claim a reader cannot check. It resolves shas through git, so it belongs
+    # with the history cases: in a copy every sha is missing and the guard cannot decide.
+    ("scripts/check_commit_claims.py", [
+        ("replace", "docs/facts.html", "Every fact on this page is generated",
+         "Every fact on this page describes commit <code>8a5b4a2</code> and is generated")]),
     ("scripts/stamp_facts.py", [
         ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.655')]),
 ]
