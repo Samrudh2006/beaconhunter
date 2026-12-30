@@ -40,17 +40,12 @@ RATCHET = os.path.join(ROOT, "results", "guards_fail.json")
 # ratchet honest instead of quietly counting them as covered.
 NO_CASE = {
     "scripts/check_commit_identity.py": "reads the commit history, which the copy does not have",
-    "scripts/check_worktree_matches_index.py": "compares the index with the worktree; needs git",
     "scripts/check_ci_parity.py": "reads the workflow files and the guard list, and its own "
                                   "cases live in tests/test_check_all_profile.py",
     "scripts/check_route.py": "needs a Chrome binary",
     "scripts/check_declared_console.py": "needs a Chrome binary",
     "scripts/check_readme_render.py": "makes HEAD requests to cited URLs",
     "scripts/check_detection_canary.py": "needs the fetched capture corpus",
-    "scripts/check_cited_sources.py": "asks git whether a cited path is tracked; the copy "
-                                      "has no repository, so every path reads as untracked",
-    "scripts/check_demo_zip.py": "compares the demo zip with the tree through git",
-    "scripts/stamp_facts.py": "compares the page with a stamp it reads from git",
 }
 
 # (guard, [(mutation, ...)]), where a mutation is one of
@@ -291,7 +286,7 @@ def main(argv: list[str]) -> int:
                         help="run every guard against the repository and fail if one changes it")
     args = parser.parse_args(argv)
     guards = guard_list()
-    covered = [guard for guard, _mutations in CASES]
+    covered = [guard for guard, _mutations in CASES + HISTORY_CASES]
     missing = [g for g in guards if g not in covered and g not in NO_CASE]
     with open(RATCHET, encoding="utf-8") as handle:
         ceiling = json.load(handle)["ceiling"]
