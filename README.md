@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/beaconhunter/actions"><img alt="CI" src="https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="tests: 571" src="https://img.shields.io/badge/tests-571-0f5c4a?style=flat-square">
+  <img alt="tests: 585" src="https://img.shields.io/badge/tests-585-0f5c4a?style=flat-square">
   <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0f5c4a?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f5c4a?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**571 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**585 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -494,6 +494,30 @@ The port has no whitelists, requires four connections per host pair and assumes 
 - **The corpus is small.** 24 captures, 22 labelled endpoints. These numbers are a measurement, not a benchmark.
 - **The console was tested against its endpoints, which is not the same as testing what a person sees.** The case panel sent its own word for a decision, `fp` or `assigned`, to `/api/cases/mark`, which speaks the store's states, `benign` and `triaged`. The store refused, the request is fire-and-forget so the browser swallowed the 400, and the panel drew a case that had been written nowhere. Every HTTP test passed throughout, because those tests call the API with the store's own words: they asserted the shape the code produces, not the state an analyst ends up in. The statuses are mapped in one place now, and the panel was verified by driving it, in a headless browser against a live `beaconhunter serve --cases`: an FP decision typed into the Sessions tab came back as FALSE POSITIVE with its reason in the drawer, and the JSON file on disk held one case with `state: benign` and one endpoint-scoped suppression. Same lesson as the ticket render and the YAML above: reading back the part you looked at is not reading back the output.
 - **The browser engine is the same code, not a port.** It runs under Pyodide and is roughly an order of magnitude slower than the native CLI; an 8 KB capture takes a few seconds including engine start-up, and very large captures are limited by tab memory.
+
+
+**How each of these is checked.** A limit that nobody tests is a sentence, so each one names the thing that
+makes it true. `scripts/check_limits_backed.py` fails if a name here stops existing, and prints how many are
+held and how many are still stated as gaps.
+
+| Limit | Held by |
+|---|---|
+| No ATT&CK mapping, on purpose | `test_every_covered_row_cites_a_function_that_exists` and `test_a_gap_must_say_what_it_would_take` - a technique id must cite a function that exists, and a gap must say what it would take |
+| 4 of 15 published labels outside the corpus | `scripts/external_check.py` - the measurement, with every label and its closest score in `results/external.json`; a world claim, dated 2026-12-30 rather than tested |
+| Interactive C2 is not a beacon | untested - a capture of a human-driven session that must score below the beacon cutoff, with the score stated |
+| Short polls are caught by the session detector, not the beacon detector | untested - a capture with a short-schedule poll to a host name, which this corpus has no example of |
+| The telemetry discount costs a known detection | `scripts/measure_telemetry_gate.py` - 68.0 against 36.2 on AS396982, recomputed from the capture |
+| The new facts are worth five points of margin on two hosts | untested - the two bare-IP download hosts scored with and without the direction test, both numbers printed |
+| QUIC has no fingerprint here | untested - a QUIC flow that must produce no JA4, and a page that must not claim one |
+| DTLS is not parsed | untested - a DTLS ClientHello fixture that must produce no fingerprint and no parse claim |
+| JA3 is fragile on its own | untested - the 20 JA3s against 9 JA4s recomputed from the NetSupport capture rather than quoted |
+| One JA3 can hide several JA4s | untested - a test asserting ja4_distinct is counted in its own table for the capture with three behind two |
+| Encrypted DNS defeats the tunnel heuristics | untested - a DoT or DoH fixture on 853 or 443 that must produce no tunnel finding |
+| Suppression is a trade-off | `test_an_unlisted_destination_records_no_discount` and `test_the_discount_reason_travels_with_the_result` - no discount without a reason, and the reason travels in the finding |
+| Server-side captures need care | untested - a server-side capture whose inbound scan must not be scored as a beacon |
+| The corpus is small | `scripts/check_page.py` - the capture and endpoint counts on the page against `results/eval.json` |
+| The console was tested against its endpoints, which is not the same as what a person sees | `scripts/check_route.py` and `scripts/check_declared_console.py` - the console driven in a browser, not called as an API |
+| The browser engine is the same code, not a port | untested - a test that the built demo's app.js is byte-identical to the one the CLI serves |
 
 ## Layout
 

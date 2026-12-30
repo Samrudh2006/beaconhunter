@@ -1510,3 +1510,23 @@ and the report says so rather than implying more than it measured.
 Seen refusing before the fix: three claims of 371 against 561, and two claims of 3.10 against 3.9,
 each named with the place it appears. The stranded badge row the old layout left in the middle of
 the README is gone; the header carries the badges.
+
+**The limits section is prose with evidence beside it now.** Sixteen sentences said what this
+tool does not do, and nothing tied any of them to a test. Each now names the test, guard or
+measurement that makes it true, under a fixed sentence, and `scripts/check_limits_backed.py`
+fails when a named test or script stops existing - which is how a limit quietly becomes an
+assertion again. Shape taken from chainfish's proposal of 2026-12-30, read in full first; the
+adaptation is that this suite is many files, so a test name is looked for anywhere under
+`tests/`, and a result file counts as evidence for a world claim.
+
+Adoption day reads `limits: 16 claims, 16 rows, 6 held, 10 untested (max 10)`. The ten say what
+a test would have to do - a human-driven session that must score below the beacon cutoff, a
+short-schedule poll to a host name, a QUIC flow that must produce no JA4, a DoT fixture that
+must produce no tunnel finding, a server-side capture whose inbound scan must not be scored,
+the JA3-against-JA4 counts recomputed rather than quoted, and the built demo's app.js compared
+byte for byte. The ratchet is a constant lowered by a commit, so the direction is recorded, and
+a run that exceeds it fails rather than printing a number nobody enforces.
+
+Two mutations, because they take two branches and a branch nobody has made fail is a branch
+that has not been written: a named test that does not exist and a named script that does not
+exist. Both are rejected with the reason printed, in `--self-test` and in the test suite.
