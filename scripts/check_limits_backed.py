@@ -34,11 +34,11 @@ HEADING = "## Limits"
 END = "## Layout"
 ANCHOR = "**How each of these is checked.**"
 
-# Adoption 2026-12-30: ten limits stated their gap rather than a test. Nine have landed. The two
-# that remain are the ones this corpus cannot test - a human-driven session and a short-schedule
-# poll to a host name - and each says so in its own row. Raising this number is a decision that
-# has to be argued in the commit.
-MAX_UNTESTED = 2
+# Adoption 2026-12-30: ten limits stated their gap rather than a test. Nine have landed and the
+# short-poll row is held on the half the corpus can measure. The one that remains is a limit no
+# capture here can test - a human-driven interactive session - and its row says so. Raising this
+# number is a decision that has to be argued in the commit.
+MAX_UNTESTED = 1
 
 
 def suite_text() -> str:
