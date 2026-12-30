@@ -184,7 +184,7 @@ python scripts/holdout.py
 python scripts/external_check.py --dir /tmp/beaconhunter-external
 python scripts/bench.py --captures /tmp/cap/out
 python -m unittest discover -s tests -v</code></pre>
-<p class="note">results/eval.json, results/holdout.json, comparison/results.json, results/bench.json and docs/EXTERNAL.md hold every number above at commit 8a5b4a2; CI reruns the tests, the regression gate, the holdout script and a README check that fails when a documented number drifts.</p>
+<p class="note">results/eval.json, results/holdout.json, comparison/results.json, results/bench.json and docs/EXTERNAL.md hold every number above; the note at the top of this page states the content hash those files are cited at, and <code>scripts/stamp_facts.py --check</code> recomputes it. CI reruns the tests, the regression gate, the holdout script and a README check that fails when a documented number drifts.</p>
 
 <h2>Links</h2>
 <ul class="links">
@@ -197,7 +197,7 @@ python -m unittest discover -s tests -v</code></pre>
 </ul>
 
 <footer>
-  BeaconHunter is MIT licensed. Facts on this page describe commit <code>8a5b4a2</code> of https://github.com/Samrudh2006/beaconhunter.
+  BeaconHunter is MIT licensed. Every fact on this page is generated from the result files named above, at the content hash stated at the top of the page - <code>scripts/stamp_facts.py --check</code> recomputes it, and names what is stale when something is.
 </footer>
 </main>
 </body>
