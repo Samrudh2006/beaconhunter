@@ -1391,3 +1391,26 @@ A job that hangs is worse than a missing job, because it is a red nobody can rea
 first response is to disable it. Until the stall is understood, browser-driven checks in
 this repository are manual probes or they are not written; the two that do run
 (`check_declared_console.py`, `measure_cta.py`) are fast and have never hung.
+
+**Reading a git integrity check here.** A write in flight when the sandbox pauses can leave a
+loose object short, and the symptoms are misleading: `inflate: data stream error`, `unable to
+unpack <sha> header`, `fatal: loose object <path> is corrupt`, and then a rejected push
+because the fetch itself died. None of that means the history is wrong - one object on disk
+is short. The order that recovers without destroying anything: `git cat-file -e HEAD^{tree}`
+and count the entries, re-fetch so the object is rewritten, rebase if needed, push, then
+`git fsck --connectivity-only`. Require exit 0 and **no missing or corrupt object anywhere in
+the output**; dangling commits and blobs are normal after an amend, they reference nothing and
+they cost nothing, and pruning them for tidiness is an irreversible step taken for no reason.
+Do not use `git stash` here. The trigger is the sandbox pausing with a write in flight, and a
+stash pop is one way to have a write in flight; copy anything uncommitted to `/tmp` before
+touching the index instead. A truncated file can also land on git's own state: one report had
+it on `.git/rebase-merge/head-name`, after which every `git rebase` refused to start and
+`git rebase --abort` could not read the file it wanted to remove. A clean tree, "your branch
+and origin/main have diverged" and no "rebase in progress" line means a stale
+`.git/rebase-merge` directory rather than a conflict; that directory holds rebase state and
+never work, so it can be removed before rebasing normally.
+
+The related lesson, which applies to any guard in this repository: a check that fails because
+an object will not inflate must say that, in those words. Another lane's README guard printed
+"does not resolve" when the real cause was a corrupt object, and that sends the next person
+looking for a missing file while the fault is a short object on disk.
