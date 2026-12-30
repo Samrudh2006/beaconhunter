@@ -93,15 +93,21 @@ CASES = [
 # writes nothing). Each case restores the tree from git when it is done, and refuses to start
 # if the tree is not clean, so a killed run leaves nothing behind that git cannot undo.
 HISTORY_CASES = [
+    # The fault this guard exists for is the silent one: the file differs and git calls it
+    # clean. So the case makes git call it clean - assume-unchanged - rather than leaving a
+    # modification git would report, which the guard deliberately leaves alone.
     ("scripts/check_worktree_matches_index.py", [
-        ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa")]),
+        ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa"),
+        ("assume_unchanged", "docs/theme.css")]),
     ("scripts/check_cited_sources.py", [
         ("insert_before", "docs/index.html", "</body>",
          "<p>see results/nonexistent.json</p>")]),
     ("scripts/check_demo_zip.py", [
         ("append", "docs/demo/app.js", "\n/* not in the zip */\n")]),
+    # The stamp is over the result files, not over the page: changing the page would leave
+    # the citation correct. So the case moves a number the page cites.
     ("scripts/stamp_facts.py", [
-        ("append", "docs/facts.html", "\n<!-- a byte the stamp did not write -->\n")]),
+        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.655')]),
 ]
 
 
@@ -125,6 +131,10 @@ def history_sweep(guards: dict) -> int:
                 apply(ROOT, mutation)
             broken = run(guard, guards[guard], ROOT)
         finally:
+            for mutation in mutations:
+                if mutation[0] == "assume_unchanged":
+                    subprocess.run(["git", "update-index", "--no-assume-unchanged",
+                                    mutation[1]], cwd=ROOT, capture_output=True)
             subprocess.run(["git", "checkout", "--", "."], cwd=ROOT, capture_output=True)
         if broken.returncode == 0:
             problems.append("%s: passed with the fault planted" % guard)
@@ -165,6 +175,10 @@ def digest(path: str) -> str:
 
 def apply(root: str, mutation) -> str:
     kind, path = mutation[0], os.path.join(root, mutation[1])
+    if kind == "assume_unchanged":
+        subprocess.run(["git", "update-index", "--assume-unchanged", mutation[1]], cwd=root,
+                       capture_output=True, check=False)
+        return "assume-unchanged"
     # The path is joined to the copy, never used as given: the first version of this script
     # mutated the repository it was checking, because a relative path resolves against the
     # shell's working directory and not against the copy.
