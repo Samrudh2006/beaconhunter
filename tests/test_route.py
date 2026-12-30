@@ -26,7 +26,9 @@ ROUTE_TAB = "dns"
 
 
 def case(name, fragment, capture_open=False, file="", empty=True, tab=None, tabs_active=1,
-         selected=None, selected_count=0, rows=0, corpus=4, fresh=True, ready=True, faults=()):
+         selected=None, selected_count=0, rows=0, corpus=4, fresh=True, ready=True, faults=(),
+         sel_bg=None, plain_bg=None, sel_bar=None, panel_top=None, panel_height=None,
+         panel_px=None, viewport_h=1000):
     return {
         "name": name, "fragment": fragment, "url": "http://127.0.0.1:1/" + fragment,
         "ready": ready, "faults": list(faults), "fresh": fresh,
@@ -35,6 +37,9 @@ def case(name, fragment, capture_open=False, file="", empty=True, tab=None, tabs
         "captureOpen": capture_open, "file": file, "title": file, "empty": empty,
         "tab": tab, "tabsActive": tabs_active, "selected": selected,
         "selectedCount": selected_count, "rows": rows, "corpus": corpus, "tableText": "",
+        "selBg": sel_bg, "plainBg": plain_bg, "selBar": sel_bar,
+        "panelTop": panel_top, "panelHeight": panel_height,
+        "panelVisiblePx": panel_px, "viewportH": viewport_h,
     }
 
 
@@ -42,7 +47,10 @@ def observed(**overrides):
     """The report a working console produces, with any case replaceable by name."""
     cases = {
         "route": case("route", "#/console/cap-one/dns/1", capture_open=True, file="one.pcap",
-                      empty=False, tab="dns", selected="1", selected_count=1, rows=2),
+                      empty=False, tab="dns", selected="1", selected_count=1, rows=2,
+                      sel_bg="rgb(219, 230, 246)", plain_bg="rgba(0, 0, 0, 0)",
+                      sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset",
+                      panel_top=544, panel_height=456, panel_px=456),
         "trailing-slash": case("trailing-slash", "#/console/cap-one/dns/1/", capture_open=True,
                                file="one.pcap", empty=False, tab="dns", selected="1",
                                selected_count=1, rows=2),
@@ -101,6 +109,51 @@ class Fails(unittest.TestCase):
                                      file="one.pcap", empty=False, tab="dns", selected="1",
                                      selected_count=1, rows=1))
         self.assertIn("drew 1 rows, so row 1 could not have been selected", joined)
+
+    def test_a_selection_nobody_can_see(self):
+        joined = problems(route=case("route", "#/console/cap-one/dns/1", capture_open=True,
+                                     file="one.pcap", empty=False, tab="dns", selected="1",
+                                     selected_count=1, rows=2, sel_bg="rgb(244, 248, 254)",
+                                     plain_bg="rgba(0, 0, 0, 0)", sel_bar="none",
+                                     panel_top=544, panel_height=456, panel_px=456))
+        self.assertIn("a reader cannot see which row the link named", joined)
+        self.assertIn("1.07:1", joined)
+
+    def test_a_tint_alone_is_not_enough_when_it_is_only_a_hair(self):
+        joined = problems(route=case("route", "#/console/cap-one/dns/1", capture_open=True,
+                                     file="one.pcap", empty=False, tab="dns", selected="1",
+                                     selected_count=1, rows=2, sel_bg="rgb(248, 250, 253)",
+                                     plain_bg="rgba(0, 0, 0, 0)", sel_bar="none",
+                                     panel_top=544, panel_height=456, panel_px=456))
+        self.assertIn("with no bar", joined)
+
+    def test_a_bar_carries_a_selection_a_tint_cannot(self):
+        found, _ = check_route.judge(observed(
+            route=case("route", "#/console/cap-one/dns/1", capture_open=True, file="one.pcap",
+                       empty=False, tab="dns", selected="1", selected_count=1, rows=2,
+                       sel_bg="rgb(248, 250, 253)", plain_bg="rgba(0, 0, 0, 0)",
+                       sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset",
+                       panel_top=544, panel_height=456, panel_px=456)),
+            CAPTURE, PICK, ROUTE_TAB)
+        self.assertEqual(found, [])
+
+    def test_a_panel_the_selection_produced_that_is_off_screen(self):
+        joined = problems(route=case("route", "#/console/cap-one/dns/1", capture_open=True,
+                                     file="one.pcap", empty=False, tab="dns", selected="1",
+                                     selected_count=1, rows=2, sel_bg="rgb(219, 230, 246)",
+                                     plain_bg="rgba(0, 0, 0, 0)",
+                                     sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset",
+                                     panel_top=988, panel_height=456, panel_px=12))
+        self.assertIn("12px of the 456px detail panel is on screen", joined)
+        self.assertIn("the row was selected and the reader sees nothing", joined)
+
+    def test_no_panel_at_all_for_the_selected_row(self):
+        joined = problems(route=case("route", "#/console/cap-one/dns/1", capture_open=True,
+                                     file="one.pcap", empty=False, tab="dns", selected="1",
+                                     selected_count=1, rows=2, sel_bg="rgb(219, 230, 246)",
+                                     plain_bg="rgba(0, 0, 0, 0)",
+                                     sel_bar="rgb(29, 78, 216) 3px 0px 0px 0px inset"))
+        self.assertIn("no detail panel was drawn for the row the link selected", joined)
 
     def test_a_trailing_slash_that_changed_the_screen(self):
         joined = problems(**{"trailing-slash": case("trailing-slash", "#/console/cap-one/dns/1/",

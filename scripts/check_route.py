@@ -45,6 +45,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "docs", "demo")
 CHROME_CANDIDATES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+# The two viewports the page is read at: a laptop and a phone. The selection has to be visible
+# at both, and the phone stacks the table into cards where the same rule has to hold.
+VIEWPORTS = ((1440, 1000), (390, 844))
 
 # The console's own tab order and thresholds, as tabs.js holds them. Kept here only to
 # count rows the way the console counts them; the page is still the thing being measured.
@@ -170,7 +173,7 @@ def build_cases(capture, pick_tab, route_tab):
     ]
 
 
-def probe(chrome, node, base, cases, timeout=180):
+def probe(chrome, node, base, cases, width=1440, height=1000, timeout=180):
     profile = tempfile.mkdtemp(prefix="route-chrome-")
     debug_port = free_port()
     browser = subprocess.Popen(
@@ -184,7 +187,8 @@ def probe(chrome, node, base, cases, timeout=180):
                     break
             except OSError:
                 time.sleep(0.1)
-        env = dict(os.environ, PORT=str(debug_port), BASE=base, ROUTES=json.dumps(cases))
+        env = dict(os.environ, PORT=str(debug_port), BASE=base, ROUTES=json.dumps(cases),
+                   WIDTH=str(width), HEIGHT=str(height))
         try:
             out = subprocess.run([node, os.path.join(ROOT, "scripts", "route_probe.mjs")],
                                  env=env, capture_output=True, text=True, timeout=timeout)
@@ -205,6 +209,37 @@ def probe(chrome, node, base, cases, timeout=180):
         except subprocess.TimeoutExpired:
             browser.kill()
         shutil.rmtree(profile, ignore_errors=True)
+
+
+def _rgb(css):
+    """A computed colour as (r, g, b), composited over the white the table sits on.
+
+    A row with no background of its own reports rgba(0, 0, 0, 0), which is not "black" and
+    not "nothing": it is the page showing through, and the page behind a table is white.
+    """
+    if not css:
+        return None
+    body = css[css.find("(") + 1:css.find(")")] if "(" in css else ""
+    parts = [p for p in body.replace("/", " ").replace(",", " ").split() if p]
+    try:
+        values = [float(p) for p in parts[:4]]
+    except ValueError:
+        return None
+    if len(values) < 3:
+        return None
+    alpha = values[3] if len(values) > 3 else 1.0
+    return tuple(v * alpha + 255 * (1 - alpha) for v in values[:3])
+
+
+def contrast(a, b):
+    def lum(c):
+        out = []
+        for v in c:
+            v = v / 255.0
+            out.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2]
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
 def judge(observed, capture, pick_tab, route_tab):
@@ -253,6 +288,26 @@ def judge(observed, capture, pick_tab, route_tab):
           % route.get("rows"))
     check(route.get("hash") == route["fragment"],
           "route: the page rewrote the hash to %r" % route.get("hash"))
+
+    # 1b. The selection the route produced can be seen, and the panel it produces is on screen.
+    sel_bg, plain_bg = _rgb(route.get("selBg")), _rgb(route.get("plainBg"))
+    check(sel_bg is not None and plain_bg is not None,
+          "route: could not read the selected row's background (%r against %r)"
+          % (route.get("selBg"), route.get("plainBg")))
+    if sel_bg and plain_bg:
+        ratio = contrast(sel_bg, plain_bg)
+        bar = str(route.get("selBar") or "none") != "none"
+        check(bar or ratio >= 1.10,
+              "route: the selected row is %r against %r, %.2f:1, with no bar - a reader "
+              "cannot see which row the link named" % (route.get("selBg"), route.get("plainBg"), ratio))
+    seen = route.get("panelVisiblePx")
+    check(seen is not None,
+          "route: no detail panel was drawn for the row the link selected")
+    if seen is not None:
+        check(seen >= 300,
+              "route: %dpx of the %spx detail panel is on screen (top edge at y=%s of a %spx "
+              "viewport) after the route selected row 1 - the row was selected and the reader "
+              "sees nothing" % (seen, route.get("panelHeight"), route.get("panelTop"), route.get("viewportH")))
 
     # 2. A trailing slash changes nothing.
     trailing = by_name["trailing-slash"]
@@ -343,7 +398,9 @@ def main():
                   "cannot tell a parsed route from an ignored one")
             return 1
         cases = build_cases(capture, pick_tab, route_tab)
-        observed = probe(chrome, node, base, cases)
+        runs = []
+        for width, height in VIEWPORTS:
+            runs.append((width, probe(chrome, node, base, cases, width=width, height=height)))
     except CannotDecide as exc:
         print("cannot decide: %s." % exc)
         print("This guard has not passed. It is skipped, not counted.")
@@ -355,31 +412,40 @@ def main():
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump({"capture": capture["id"], "pick_tab": pick_tab, "route_tab": route_tab,
-                       "observed": observed}, fh, indent=1)
+                       "runs": [{"width": w, "observed": o} for w, o in runs]}, fh, indent=1)
 
     print("capture %s (%s), console's own tab %s, routed tab %s, row 1"
           % (capture["id"], capture["file"], pick_tab, route_tab))
-    print("%-16s %-38s %-8s %-9s %-6s %-8s %s"
-          % ("case", "fragment", "opened", "tab", "row", "rows", "fresh"))
-    for case in observed["cases"]:
-        print("%-16s %-38s %-8s %-9s %-6s %-8s %s"
-              % (case["name"], case["fragment"] or "(none)", "yes" if case["captureOpen"] else "no",
-                 case.get("tab") or "-", case.get("selected") if case.get("selected") is not None else "-",
-                 case.get("rows"), "yes" if case.get("fresh") else "NO"))
-    control = observed.get("control") or {}
-    print("control: fragment change without about:blank -> document replaced: %s "
-          "(sentinel survived: %s)" % ("no" if control.get("sentinel_survived") else "yes",
-                                       "yes" if control.get("sentinel_survived") else "no"))
+    problems = []
+    checks = 0
+    for width, observed in runs:
+        print("\n%dpx viewport" % width)
+        print("%-16s %-38s %-8s %-9s %-6s %-8s %-7s %s"
+              % ("case", "fragment", "opened", "tab", "row", "rows", "fresh", "panel px"))
+        for case in observed["cases"]:
+            print("%-16s %-38s %-8s %-9s %-6s %-8s %-7s %s"
+                  % (case["name"], case["fragment"] or "(none)", "yes" if case["captureOpen"] else "no",
+                     case.get("tab") or "-", case.get("selected") if case.get("selected") is not None else "-",
+                     case.get("rows"), "yes" if case.get("fresh") else "NO",
+                     case.get("panelVisiblePx") if case.get("panelVisiblePx") is not None else "-"))
+        control = observed.get("control") or {}
+        print("control: fragment change without about:blank -> document replaced: %s "
+              "(sentinel survived: %s)" % ("no" if control.get("sentinel_survived") else "yes",
+                                           "yes" if control.get("sentinel_survived") else "no"))
+        found, counted = judge(observed, capture, pick_tab, route_tab)
+        checks += counted
+        problems += ["%dpx: %s" % (width, f) for f in found]
 
-    problems, checks = judge(observed, capture, pick_tab, route_tab)
-    print("\nmeasured: %d case(s), %d rule check(s)" % (len(observed["cases"]), checks))
+    print("\nmeasured: %d viewport(s), %d case(s) each, %d rule check(s)"
+          % (len(runs), len(runs[0][1]["cases"]), checks))
     if problems:
         print("FAILURES: %d" % len(problems))
         for problem in problems:
             print("  - " + problem)
         return 1
-    print("every route came back: the capture, the tab and the row the link named, with the "
-          "empty segment skipped, the trailing slash ignored and no route landing on the empty state")
+    print("every route came back at both widths: the capture, the tab and the row the link "
+          "named, the selection visible, the panel it produces on screen, the empty segment "
+          "skipped, the trailing slash ignored, no route landing on the empty state")
     return 0
 
 

@@ -1453,3 +1453,37 @@ The third is the one worth keeping. With the `about:blank` step removed, the fir
 passed, because it was the only one that came from a blank document; the rest silently asserted
 against the page the previous case had left behind. That is exactly the shape of the eleven-release
 green.
+
+**A row is a control, and its selected state rendered at 1.07:1.** The console opens a row's
+detail below the table when the row is clicked, and a shareable route can name that row. Both
+were unreadable. Measured on the built page at 1440x1000, scroll 0, from
+`#/console/cic-ids2017-monday-prefix/dns/1`: the selected row was `rgb(244, 248, 254)` against
+white - 1.07:1 - and hover was `#ffffff` on white, so neither state was visible at all. The
+detail panel the selection produces began at y=988 with a height of 456, which left **12 of its
+456 pixels** on screen. Following a link to a row, or clicking one, looked like nothing had
+happened.
+
+The fix is three numbers and one line of scrolling: the selected row is `#dbe6f6` with a 3px
+cobalt bar inset on its first cell (the bar reads at any size; the tint alone is a hair), hover
+moves to `#f7fafe` so it is not the same idea twice, and `revealDetail()` scrolls the least
+amount that puts the panel in view when less than 300px of it is showing. `block: "nearest"`
+rather than `"start"`, because nearest leaves the selected row on screen when it fits. After:
+456px of the panel on screen at 1440 and 634px at 390, and the bar is a solid accent mark.
+
+`scripts/check_route.py` gained the rule and now runs every case at **two viewports**, 1440x1000
+and 390x844, because the phone stacks the table into cards and the same rule has to hold there.
+Three checks: the selected row's background against an unselected row's, a bar or at least
+1.10:1, and at least 300px of the detail panel on screen. 110 rule checks over 2 viewports, 17s.
+
+Seen refusing, on a copy with only the styling reverted:
+
+```
+1440px: route: the selected row is 'rgb(244, 248, 254)' against 'rgba(0, 0, 0, 0)', 1.07:1,
+  with no bar - a reader cannot see which row the link named
+390px:  route: the selected row is 'rgb(244, 248, 254)' against 'rgb(255, 255, 255)', 1.07:1,
+  with no bar - a reader cannot see which row the link named
+```
+
+The panel rule passed in that run, which is the point of separating them: the scroll fix and the
+visible mark are two faults that happened to share a screen, and a guard that checked only "the
+panel is visible" would have called the unreadable selection fixed.

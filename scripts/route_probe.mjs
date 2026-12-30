@@ -73,7 +73,27 @@ const SNAPSHOT = `(function(){
     selectedCount: document.querySelectorAll('#table-wrap tbody tr.sel').length,
     rows: document.querySelectorAll('#table-wrap tbody tr').length,
     corpus: document.querySelectorAll('#corpus .stat').length,
-    tableText: wrap ? (wrap.textContent || "").trim().slice(0, 120) : ""
+    tableText: wrap ? (wrap.textContent || "").trim().slice(0, 120) : "",
+    // What the selection looks like, not just that the class is on the row: a selected row
+    // that renders at 1.07:1 against the page is a selection a reader cannot see.
+    selBg: sel ? getComputedStyle(sel).backgroundColor : null,
+    plainBg: (function(){
+      var plain = [].slice.call(document.querySelectorAll('#table-wrap tbody tr')).filter(function(t){ return !t.classList.contains('sel'); })[0];
+      return plain ? getComputedStyle(plain).backgroundColor : null;
+    })(),
+    selBar: sel && sel.querySelector('td') ? getComputedStyle(sel.querySelector('td')).boxShadow : null,
+    // How much of the panel the selection produced is actually on screen, in pixels and as
+    // a fraction, plus where its top edge sits.
+    panelTop: (function(){ var p = document.querySelector('#detail-panel'); return p && p.getBoundingClientRect().height ? Math.round(p.getBoundingClientRect().top) : null; })(),
+    panelHeight: (function(){ var p = document.querySelector('#detail-panel'); return p ? Math.round(p.getBoundingClientRect().height) : null; })(),
+    panelVisiblePx: (function(){
+      var p = document.querySelector('#detail-panel');
+      if (!p) return null;
+      var r = p.getBoundingClientRect();
+      if (!r.height) return null;
+      return Math.round(Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)));
+    })(),
+    viewportH: innerHeight
   };
 })()`;
 
@@ -109,7 +129,9 @@ async function main() {
   await cdp.send("Page.enable", {});
   await cdp.send("Runtime.enable", {});
   await cdp.send("Log.enable", {});
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: Number(process.env.WIDTH || "1440"), height: Number(process.env.HEIGHT || "1000"),
+    deviceScaleFactor: 1, mobile: false });
 
   // Page faults, collected per case: an uncaught exception, or anything the page itself
   // logged as an error. Network noise is excluded - a missing favicon is not a route fault,

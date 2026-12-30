@@ -677,6 +677,23 @@ function selectRow(i) {
   state.selected = i;
   document.querySelectorAll("#table-wrap tbody tr").forEach((tr) => tr.classList.toggle("sel", Number(tr.dataset.i) === i));
   renderDetail();
+  revealDetail();
+}
+
+/* The detail panel is what selecting a row produces, and it sits below the table. Measured
+   at 1440x1000 before this: the panel began at y=988 with a height of 456, so 12 of its 456
+   pixels were on screen - following a link to a row, or clicking one, looked like nothing
+   had happened. Scroll the least that puts the panel in view; "nearest" leaves the selected
+   row on screen when it fits, which "start" does not. Nothing scrolls when the panel is
+   already in view, so a row click near the bottom of a short table stays still. */
+function revealDetail() {
+  const panel = $("#detail-panel");
+  if (!panel || !panel.getBoundingClientRect) return;
+  const r = panel.getBoundingClientRect();
+  if (!r.height) return;
+  const seen = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
+  if (seen >= 300 && r.top >= 0) return;   // enough of it is already there
+  if (panel.scrollIntoView) panel.scrollIntoView({ block: "nearest" });
 }
 
 function renderTls(wrap) {

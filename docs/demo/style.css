@@ -98,8 +98,14 @@ button,input,select,textarea{font-family:inherit}
 table{width:100%;border-collapse:collapse;font-size:var(--fs-12)}
 th{text-align:left;color:var(--muted);font-weight:500;font-size:var(--fs-10);text-transform:uppercase;letter-spacing:.5px;padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:var(--s2) var(--s3);border-bottom:1px solid #f6f9fe;vertical-align:top}
-tbody tr:hover{background:#ffffff}
-tbody tr.sel{background:#f4f8fe}
+/* A row is a control: clicking one opens its detail below the table. Hover was white on
+   white and selection was #f4f8fe on white - 1.07:1 - so neither state was visible, and a
+   link that named a row looked like a link that did nothing. The mark is a cobalt bar on
+   the first cell, which reads at any size, plus a tint that separates the selected row from
+   the hovered one instead of being the same idea twice. */
+tbody tr:hover{background:#f7fafe}
+tbody tr.sel{background:#dbe6f6}
+tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .mono{font-family:var(--mono)}
 .score{font:600 var(--fs-12) var(--mono);padding:2px 7px;border-radius:6px;display:inline-block;white-space:nowrap}
 .score.high{background:#fdecea;color:#b42318}
@@ -235,7 +241,8 @@ kbd{background:#f6f9fe;border:1px solid var(--line);border-radius:4px;padding:1p
   table,thead,tbody,tr,td{display:block}
   thead{display:none}
   tbody tr{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s2) var(--s3);margin-bottom:var(--s2);background:var(--panel)}
-  tbody tr.sel{border-color:#dbe6f6}
+  tbody tr.sel{border-color:#1d4ed8;box-shadow:inset 3px 0 0 var(--accent)}
+  tbody tr.sel td:first-child{box-shadow:none}
   td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline}
   td::before{content:attr(data-label);color:var(--muted);font-size:var(--fs-10);text-transform:uppercase;letter-spacing:.5px;flex:0 0 auto}
   td.actions-col{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:var(--s1);padding-top:var(--s2)}
