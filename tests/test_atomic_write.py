@@ -78,6 +78,37 @@ class AtomicWriteTest(unittest.TestCase):
             atomic_io.write_text(path, "b")
             self.assertEqual(os.stat(path).st_mode & 0o777, 0o640)
 
+    def test_a_new_file_gets_the_mode_a_plain_open_would_have_made(self):
+        # mkstemp makes the temporary 0600 and os.replace keeps its mode, so without a
+        # chmod before the move every file this writes would narrow to owner-only. The
+        # other direction is just as wrong: a literal 0644 ignores a restrictive umask
+        # and hands back a file the process asked to keep private as world-readable.
+        for umask in (0o022, 0o077, 0o002):
+            with tempfile.TemporaryDirectory() as folder:
+                path = os.path.join(folder, "new.html")
+                previous = os.umask(umask)
+                try:
+                    atomic_io.write_text(path, "x")
+                finally:
+                    os.umask(previous)
+                self.assertEqual(os.stat(path).st_mode & 0o777, 0o666 & ~umask,
+                                 "umask %s" % oct(umask))
+
+    def test_a_rewrite_keeps_the_target_mode_under_any_umask(self):
+        for umask in (0o022, 0o077, 0o002):
+            with tempfile.TemporaryDirectory() as folder:
+                path = os.path.join(folder, "page.html")
+                with open(path, "w", encoding="utf-8") as handle:
+                    handle.write("before")
+                os.chmod(path, 0o640)
+                previous = os.umask(umask)
+                try:
+                    atomic_io.write_text(path, "after")
+                finally:
+                    os.umask(previous)
+                self.assertEqual(os.stat(path).st_mode & 0o777, 0o640,
+                                 "umask %s" % oct(umask))
+
     def test_a_failed_replace_leaves_the_old_file_and_no_temp(self):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "page.html")
