@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Every guard that has a case here has been seen refusing a fault it was built for.
+
+A guard that runs and passes has proved one thing: the repository is clean right now. It has
+not proved that the guard can fail. A guard whose refusal has never been taken - never
+printed FAIL, never exited non-zero - is a guard nobody has tested, and it can be wrong in
+the most expensive way: green on the fault it exists to catch.
+
+So each case plants a real fault in a copy of the tree, proves the copy changed, and requires
+the guard to refuse it. Then it restores the copy and requires the same guard to pass on the
+clean tree, so a guard that refuses everything cannot pass here either.
+
+    python3 scripts/check_guards_fail.py            run every case
+    python3 scripts/check_guards_fail.py --list     the cases and the guards without one
+
+The copy is the tracked tree (`git ls-files`), not the repository, so a guard that needs git
+history cannot have a case here; the ones that do are named in NO_CASE with the reason.
+
+The ratchet: results/guards_fail.json records how many guards may still be without a case.
+This guard refuses when that number grows, so a new guard cannot land without one - and every
+case added lowers the ceiling in the same commit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RATCHET = os.path.join(ROOT, "results", "guards_fail.json")
+
+# Guards that cannot have a case in this harness, with the reason. A guard that needs git
+# history, a browser or the network is measured somewhere else; naming them here keeps the
+# ratchet honest instead of quietly counting them as covered.
+NO_CASE = {
+    "scripts/check_commit_identity.py": "reads the commit history, which the copy does not have",
+    "scripts/check_worktree_matches_index.py": "compares the index with the worktree; needs git",
+    "scripts/check_ci_parity.py": "reads the workflow files and the guard list, and its own "
+                                  "cases live in tests/test_check_all_profile.py",
+    "scripts/check_route.py": "needs a Chrome binary",
+    "scripts/check_declared_console.py": "needs a Chrome binary",
+    "scripts/check_readme_render.py": "makes HEAD requests to cited URLs",
+    "scripts/check_detection_canary.py": "needs the fetched capture corpus",
+    "scripts/check_cited_sources.py": "asks git whether a cited path is tracked; the copy "
+                                      "has no repository, so every path reads as untracked",
+    "scripts/check_demo_zip.py": "compares the demo zip with the tree through git",
+    "scripts/stamp_facts.py": "compares the page with a stamp it reads from git",
+}
+
+# (guard, [(mutation, ...)]), where a mutation is one of
+#   ("replace", path, old, new) ("append", path, text) ("empty", path)
+#   ("insert_before", path, anchor, text)
+CASES = [
+    ("scripts/check_test_count.py", [
+        ("replace", "README.md", "**671 tests**", "**670 tests**")]),
+    ("scripts/check_figures.py", [
+        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.657')]),
+    ("scripts/render_figures.py", [
+        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.657')]),
+    ("scripts/check_asset_stamps.py", [
+        ("append", "docs/theme.css", "\n/* a byte the stamp does not know about */\n")]),
+    ("scripts/check_page_complete.py", [
+        ("empty", "docs/facts.html")]),
+    ("scripts/check_type_scale.py", [
+        ("replace", "docs/theme.css", "font-size:var(--fs-13)", "font-size:13px")]),
+    ("scripts/check_mobile_layout.py", [
+        ("insert_before", "docs/index.html", "</style>", ".hero h1{order:1}")]),
+    ("scripts/check_no_agent_names.py", [
+        ("insert_before", "docs/facts.html", "</body>", "<p>Claude wrote this page.</p>")]),
+    ("scripts/render_llms.py", [
+        ("append", "docs/llms.txt", "an extra line the renderer did not write\n")]),
+    ("scripts/render_eval_table.py", [
+        ("replace", "results/eval.json", '"endpoints_matched": 21', '"endpoints_matched": 20')]),
+    ("scripts/render_declared_section.py", [
+        ("replace", "results/declared.json", '"captures": 24', '"captures": 23')]),
+    ("scripts/check_assets.py", [
+        ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
+]
+
+
+def guard_list() -> dict:
+    """Every guard the suite runs, mapped to the arguments it runs with."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import check_all
+    return {os.path.relpath(path, ROOT): list(extra) for path, extra in check_all.guards()}
+
+
+def copy_tree(destination: str) -> None:
+    files = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True,
+                           check=True).stdout.decode().split("\0")
+    for name in files:
+        if not name:
+            continue
+        source = os.path.join(ROOT, name)
+        target = os.path.join(destination, name)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        if os.path.islink(source):
+            os.symlink(os.readlink(source), target)
+        else:
+            shutil.copy2(source, target)
+
+
+def digest(path: str) -> str:
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def apply(root: str, mutation) -> str:
+    kind, path = mutation[0], os.path.join(root, mutation[1])
+    # The path is joined to the copy, never used as given: the first version of this script
+    # mutated the repository it was checking, because a relative path resolves against the
+    # shell's working directory and not against the copy.
+    if not os.path.abspath(path).startswith(os.path.abspath(root) + os.sep):
+        raise SystemExit("refusing to mutate %s: it is outside the copy" % path)
+    before = digest(path)
+    if kind == "replace":
+        old, new = mutation[2], mutation[3]
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        if old not in text:
+            raise SystemExit("the fault is not in the tree any more: %r is not in %s"
+                             % (old[:60], path))
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text.replace(old, new, 1))
+    elif kind == "append":
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(mutation[2])
+    elif kind == "empty":
+        open(path, "w", encoding="utf-8").close()
+    elif kind == "insert_before":
+        anchor, text = mutation[2], mutation[3]
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        if anchor not in body:
+            raise SystemExit("the anchor %r is not in %s" % (anchor, path))
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(body.replace(anchor, text + anchor, 1))
+    else:
+        raise SystemExit("unknown mutation %r" % (kind,))
+    after = digest(path)
+    if after == before:
+        raise SystemExit("the mutation changed no bytes in %s" % path)
+    return before
+
+
+def run(guard: str, extra: list, cwd: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, os.path.join(cwd, guard)] + extra, cwd=cwd,
+                          capture_output=True, text=True)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--list", action="store_true")
+    args = parser.parse_args(argv)
+    guards = guard_list()
+    covered = [guard for guard, _mutations in CASES]
+    missing = [g for g in guards if g not in covered and g not in NO_CASE]
+    with open(RATCHET, encoding="utf-8") as handle:
+        ceiling = json.load(handle)["ceiling"]
+    if args.list:
+        for guard, mutations in CASES:
+            print("case  %-45s %s" % (guard, mutations[0][0]))
+        for guard in missing:
+            print("none  %s" % guard)
+        print("%d of %d guard(s) have a case, %d without, ceiling %d"
+              % (len(covered), len(guards), len(missing), ceiling))
+        return 0
+
+    problems = []
+    folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
+    copy = os.path.join(folder, "tree")
+    os.makedirs(copy)
+    copy_tree(copy)
+    try:
+        for guard, mutations in CASES:
+            path = os.path.join(copy, guard)
+            if not os.path.exists(path):
+                problems.append("%s: the guard is not in the copy" % guard)
+                continue
+            clean = run(guard, guards[guard], copy)
+            if clean.returncode != 0:
+                problems.append("%s: refuses the clean tree, so its case proves nothing: %s"
+                                % (guard, (clean.stderr or clean.stdout).strip()[:160]))
+                continue
+            restored = []
+            try:
+                for mutation in mutations:
+                    target = os.path.join(copy, mutation[1])
+                    with open(target, "rb") as handle:
+                        restored.append((target, handle.read()))
+                    apply(copy, mutation)
+                broken = run(guard, guards[guard], copy)
+            finally:
+                for target, body in restored:
+                    with open(target, "wb") as handle:
+                        handle.write(body)
+            if broken.returncode == 0:
+                problems.append("%s: passed with the fault planted" % guard)
+                continue
+            print("ok   %-42s refused: %s" % (guard, (broken.stderr or broken.stdout).strip()
+                                              .splitlines()[0][:90] if (broken.stderr or
+                                              broken.stdout).strip() else "(no line)"))
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+    if problems:
+        for line in problems:
+            print("FAIL %s" % line, file=sys.stderr)
+        return 1
+    if len(missing) > ceiling:
+        print("FAIL %d guard(s) have no case here, and the ceiling is %d: a new guard needs "
+              "one, or the ceiling comes down in the same commit"
+              % (len(missing), ceiling), file=sys.stderr)
+        return 1
+    print("ok   %d of %d guard(s) seen refusing their own fault, %d without a case (ceiling %d)"
+          % (len(covered), len(guards), len(missing), ceiling))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
