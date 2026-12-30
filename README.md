@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/beaconhunter/actions"><img alt="CI" src="https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="tests: 593" src="https://img.shields.io/badge/tests-593-0f5c4a?style=flat-square">
+  <img alt="tests: 597" src="https://img.shields.io/badge/tests-597-0f5c4a?style=flat-square">
   <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0f5c4a?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f5c4a?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**593 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**597 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -488,7 +488,7 @@ The port has no whitelists, requires four connections per host pair and assumes 
 - **DTLS is not parsed.** A DTLS ClientHello is not fingerprinted, and its flow is only scored if it looks periodic.
 - **JA3 is fragile on its own.** Chrome permutes TLS extension order per connection, so one browser yields many JA3s: 20 distinct values in the 5.3-hour NetSupport capture, from 161 ClientHellos. JA4, which sorts the lists before hashing, gives 9 for the same traffic, and the Chrome 1.3 hello lands on `t13d1516h2_8daaf6152771_d8a2da3f94cd`, the fingerprint published as the JA4 example. Both are computed and shown; JA3 stays because abuse.ch's blocklist is keyed by it, and the server side gets JA3S. JA4 inside QUIC and DTLS is not implemented.
 - **One JA3 can hide several JA4s, and the first version of this did.** JA3 hashes the cipher and extension lists but not ALPN, the supported versions or the signature algorithms; JA4 hashes all of them. Counting JA4s per JA3 therefore dropped some: the DowntheDRAIN capture has 3 distinct JA4s behind 2 JA3s, and the 2026-01-22 Remcos capture has 8 behind 40. JA4s are now counted in their own table, in `results/quic.json` under `ja4_distinct`.
-- **Encrypted DNS defeats the tunnel heuristics.** The DNS module only sees classic port-53 traffic.
+- **Encrypted DNS defeats the tunnel heuristics, and so does DNS over TCP.** The DNS module reads UDP port 53 and nothing else: DoT on 853, DoH on 443 and a DNS message carried over TCP on the classic port are all invisible to it.
 - **Suppression is a trade-off.** A C2 behind a popular CDN SNI is discounted, and a hyperscaler address is discounted only when the name the client asked for is the platform's own: a Cloudflare address alone is shared by thousands of names and says nothing about the peer. The reasons field always shows the discount, so nothing is dropped silently.
 - **Server-side captures need care.** Beaconing is outbound behaviour; the tool detects the monitored host (private-space clients, or the most-contacted server in a server-side capture) and only scores flows leaving it, so inbound scans are not scored as beacons.
 - **The corpus is small.** 24 captures, 22 labelled endpoints. These numbers are a measurement, not a benchmark.
@@ -512,7 +512,7 @@ held and how many are still stated as gaps.
 | DTLS is not parsed | `test_a_dtls_client_hello_produces_no_fingerprint`, `test_the_same_message_in_a_tls_record_does_parse` and `test_no_committed_result_carries_a_dtls_block` - a DTLS record must yield no fingerprint, the same handshake inside a TLS record must parse, so the first result means something, and no committed result claims a DTLS parse |
 | JA3 is fragile on its own | untested - the 20 JA3s against 9 JA4s recomputed from the NetSupport capture rather than quoted |
 | One JA3 can hide several JA4s | untested - a test asserting ja4_distinct is counted in its own table for the capture with three behind two |
-| Encrypted DNS defeats the tunnel heuristics | untested - a DoT or DoH fixture on 853 or 443 that must produce no tunnel finding |
+| Encrypted DNS defeats the tunnel heuristics, and so does DNS over TCP | `test_the_same_queries_on_port_53_are_a_tunnel`, `test_the_same_queries_on_853_are_not_seen`, `test_the_same_queries_on_443_are_not_seen` and `test_dns_over_tcp_on_53_is_not_seen_either` - the same thirty tunnel-shaped queries score 71.6 as a tunnel on UDP 53 and produce no parsed query at all on 853, on 443 or over TCP on 53 |
 | Suppression is a trade-off | `test_an_unlisted_destination_records_no_discount` and `test_the_discount_reason_travels_with_the_result` - no discount without a reason, and the reason travels in the finding |
 | Server-side captures need care | untested - a server-side capture whose inbound scan must not be scored as a beacon |
 | The corpus is small | `scripts/check_page.py` - the capture and endpoint counts on the page against `results/eval.json` |
