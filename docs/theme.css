@@ -109,7 +109,11 @@ footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
      That is not a collapse, it is a header that looks broken. Every link stays and the row
      wraps, at the size the links already had, on as many rows as it needs. */
   .topbar .wrap{height:auto;min-height:58px;padding:8px 0}
-  nav{flex-wrap:wrap;gap:6px 14px;width:100%;justify-content:flex-start}
+  nav{flex-wrap:wrap;gap:6px 14px;width:100%;justify-content:flex-start;order:3}
+  /* main is a flex column below 900px, and the footer carries no order, so it was
+     laid out first: a phone visitor's first screen was the footer's meta line and
+     its links. It goes last, after the sections the page orders 1 to 5. */
+  footer{order:6}
   nav .src{padding:6px 10px}
   pre{font-size:var(--fs-10);white-space:pre-wrap;overflow-wrap:anywhere}
   .inst,.mono{overflow-wrap:anywhere}
