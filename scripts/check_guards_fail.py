@@ -57,8 +57,11 @@ NO_CASE = {
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
 CASES = [
+    # The count moves every time a test lands, so the fault is derived from the file rather
+    # than written down here: a hard-coded count is a case that rots silently the next time
+    # the suite grows.
     ("scripts/check_test_count.py", [
-        ("replace", "README.md", "**671 tests**", "**670 tests**")]),
+        ("decrement", "README.md", r"\*\*(\d+) tests\*\*")]),
     ("scripts/check_figures.py", [
         ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.657')]),
     ("scripts/render_figures.py", [
@@ -133,6 +136,17 @@ def apply(root: str, mutation) -> str:
             handle.write(mutation[2])
     elif kind == "empty":
         open(path, "w", encoding="utf-8").close()
+    elif kind == "decrement":
+        import re
+        pattern = mutation[2]
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        if not re.search(pattern, body):
+            raise SystemExit("the fault is not in the tree any more: %r matches nothing in %s"
+                             % (pattern, path))
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(re.sub(pattern, lambda m: m.group(0).replace(
+                m.group(1), str(int(m.group(1)) - 1)), body, count=1))
     elif kind == "insert_before":
         anchor, text = mutation[2], mutation[3]
         with open(path, encoding="utf-8") as handle:
