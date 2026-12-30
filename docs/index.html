@@ -319,7 +319,7 @@ section.stats{display:flex;flex-wrap:wrap}
     192.168.10.16 -&gt; 23.194.108.45  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
     192.168.10.16 -&gt; 65.39.202.99  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font-size:var(--fs-11);line-height:1.6;font-family:var(--mono);font-style:normal;color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>fe704194e6d5e263</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>fe704194e6d5e263</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 
