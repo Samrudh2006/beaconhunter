@@ -50,7 +50,13 @@ def surfaces():
 
 def main() -> int:
     with open(os.path.join(ROOT, "results", "bench.json")) as fh:
-        totals = json.load(fh)["totals"]
+        bench = json.load(fh)
+    totals = bench.get("totals")
+    if not isinstance(totals, dict):
+        # A guard that cannot read what it checks has not checked anything, and a KeyError is
+        # not a verdict: it says the file changed shape, not that a surface disagrees with it.
+        print("FAIL results/bench.json has no totals object, so no throughput can be checked")
+        return 1
     want_rate = "%.1f" % totals["megabytes_per_second"]
     want_total = ("%g" % totals["seconds"])
     want_median = "%.2f" % totals["median_capture_seconds"]

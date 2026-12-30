@@ -99,6 +99,9 @@ CASES = [
     ("scripts/check_header.py", [
         ("replace", "README.md", "precision 0.656 and recall 0.955",
          "precision 0.656 and recall 0.954")]),
+    # The zeek interop fixture against the manifest that records what it contains.
+    ("scripts/check_zeek_fixture.py", [
+        ("replace", "interop/zeek/manifest.json", '"connections": 5', '"connections": 6')]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
@@ -123,6 +126,10 @@ HISTORY_CASES = [
         ("append", "docs/demo/app.js", "\n/* not in the zip */\n")]),
     # The stamp is over the result files, not over the page: changing the page would leave
     # the citation correct. So the case moves a number the page cites.
+    # A number drawn inside an SVG. It reads figures.json at origin/main, so it needs a
+    # repository: in a copy it says it cannot decide, which is correct and proves nothing.
+    ("scripts/check_svg_claims.py", [
+        ("replace", "docs/demo/charts/false-positives.svg", ">7<", ">8<")]),
     # The floor is checked against the source, and the source list comes from git.
     ("scripts/check_python_floor.py", [
         ("replace", "pyproject.toml", 'requires-python = ">=3.9"',
@@ -394,9 +401,13 @@ def main(argv: list[str]) -> int:
             if broken.returncode == 0:
                 problems.append("%s: passed with the fault planted" % guard)
                 continue
-            print("ok   %-42s refused: %s" % (guard, (broken.stderr or broken.stdout).strip()
-                                              .splitlines()[0][:90] if (broken.stderr or
-                                              broken.stdout).strip() else "(no line)"))
+            said = (broken.stderr or broken.stdout).strip()
+            if "Traceback" in said:
+                problems.append("%s: crashed instead of refusing: %s"
+                                % (guard, said.splitlines()[-1][:160]))
+                continue
+            print("ok   %-42s refused: %s" % (guard, said.splitlines()[0][:90]
+                                              if said else "(no line)"))
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
