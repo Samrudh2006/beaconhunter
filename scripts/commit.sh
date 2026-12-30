@@ -6,11 +6,12 @@
 # identity configured and by a co-author trailer, and each time it was caught by reading the
 # commit back afterwards - which for a pushed commit means a rewrite.
 #
-# A pre-commit hook would catch it before the commit exists, and .githooks/pre-commit now
-# does that. But this sandbox runs every git command with core.hooksPath=/dev/null on the
-# command line, which beats .git/config, so hooks do not run here at all. So the protection
-# is the procedure: one script that sets the identity itself - there is no place left to type
-# it - and checks the identity a commit would carry before it commits.
+# A pre-commit hook catches it before the commit exists, and .githooks/pre-commit now does
+# that. This sandbox injects core.hooksPath=/dev/null through GIT_CONFIG_PARAMETERS, which
+# beats .git/config - but a later -c on the same command line beats the injected one, so a
+# hook runs exactly when the commit command re-enables it. That is what this script does, and
+# it also does the checks itself, so the rule holds whether or not a hook fires: enforcement
+# is not left to a flag somebody has to remember.
 #
 #   scripts/commit.sh -m "the message"        commit the staged tree
 #   scripts/commit.sh -m "..." --amend        amend, with the same checks
@@ -42,9 +43,9 @@ if [ -f scripts/check_staged.py ]; then
   fi
 fi
 
-# 3. The commit itself, with the same identity, and the hook path forced back on for this one
-#    command so a clone that has .githooks wired still runs it.
-git -c user.name="$NAME" -c user.email="$EMAIL" commit "$@"
+# 3. The commit itself, with the same identity, and the hook path re-enabled for this one
+#    command: a later -c beats the injected /dev/null, so the hook actually runs.
+git -c user.name="$NAME" -c user.email="$EMAIL" -c core.hooksPath=.githooks commit "$@"
 code=$?
 if [ "$code" -ne 0 ]; then
   exit "$code"

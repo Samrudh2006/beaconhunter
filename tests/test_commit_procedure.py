@@ -1,11 +1,14 @@
 """Commits are made through one script that sets his identity, because hooks do not run here.
 
 The rule is that every commit is authored and committed by Venkata Satya Samrudh Dwivedula
-<samrudhdwivedula12@gmail.com>. A typo put a wrong name on a pushed commit tonight; the fix
-was an amend, and the amend only existed because nothing checked before the commit. The
-pre-commit hook now does check, but this sandbox runs every git command with
-core.hooksPath=/dev/null on the command line, which beats .git/config - so in this
-environment hooks never run, and the procedure has to carry the rule.
+<samrudhdwivedula12@gmail.com>. A typo put a wrong name on a pushed commit; the fix was an
+amend, and the amend only existed because nothing checked before the commit.
+
+This sandbox injects core.hooksPath=/dev/null through GIT_CONFIG_PARAMETERS, which beats
+.git/config. A later -c on the same command line beats the injected one, so a hook runs
+exactly when the commit command re-enables it - which is why a wired .githooks was silent
+here until scripts/commit.sh passed -c core.hooksPath=.githooks. The script re-enables the
+hook and also runs the checks itself, so enforcement does not depend on remembering a flag.
 
 scripts/commit.sh sets the identity itself (no place left to type it), runs the identity
 check on what the commit would carry, runs the staged-tree check, commits, and reads the
@@ -52,6 +55,18 @@ class CommitProcedure(unittest.TestCase):
         self.assertIn("check_commit_identity.py --staged-identity", text,
                       "a clone with hooks wired should refuse a wrong identity before the commit")
         self.assertIn("check_staged.py", text)
+
+
+    def test_the_script_re_enables_the_hook_for_its_own_commit(self):
+        """The injected core.hooksPath=/dev/null beats .git/config; a later -c beats it."""
+        text = read(SCRIPT)
+        self.assertIn("-c core.hooksPath=.githooks", text,
+                      "the commit command does not re-enable the hook, so the hook stays silent")
+
+    def test_the_hook_says_it_ran(self):
+        """A hook that prints nothing is indistinguishable from a hook that never fired."""
+        text = read(HOOK)
+        self.assertIn("pre-commit:", text)
 
 
 if __name__ == "__main__":
