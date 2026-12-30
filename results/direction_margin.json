@@ -1,0 +1,44 @@
+{
+ "direction_term": "addressed by IP and sent at least half the bytes",
+ "flag_threshold": 50.0,
+ "generated_by": "scripts/measure_direction_margin.py",
+ "gross_direction_points": 20.0,
+ "hosts": [
+  "2.56.127.220",
+  "94.26.0.162"
+ ],
+ "net_points_if_direction_earned": 15.0,
+ "note": "A bare-IP download host that also sent at least half the session's bytes would earn the direction term and stop earning the download term; the column says what it would score, and the two point values are both recorded so the net figure can be reconciled with the code.",
+ "rows": [
+  {
+   "capture": "mta-2026-11-16-netsupport",
+   "client_bytes": 18648,
+   "packets": 4812,
+   "port": 80,
+   "score": 45.0,
+   "score_if_direction_earned": 60.0,
+   "server": "94.26.0.162",
+   "server_bytes": 6219554
+  },
+  {
+   "capture": "mta-2026-12-01-downthedrain",
+   "client_bytes": 220577,
+   "packets": 34868,
+   "port": 80,
+   "score": 45.0,
+   "score_if_direction_earned": 60.0,
+   "server": "2.56.127.220",
+   "server_bytes": 42589413
+  },
+  {
+   "capture": "mta-2026-12-10-downthedrain",
+   "client_bytes": 235493,
+   "packets": 34726,
+   "port": 80,
+   "score": 45.0,
+   "score_if_direction_earned": 60.0,
+   "server": "2.56.127.220",
+   "server_bytes": 42641093
+  }
+ ]
+}
