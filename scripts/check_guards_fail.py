@@ -139,8 +139,14 @@ def history_sweep(guards: dict) -> int:
         if broken.returncode == 0:
             problems.append("%s: passed with the fault planted" % guard)
             continue
-        print("ok   %-42s refused: %s" % (guard, (broken.stderr or broken.stdout).strip()
-                                          .splitlines()[0][:90]))
+        said = (broken.stderr or broken.stdout).strip()
+        if "Traceback" in said:
+            # A crash is not a refusal. The guard has to say what is wrong and exit non-zero,
+            # or a case here would be proving that it falls over.
+            problems.append("%s: crashed instead of refusing: %s"
+                            % (guard, said.splitlines()[-1][:160]))
+            continue
+        print("ok   %-42s refused: %s" % (guard, said.splitlines()[0][:90]))
     for line in problems:
         print("FAIL %s" % line, file=sys.stderr)
     return 1 if problems else 0
