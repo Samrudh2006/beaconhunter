@@ -51,10 +51,27 @@ def which(names):
 
 
 def build_demo(dest):
-    """Build the console into ``dest`` from the committed results and the live sources."""
+    """Build the console into ``dest`` from the committed results and the live sources.
+
+    build_static.main() also stamps the three published pages with the results commit, and
+    it writes them in place whatever OUT is set to. A guard that rewrites the pages it is
+    checking leaves the tree dirty behind it - the worktree/index guard then fails on the
+    next run, blaming the wrong thing - so the pages are put back exactly as they were.
+    """
     import build_static
+    saved = {}
+    for name in ("docs/index.html", "docs/facts.html", "docs/demo/index.html"):
+        path = os.path.join(build_static.ROOT, name)
+        if os.path.exists(path):
+            with open(path, "rb") as handle:
+                saved[path] = handle.read()
     build_static.OUT = dest
-    build_static.main()
+    try:
+        build_static.main()
+    finally:
+        for path, body in saved.items():
+            with open(path, "wb") as handle:
+                handle.write(body)
 
 
 def free_port():
