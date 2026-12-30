@@ -24,7 +24,8 @@ import pathlib
 import re
 import subprocess
 import sys
-import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
+import atomic_io
+import stage  # noqa: E402  (sibling module: points the index at what was written)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ("docs/index.html", "docs/facts.html", "docs/demo/index.html")
@@ -94,6 +95,7 @@ def main(argv: list[str]) -> int:
         else:
             text = text.replace("</head>", tag + "\n</head>", 1)
         atomic_io.write_text(path, text)
+        stage.refresh(str(path))
     if args.check:
         for p in problems:
             print("STALE: " + p)
