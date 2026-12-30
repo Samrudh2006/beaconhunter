@@ -29,6 +29,13 @@ DESCRIPTION = ("C2 beacon detector over packet captures: parses pcap and pcapng,
 
 
 
+# A build a guard makes to inspect the console is not a publish. With this False the script
+# writes only into OUT - the directory the caller asked for - and leaves the published pages,
+# their schema.org blocks and their stamps alone. check_declared_console rebuilt the console
+# on every run and this script stamped the three pages underneath it, so a check rewrote what
+# it was checking and the worktree/index guard failed on the next run, blaming the wrong thing.
+IN_PLACE = True
+
 ASSET_SUFFIXES = (".css", ".js", ".svg", ".png", ".ico", ".woff2", ".woff")
 STAMPED_PAGES = ("index.html", "facts.html", os.path.join("demo", "index.html"))
 # An already-stamped reference has to match too, or a file that changes after its first
@@ -231,22 +238,24 @@ def main() -> None:
     # block inside it, the same way it treats the facts page and the two console
     # pages. Two generators writing one file is what left the entry page a
     # redirect stub with no block in it.
-    write_facts_block(block, os.path.join(ROOT, "docs", "index.html"))
-    write_facts_block(block, os.path.join(ROOT, "docs", "facts.html"))
+    if IN_PLACE:
+        write_facts_block(block, os.path.join(ROOT, "docs", "index.html"))
+        write_facts_block(block, os.path.join(ROOT, "docs", "facts.html"))
     # The console page carries the same block, in its own source and in the
     # copy the site serves, so neither can quote yesterday's numbers.
-    write_facts_block(block, os.path.join(WEB, "index.html"))
+        write_facts_block(block, os.path.join(WEB, "index.html"))
     write_facts_block(block, os.path.join(OUT, "index.html"))
 
     # The pages name the commit their numbers came from. This runs here rather than
     # by hand because this script regenerates docs/demo/index.html from a template
     # that cannot carry the stamp itself: a build that skipped the stamp left the
     # console page unstamped and the sweep red.
-    import subprocess as _subprocess
-    _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "stamp_data_commit.py")],
-                    check=False)
-    _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "render_eval_table.py")],
-                    check=False)
+    if IN_PLACE:
+        import subprocess as _subprocess
+        _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "stamp_data_commit.py")],
+                        check=False)
+        _subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "render_eval_table.py")],
+                        check=False)
 
     print("static demo -> docs/demo (%d captures, engine %d KB); structured data from "
           "results/eval.json + results/bench.json" % (
