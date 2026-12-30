@@ -231,6 +231,11 @@ kbd{background:#f6f9fe;border:1px solid var(--line);border-radius:4px;padding:1p
   .group-label{padding:var(--s2) var(--s3) 0}
   #your-captures:empty{display:none}
   .stat{flex:1 1 40%;min-width:0}
+  /* The engine's status line is one nowrap pill, and its loading message is a whole
+     sentence: "loading the engine - the first run in a tab takes about a minute". On a
+     phone the pill ran off the right edge and the message was cut mid-word, which is the
+     one thing a status line must not do. It wraps here. */
+  #engine-pill{white-space:normal;flex:1 1 100%;border-radius:var(--radius);line-height:1.45;text-align:center}
   .toolbar{gap:var(--s2)}
   .search{flex:1 1 100%}
   .replay{width:100%;justify-content:space-between}
