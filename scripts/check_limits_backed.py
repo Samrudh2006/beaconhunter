@@ -34,10 +34,10 @@ HEADING = "## Limits"
 END = "## Layout"
 ANCHOR = "**How each of these is checked.**"
 
-# Adoption 2026-12-30: ten limits stated their gap rather than a test. The browser-engine row and
-# the QUIC row landed the same day and took it to eight. Each one goes to zero as its test lands,
-# and raising this number is a decision that has to be argued in the commit.
-MAX_UNTESTED = 8
+# Adoption 2026-12-30: ten limits stated their gap rather than a test. The browser-engine, QUIC
+# and DTLS rows landed the same day and took it to seven. Each one goes to zero as its test
+# lands, and raising this number is a decision that has to be argued in the commit.
+MAX_UNTESTED = 7
 
 
 def suite_text() -> str:

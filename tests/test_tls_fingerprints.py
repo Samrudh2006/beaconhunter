@@ -169,5 +169,57 @@ class QuicHasNoFingerprintTests(unittest.TestCase):
                 self.assertNotIn("ja3", row)
         self.assertGreater(checked, 0, "no QUIC flow row was examined")
 
+
+def client_hello_body(version=0x0303, name=b"example.org") -> bytes:
+    """A minimal ClientHello handshake message, without a record header."""
+    ciphers = [0x1301, 0x1302]
+    sni = struct.pack("!HBH", len(name) + 3, 0, len(name)) + name
+    ext = struct.pack("!HH", 0, len(sni)) + sni
+    body = struct.pack("!H", version) + b"\x00" * 32 + b"\x00"
+    body += struct.pack("!H", len(ciphers) * 2) + b"".join(struct.pack("!H", c) for c in ciphers)
+    body += b"\x01\x00" + struct.pack("!H", len(ext)) + ext
+    return b"\x01" + len(body).to_bytes(3, "big") + body
+
+
+class DtlsIsNotParsedTests(unittest.TestCase):
+    """The README's limit: "DTLS is not parsed."
+
+    A DTLS ClientHello is the same handshake message inside a different record: 13 header
+    bytes - type, version, epoch, a six-byte sequence number, length - and a twelve-byte
+    handshake header. This parser reads TLS records, where bytes three and four are the
+    record length, and in a DTLS record those bytes are the epoch, which is zero. So the
+    record reads as empty and nothing is fingerprinted. That is true today and it is true by
+    the shape of the two headers, not by an explicit DTLS branch, which is why it needs a
+    test: the moment someone teaches the record reader to reassemble more generously, a DTLS
+    hello could be hashed as a TLS one and the page would still say it is not.
+    """
+
+    def dtls_record(self, message: bytes) -> bytes:
+        handshake = (message[:1] + message[1:4] + b"\x00\x00" + b"\x00" * 6 + len(message).to_bytes(3, "big")
+                     + message[4:])
+        return b"\x16\xfe\xfd" + b"\x00\x00" + b"\x00" * 6 + len(handshake).to_bytes(2, "big") + handshake
+
+    def test_a_dtls_client_hello_produces_no_fingerprint(self):
+        self.assertIsNone(tls.parse_client_hello(self.dtls_record(client_hello_body())))
+
+    def test_the_same_message_in_a_tls_record_does_parse(self):
+        # The control: without it, a builder that produced nonsense would pass the test above
+        # and prove nothing about DTLS.
+        message = client_hello_body()
+        record = b"\x16\x03\x01" + struct.pack("!H", len(message)) + message
+        hello = tls.parse_client_hello(record)
+        self.assertIsNotNone(hello, "the positive control does not parse, so the DTLS result means nothing")
+        self.assertEqual(hello.sni, "example.org")
+
+    def test_no_committed_result_carries_a_dtls_block(self):
+        import glob
+        checked = 0
+        for path in sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json"))):
+            with open(path, encoding="utf-8") as fh:
+                result = json.load(fh) or {}
+            checked += 1
+            self.assertNotIn("dtls", result, "%s claims a DTLS parse" % os.path.basename(path))
+        self.assertGreater(checked, 20, "the committed capture results are missing")
+
 if __name__ == "__main__":
     unittest.main()
