@@ -660,6 +660,16 @@ def cmd_ticket(args) -> int:
                                            state=args.state, context=context)
     written = ticketmod.write_ticket(ticket, args.out, fmt=args.format)
     print("wrote %s" % ", ".join(written))
+    if getattr(args, "webhook", None):
+        # The same object that was just written, sent to the queue. A failed post is a failed
+        # run: a ticket that reached the disk and not the case system is a case nobody works.
+        posted = ticketmod.post_webhook(ticketmod.ticket_bytes(ticket, args.out + ".json"),
+                                       args.webhook)
+        print("posted %d bytes to %s: HTTP %s" % (posted["bytes"], posted["url"], posted["status"]))
+        if not posted["ok"]:
+            print("beaconhunter ticket: the webhook refused it%s"
+                  % ((" - " + posted["error"]) if posted.get("error") else ""), file=sys.stderr)
+            return 1
     return 0
 
 
@@ -963,6 +973,8 @@ def build_parser() -> argparse.ArgumentParser:
     tk.add_argument("--analyst", default="")
     tk.add_argument("--format", default="both", choices=["json", "pdf", "both"])
     tk.add_argument("--out", default="ticket", help="path stem; .json and .pdf are added")
+    tk.add_argument("--webhook", default="",
+                    help="POST the ticket JSON to this URL as well (one attempt, no retry)")
     tk.set_defaults(func=cmd_ticket)
 
     en = sub.add_parser("enrich", help="attach ASN, first-seen and observed names to every finding")

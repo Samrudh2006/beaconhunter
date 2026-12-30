@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import os
 import textwrap
 from typing import Optional
 
@@ -156,3 +157,43 @@ def write_ticket(ticket: dict, path_stem: str, *, fmt: str = "both") -> list[str
             fh.write(pdf_bytes(ticket))
         written.append(path_stem + ".pdf")
     return written
+
+
+def ticket_bytes(ticket: dict, path: str = "") -> bytes:
+    """The bytes a queue should receive: the file on disk when there is one.
+
+    Reading back the written file is what makes "the queue got what the file holds" true by
+    construction rather than by two serialisations that happen to agree today.
+    """
+    if path and os.path.exists(path):
+        with open(path, "rb") as fh:
+            return fh.read()
+    return (json.dumps(ticket, indent=1) + "\n").encode("utf-8")
+
+
+def post_webhook(body: bytes, url: str, timeout: float = 10.0) -> dict:
+    """POST the ticket to a case system, and say what came back.
+
+    The ticket a queue receives is the same object that is written to disk - not a summary of
+    it - so a receiver can be read against the file and the two cannot drift. One attempt, no
+    retry: a case system that is down should fail the run loudly rather than be retried into
+    a duplicate. Standard library only, like the rest of the engine, so it runs where the
+    engine runs.
+    """
+    import urllib.error
+    import urllib.request
+
+    request = urllib.request.Request(
+        url, data=body, method="POST",
+        headers={"Content-Type": "application/json", "User-Agent": "beaconhunter-ticket"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return {"ok": 200 <= response.status < 300, "status": response.status,
+                    "bytes": len(body), "url": url,
+                    "response": response.read(400).decode("utf-8", "replace")}
+    except urllib.error.HTTPError as exc:
+        return {"ok": False, "status": exc.code, "bytes": len(body), "url": url,
+                "response": exc.read(400).decode("utf-8", "replace"), "error": str(exc)}
+    except (urllib.error.URLError, OSError) as exc:
+        return {"ok": False, "status": None, "bytes": len(body), "url": url,
+                "response": "", "error": str(exc)}
