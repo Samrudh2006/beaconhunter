@@ -263,11 +263,16 @@ def main() -> int:
     # could disagree about which of them was authoritative. It is read here from
     # the same collection check_test_count.py uses, so there is one source and a
     # mismatch names both numbers and the one file to fix.
-    from check_test_count import LINE as TEST_LINE, collected as collected_tests
+    from check_test_count import README as TEST_README, claims as count_claims
+    from check_test_count import collected as collected_tests
 
-    stated = c.find(TEST_LINE.pattern, "test count")
-    if stated:
-        c.equal("test count", stated.group(1), str(collected_tests()))
+    # Every place the README states the count, not just the first: check_test_count.py
+    # reads them all now, and a page with one corrected line and one stale badge is the
+    # failure that rewrite exists for.
+    total = str(collected_tests())
+    with open(TEST_README, encoding="utf-8") as fh:
+        for where, value in count_claims(fh.read()):
+            c.equal("test count (%s)" % where, str(value), total)
 
     if c.failures:
         for failure in c.failures:

@@ -1487,3 +1487,26 @@ Seen refusing, on a copy with only the styling reverted:
 The panel rule passed in that run, which is the point of separating them: the scroll fix and the
 visible mark are two faults that happened to share a screen, and a guard that checked only "the
 panel is visible" would have called the unreadable selection fixed.
+
+**Two numbers about the project itself that nothing compared.** The README stated its test
+count in three places and its Python floor in two, and both guards read one of each.
+
+`scripts/check_test_count.py` took the first `**N tests**` line, so a stranded second block
+saying `**371 tests**` and a `tests: 371` badge sat beside a guarded line that said 533 and the
+run reported the page consistent. It now reads every place the count appears - the bold lines,
+the badge's alt text and the badge's own URL - and fails naming which one drifted. An `<img>`
+states the number twice, in its alt and in its src, and both are read, because a page can carry
+a corrected alt above a stale badge image.
+
+`scripts/check_python_floor.py` is new. `pyproject.toml` declares `requires-python = ">=3.9"`,
+the header badge said `python 3.10+` and a second badge said `python 3.9+`, and nothing compared
+any of them to the source. It parses all **196 tracked .py files** with
+`ast.parse(feature_version=(3, 9))` and requires every stated version to equal the declared
+floor. Measured today: 196 files parse at 3.9, so the metadata is right and the `3.10+` badge was
+the stale one - corrected, not the metadata. The guard prints its own scope, because it checks
+syntax and not imports: a file that parses at 3.9 can still import a module 3.9 does not ship,
+and the report says so rather than implying more than it measured.
+
+Seen refusing before the fix: three claims of 371 against 561, and two claims of 3.10 against 3.9,
+each named with the place it appears. The stranded badge row the old layout left in the middle of
+the README is gone; the header carries the badges.
