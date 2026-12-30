@@ -10,11 +10,11 @@
  "start_ts": 1499254962.084,
  "end_ts": 1499255166.049,
  "duration_s": 204.0,
- "elapsed_s": 0.9,
+ "elapsed_s": 14.1,
  "timing": {
-  "ingest_s": 0.723,
-  "scoring_s": 0.129,
-  "total_s": 0.852
+  "ingest_s": 14.009,
+  "scoring_s": 0.13,
+  "total_s": 14.139
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -2189,7 +2189,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "26d67048116ee8fe836fffbefc575dbd78b35fa5"
+  "commit": "d01ae4b225018dc3151561b898c17053b25653bf"
  },
  "linktypes": [
   1
@@ -2228,5 +2228,28 @@
  "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Wednesday-workingHours.pcap",
  "label_source": "publisher",
  "c2": [],
- "tunnel_domain": null
+ "tunnel_domain": null,
+ "provenance": {
+  "produced_by": "python -m beaconhunter eval",
+  "capture_sha256": "35769e2bf545c4a6df6ee5f2ee2f6843821d10d9e070ec1fc55639eb0de6d23e",
+  "call": {
+   "min_score": 0,
+   "popular_domains_loaded": 980420,
+   "ja3_blocklist_loaded": 0,
+   "asn_lookup_loaded": true
+  },
+  "intel": {
+   "popular": {
+    "path": "data/popular-domains-top1m.csv.gz",
+    "sha256": "bd3e3f0b4745ec6e79f120043d237e92b82a911781c97f85633ae522d0063fe6",
+    "domains": 980420
+   },
+   "asn": {
+    "path": "data/ip2asn-v4.tsv.gz",
+    "sha256": "792035e6d9780e603128d41d7b0bfde31c7a9646b64f9ac2dd96d717e8813297",
+    "ranges": 540291
+   },
+   "ja3": null
+  }
+ }
 }

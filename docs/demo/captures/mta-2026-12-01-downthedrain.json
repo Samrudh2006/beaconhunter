@@ -12,9 +12,9 @@
  "duration_s": 741.1,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.139,
-  "scoring_s": 0.03,
-  "total_s": 0.169
+  "ingest_s": 0.155,
+  "scoring_s": 0.032,
+  "total_s": 0.187
  },
  "monitored_hosts": [
   "10.12.1.234"
@@ -438,7 +438,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "26d67048116ee8fe836fffbefc575dbd78b35fa5"
+  "commit": "d01ae4b225018dc3151561b898c17053b25653bf"
  },
  "linktypes": [
   1
@@ -477,5 +477,28 @@
    "port": 8133
   }
  ],
- "tunnel_domain": null
+ "tunnel_domain": null,
+ "provenance": {
+  "produced_by": "python -m beaconhunter eval",
+  "capture_sha256": "d6d892b8901d1148a023256bc86ad52be02deb5ad59296dadada3b5a80ab55fe",
+  "call": {
+   "min_score": 0,
+   "popular_domains_loaded": 980420,
+   "ja3_blocklist_loaded": 0,
+   "asn_lookup_loaded": true
+  },
+  "intel": {
+   "popular": {
+    "path": "data/popular-domains-top1m.csv.gz",
+    "sha256": "bd3e3f0b4745ec6e79f120043d237e92b82a911781c97f85633ae522d0063fe6",
+    "domains": 980420
+   },
+   "asn": {
+    "path": "data/ip2asn-v4.tsv.gz",
+    "sha256": "792035e6d9780e603128d41d7b0bfde31c7a9646b64f9ac2dd96d717e8813297",
+    "ranges": 540291
+   },
+   "ja3": null
+  }
+ }
 }

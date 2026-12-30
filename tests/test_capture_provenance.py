@@ -68,20 +68,21 @@ class TheWriterRecordsTheConditions(unittest.TestCase):
 
 
 class TheCommittedCorpus(unittest.TestCase):
-    def test_any_provenance_a_committed_result_carries_is_correct(self):
+    def test_every_committed_result_carries_its_provenance(self):
+        # The tolerance for files written before the block existed is gone: the corpus has
+        # been re-scored, so a file without provenance is now a file that was written by
+        # something other than `beaconhunter eval`, which is the thing worth failing on.
         paths = sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json")))
-        self.assertGreater(len(paths), 20)
-        carried = 0
+        self.assertEqual(len(paths), 24, "the committed corpus is 24 captures")
         for path in paths:
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh) or {}
             prov = data.get("provenance")
-            if not prov:
-                continue                      # legacy file, written before the block existed
-            carried += 1
-            self.assertIn("capture_sha256", prov, os.path.basename(path))
-            self.assertIn("call", prov, os.path.basename(path))
-        self.assertGreaterEqual(carried, 0)
+            self.assertTrue(prov, "%s carries no provenance" % os.path.basename(path))
+            self.assertEqual(prov["produced_by"], "python -m beaconhunter eval")
+            self.assertIn("capture_sha256", prov)
+            self.assertIn("call", prov)
+            self.assertIn("intel", prov)
 
 
 if __name__ == "__main__":
