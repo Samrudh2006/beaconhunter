@@ -145,6 +145,42 @@ class TheQueueGetsWhatTheFileHolds(unittest.TestCase):
         self.assertTrue(os.path.exists(self.out + ".json"))
 
 
+class TheBodyCanBeDeduped(unittest.TestCase):
+    """A failed post is re-run by hand, so the body has to carry something stable."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="ticket-id-")
+        self.addCleanup(lambda: [os.remove(os.path.join(self.tmp, n)) for n in os.listdir(self.tmp)])
+        self.json_path = analysis_file(os.path.join(self.tmp, "analysis.json"), [finding()])
+
+    def posted_id(self, score=None):
+        receiver = Receiver()
+        self.addCleanup(receiver.close)
+        if score is not None:
+            self.json_path = analysis_file(os.path.join(self.tmp, "analysis.json"), [finding(score)])
+        code, _out, err = run(["ticket", "--json-path", self.json_path, "--format", "json",
+                               "--out", os.path.join(self.tmp, "t"), "--webhook", receiver.url])
+        self.assertEqual(code, 0, err)
+        return json.loads(receiver.requests[0]["body"])["case_id"]
+
+    def test_the_same_finding_carries_the_same_case_id_twice(self):
+        self.assertEqual(self.posted_id(), self.posted_id())
+
+    def test_the_case_id_survives_a_rescore(self):
+        # The receiver dedupes on this. A score that moved would make the same case look new.
+        self.assertEqual(self.posted_id(88.0), self.posted_id(91.5))
+
+    def test_the_case_id_is_in_the_body_and_on_the_file(self):
+        receiver = Receiver()
+        self.addCleanup(receiver.close)
+        out = os.path.join(self.tmp, "t")
+        run(["ticket", "--json-path", self.json_path, "--format", "json",
+             "--out", out, "--webhook", receiver.url])
+        with open(out + ".json", encoding="utf-8") as fh:
+            on_disk = json.load(fh)
+        self.assertEqual(json.loads(receiver.requests[0]["body"])["case_id"], on_disk["case_id"])
+
+
 class ThePosterItself(unittest.TestCase):
     def test_a_connection_failure_returns_a_result_rather_than_raising(self):
         posted = ticketmod.post_webhook(b'{"id": "x"}', "http://127.0.0.1:%d/none" % dead_port(), timeout=2)

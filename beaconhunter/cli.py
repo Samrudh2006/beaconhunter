@@ -974,7 +974,9 @@ def build_parser() -> argparse.ArgumentParser:
     tk.add_argument("--format", default="both", choices=["json", "pdf", "both"])
     tk.add_argument("--out", default="ticket", help="path stem; .json and .pdf are added")
     tk.add_argument("--webhook", default="",
-                    help="POST the ticket JSON to this URL as well (one attempt, no retry)")
+                    help="POST the ticket JSON to this URL as well (one attempt, no retry; the "
+                         "body carries a stable case_id, so a re-run after a failure can be "
+                         "deduped by the receiver)")
     tk.set_defaults(func=cmd_ticket)
 
     en = sub.add_parser("enrich", help="attach ASN, first-seen and observed names to every finding")
