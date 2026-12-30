@@ -31,6 +31,45 @@ def _load(*parts):
         return json.load(handle)
 
 
+class TheConsoleIsTheSameCodeTests(unittest.TestCase):
+    """The README's limit: "the browser engine is the same code, not a port".
+
+    The console that ships in docs/demo is served to a reader and the one in
+    beaconhunter/web is served by `beaconhunter serve`. A port would be a second copy that
+    drifts; a copy is only safe while it is byte-identical, so that is what this compares -
+    every script and the stylesheet, by content, not by name.
+    """
+
+    FILES = ("app.js", "tabs.js", "icons.js", "engine.worker.js", "style.css")
+
+    def read(self, *parts):
+        with open(os.path.join(ROOT, *parts), "rb") as handle:
+            return handle.read()
+
+    def test_every_console_file_is_byte_identical_in_the_build(self):
+        for name in self.FILES:
+            self.assertEqual(self.read("beaconhunter", "web", name), self.read("docs", "demo", name),
+                             "docs/demo/%s is not the file the CLI serves - run "
+                             "scripts/build_static.py" % name)
+
+    def test_the_manifest_hashes_the_bytes_it_serves(self):
+        # The Python engine is not copied - it is zipped and fetched by content hash - so a
+        # byte comparison is the wrong tool for it. What holds the limit is that the manifest
+        # hashes exactly the files in the build: recompute both digests from the committed
+        # bytes and require them to match. A console running a different engine, or a bundle
+        # that was rebuilt without the manifest, fails here.
+        import hashlib
+        bundle = json.loads(self.read("docs", "demo", "engine.json"))
+        engine = hashlib.sha256(self.read("docs", "demo", "beaconhunter.zip")).hexdigest()
+        self.assertEqual(bundle["sha256"], engine,
+                         "engine.json names a zip digest the committed zip does not have")
+        code = hashlib.sha256()
+        for name in ("app.js", "tabs.js", "engine.worker.js", "style.css"):
+            code.update(self.read("docs", "demo", name))
+        self.assertEqual(bundle["console_sha256"], code.hexdigest(),
+                         "engine.json names a console digest the committed scripts do not have")
+
+
 class StructuredDataTests(unittest.TestCase):
     def setUp(self):
         self.module = _module()
