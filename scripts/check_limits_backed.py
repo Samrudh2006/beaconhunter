@@ -34,11 +34,12 @@ HEADING = "## Limits"
 END = "## Layout"
 ANCHOR = "**How each of these is checked.**"
 
-# Adoption 2026-12-30: ten limits stated their gap rather than a test. Nine have landed and the
-# short-poll row is held on the half the corpus can measure. The one that remains is a limit no
-# capture here can test - a human-driven interactive session - and its row says so. Raising this
-# number is a decision that has to be argued in the commit.
-MAX_UNTESTED = 1
+# Adoption 2026-12-30: ten limits stated their gap rather than a test; all sixteen are held now.
+# The scope boundary that no capture here can measure - a human-driven shell - is stated in the
+# limit itself rather than carried as an untested row, because it is a statement about the corpus
+# and not a claim about behaviour. Raising this number is a decision that has to be argued in the
+# commit.
+MAX_UNTESTED = 0
 
 
 def suite_text() -> str:

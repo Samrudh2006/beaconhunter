@@ -92,10 +92,17 @@ class Refuses(unittest.TestCase):
         self.assertIn("over the ratchet of %d" % check_limits_backed.MAX_UNTESTED, problems(text))
 
     def test_untested_cells_up_to_the_ratchet_are_allowed(self):
-        rows = "\n".join("| Limit %d | untested - a test for it |" % i
-                         for i in range(check_limits_backed.MAX_UNTESTED))
-        bullets = "\n".join("- **Limit %d.** A sentence." % i
-                            for i in range(check_limits_backed.MAX_UNTESTED))
+        # At a ratchet of zero the allowance is empty, and the assertion that means something
+        # is that a single untested cell is over it - a test that built zero rows would pass
+        # by asking nothing.
+        allowed = check_limits_backed.MAX_UNTESTED
+        if allowed == 0:
+            text = ("## Limits\n\n- **One.** A sentence.\n\n**How each of these is checked.**\n\n"
+                    "| Limit | Held by |\n|---|---|\n| One | untested - a test for it |\n\n## Layout\n")
+            self.assertIn("over the ratchet of 0", problems(text))
+            return
+        rows = "\n".join("| Limit %d | untested - a test for it |" % i for i in range(allowed))
+        bullets = "\n".join("- **Limit %d.** A sentence." % i for i in range(allowed))
         text = ("## Limits\n\n%s\n\n**How each of these is checked.**\n\n| Limit | Held by |\n|---|---|\n%s\n\n## Layout\n"
                 % (bullets, rows))
         self.assertEqual(check_limits_backed.problems(text, SUITE), [])
