@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/beaconhunter/actions"><img alt="CI" src="https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="tests: 597" src="https://img.shields.io/badge/tests-597-0f5c4a?style=flat-square">
+  <img alt="tests: 600" src="https://img.shields.io/badge/tests-600-0f5c4a?style=flat-square">
   <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0f5c4a?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f5c4a?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**597 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**600 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -514,7 +514,7 @@ held and how many are still stated as gaps.
 | One JA3 can hide several JA4s | untested - a test asserting ja4_distinct is counted in its own table for the capture with three behind two |
 | Encrypted DNS defeats the tunnel heuristics, and so does DNS over TCP | `test_the_same_queries_on_port_53_are_a_tunnel`, `test_the_same_queries_on_853_are_not_seen`, `test_the_same_queries_on_443_are_not_seen` and `test_dns_over_tcp_on_53_is_not_seen_either` - the same thirty tunnel-shaped queries score 71.6 as a tunnel on UDP 53 and produce no parsed query at all on 853, on 443 or over TCP on 53 |
 | Suppression is a trade-off | `test_an_unlisted_destination_records_no_discount` and `test_the_discount_reason_travels_with_the_result` - no discount without a reason, and the reason travels in the finding |
-| Server-side captures need care | untested - a server-side capture whose inbound scan must not be scored as a beacon |
+| Server-side captures need care | `test_a_private_client_beaconing_is_scored`, `test_the_same_traffic_seen_from_the_server_is_not_scored` and `test_the_flows_are_still_read_in_the_server_side_capture` - twenty check-ins every 60s score 70.3 with the private client as the monitored host, and the same traffic from a public client leaves the server as the endpoint with no beacon scored while all 120 packets are still read |
 | The corpus is small | `scripts/check_page.py` - the capture and endpoint counts on the page against `results/eval.json` |
 | The console was tested against its endpoints, which is not the same as what a person sees | `scripts/check_route.py` and `scripts/check_declared_console.py` - the console driven in a browser, not called as an API |
 | The browser engine is the same code, not a port | `test_every_console_file_is_byte_identical_in_the_build` and `test_the_manifest_hashes_the_bytes_it_serves` - the console's scripts and stylesheet compared byte for byte against the ones the CLI serves, and both digests in the demo's manifest recomputed from the committed bytes |
