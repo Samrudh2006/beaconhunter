@@ -93,6 +93,12 @@ jobs:
         run: |
           git config user.name "Venkata Satya Samrudh Dwivedula"
           git config user.email "samrudhdwivedula12@gmail.com"
+      - name: the packages the guards themselves need
+        # check_readme reads the test count by running `pytest --collect-only`, so a job
+        # without pytest stops there. scripts/check_ci_installs.py fails when a guard the ci
+        # profile runs needs a module this step does not install, so the next such dependency
+        # is a red run here rather than a red run on a push.
+        run: python -m pip install --upgrade pip && python -m pip install pytest
       - name: identity and citation guards
         run: |
           python scripts/check_commit_identity.py
