@@ -16,6 +16,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
+from unittest import mock  # noqa: E402
+
 import check_deployed  # noqa: E402
 import stamp_data_commit  # noqa: E402
 
@@ -50,6 +52,32 @@ class DeployedTest(unittest.TestCase):
         found = check_deployed.problems(self.base)
         self.assertTrue(any("theme.css is not the file in the repository" in line
                             for line in found), found)
+
+    def test_a_deploy_older_than_the_commit_is_unverified_not_red(self):
+        # A push and its deploy are minutes apart. Without this third answer the guard goes red
+        # for two minutes after every push, and a guard people learn to ignore catches nothing.
+        path = os.path.join(self.site, "index.html")
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        want = stamp_data_commit.results_content()
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(body.replace(want, "res-000000000000", 1))
+        with mock.patch.object(check_deployed, "served_at", return_value=1000.0), \
+                mock.patch.object(check_deployed, "head_commit_time", return_value=2000.0):
+            code = check_deployed.main(["--base", self.base])
+        self.assertEqual(code, 3)
+
+    def test_a_deploy_newer_than_the_commit_that_disagrees_is_red(self):
+        path = os.path.join(self.site, "index.html")
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        want = stamp_data_commit.results_content()
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(body.replace(want, "res-000000000000", 1))
+        with mock.patch.object(check_deployed, "served_at", return_value=3000.0), \
+                mock.patch.object(check_deployed, "head_commit_time", return_value=2000.0):
+            code = check_deployed.main(["--base", self.base])
+        self.assertEqual(code, 1)
 
     def test_a_missing_facts_citation_is_refused(self):
         path = os.path.join(self.site, "facts.html")
