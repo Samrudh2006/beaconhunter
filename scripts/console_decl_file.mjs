@@ -6,9 +6,10 @@
 //   PORT=9495 BASE=http://127.0.0.1:8160/demo/index.html \
 //     GOOD=/tmp/my-decls.json BAD=/tmp/bad-decls.json node scripts/console_decl_file.mjs
 //
-// It is not part of the sweep: wired into check_declared_console.py it hung intermittently
-// here, because Chrome in this environment sometimes stalls at tab creation, and a guard
-// that has never passed automatically is not a guard.
+// It is not part of the sweep: wired into check_declared_console.py it hung in two runs out
+// of three here, because Chrome in this environment sometimes stalls at tab creation, and a
+// guard that has never passed automatically is not a guard. docs/DEVELOPMENT.md records the
+// stall once, with the numbers, so the next lane does not rediscover it.
 //
 // What it measured, 2026-12-30, against the built console on the sample capture:
 //   a real file      "1 finding(s) flagged, 1 of them on infrastructure you declared

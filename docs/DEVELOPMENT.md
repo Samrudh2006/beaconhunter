@@ -1366,3 +1366,28 @@ aggregates no single field in `results/eval.json` holds, so there is nothing to 
 row at. `docs/readme-check-findings.md` records that, and what would make it checkable.
 Wiring it now would put a check in the sweep that cannot check, which is the failure all
 three of these exist to catch.
+
+### Declared infrastructure on every surface, and one environment fault worth naming (30 December 2026)
+
+A per-deployment declarations file now annotates findings on every surface the tool has:
+the terminal (the count printed whole, the declared findings named under it), the JSON
+export, the Sigma description, the STIX indicator as `x_beaconhunter_declared`, the
+console (a note beside the finding, a chip in the ranking, a summary in the CLI's own
+words, and a control that loads a file or an example), the landing page, `facts.html` and
+`llms.txt`. Nothing is suppressed: `scripts/measure_declared.py` measures all 24 captures
+with every finding declared and records 177 findings annotated, 24 of 24 captures with
+identical flagged counts, 0 ranking changes, and the Sigma rule and STIX pattern unchanged
+apart from the note. It runs the measurement twice and publishes the digest of the two
+runs agreeing, because this is a determinism claim rather than a timing one and a spread
+would mean nothing.
+
+**Known environment fault: Chrome stalls at tab creation.** On this box a headless Chrome
+launched with `--remote-debugging-port` sometimes never answers `PUT /json/new`. It cost
+this lane a guard: the declarations file-input probe was wired into
+`check_declared_console.py` and hung in two runs out of three, so it was taken back out
+and stays a manual probe (`scripts/console_decl_file.mjs`) with its four measured cases in
+its own header. The design lane hit the same stall on a different site the same night.
+A job that hangs is worse than a missing job, because it is a red nobody can read and the
+first response is to disable it. Until the stall is understood, browser-driven checks in
+this repository are manual probes or they are not written; the two that do run
+(`check_declared_console.py`, `measure_cta.py`) are fast and have never hung.
