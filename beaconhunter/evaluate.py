@@ -107,6 +107,21 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         result["label_source"] = entry.get("label_source", "")
         result["c2"] = entry.get("c2", [])
         result["tunnel_domain"] = entry.get("tunnel_domain")
+        # The conditions the numbers were produced under, in the file that holds them. A
+        # result without this cannot be compared with anything: the intel tables change what
+        # a score means, and a bare analyze_capture() call loads none of them, so a reader
+        # comparing the two is comparing two different measurements without knowing it.
+        result["provenance"] = {
+            "produced_by": "python -m beaconhunter eval",
+            "capture_sha256": analyze.sha256_file(path),
+            "call": {
+                "min_score": 0,
+                "popular_domains_loaded": len(popular),
+                "ja3_blocklist_loaded": len(blocklist),
+                "asn_lookup_loaded": asn_lookup is not None,
+            },
+            "intel": intel,
+        }
         with open(os.path.join(cap_dir, entry["id"] + ".json"), "w") as fh:
             json.dump(result, fh, indent=1)
         per_capture.append({"id": entry["id"], "status": "ok", "kind": entry["kind"],
