@@ -1,0 +1,65 @@
+# How a guard in this repository is proved, and how the harness that proves it behaves
+
+The gate answers one question: is the tree clean right now. It cannot answer the other one -
+can this guard fail - because a guard that runs and passes has only ever been seen passing. A
+guard whose refusal has never been taken is a guard nobody has tested, and it can be wrong in
+the most expensive direction: green on the fault it exists to catch.
+
+`scripts/check_guards_fail.py` is the harness. It has three modes, and each has rules about
+what it may touch.
+
+## The three modes
+
+    python3 scripts/check_guards_fail.py            cases, against a copy of the tracked tree
+    python3 scripts/check_guards_fail.py --history  the cases that need a repository
+    python3 scripts/check_guards_fail.py --writes   every guard, watching for a guard that writes
+
+**Cases.** For each case the harness copies the tracked tree, plants a fault, proves the bytes
+changed, and requires the guard to refuse with its own line. Then it runs the same guard on the
+clean copy and requires it to pass, so a guard that refuses everything cannot pass here. A
+mutation whose old text is gone is an error, never a pass: a case that has rotted must fail
+loudly rather than quietly prove nothing.
+
+**History.** Four guards cannot be proved in a copy: one reads the index, one asks git whether
+a cited path is tracked, one compares the demo zip with the tree, one compares a page with a
+stamp read from the history. In a copy with no `.git` each of them decides nothing, so a
+planted fault would prove nothing. Those cases run against the repository itself.
+
+**Writes.** A guard that writes what it checks can make itself pass, and the write is invisible
+when the bytes it writes happen to be the right ones - one here stamped three pages for weeks
+before it was found. This mode runs every guard against the repository, digests the tracked
+tree before and after each one, and names the guard that changed it. It also runs against the
+repository rather than a copy, for the same reason: with no `.git`, a guard that reads its
+stamp from the history writes nothing and hides.
+
+## Rules for a harness that plants faults
+
+1. **A copy is the default.** A fault is planted in a copy, never in the repository, unless the
+   guard needs a repository to decide anything.
+2. **Never write to the object store of the repository being checked.** No `git commit`, no
+   `git checkout -b`, no `git reset` against the real `.git`. A harness on another repo left a
+   half-written loose object behind, and `git reset --hard` then failed with "inflate: data
+   stream error" - a fault nobody would connect to a test harness an hour later.
+3. **A history run starts clean, ends clean, and says so.** It refuses to start unless
+   `git status --porcelain` is empty, records `HEAD` before and after and fails if it moved,
+   and restores with `git checkout -- .` in a `finally`.
+4. **If a history run is interrupted, check the object store.** `git fsck
+   --connectivity-only` takes minutes on this filesystem, so it is `--fsck`, which the nightly
+   passes, rather than something every local run pays for. Run it by hand after a kill.
+5. **A crash is not a refusal.** A guard that falls over has decided nothing - the same failure
+   as refusing everything, from the other side. The harness separates the two.
+6. **A case whose fault the guard is not about proves only that the guard ignores that fault.**
+   Two of these cases passed for exactly that reason before they were corrected: one left a
+   modification that git already reports, when the guard's subject is the silent case where git
+   calls the file clean; the other changed the page when the guard stamps the result files.
+
+## The ratchet
+
+`results/guards_fail.json` records a ceiling: how many guards may still have no case. The
+harness refuses above it, so a new guard cannot land without a case or a lowered ceiling in the
+same commit.
+
+The ceiling counts guards that have no case and could have one. Moving a guard out of the
+"cannot be proved here" list and into a case does **not** lower it: that moves a guard out of a
+list that was never counted, and a ceiling that drops when nothing got safer is a number that
+flatters the work.
