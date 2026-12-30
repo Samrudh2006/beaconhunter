@@ -106,14 +106,28 @@ HISTORY_CASES = [
 ]
 
 
-def history_sweep(guards: dict) -> int:
-    """Run the cases that need a repository, against the repository."""
+def history_sweep(guards: dict, fsck: bool = False) -> int:
+    """Run the cases that need a repository, against the repository.
+
+    Planting a fault in the repository you are standing in has one rule that matters more than
+    the rest: nothing here may write to the object store. No commit, no checkout -b, no reset.
+    The cases edit tracked files, and the restore is `git checkout -- .`, which reads objects
+    and writes worktree files. A harness elsewhere on the fleet left a half-written loose
+    object behind and `git reset --hard` then failed with "inflate: data stream error", which
+    nobody would connect to a test harness an hour later.
+
+    HEAD is recorded before and after, and the tree has to come back clean; both are cheap.
+    The deep check is `git fsck --connectivity-only`, which takes minutes on this filesystem,
+    so it is a flag the nightly passes rather than something every local run pays for.
+    """
     status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                             capture_output=True, text=True)
     if status.stdout.strip():
         print("FAIL the tree is not clean, so a case here could not be undone: %s"
               % status.stdout.strip().splitlines()[0], file=sys.stderr)
         return 1
+    head_before = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                 text=True).stdout.strip()
     problems = []
     for guard, mutations in HISTORY_CASES:
         clean = run(guard, guards[guard], ROOT)
@@ -142,6 +156,22 @@ def history_sweep(guards: dict) -> int:
                             % (guard, said.splitlines()[-1][:160]))
             continue
         print("ok   %-42s refused: %s" % (guard, said.splitlines()[0][:90]))
+    head_after = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                text=True).stdout.strip()
+    if head_after != head_before:
+        problems.append("the run moved HEAD from %s to %s: a harness must not commit in the "
+                        "repository it is checking" % (head_before[:7], head_after[:7]))
+    left = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
+                          text=True).stdout.strip()
+    if left:
+        problems.append("the run left the tree dirty: %s" % left.splitlines()[0])
+        subprocess.run(["git", "checkout", "--", "."], cwd=ROOT, capture_output=True)
+    if fsck:
+        check = subprocess.run(["git", "fsck", "--connectivity-only"], cwd=ROOT,
+                               capture_output=True, text=True)
+        if check.returncode != 0:
+            problems.append("the object store does not pass fsck: %s"
+                            % (check.stderr or check.stdout).strip()[:200])
     for line in problems:
         print("FAIL %s" % line, file=sys.stderr)
     return 1 if problems else 0
@@ -280,6 +310,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--shard", default="1/1",
                         help="only this slice of the guard list, as K/N; for a runner with a "
                              "call limit, not for the nightly, which runs the lot")
+    parser.add_argument("--fsck", action="store_true",
+                        help="also run git fsck --connectivity-only after a history run; "
+                             "minutes on a fuse mount, so the nightly passes it")
     parser.add_argument("--history", action="store_true",
                         help="run the cases that need a repository, against the repository")
     parser.add_argument("--writes", action="store_true",
@@ -302,7 +335,7 @@ def main(argv: list[str]) -> int:
     if args.writes:
         return writes_sweep(guards, args.shard)
     if args.history:
-        return history_sweep(guards)
+        return history_sweep(guards, args.fsck)
 
     problems = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
