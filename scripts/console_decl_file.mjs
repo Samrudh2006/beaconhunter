@@ -8,8 +8,19 @@
 //
 // It is not part of the sweep: wired into check_declared_console.py it hung intermittently
 // here, because Chrome in this environment sometimes stalls at tab creation, and a guard
-// that has never passed automatically is not a guard. The result of the run that did pass
-// is recorded in the commit that added it.
+// that has never passed automatically is not a guard.
+//
+// What it measured, 2026-12-30, against the built console on the sample capture:
+//   a real file      "1 finding(s) flagged, 1 of them on infrastructure you declared
+//                    (my-decls.json)", the note, the chip, and the score list unchanged
+//   an entry naming neither host nor destination
+//                    "declarations file: entry 1 needs a host, a destination, or both",
+//                    and the declarations already loaded stay in place
+//   a .txt file      "declarations file: not JSON: Unexpected token 'h', \"this is not\"...
+//                    is not valid JSON", previous declarations kept
+//   a 1.4 MB file with 20,001 entries, the matching one last
+//                    loaded in under a second, "20001 declaration(s) from large.json",
+//                    the note rendered, and no score moved
 //
 // DOM.setFileInputFiles is the same path the file picker takes, so this proves the control
 // a real operator uses rather than the button next to it: a valid file must produce the
