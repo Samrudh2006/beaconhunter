@@ -14,6 +14,7 @@ import html
 import json
 import os
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "index.html")
@@ -91,8 +92,7 @@ def main():
             if marker not in page:
                 raise SystemExit("no anchor to place the section before")
             page = page.replace(marker, block + "\n\n" + marker, 1)
-        with open(PAGE, "w", encoding="utf-8") as fh:
-            fh.write(page)
+        atomic_io.write_text(PAGE, page)
         print("wrote the declared section into docs/index.html")
         return 0
 

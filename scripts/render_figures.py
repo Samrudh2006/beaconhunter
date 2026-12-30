@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = os.path.join(ROOT, "results", "figures.json")
@@ -226,8 +227,7 @@ def main() -> int:
             return 1
         print("results/figures.json matches the result files")
         return 0
-    with open(TARGET, "w", encoding="utf-8") as fh:
-        fh.write(body)
+    atomic_io.write_text(TARGET, body)
     print("wrote results/figures.json (%d figures)" % len(figures()))
     return 0
 

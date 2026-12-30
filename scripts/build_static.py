@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "beaconhunter", "web")
@@ -60,8 +61,7 @@ def stamp_pages() -> None:
 
         stamped = LOCAL_ASSET.sub(stamp, page)
         if stamped != page:
-            with open(page_path, "w", encoding="utf-8") as fh:
-                fh.write(stamped)
+            atomic_io.write_text(page_path, stamped)
 
 
 def _external_property() -> dict | None:
@@ -147,8 +147,7 @@ def write_facts_block(block: dict, path: str) -> None:
     if not pattern.search(page):
         raise SystemExit("%s: no schema.org block to regenerate" % path)
     page = pattern.sub(lambda m: m.group(1) + json.dumps(block, indent=1) + m.group(3), page, count=1)
-    with open(path, "w") as fh:
-        fh.write(page)
+    atomic_io.write_text(path, page)
 
 
 def main() -> None:

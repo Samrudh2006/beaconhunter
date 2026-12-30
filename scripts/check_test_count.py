@@ -25,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
@@ -82,8 +83,7 @@ def main() -> int:
               % (count, len(stated), count))
         return 0
     if args.write:
-        with open(README, "w", encoding="utf-8") as fh:
-            fh.write(rewrite(text, count))
+        atomic_io.write_text(README, rewrite(text, count))
         print("README updated: %s -> %d tests"
               % (", ".join("%s %d" % (where, value) for where, value in wrong), count))
         return 0

@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = [os.path.join(ROOT, "docs", "llms.txt"),
@@ -164,8 +165,7 @@ def main() -> int:
         return 0
     for path in TARGETS:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(body)
+        atomic_io.write_text(path, body)
     print("wrote %s" % ", ".join(os.path.relpath(p, ROOT) for p in TARGETS))
     return 0
 

@@ -23,6 +23,7 @@ import json
 import pathlib
 import re
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs" / "index.html"
@@ -133,7 +134,7 @@ def main(argv: list[str]) -> int:
         page = page.replace('<section id="measured">', '<section id="measured">', 1)
         print("no markers in the page; add %s where the table belongs" % START)
         return 1
-    PAGE.write_text(page)
+    atomic_io.write_text(PAGE, page)
     print("measured table written: %d rows" % len(rows()))
     return 0
 

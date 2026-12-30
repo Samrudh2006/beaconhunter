@@ -36,6 +36,7 @@ import os
 import re
 import subprocess
 import sys
+import atomic_io  # noqa: E402  (sibling module: writes the target atomically)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs/facts.html")
@@ -92,8 +93,7 @@ def main() -> int:
     expected = stamp(text, digest, count)
     if args.write:
         if expected != text:
-            with open(PAGE, "w", encoding="utf-8") as fh:
-                fh.write(expected)
+            atomic_io.write_text(PAGE, expected)
         print("facts page stamped from %d result files at content %s" % (count, digest))
         return 0
     if expected != text:
