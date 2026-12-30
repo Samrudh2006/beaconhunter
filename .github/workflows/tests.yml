@@ -89,14 +89,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # The same install the unit and container jobs run, and for the same reason: a guard
-      # that shells out to a tool needs the tool. check_readme.py runs `pytest --collect-only`
-      # to read the README's test count, so without this the suite stops at the first guard
-      # that needs pytest - which is what happened on the run that added the profile step.
-      # Installing the same set as the other jobs rather than pytest alone, so the next
-      # missing package does not stop the next run.
-      - name: Install
-        run: python -m pip install --upgrade pip && python -m pip install pytest pyyaml
       - name: the clone commits as him, so the identity guard has something to read
         run: |
           git config user.name "Venkata Satya Samrudh Dwivedula"
