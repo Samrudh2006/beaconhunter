@@ -87,6 +87,55 @@ CASES = [
 ]
 
 
+# Guards whose case needs a repository - the history, the index, or the tracking of a path.
+# They run against the repository itself rather than a copy, because a copy has no .git and
+# the fault would be invisible there (a stamp read from the history decides nothing and
+# writes nothing). Each case restores the tree from git when it is done, and refuses to start
+# if the tree is not clean, so a killed run leaves nothing behind that git cannot undo.
+HISTORY_CASES = [
+    ("scripts/check_worktree_matches_index.py", [
+        ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa")]),
+    ("scripts/check_cited_sources.py", [
+        ("insert_before", "docs/index.html", "</body>",
+         "<p>see results/nonexistent.json</p>")]),
+    ("scripts/check_demo_zip.py", [
+        ("append", "docs/demo/app.js", "\n/* not in the zip */\n")]),
+    ("scripts/stamp_facts.py", [
+        ("append", "docs/facts.html", "\n<!-- a byte the stamp did not write -->\n")]),
+]
+
+
+def history_sweep(guards: dict) -> int:
+    """Run the cases that need a repository, against the repository."""
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                            capture_output=True, text=True)
+    if status.stdout.strip():
+        print("FAIL the tree is not clean, so a case here could not be undone: %s"
+              % status.stdout.strip().splitlines()[0], file=sys.stderr)
+        return 1
+    problems = []
+    for guard, mutations in HISTORY_CASES:
+        clean = run(guard, guards[guard], ROOT)
+        if clean.returncode != 0:
+            problems.append("%s: refuses the clean tree, so its case proves nothing: %s"
+                            % (guard, (clean.stderr or clean.stdout).strip()[:160]))
+            continue
+        try:
+            for mutation in mutations:
+                apply(ROOT, mutation)
+            broken = run(guard, guards[guard], ROOT)
+        finally:
+            subprocess.run(["git", "checkout", "--", "."], cwd=ROOT, capture_output=True)
+        if broken.returncode == 0:
+            problems.append("%s: passed with the fault planted" % guard)
+            continue
+        print("ok   %-42s refused: %s" % (guard, (broken.stderr or broken.stdout).strip()
+                                          .splitlines()[0][:90]))
+    for line in problems:
+        print("FAIL %s" % line, file=sys.stderr)
+    return 1 if problems else 0
+
+
 def guard_list() -> dict:
     """Every guard the suite runs, mapped to the arguments it runs with."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -216,6 +265,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--shard", default="1/1",
                         help="only this slice of the guard list, as K/N; for a runner with a "
                              "call limit, not for the nightly, which runs the lot")
+    parser.add_argument("--history", action="store_true",
+                        help="run the cases that need a repository, against the repository")
     parser.add_argument("--writes", action="store_true",
                         help="run every guard against the repository and fail if one changes it")
     args = parser.parse_args(argv)
@@ -235,6 +286,8 @@ def main(argv: list[str]) -> int:
 
     if args.writes:
         return writes_sweep(guards, args.shard)
+    if args.history:
+        return history_sweep(guards)
 
     problems = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
