@@ -90,6 +90,13 @@ CASES = [
     # The Python floor the project promises, against the floor its files hold.
 
     # A colour that reads on the light ground and disappears on the dark one.
+    # The one throughput the repository publishes, against the committed bench.
+    ("scripts/check_throughput.py", [
+        ("replace", "results/bench.json", '"totals"', '"totals_unused"')]),
+    # The header image's alt text against the results it claims.
+    ("scripts/check_header.py", [
+        ("replace", "README.md", "precision 0.656 and recall 0.955",
+         "precision 0.656 and recall 0.954")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
