@@ -77,6 +77,19 @@ CASES = [
         ("replace", "results/eval.json", '"endpoints_matched": 21', '"endpoints_matched": 20')]),
     ("scripts/render_declared_section.py", [
         ("replace", "results/declared.json", '"captures": 24', '"captures": 23')]),
+    # A document that quotes a result file: the number moves, the document does not.
+    # A summary tile on the page against the result files it is generated from.
+    ("scripts/check_summary_claims.py", [
+        ("replace", "docs/index.html", "beacons 9 TP", "beacons 8 TP")]),
+    # A rate that is a sentence on the page, recomputed from the per-capture results.
+    ("scripts/check_fp_rate.py", [
+        ("replace", "results/fp_rate.json", '"findings": 9', '"findings": 8')]),
+    # A measurement of what a telemetry gate would cost, against its own arithmetic.
+    ("scripts/measure_telemetry_gate.py", [
+        ("replace", "results/telemetry_gate.json", '"fp": 6', '"fp": 5')]),
+    # The Python floor the project promises, against the floor its files hold.
+
+    # A colour that reads on the light ground and disappears on the dark one.
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
@@ -101,6 +114,10 @@ HISTORY_CASES = [
         ("append", "docs/demo/app.js", "\n/* not in the zip */\n")]),
     # The stamp is over the result files, not over the page: changing the page would leave
     # the citation correct. So the case moves a number the page cites.
+    # The floor is checked against the source, and the source list comes from git.
+    ("scripts/check_python_floor.py", [
+        ("replace", "pyproject.toml", 'requires-python = ">=3.9"',
+         'requires-python = ">=3.10"')]),
     ("scripts/stamp_facts.py", [
         ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.655')]),
 ]
