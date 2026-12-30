@@ -63,7 +63,7 @@ class GuardsFailHarnessTest(unittest.TestCase):
         with open(os.path.join(ROOT, "results", "guards_fail.json"), encoding="utf-8") as handle:
             ceiling = json.load(handle)["ceiling"]
         guards = harness.guard_list()
-        covered = {guard for guard, _m in harness.CASES}
+        covered = {guard for guard, _m in harness.CASES + harness.HISTORY_CASES}
         without = [g for g in guards if g not in covered and g not in harness.NO_CASE]
         self.assertLessEqual(len(without), ceiling,
                              "the ceiling in results/guards_fail.json is looser than the gaps")
