@@ -246,6 +246,8 @@ def main():
             shutil.rmtree(work, ignore_errors=True)
 
     checks, problems = compare(rendered)
+    # The example button and the file input are two ways into the same feature; this checks
+    # the one an operator with a file of their own actually uses.
     sample = rendered["captures"]["declared-demo"]["0"]["annotation"].strip()
     print("capture: %s (%d findings annotated in the declared copy)" % (capture_id, annotated))
     print("rows compared: %d, each rendered twice" % len(rows))
