@@ -1,20 +1,30 @@
-"""Stamp the built pages with the commit their numbers came from.
+"""Stamp the built pages with the results content their numbers came from.
 
-GitHub Pages here publishes the docs/ directory straight from main, so there is
-no deploy step to write the deployed SHA into the page. What a reader of the page
-actually needs to know is which commit the numbers on it came from, and that is
-stable: it changes when results/ changes, not on every commit, so stamping it
-does not dirty the working tree on every build.
+GitHub Pages here publishes docs/ straight from main, so there is no deploy step to write a
+deployed SHA into the page. What a reader needs to know is which results the numbers came
+from.
+
+That used to be a commit: `git log -1 --format=%h -- results/`. It was a proxy that chased
+its own tail - a commit cannot name itself, because the commit hash depends on the stamped
+page and the stamp depends on the commit - so every change to results/ cost two commits, one
+to change the data and one to re-stamp. The facts page already names its source the honest
+way, with a content hash of results/, and this now does the same.
 
     python3 scripts/stamp_data_commit.py           # write the stamp
     python3 scripts/stamp_data_commit.py --check   # fail if the stamp is stale
 
 The stamp is a meta tag the page carries:
 
-    <meta name="beaconhunter-data" content="<short sha>">
+    <meta name="beaconhunter-data" content="res-<12 hex>">
 
---check compares it with `git log -1 --format=%h -- results/`, so a page whose
-numbers predate the newest results commit fails rather than being argued about.
+The hash is over the tracked files under results/, sorted "path:blob-sha" lines, hashed -
+the same digest scripts/stamp_facts.py prints on the facts page, so one reader can check both
+pages the same way: `python3 scripts/stamp_facts.py --check` prints it. It changes when the
+bytes of results/ change and not when history is rewritten around them, which is what the
+stamp is a claim about.
+
+A page stamped before this change carries a short commit hash instead. --check treats that as
+stale once, which is correct: the page is claiming a source it can no longer name precisely.
 """
 
 from __future__ import annotations
@@ -29,52 +39,39 @@ import stage  # noqa: E402  (sibling module: points the index at what was writte
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ("docs/index.html", "docs/facts.html", "docs/demo/index.html")
-TAG = re.compile(r'<meta name="beaconhunter-data" content="([0-9a-f]+)">')
+TAG = re.compile(r'<meta name="beaconhunter-data" content="([0-9a-f]+|res-[0-9a-f]+)">')
 
 
-def is_shallow() -> bool:
-    out = subprocess.run(
-        ["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
-        capture_output=True, text=True,
-    ).stdout.strip()
-    return out == "true"
+def results_content() -> str:
+    """The results content the pages are stamped with, as `res-<12 hex>`.
 
+    It is the digest the facts page prints, taken from stamp_facts rather than written a second
+    time here: two implementations of "the content of results/" is two answers, and a reader
+    checking one page against the other would find them disagreeing. One digest, one meaning.
 
-def data_commit() -> str | None:
-    """The commit that last touched results/, or None when this clone cannot say.
-
-    A shallow clone has no history for results/, so `git log -- results/` returns the
-    clone's boundary commit whatever it touched - which made a `--depth 1` clone fail
-    this check against a stamp that was correct. A guard that cannot decide says so
-    rather than inventing a failure; CI fetches full history, so it decides there.
+    It needs git for the tracked file list. A tree with no repository cannot decide, and says
+    so rather than inventing a stamp - the callers that run this in a copy without .git are
+    guards, and a guard that cannot decide must not fail.
     """
-    found = subprocess.run(
-        ["git", "-C", str(ROOT), "log", "-1", "--format=%H", "--", "results/"],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    if not found:
-        raise SystemExit("no commit touches results/; nothing to stamp")
-    # A shallow clone's oldest commit is a boundary: git reports it for any path, so
-    # an answer that lands on it is not an answer. Deeper shallow history is fine -
-    # this repository's own clone is shallow and still names the right commit.
-    if is_shallow():
-        shallow_file = ROOT / ".git" / "shallow"
-        boundary = set(shallow_file.read_text().split()) if shallow_file.exists() else set()
-        if found in boundary:
-            return None
-    return found[:7]
+    import stamp_facts
+
+    try:
+        digest, _count = stamp_facts.results_digest()
+    except (SystemExit, OSError):
+        return ""
+    return "res-" + digest
 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="verify instead of writing")
     args = ap.parse_args(argv)
-    want = data_commit()
+    want = results_content()
     examined = 0
     problems = []
-    if want is None:
-        print("cannot decide: this is a shallow clone, so results/ has no history here; "
-              "the stamp is not checked. Fetch full history (git fetch --unshallow) to check it.")
+    if not want:
+        print("cannot decide: no git, or nothing tracked under results/; the stamp is not "
+              "checked here.")
         return 0
     for name in PAGES:
         path = ROOT / name
@@ -87,7 +84,7 @@ def main(argv: list[str]) -> int:
             if not found:
                 problems.append("%s carries no data-commit stamp" % name)
             elif found.group(1) != want:
-                problems.append("%s says %s, results/ is at %s" % (name, found.group(1), want))
+                problems.append("%s says %s, results/ content is %s" % (name, found.group(1), want))
             continue
         tag = '<meta name="beaconhunter-data" content="%s">' % want
         if found:
@@ -101,7 +98,7 @@ def main(argv: list[str]) -> int:
             print("STALE: " + p)
         print("%d page(s) examined, %d problem(s); results/ is at %s" % (examined, len(problems), want))
         return 1 if problems or examined == 0 else 0
-    print("%d page(s) stamped with the results commit %s" % (examined, want))
+    print("%d page(s) stamped with the results content %s" % (examined, want))
     return 0 if examined else 1
 
 

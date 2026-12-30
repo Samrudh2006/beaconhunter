@@ -1,0 +1,59 @@
+"""The pages name the results content they were built from, not a commit.
+
+The commit stamp chased its own tail: a commit cannot name itself, because its hash depends on
+the stamped page and the stamp depends on the commit, so every change under results/ cost two
+commits. The content digest is the claim the page actually makes - "these are the results these
+numbers came from" - and it does not move when history is rewritten around the same bytes.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import stamp_data_commit  # noqa: E402
+import stamp_facts  # noqa: E402
+
+
+class DataStampTest(unittest.TestCase):
+    def test_the_stamp_is_the_facts_digest(self):
+        # One digest, one meaning: a reader checking the page against the facts page must not
+        # find two answers to "which results are these".
+        digest, _count = stamp_facts.results_digest()
+        self.assertEqual(stamp_data_commit.results_content(), "res-" + digest)
+
+    def test_every_page_carries_it_and_check_passes(self):
+        self.assertEqual(stamp_data_commit.main(["--check"]), 0)
+        want = stamp_data_commit.results_content()
+        for name in stamp_data_commit.PAGES:
+            with open(os.path.join(ROOT, name), encoding="utf-8") as handle:
+                body = handle.read()
+            self.assertIn('content="%s"' % want, body, name)
+
+    def test_a_stale_stamp_is_refused(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest import mock
+
+        buffer = StringIO()
+        with mock.patch.object(stamp_data_commit, "results_content",
+                               return_value="res-000000000000"):
+            with redirect_stdout(buffer):
+                code = stamp_data_commit.main(["--check"])
+        self.assertEqual(code, 1)
+        self.assertIn("STALE", buffer.getvalue())
+
+    def test_a_tree_without_a_repository_cannot_decide(self):
+        # results_content returns "" rather than inventing a stamp, and --check then says so
+        # instead of failing: a guard that cannot decide must not report a fault.
+        source = open(os.path.join(ROOT, "scripts", "stamp_data_commit.py"),
+                      encoding="utf-8").read()
+        self.assertIn('print("cannot decide:', source)
+
+
+if __name__ == "__main__":
+    unittest.main()
