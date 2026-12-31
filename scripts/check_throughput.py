@@ -133,6 +133,20 @@ def main() -> int:
             problems.append("%s carries no calibration and no note saying why" % entry.get("host"))
         if entry.get("median_seconds") == totals.get("seconds"):
             current = entry
+    # A range whose endpoints are not measured the same way is not a range a reader can divide.
+    # If any host has no calibration, the page has to say so in the place the range is stated,
+    # because the file is not what a reader meets first.
+    if [h for h in hosts if not h.get("calibration_seconds")]:
+        words = ""
+        for path in surfaces():
+            if path.endswith((".html", ".md")):
+                with open(path, encoding="utf-8") as fh:
+                    words += fh.read()
+        if "not commensurable" not in words:
+            problems.append("results/bench.json has a host with no calibration, so the page has to "
+                            "say the endpoints are not commensurable and which one to scale against; "
+                            "it does not")
+
     if current and current.get("calibration_seconds") not in (None, ""):
         want_calibration = "%g" % current["calibration_seconds"]
         for path in surfaces():
