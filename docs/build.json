@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T07:15:02Z",
+ "built": "2026-12-31T08:06:02Z",
  "built_from": "the published commit",
- "commit": "543affa42b865381bbffe79056a5fad67c5fda28",
- "html_sha256": "1d58e5517ab6344b014b532051b052acbafe6bfb139896e3ed1173ef87827154",
+ "commit": "61fef9e6469e0bed0739c4e595ab5c6a265f0808",
+ "html_sha256": "b97606f716076882eed81605e914d1293add87d0f322d782d7aa747f130a4ab6",
  "pages": {
-  "docs/demo/index.html": "c3957f5d67b4b45fb07ef651fcc88d4b45e5c429e43ade111d09c4515edb289e",
-  "docs/facts.html": "d084daadc2fd1b8c42103ad6265d82388a902607de697037bf816ee74fb931ab",
-  "docs/index.html": "1d58e5517ab6344b014b532051b052acbafe6bfb139896e3ed1173ef87827154"
+  "docs/demo/index.html": "3ca614a21ef19906832942d44379492d131282282ed14d9c942acd20886886e3",
+  "docs/facts.html": "969e73bb8258904958f9684a9b6ed041abf6160ffa6b14be262b01d22fdd1998",
+  "docs/index.html": "b97606f716076882eed81605e914d1293add87d0f322d782d7aa747f130a4ab6"
  },
- "short": "543affa",
- "subject": "guards_fail: a README row changed to a figure no result file carries"
+ "short": "61fef9e",
+ "subject": "guard case: the dark theme's button label made white on the pale accent"
 }
