@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T08:35:52Z",
+ "built": "2026-12-31T09:07:55Z",
  "built_from": "the published commit",
- "commit": "d288cbd254ce3e0fe2be0cea0924cf7754fc05ab",
- "html_sha256": "6449b3840f0a01d328563da980ba1b098caa1d1d5b53df9d81016dd490664f85",
+ "commit": "7c823fbb18c73f78c125f6ef4fee22545a1b57e3",
+ "html_sha256": "df891b8808862d88ca9a2cd6cf1815277e253a52cb0edd45b0ad0342f4419807",
  "pages": {
-  "docs/demo/index.html": "6614acbcf7181a9a201b0895ca70ed6abe1e9b34dd92f7974f90ba695bff80e8",
-  "docs/facts.html": "cdbb7ebc337c850b25f8a03ca9200ff9306b2519c50c0a9c3f88ddd0606d95ed",
-  "docs/index.html": "6449b3840f0a01d328563da980ba1b098caa1d1d5b53df9d81016dd490664f85"
+  "docs/demo/index.html": "e4218013bd280903cfa6b72a45b0682f108c83b2b64954b43ed68fab406bca49",
+  "docs/facts.html": "f094aba43454afe81d2d7725b677d03e82a98fed519dede505fee56e420f8250",
+  "docs/index.html": "df891b8808862d88ca9a2cd6cf1815277e253a52cb0edd45b0ad0342f4419807"
  },
- "short": "d288cbd",
- "subject": "guard case: the harness refuses a ceiling below its own gaps"
+ "short": "7c823fb",
+ "subject": "suite delta: a test that disappears between commits has to be named"
 }
