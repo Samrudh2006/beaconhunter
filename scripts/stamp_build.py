@@ -11,7 +11,10 @@ check with curl and a hash: which commit these bytes came from, and what those b
 Two rules decide the sha, and both were learned the hard way.
 
 The named commit is the newest one that changed a file the site publishes - not HEAD, and not
-the deploy run. The stamp's own files are excluded from "published": the pages that carry the
+the deploy run. That has one consequence worth stating: a commit that changes published content
+cannot name itself, so it is followed by a stamp commit that names it. The stamp commit touches
+only the stamp's own files, which are excluded from "published", so it does not move the answer -
+the pair settles instead of chasing itself. The stamp's own files are excluded from "published": the pages that carry the
 meta tag and build.json itself. Without that exclusion the stamp commit is always the newest
 published commit and the stamp can only ever name itself.
 

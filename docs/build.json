@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T04:05:23Z",
+ "built": "2026-12-31T04:51:15Z",
  "built_from": "the published commit",
- "commit": "be0973176cbde9f4c5f186fdd117dad2670ce46f",
- "html_sha256": "20bdd82e0ed80fdef2d041cbb1450ccbec6dab602b33634eb77b0fab1dbe4fad",
+ "commit": "b40d1500e9e633d9cfee2a73afbc173f39fa733f",
+ "html_sha256": "977dc108bc51aaeba610b279f59e1cee1b8e2832f319395875d160505b1a9394",
  "pages": {
-  "docs/demo/index.html": "2a56f8de1a7414117adb057746c69825af8678c7bedc3390dd526821e63cf0a9",
-  "docs/facts.html": "02d5c0345753b3992e24c31abe2cd86c69478020f02187bd738041b08e623554",
-  "docs/index.html": "20bdd82e0ed80fdef2d041cbb1450ccbec6dab602b33634eb77b0fab1dbe4fad"
+  "docs/demo/index.html": "037f5f540d6cf5bade57b0ade307e32766b21e4f54fa1bbbb81d73a9c4f36286",
+  "docs/facts.html": "783e6680262f2a8a89e324e600e8fb269f5d15ebf5a271e2554b6b96dcb2728f",
+  "docs/index.html": "977dc108bc51aaeba610b279f59e1cee1b8e2832f319395875d160505b1a9394"
  },
- "short": "be09731",
- "subject": "guards_fail: a page number that no longer matches the results"
+ "short": "b40d150",
+ "subject": "guards_fail: a README table cell that no longer matches its result file"
 }
