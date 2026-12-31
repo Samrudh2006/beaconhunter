@@ -212,6 +212,7 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             profile: str = "full") -> int:
     failures = 0
     ran = 0
+    skipped: list[tuple[str, str]] = []
     # A sweep that cannot finish inside one call is a sweep people stop running, and a
     # skipped sweep is how a red becomes a green. With --state each guard that passes is
     # written down as it passes; --resume skips those and carries on, so a killed run is
@@ -248,9 +249,11 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             # a guard that needs a fixture or a run directory cannot be called
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
+            skipped.append((name, "needs arguments of its own"))
             continue
         skip = skip_reason(result)
         if skip:
+            skipped.append((name, skip))
             # A guard that needs a browser cannot decide on a box without one. It says so
             # rather than claiming a pass, and it is not counted as one: a sweep that
             # counted it would report more guards than it actually examined.
@@ -312,22 +315,39 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     # the verdict rather than in a reader's head.
     complaint = floor_verdict(profile, ran, floor, expected)
     if complaint:
-        failures += 1
-        print(complaint, file=sys.stderr)
+        # A shortfall the skips explain is undecided, not failed: those guards did not answer,
+        # and a missing guard that nothing accounts for is a failure. The distinction is the
+        # whole reason the aggregate carries three codes instead of two.
+        if ran + len(skipped) >= expected:
+            print(complaint + " (accounted for by %d undecided guard(s))" % len(skipped),
+                  file=sys.stderr)
+        else:
+            failures += 1
+            print(complaint, file=sys.stderr)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
                          {line[3:] for line in before.splitlines()})
         print("\nnote: running the guards rewrote %d file(s): %s"
               % (len(changed), ", ".join(changed[:5])), file=sys.stderr)
+    # The aggregate inherits the codes it aggregates. 1 outranks 3: a known fault outranks an
+    # unknown one, and flattening "could not decide" into "failed" teaches a reader to ignore
+    # red - a gate that is red for a known reason on every run is a gate nobody reads.
     if failures:
-        print("\n%d guard(s) failed" % failures, file=sys.stderr)
+        print("\n%d guard(s) failed, %d could not decide" % (failures, len(skipped)),
+              file=sys.stderr)
         return 1
+    if skipped:
+        for name, why in skipped:
+            print("cannot decide: %s  %s" % (name, why), file=sys.stderr)
+        print("\n%d guard(s) decided and agreed, %d could not decide, 0 failed"
+              % (ran, len(skipped)), file=sys.stderr)
+        return 3
     if state_path and os.path.exists(state_path):
         # A finished green run leaves no state behind: the next run is a fresh sweep, not
         # a resumption of this one.
         os.remove(state_path)
-    print("\nall guards pass")
+    print("\nall guards pass: %d guard(s) decided and agreed, 0 could not decide, 0 failed" % ran)
     return 0
 
 
