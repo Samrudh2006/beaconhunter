@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T06:44:11Z",
+ "built": "2026-12-31T06:55:48Z",
  "built_from": "the published commit",
- "commit": "5ab4c6d3d6a704922e18a503fce47e8c012555dc",
- "html_sha256": "f62d83baba9a2b811b74be3f9a44d0552b7b029ace2da097dc43d9d658e200f2",
+ "commit": "27ef2578f1c1da07e957aada805d3b0a2a8a228a",
+ "html_sha256": "894e7192cde6f98eff19e55e9f69267e63f6f55b819953f6c30ded57a6b6ece8",
  "pages": {
-  "docs/demo/index.html": "15a84711e13fae6d9b364239dbfd47f3974b88d123fdc14d7c7bd9c6342380b4",
-  "docs/facts.html": "420144ff9987dfc23be68945ed794c165e671f70551543ee57ecee22e6bdc808",
-  "docs/index.html": "f62d83baba9a2b811b74be3f9a44d0552b7b029ace2da097dc43d9d658e200f2"
+  "docs/demo/index.html": "ba9f67fd0c2a512af443ca3bf870c15503df1d7dc991fc8e597ccce9971a347a",
+  "docs/facts.html": "3bc01b5133838c6b52d121962a287cfd8a77ea9e45844c99897a248b4a938c6b",
+  "docs/index.html": "894e7192cde6f98eff19e55e9f69267e63f6f55b819953f6c30ded57a6b6ece8"
  },
- "short": "5ab4c6d",
- "subject": "guards_fail: the port's matched address, replaced by one no file carries"
+ "short": "27ef257",
+ "subject": "guards_fail: a slice manifest that claims one alert more than the slice holds"
 }
