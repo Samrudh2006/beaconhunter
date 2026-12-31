@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T06:55:48Z",
+ "built": "2026-12-31T07:00:31Z",
  "built_from": "the published commit",
- "commit": "27ef2578f1c1da07e957aada805d3b0a2a8a228a",
- "html_sha256": "ed235f36c05f11e900cbe228d4fde52c735dbe434971008392adff42bdb697d9",
+ "commit": "bfd379272df95fa23b6795cdc828e509afd36171",
+ "html_sha256": "fe0e0b103969f1ab8f1aad2068a05c3ee1ef32b5e14c7e3a795d58a8564b8387",
  "pages": {
-  "docs/demo/index.html": "674fc48fc8acf5aa2eeb65fdacd72312a4acc0c0f192d684d68a391c617b9125",
-  "docs/facts.html": "13c9381ca793148e5d7e79849f75a76c72fb7e161c1c7fa0ba41e83cbc5190f0",
-  "docs/index.html": "ed235f36c05f11e900cbe228d4fde52c735dbe434971008392adff42bdb697d9"
+  "docs/demo/index.html": "16550e21653e138524bfbf5b5a7f3242195cfc5d0f77c4183865fd8dab0b883e",
+  "docs/facts.html": "14e041b5f52d6a5f8d501297aa0fe3b2769ab8e7324e104d2f39034057387b9c",
+  "docs/index.html": "fe0e0b103969f1ab8f1aad2068a05c3ee1ef32b5e14c7e3a795d58a8564b8387"
  },
- "short": "27ef257",
- "subject": "guards_fail: a slice manifest that claims one alert more than the slice holds"
+ "short": "bfd3792",
+ "subject": "guards_fail: a results file changed without the pages being re-stamped"
 }
