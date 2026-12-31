@@ -123,6 +123,13 @@ def main(argv: list[str] | None = None) -> int:
         # nothing and passes. That bug was in the shipped version of this file.
         changed = git("diff", "HEAD", "--name-only").splitlines()
         intended.extend(p for p in changed if p not in intended)
+        # A diff against HEAD cannot see a file HEAD has never heard of. A staging routine built
+        # on that diff alone reported "the tree matches HEAD, so there is nothing to commit"
+        # while two brand-new files sat untracked in the tree - the strong sentence printed over
+        # a gap. Ask git for the untracked set separately instead of deriving everything from a
+        # diff, and let the loop below name each one as new and not staged.
+        untracked = [p for p in git("ls-files", "--others", "--exclude-standard").splitlines() if p]
+        intended.extend(p for p in untracked if p not in intended)
     if not intended and not args.intends_all:
         # Bare invocation happens in the repo-wide check sweep, where there is no commit to
         # check. Rather than reporting nothing to do (the "0 checks, ok" failure mode), compare
@@ -173,8 +180,10 @@ def main(argv: list[str] | None = None) -> int:
     if not intended:
         # --intends-all with an empty list: the tree is identical to HEAD, so there is nothing to
         # commit. Say so and fail, because a hook that passes here is a hook that never ran.
-        print("STAGING: --intends-all named no files: the tree matches HEAD, so there is nothing "
-              "to check and nothing to commit", file=sys.stderr)
+        # Nothing differs from HEAD and nothing is untracked: that is the only state in which
+        # this sentence is true, so it is the only state that may print it.
+        print("STAGING: --intends-all named no files: nothing differs from HEAD and nothing is "
+              "untracked, so there is nothing to check and nothing to commit", file=sys.stderr)
         return 1
 
     # core.checkStat=false is the setting that makes this environment dangerous: git stops
