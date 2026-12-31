@@ -110,10 +110,13 @@ CASES = [
     # once because their exit codes were read off a pipeline, which is a false pass in the
     # direction that hides a fault. The value a case mutates to is a colour the guard renders,
     # not a value it searches for, so a colour the tree carries elsewhere cannot satisfy it.
+    # The colour is stated twice in theme.css and the later statement wins, so a case that
+    # mutates the first one changes nothing the page renders: the guard passed with that fault
+    # planted, which is how this was found. These two name the declaration that applies.
     ("scripts/check_theme_contrast.py", [
-        ("replace", "docs/theme.css", "--muted:#55677e", "--muted:#c3d2e6")]),
+        ("replace", "docs/theme.css", " --muted:#55677e;\n", " --muted:#c3d2e6;\n")]),
     ("scripts/check_theme_contrast.py", [
-        ("replace", "docs/theme.css", "--ink:#0b1a2b", "--ink:#eef3fb")]),
+        ("replace", "docs/theme.css", " --ink:#0b1a2b; --soft", " --ink:#eef3fb; --soft")]),
     # A colour that reads on the light ground and disappears on the dark one: the dark theme's
     # button label set to white on the pale dark-theme accent - the 2.06:1 the guard's docstring
     # names, on the one control a visitor is meant to press.
@@ -199,7 +202,7 @@ CASES = [
     # a real run prints.
     ("scripts/check_guards_fail.py", [
         ("replace", "scripts/check_guards_fail.py",
-         '"scripts/check_theme_contrast.py"', '"scripts/check_theme_contrast_typo.py"')]),
+         '"scripts/check_suite_delta.py"', '"scripts/check_suite_delta_typo.py"')]),
 ]
 
 
