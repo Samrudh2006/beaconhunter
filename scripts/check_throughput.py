@@ -33,6 +33,9 @@ TOTAL = re.compile(r"([0-9]+(?:\.[0-9]+)?)\s*s total|THROUGH THE ENGINE IN ([0-9
                    r"|through the engine in ([0-9]+(?:\.[0-9]+)?)\s*s")
 MEDIAN = re.compile(r"median capture ([0-9]+(?:\.[0-9]+)?)\s*s")
 PEAK = re.compile(r"peak memory ([0-9]+(?:\.[0-9]+)?)\s*MB")
+# The host's speed, as a time for a fixed loop. It is what lets a reader on another machine
+# place themselves, so it is a figure like any other: stated on the page and held to the file.
+CALIB = re.compile(r"calibration ([0-9]+(?:\.[0-9]+)?)\s*s")
 
 
 def surfaces():
@@ -117,7 +120,31 @@ def main() -> int:
             if match.group(1) != want_median:
                 problems.append("%s states a median capture of %s s; the bench says %s s"
                                 % (where, match.group(1), want_median))
-        for match in PEAK.finditer(text):
+        # The host is part of the measurement now, so a recording without one is refused: a
+    # throughput on a host whose speed is not recorded is a number with no scale, and that is
+    # the fault that produced two figures 75% apart for the same code.
+    hosts = bench.get("hosts") or []
+    if not hosts:
+        problems.append("results/bench.json records no hosts, so the host's speed is not in the "
+                        "file: re-run scripts/bench.py --invocations 3")
+    current = None
+    for entry in hosts:
+        if entry.get("calibration_seconds") in (None, "") and not entry.get("calibration_note"):
+            problems.append("%s carries no calibration and no note saying why" % entry.get("host"))
+        if entry.get("median_seconds") == totals.get("seconds"):
+            current = entry
+    if current and current.get("calibration_seconds") not in (None, ""):
+        want_calibration = "%g" % current["calibration_seconds"]
+        for path in surfaces():
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            for match in CALIB.finditer(text):
+                checked += 1
+                if match.group(1) != want_calibration:
+                    problems.append("%s states a host calibration of %s s; the bench measured %s s"
+                                    % (os.path.relpath(path, ROOT), match.group(1), want_calibration))
+
+    for match in PEAK.finditer(text):
             checked += 1
             if match.group(1) != want_peak:
                 problems.append("%s states peak memory %s MB; the bench says %s MB"
