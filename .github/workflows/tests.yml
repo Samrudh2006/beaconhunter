@@ -85,7 +85,7 @@ jobs:
           # The identity guard reads the last fifty commits. A shallow checkout
           # would leave it reading one, which is a check that passes because it
           # cannot see what it is checking.
-          fetch-depth: 50
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
