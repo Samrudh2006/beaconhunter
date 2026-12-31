@@ -105,6 +105,15 @@ CASES = [
         ("replace", "results/telemetry_gate.json", '"fp": 6', '"fp": 5')]),
     # The Python floor the project promises, against the floor its files hold.
 
+    # Two more colours, both measured as refusals before the cases were written: the muted text
+    # lightened on the light ground, and the body ink set to the paper colour. They were skipped
+    # once because their exit codes were read off a pipeline, which is a false pass in the
+    # direction that hides a fault. The value a case mutates to is a colour the guard renders,
+    # not a value it searches for, so a colour the tree carries elsewhere cannot satisfy it.
+    ("scripts/check_theme_contrast.py", [
+        ("replace", "docs/theme.css", "--muted:#55677e", "--muted:#c3d2e6")]),
+    ("scripts/check_theme_contrast.py", [
+        ("replace", "docs/theme.css", "--ink:#0b1a2b", "--ink:#eef3fb")]),
     # A colour that reads on the light ground and disappears on the dark one: the dark theme's
     # button label set to white on the pale dark-theme accent - the 2.06:1 the guard's docstring
     # names, on the one control a visitor is meant to press.
@@ -170,6 +179,16 @@ CASES = [
         ("replace", "beaconhunter/web/tabs.js",
          "    if ((counts[TAB_ORDER[i]] || 0) > 0) return TAB_ORDER[i];",
          "    return TAB_ORDER[i];")]),
+    # A status read after a pipe, in a file that sets pipefail: correct only while that line
+    # stands, which is the weaker of the two shapes the guard reports.
+    ("scripts/check_shell_status.py", [
+        ("append", "scripts/gate.sh",
+         "\npython3 scripts/check_all.py --resume 2>&1 | tail -3\necho \"exit=$?\"\n")]),
+    # The same shape in a hook that sets no pipefail, where the status is the last command's and
+    # a failing guard reads as a pass.
+    ("scripts/check_shell_status.py", [
+        ("append", ".githooks/pre-commit",
+         "\nrc=\"$(grep -c test README.md | wc -l)\"\necho \"rc=$?\"\n")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
     # The ratchet turned against itself: a case names a guard that is not there, so the guard it
@@ -614,7 +633,10 @@ def main(argv: list[str]) -> int:
                         help="run every guard against the repository and fail if one changes it")
     args = parser.parse_args(argv)
     guards = guard_list()
-    covered = [guard for guard, _mutations in CASES + HISTORY_CASES]
+    # A guard can have more than one case, and coverage counts guards: a second case for the
+    # same guard is more evidence, not more coverage, and counting it as such would flatter the
+    # number the ratchet is read from.
+    covered = list(dict.fromkeys(guard for guard, _mutations in CASES + HISTORY_CASES))
     missing = [g for g in guards if g not in covered and g not in NO_CASE]
     with open(RATCHET, encoding="utf-8") as handle:
         ceiling = json.load(handle)["ceiling"]
