@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T23:45:13Z",
+ "built": "2026-12-31T23:46:13Z",
  "built_from": "the published commit",
- "commit": "2cf168fc72c07ea3ca2ae2669785a19a9daa0166",
- "html_sha256": "9775c6d790ba1aa2cacf2886953c7e166a59f3e003a67877f93c09b2549dd910",
+ "commit": "e4b99d0ddb89ffe56b4ac1a56a50f94d0b6ce6c2",
+ "html_sha256": "94179581b23d140b6b41b04ef5da98e575ed70dfde1601a1b86abad2eada84dc",
  "pages": {
-  "docs/demo/index.html": "50a746b108d6bcc5c1fe1eb36bc07755905aab12bae821fb8a59f766193c2ec0",
-  "docs/facts.html": "846c68d530c2d974908f18d842a06ebf1c2f7f7d739295d6f962b5f570417de3",
-  "docs/index.html": "9775c6d790ba1aa2cacf2886953c7e166a59f3e003a67877f93c09b2549dd910"
+  "docs/demo/index.html": "d42a91353b9c2757e6fe9a5f6de6df5e2aa8cd73a89740b88a8f8b72d81b175a",
+  "docs/facts.html": "2909d42bf3e01edf4225124e1ec93f5e11f6f7c0383b31982e44a6f83c1443fc",
+  "docs/index.html": "94179581b23d140b6b41b04ef5da98e575ed70dfde1601a1b86abad2eada84dc"
  },
- "short": "2cf168f",
- "subject": "republish the throughput for the JA4S engine: 33.06 s median over 3 invocations"
+ "short": "e4b99d0",
+ "subject": "republish the evaluation for the JA4S engine, and the demo captures with it"
 }
