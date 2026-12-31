@@ -319,6 +319,43 @@ def declaration_problems(guards: dict) -> list:
     return found
 
 
+# Only numbers are checked this way. A word target is usually a module or a path name, and its
+# presence elsewhere in the tree says nothing about whether the guard could see the fault.
+TOKEN = __import__("re").compile(r"[0-9][0-9,]*\.?[0-9]*")
+
+
+def mutation_target(mutations) -> str:
+    """The value a case mutates to, when there is one to grep for: the changed number or word."""
+    for mutation in mutations:
+        if mutation[0] != "replace":
+            continue
+        old, new = mutation[2], mutation[3]
+        before = set(TOKEN.findall(old))
+        for token in TOKEN.findall(new):
+            if token not in before:
+                return token
+    return ""
+
+
+def carried_before(value: str) -> bool:
+    """Whether the tree already holds the value, which makes the case prove nothing.
+
+    A mutation to a value the source already carries is accepted whether or not the guard works.
+    Two lanes found this the hard way: one mutated a row to 8 where the source held 8, another
+    mutated to 9999 and its results file carried 9999. So the answer is printed before the case
+    runs, by searching the tree rather than by assuming any value is impossible.
+    """
+    if not value:
+        return False
+    # Not this file: the mutation literal lives here, so grepping the tree would always find it
+    # and every case would read as weak. The question is whether the tree the guard reads holds
+    # the value, and this file is not that tree.
+    out = subprocess.run(["git", "-C", ROOT, "grep", "-l", "--fixed-strings", value, "--",
+                          ".", ":!scripts/check_guards_fail.py"],
+                         capture_output=True, text=True)
+    return out.returncode == 0 and bool(out.stdout.strip())
+
+
 def guard_list() -> dict:
     """Every guard the suite runs, mapped to the arguments it runs with."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -494,12 +531,20 @@ def main(argv: list[str]) -> int:
             return code
 
     problems = []
+    weak: list[str] = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
     copy = os.path.join(folder, "tree")
     os.makedirs(copy)
     copy_tree(copy)
     try:
         for guard, mutations in CASES:
+            target_value = mutation_target(mutations)
+            carried = carried_before(target_value)
+            if target_value:
+                print("     %-42s mutates to %-12s carried by the tree before the mutation? %s"
+                      % (guard, target_value[:12], "yes - review" if carried else "no"))
+                if carried:
+                    weak.append(guard)
             path = os.path.join(copy, guard)
             if not os.path.exists(path):
                 problems.append("%s: the guard is not in the copy" % guard)
@@ -543,6 +588,13 @@ def main(argv: list[str]) -> int:
               "one, or the ceiling comes down in the same commit"
               % (len(missing), ceiling), file=sys.stderr)
         return 1
+    if weak:
+        # A tree-wide hit is a candidate for review, not a verdict: a guard whose source is one
+        # resolved pointer is not made weak by the same number appearing in a stylesheet. What the
+        # line buys is that the question is asked and answered before the case runs, instead of
+        # assumed. The precise form - asking the guard's own resolver - is the next change.
+        print("note %d case(s) mutate to a value the tree carries somewhere, so each needs its "
+              "own source checked before it counts: %s" % (len(weak), ", ".join(weak)))
     print("ok   %d of %d guard(s) seen refusing their own fault, %d without a case (ceiling %d)"
           % (len(covered), len(guards), len(missing), ceiling))
     return 0
