@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +64,34 @@ def main() -> int:
     want_peak = ("%g" % totals["peak_memory_mb"])
 
     problems, rates, checked = [], {}, 0
+
+    # The bench is tied to the commit it measured, and the number means "this code, on this
+    # machine". Fifteen commits touched the engine after the bench that produced the previous
+    # figure, and nothing noticed: a throughput tied to code that no longer exists looks exactly
+    # like a fresh one. So the bench has to name a commit at least as new as the newest change to
+    # the code it times, or be re-run.
+    measured = bench.get("commit", "")
+    inside = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-inside-work-tree"],
+                            capture_output=True, text=True)
+    newest = ""
+    if inside.returncode == 0 and inside.stdout.strip() == "true":
+        newest = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--", "beaconhunter"],
+                                capture_output=True, text=True).stdout.strip()
+    else:
+        # A copy of the tracked tree has no history, and the harness runs its cases in one. The
+        # guard says what it could not check rather than calling the copy a fault.
+        print("note: no git history here, so the bench's commit was not compared to the engine's")
+        newest = ""
+    if not newest:
+        pass
+    elif not measured:
+        problems.append("results/bench.json does not say which commit it measured, or git could "
+                        "not say which commit last changed beaconhunter/")
+    elif subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", newest, measured],
+                        capture_output=True).returncode != 0:
+        problems.append("results/bench.json was measured at %s, but beaconhunter/ has changed since "
+                        "(%s): re-run scripts/bench.py --runs 3 and republish the figure"
+                        % (measured[:12], newest[:12]))
     for path in surfaces():
         with open(path, encoding="utf-8") as fh:
             text = fh.read()

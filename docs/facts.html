@@ -109,7 +109,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
   {
    "@type": "PropertyValue",
    "name": "Throughput megabytes per second",
-   "value": "94.6"
+   "value": "74.3"
   }
  ],
  "subjectOf": {
@@ -153,7 +153,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <tr><th scope="row">RITA v5 scoring port on the same corpus</th><td>Same labelled endpoints, different units and filtering</td><td>4 of 22 endpoints, 272 unmatched flags, precision 0.014, recall 0.182</td></tr>
       <tr><th scope="row">External captures, not in the corpus</th><td>5 Malware Traffic Analysis captures measured 2026-12-29, 15 published C2 names</td><td>4 of 15 names found (0.267 of the published labels). The misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape; <code>results/external.json</code> carries each label and its closest score</td></tr>
       <tr><th scope="row">DNS tunnelling</th><td>The one labelled domain in the corpus, cutoff 50</td><td>1 of 1 found, top score 76.7; 3 DNS flags at that cutoff on the benign captures - amazonaws.com on the Monday and Tuesday CIC-IDS2017 prefixes - and none on the three publisher control captures</td></tr>
-      <tr><th scope="row">Throughput</th><td>1,477.1 MB, 2,603,094 packets, one CPU, Python 3.10</td><td>15.61 s total, 94.6 MB/s, median capture 0.20 s, peak memory 345.3 MB</td></tr>
+      <tr><th scope="row">Throughput</th><td>1,477.1 MB, 2,603,094 packets, one vCPU of an AMD EPYC 9654 96-Core Processor, Python 3.10, page cache warmed</td><td>19.87 s total, 74.3 MB/s, median capture 0.26 s, peak memory 344.2 MB (median of 3 runs, spread 2.8%)</td></tr>
         <tr><th scope="row">A capture with no TCP handshakes</th><td>Three constructed fixtures, not corpus traffic: the same 65 check-ins to one address 60 s apart, 240-byte payloads</td><td>no handshake, fresh port each time: 130 packets, 65 one-packet flows, <b>0 findings</b>; one reused source port: 89.5, method single-flow, 65 events; handshake and teardown per check-in: 69.0, method reconnect, 65 events, 60.0 s</td></tr>
 </tbody>
 </table>

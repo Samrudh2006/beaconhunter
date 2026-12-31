@@ -266,6 +266,12 @@ HISTORY_CASES = [
         ("annotated_tag", "v-case", "Instinct Agent", "agent@instinct.com")]),
     ("scripts/check_commit_identity.py", [
         ("trailer", "Co-Authored-By: Claude <noreply@anthropic.com>")]),
+    # A bench tied to a commit the engine has moved past: the figure still reads as current and
+    # describes code that no longer exists. It reads git for the engine's newest commit, so the
+    # case belongs with the history cases - in a copy with no repository the guard says it could
+    # not compare and passes, which is a true statement and proves nothing about this fault.
+    ("scripts/check_throughput.py", [
+        ("replace", "results/bench.json", '"commit": "bca4a4b', '"commit": "8f933e6')]),
     ("scripts/check_worktree_matches_index.py", [
         ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa"),
         ("assume_unchanged", "docs/theme.css")]),

@@ -134,7 +134,10 @@ def main() -> int:
 
     # The sentence states the measured figures to one decimal, not rounded: a page that
     # says 82 MB/s beside a facts table that says 82.5 is two values for one number.
-    m = c.find(r"analysed in ([\d.]+) seconds on one core \(([\d.]+) MB/s, ([\d.]+) k packets/s, "
+    # The machine is allowed in the sentence now: a throughput is a property of the box as well
+    # as of the tool, and the figure has to name the box it came from. What is still checked is
+    # that the four numbers in it are the committed bench's, to the same precision.
+    m = c.find(r"analysed in ([\d.]+) seconds on one [^(]+\(([\d.]+) MB/s, ([\d.]+) k packets/s, "
                r"peak memory ([\d.]+) MB\)", "cost sentence")
     if m:
         c.equal("seconds", m.group(1), "%g" % totals["seconds"])
