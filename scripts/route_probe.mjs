@@ -21,6 +21,13 @@
 const PORT = process.env.PORT || "9333";
 const BASE = process.env.BASE || "http://127.0.0.1:8000/";
 const ROUTES = JSON.parse(process.env.ROUTES || "[]");
+// Two waits, not one. The page booting is the browser's business and gets the generous
+// budget; the route applying once the page is up is a few hundred milliseconds of script, so
+// a link that has not opened its capture by then is a link the console ignored. The single
+// 12 s wait this replaces could not tell those apart: a planted route fault spent the full
+// budget on every routed case, which is why the guard had no case in the harness.
+const BOOT_TRIES = Number(process.env.BOOT_TRIES || 120);
+const ROUTE_TRIES = Number(process.env.ROUTE_TRIES || 30);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -156,12 +163,20 @@ async function main() {
 
   const snapshot = () => ev(SNAPSHOT);
 
-  const waitFor = async (predicate, tries = 120, gap = 100) => {
+  const waitFor = async (predicate, tries = BOOT_TRIES, gap = 100) => {
     for (let i = 0; i < tries; i++) {
       if (await ev(predicate)) return true;
       await sleep(gap);
     }
     return false;
+  };
+
+  // How long a wait actually took, so the guard can check its own patience against the
+  // measurement instead of trusting a number in this file.
+  const timed = async (fn) => {
+    const started = Date.now();
+    const ok = await fn();
+    return { ok, ms: Date.now() - started };
   };
 
   const out = { base: BASE, cases: [], control: null };
@@ -175,12 +190,28 @@ async function main() {
     await sleep(150);
     await ev("window.__routeSentinel = 1; true");
     await cdp.send("Page.navigate", { url });
-    const ready = route.expect_capture
-      ? await waitFor("!!document.querySelector('#detail .detail-head')")
-      : await waitFor("document.querySelectorAll('#corpus .stat').length >= 4 && document.readyState === 'complete'");
+    // The boot is the browser's: the corpus strip and a complete document, with the generous
+    // budget. The route is the page's own script on top of that, with the short one.
+    const boot = await timed(() => waitFor(
+      "document.querySelectorAll('#corpus .stat').length >= 4 && document.readyState === 'complete'"));
+    let route_wait = { ok: true, ms: 0 };
+    if (boot.ok && route.expect_capture) {
+      route_wait = await timed(() => waitFor("!!document.querySelector('#detail .detail-head')",
+                                             ROUTE_TRIES));
+    }
+    const ready = boot.ok && route_wait.ok;
     await sleep(400);   // the route is applied after the capture's fetch resolves
     const snap = await snapshot();
-    out.cases.push(Object.assign({ name: route.name, fragment: route.fragment, url, ready, faults: faults.slice() }, snap));
+    out.cases.push(Object.assign({ name: route.name, fragment: route.fragment, url, ready,
+                                   boot_ms: boot.ms, route_ms: route_wait.ms,
+                                   faults: faults.slice() }, snap));
+    if (!ready) {
+      // A routed link that never opened its capture means the console is not reading routes
+      // at all, and the routed cases that follow would each spend the same wait to say the
+      // same thing. Stopped here and reported, not skipped quietly.
+      out.stopped_after = route.name;
+      break;
+    }
   }
 
   // The trap, measured rather than asserted in a comment: the same fragment change without

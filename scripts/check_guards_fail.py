@@ -47,14 +47,10 @@ NESTED_ENV = "BH_GUARDS_FAIL_NESTED"
 # declaration_problems() below requires one of the evidence tokens to appear in the guard's own
 # source, so "it needs a browser" has to be a guard whose source mentions a browser.
 NO_CASE = {
-    # Both of these run in this box: Chrome and node are here, and each was measured today. The
-    # reasons below are what is actually in the way, not the first thing that came to mind - the
-    # old reason for both was "needs a Chrome binary", which the measurements below contradict.
-    "scripts/check_route.py": (
-        "needs a Chrome binary, and the planted fault it exists for - a route the console ignores - "
-        "makes the probe wait out its own per-case timeout: the run was still going at 110 s, so a "
-        "case here would cost minutes of every gate run",
-        ["CHROME", "chrome"]),
+    # What is left here is what is actually in the way, not the first thing that came to mind.
+    # check_route used to sit in this table with "needs a Chrome binary": Chrome and node are
+    # both here and it has a case now, so the reason was never the binary - it was that the
+    # probe's single 12 s wait made the case cost two minutes of every gate run.
     "scripts/check_readme_render.py": (
         "makes HEAD requests to cited URLs",
         ["urlopen"]),
@@ -67,6 +63,16 @@ NO_CASE = {
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
 CASES = [
+    # The console's route parser, made to ignore the link. This guard used to be exempt with the
+    # reason that a planted route fault made the probe wait out its own per-case timeout: one
+    # 12 s wait served both "the page booted" and "the route applied", so four routed cases spent
+    # 48 s per viewport saying the same thing. The probe now waits for the boot with the generous
+    # budget and for the route with a short one, and stops at the first routed link that never
+    # opens its capture - so this fault is refused in seconds and the exemption is gone.
+    ("scripts/check_route.py", [
+        ("replace", "docs/demo/app.js",
+         r'const hash = location.hash.replace(/^#\/?/, "").split("/");',
+         "const hash = [];")]),
     # The count moves every time a test lands, so the fault is derived from the file rather
     # than written down here: a hard-coded count is a case that rots silently the next time
     # the suite grows.

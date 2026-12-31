@@ -54,6 +54,11 @@ VIEWPORTS = ((1440, 1000), (390, 844))
 TAB_ORDER = ("beacons", "sessions", "dns")
 TAB_THRESHOLD = {"beacons": 45, "sessions": 50, "dns": 45}
 TAB_FIELD = {"beacons": "beacons", "sessions": "sessions", "dns": "dns_tunnels"}
+# The route applying is the page's own script on top of a booted document: three seconds is
+# thirty times what it takes on this box, and the guard checks that headroom against what the
+# probe measured rather than trusting this comment. It is short on purpose - a link the console
+# ignored has to fail in seconds, not spend twelve waiting to say so.
+ROUTE_WAIT_TRIES = 30
 
 
 class CannotDecide(Exception):
@@ -188,7 +193,7 @@ def probe(chrome, node, base, cases, width=1440, height=1000, timeout=180):
             except OSError:
                 time.sleep(0.1)
         env = dict(os.environ, PORT=str(debug_port), BASE=base, ROUTES=json.dumps(cases),
-                   WIDTH=str(width), HEIGHT=str(height))
+                   WIDTH=str(width), HEIGHT=str(height), ROUTE_TRIES=str(ROUTE_WAIT_TRIES))
         try:
             out = subprocess.run([node, os.path.join(ROOT, "scripts", "route_probe.mjs")],
                                  env=env, capture_output=True, text=True, timeout=timeout)
@@ -256,6 +261,14 @@ def judge(observed, capture, pick_tab, route_tab):
     wanted = ("route", "trailing-slash", "empty-segment", "bare", "no-fragment", "hash-only", "unknown-capture")
     missing = [n for n in wanted if n not in by_name]
     if missing:
+        stopped = observed.get("stopped_after")
+        if stopped:
+            case = by_name.get(stopped) or {}
+            return ["%s: the page booted in %sms but the link did not open its capture in %sms, "
+                    "so the console is not reading the route - the probe stopped there instead "
+                    "of spending the same wait on the %d case(s) after it (%s)"
+                    % (stopped, case.get("boot_ms"), case.get("route_ms"), len(missing),
+                       ", ".join(missing))], checks[0]
         return ["the probe did not report case(s): " + ", ".join(missing)], checks[0]
 
     for case in observed["cases"]:
@@ -268,6 +281,15 @@ def judge(observed, capture, pick_tab, route_tab):
               % (where, case.get("corpus")))
         check(not case.get("faults"),
               "%s: the page logged a fault: %s" % (where, "; ".join(case.get("faults") or [])))
+        # The short route wait is only safe if a healthy page applies a route well inside it.
+        # Measured, not assumed: a case that used more than a tenth of the budget is the first
+        # sign the budget is too tight for this machine, and that is a fault in the guard, not
+        # in the page.
+        if case.get("route_ms"):
+            budget_ms = ROUTE_WAIT_TRIES * 100
+            check(case["route_ms"] * 10 <= budget_ms,
+                  "%s: the route took %dms of the %dms budget - under ten times headroom, so the "
+                  "short wait is too tight here" % (where, case["route_ms"], budget_ms))
 
     # 1. The route as a reader meets it.
     route = by_name["route"]

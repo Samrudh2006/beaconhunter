@@ -1454,6 +1454,20 @@ passed, because it was the only one that came from a blank document; the rest si
 against the page the previous case had left behind. That is exactly the shape of the eleven-release
 green.
 
+**A guard with no case because its case was too slow is a guard nobody proved.** `check_route.py`
+sat in the harness's "cannot be proved here" table with the reason that a planted route fault
+made the probe wait out its own per-case timeout - the run was still going at 110 s. The fault
+was in the probe, not in the fault: one 12 s wait served both "the page booted" and "the route
+applied", so four routed cases spent 48 s per viewport saying the same thing. Split, and
+measured at both widths over the seven cases: boot 136-192 ms, route 0-112 ms. The route now
+gets 3 s, 26 times the slowest healthy wait, and the guard checks that headroom against what the
+probe reported rather than trusting the comment - a case that used more than a tenth of the
+budget is a fault in the guard. The probe also stops at the first routed link that never opens
+its capture, because a console that reads no routes cannot tell anything new in the cases after
+it, and says which case stopped it. The boot wait stays at 12 s: that one belongs to the
+browser. The planted fault (`const hash = []` where the parser reads `location.hash`) now
+refuses in 16.3 s, naming the case and both numbers, and the exemption is gone.
+
 **A row is a control, and its selected state rendered at 1.07:1.** The console opens a row's
 detail below the table when the row is clicked, and a shareable route can name that row. Both
 were unreadable. Measured on the built page at 1440x1000, scroll 0, from
