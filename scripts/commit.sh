@@ -59,12 +59,14 @@ python3 scripts/check_commit_identity.py --limit 1 || exit $?
 #    commit that follows it. Doing that here makes it one command instead of a rule to remember -
 #    I forgot it twice, and both times the gate found it after the fact.
 if [ -z "${BH_NO_STAMP_FOLLOWUP:-}" ] && [ -f scripts/stamp_build.py ]; then
-  if ! python3 scripts/stamp_build.py --check >/dev/null 2>&1; then
-    python3 scripts/stamp_build.py || exit $?
-    if [ -n "$(git status --porcelain)" ]; then
-      git add -A
-      BH_NO_STAMP_FOLLOWUP=1 bash "$ROOT/scripts/commit.sh" -m "build stamp: name the content commit" \
-        || exit $?
-    fi
+  # Every stamp, not just the build one: a results/ change moves the facts citation and the page
+  # data stamp as well, and each of them has caught me after the fact once today.
+  python3 scripts/stamp_facts.py --write >/dev/null 2>&1 || exit $?
+  python3 scripts/stamp_data_commit.py >/dev/null 2>&1 || exit $?
+  python3 scripts/stamp_build.py >/dev/null 2>&1 || exit $?
+  if [ -n "$(git status --porcelain)" ]; then
+    git add -A
+    BH_NO_STAMP_FOLLOWUP=1 bash "$ROOT/scripts/commit.sh" -m "build stamp: name the content commit" \
+      || exit $?
   fi
 fi
