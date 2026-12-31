@@ -2,11 +2,11 @@
  "built": "2026-12-31T09:36:57Z",
  "built_from": "the published commit",
  "commit": "1b55fcdbd431bb7cf630278fc184ef71da88c1e5",
- "html_sha256": "d5f76809b5dfc5ce6053804646cec2b7aae1d4fb2f8c5c58a449c12db81083b9",
+ "html_sha256": "bf59f71e6a90ec3a660e253d91818c47e00f240c12fbcc1110b81eadb9fdabe8",
  "pages": {
   "docs/demo/index.html": "b56bc9ce097aed93d2afa614b35ced943d1c0e1cbb1b223c9a04a88e46c2f3ff",
   "docs/facts.html": "2df4ad938156fcb8d7626b3c553d3f8b6bf45cacf710dac1a64965a8a79f42d7",
-  "docs/index.html": "d5f76809b5dfc5ce6053804646cec2b7aae1d4fb2f8c5c58a449c12db81083b9"
+  "docs/index.html": "bf59f71e6a90ec3a660e253d91818c47e00f240c12fbcc1110b81eadb9fdabe8"
  },
  "short": "1b55fcd",
  "subject": "the motion net: one delay, an on-screen reveal, and a headline split that keeps markup"
