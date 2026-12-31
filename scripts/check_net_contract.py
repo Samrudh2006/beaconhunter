@@ -92,9 +92,16 @@ def main(argv: list) -> int:
     net = re.search(r"function net\(\)\s*\{(.*?)\n  \}", body, re.S)
     if not net:
         problems.append("there is no function net() for the safety timer to call")
-    elif "onScreen(" not in net.group(1):
-        problems.append("net() does not ask what is on screen: a page-wide reveal cancels every "
-                        "stagger below the fold before a reader can scroll to it")
+    else:
+        # Every reveal in the net is guarded by the question, line by line: a body that calls
+        # onScreen somewhere and then reveals unconditionally is the page-wide reveal again.
+        body_lines = net.group(1).splitlines()
+        for line in body_lines:
+            if "reveal(" in line and "onScreen(" not in line:
+                problems.append("net() reveals without asking what is on screen: %s"
+                                % line.strip()[:90])
+        if not any("onScreen(" in line for line in body_lines):
+            problems.append("net() does not ask what is on screen at all")
 
     # 4. the header states what the timer does and carries no delay
     checks += 1
@@ -110,7 +117,7 @@ def main(argv: list) -> int:
 
     # 5. the headline split keeps markup, so it cannot be skipped by a tag in the headline
     checks += 1
-    if "createTreeWalker(h1" not in body:
+    if "createTreeWalker(h1, NodeFilter.SHOW_TEXT" not in body:
         problems.append("the headline split does not walk the headline's text nodes, so a "
                         "headline carrying markup silently loses the stagger")
     if re.search(r"innerHTML\.indexOf\(['\"]<['\"]\)\s*<\s*0", body):
