@@ -225,6 +225,13 @@ HISTORY_CASES = [
     # The port's matched address for a capture, replaced by one no file carries: the table still
     # claims the original, so the guard has to say the RITA cell and the port disagree. The value
     # is TEST-NET-3, which is absent from the tree - checked before writing this.
+    # A test renamed out of collection between one commit and the next: the suite still passes,
+    # the README count guard agrees with the suite, and only the previous commit saw the test.
+    # This guard reads HEAD and HEAD~1, so the fault is committed in the clone the case runs in.
+    ("scripts/check_suite_delta.py", [
+        ("replace", "tests/test_guards_fail.py",
+         "    def test_a_replace_changes_the_bytes_in_the_copy(self):",
+         "    def _disabled_replace_changes_the_bytes_in_the_copy(self):")]),
     ("scripts/check_comparison_table.py", [
         ("replace", "comparison/results.json",
          '"c2_matched": [\n    "89.110.110.119"', '"c2_matched": [\n    "203.0.113.77"')]),

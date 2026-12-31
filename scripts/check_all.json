@@ -1,5 +1,5 @@
 {
  "self_test_floor": 1,
  "note": "the number of broken figures the self-test proves today; raising it is welcome, lowering it is a red build",
- "guard_floor": 47
+ "guard_floor": 48
 }
