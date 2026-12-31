@@ -233,7 +233,7 @@ def main():
         missing = " and ".join(n for n, v in (("a Chrome binary", chrome), ("node", node)) if not v)
         print("cannot decide: %s not on PATH, so the console was never rendered." % missing)
         print("This guard has not passed. Run it on a machine with both.")
-        return 0
+        return 3
 
     work = tempfile.mkdtemp(prefix="bh-console-")
     dest = os.path.join(work, "demo")

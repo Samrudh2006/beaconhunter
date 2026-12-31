@@ -388,7 +388,7 @@ def main():
         missing = " and ".join(n for n, v in (("a Chrome binary", chrome), ("node", node)) if not v)
         print("cannot decide: %s not on PATH, so no link was ever opened." % missing)
         print("This guard has not passed. Run it where both exist.")
-        return 0
+        return 3
 
     server = None
     if args.url:
@@ -410,7 +410,7 @@ def main():
     except CannotDecide as exc:
         print("cannot decide: %s." % exc)
         print("This guard has not passed. It is skipped, not counted.")
-        return 0
+        return 3
     finally:
         if server:
             server.shutdown()

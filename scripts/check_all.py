@@ -67,8 +67,15 @@ SKIP_WORDS = ("cannot", "can't", "skip", "skipped", "skipping", "could", "unveri
 
 
 def skip_reason(result) -> str:
-    """The guard's own line when it could not decide, or "" when it made a decision."""
-    if result.returncode != 0:
+    """The guard's own line when it could not decide, or "" when it made a decision.
+
+    Exit codes are the fleet standard: 0 verified, 1 wrong, 2 usage error, 3 cannot decide. So 3
+    is a skip by itself - a guard that could not ask the question is not a guard that answered
+    it - while 2 is a usage error and must never be read as one. A guard that exits 0 and prints
+    that it could not look is still a skip: the code and the sentence disagree, and the sentence
+    is the safer of the two to believe.
+    """
+    if result.returncode not in (0, 3):
         return ""
     for stream in (result.stdout or "", result.stderr or ""):
         for line in stream.splitlines():
@@ -76,8 +83,12 @@ def skip_reason(result) -> str:
             if not line:
                 continue
             first = line.split()[0].strip(":.,;").lower()
-            return line[:120] if first in SKIP_WORDS else ""
-    return ""
+            if first in SKIP_WORDS:
+                return line[:120]
+            if result.returncode == 3:
+                return line[:120]
+            return ""
+    return "cannot decide (exit 3)" if result.returncode == 3 else ""
 
 
 def guards() -> list:

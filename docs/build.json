@@ -2,11 +2,11 @@
  "built": "2026-12-31T04:59:36Z",
  "built_from": "the published commit",
  "commit": "225505155d5ebfcd2184ab33a4fa5d3c9c9af62d",
- "html_sha256": "9ebaf1cfd9220866f04a69200a14e5258a73dbc22a3d4fb2f3b85562b6460579",
+ "html_sha256": "9f1ed2594b9529ef615afd87445bc670b04beefc8cd14413301c9ed0723fae39",
  "pages": {
-  "docs/demo/index.html": "2ceac70ddbbd6913eccc82f3600d9bf3321a71e7770a7b6e4943d5381305537f",
-  "docs/facts.html": "12397ee1f57680bdc68fb8b001297601606e50e21822d058421aa6da9321d18c",
-  "docs/index.html": "9ebaf1cfd9220866f04a69200a14e5258a73dbc22a3d4fb2f3b85562b6460579"
+  "docs/demo/index.html": "8ae31d6448399eb676ceced599d03abede188b10008195d89399c6f883fd904d",
+  "docs/facts.html": "2687e9397444d888df042c1614d07a106ef461ea638a12cae0f4e142a7b6c582",
+  "docs/index.html": "9f1ed2594b9529ef615afd87445bc670b04beefc8cd14413301c9ed0723fae39"
  },
  "short": "2255051",
  "subject": "guards_fail: a page description that claims a corpus it did not measure"

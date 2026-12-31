@@ -186,7 +186,7 @@ def main():
         missing = " and ".join(n for n, v in (("a Chrome binary", chrome), ("node", node)) if not v)
         print("cannot decide: %s not on PATH, so the control was never rendered." % missing)
         print("This guard has not passed. Run it where both exist.")
-        return 0
+        return 3
 
     server = None
     if args.url:

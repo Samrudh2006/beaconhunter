@@ -139,6 +139,15 @@ CASES = [
     ("scripts/check_page_claims.py", [
         ("replace", "docs/index.html", "measured on 24 public captures",
          "measured on 23 public captures")]),
+    # Every workflow's check invocation renamed at once: no CI check is left to compare, and a
+    # guard that printed "0 checked" as parity would call that a pass.
+    ("scripts/check_ci_parity.py", [
+        ("empty", ".github/workflows/tests.yml"),
+        ("empty", ".github/workflows/container.yml"),
+        ("empty", ".github/workflows/nightly.yml"),
+        ("empty", ".github/workflows/publish.yml"),
+        ("empty", ".github/workflows/sigma.yml"),
+        ("empty", ".github/workflows/action-selftest.yml")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]

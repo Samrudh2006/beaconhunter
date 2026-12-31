@@ -73,7 +73,7 @@ def main(argv: list[str]) -> int:
     if not want:
         print("cannot decide: no git, or nothing tracked under results/; the stamp is not "
               "checked here.")
-        return 0
+        return 3
     for name in PAGES:
         path = ROOT / name
         if not path.exists():

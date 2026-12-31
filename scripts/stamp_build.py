@@ -131,7 +131,7 @@ def main(argv: list[str]) -> int:
     want = expected()
     if not want["commit"]:
         print("cannot decide: no git, or nothing published to name; the stamp is not checked here.")
-        return 0
+        return 3
     problems = []
     for path in PAGES:
         full = os.path.join(ROOT, path)

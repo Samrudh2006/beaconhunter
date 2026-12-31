@@ -89,6 +89,13 @@ def main() -> int:
         for line in problems:
             print("PROBLEM " + line, file=sys.stderr)
         return 1
+    if checked == 0:
+        # A checkout with no workflows would otherwise read as perfect parity, and the count it
+        # printed was negative: checked - len(DECLARED) with nothing checked. A comparison that
+        # examined nothing is not a comparison, and it must not print a success line.
+        print("FAIL the comparison examined nothing: no workflow step running a check was found, "
+              "so there was nothing to compare and this guard has not passed", file=sys.stderr)
+        return 1
     print("every check the workflows run is a check a local run runs (%d checked, %d declared "
           "unable to run here)" % (checked - len(DECLARED), len(DECLARED)))
     return 0
