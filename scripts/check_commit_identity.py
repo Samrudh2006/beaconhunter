@@ -159,11 +159,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     if not args.staged_identity and shallow_clone():
-        print("REFUSED: this clone is shallow, so the last %d commits are not the history "
+        # No %d here: --limit defaults to None, and formatting None with %d raises before the
+        # refusal is ever printed, so the guard crashed instead of refusing. A crash is not a
+        # verdict, and a refusal nobody can read is not one either.
+        print("REFUSED: this clone is shallow, so the commits it carries are not the history "
               "this check reads. A shallow clone answers with the commits it has and reads "
               "green while seeing one. Fetch the full history - actions/checkout with "
-              "fetch-depth: 0, or git fetch --unshallow - and run again." % args.limit,
-              file=sys.stderr)
+              "fetch-depth: 0, or git fetch --unshallow - and run again.", file=sys.stderr)
         return 3
     problems = staged_identity() if args.staged_identity else check_history(args.limit)
     if problems:
