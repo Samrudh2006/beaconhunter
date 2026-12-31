@@ -1555,3 +1555,13 @@ a run that exceeds it fails rather than printing a number nobody enforces.
 Two mutations, because they take two branches and a branch nobody has made fail is a branch
 that has not been written: a named test that does not exist and a named script that does not
 exist. Both are rejected with the reason printed, in `--self-test` and in the test suite.
+
+**JA4S, and what a re-measure can and cannot say.** The server fingerprint landed on 2027-01-01
+and `beaconhunter/tls.py` is on the timed path, so the throughput had to be re-measured in the
+same pass rather than left stale for a guard to catch. The new measurement on this host: three
+invocations of 32.71, 33.06 and 34.85 s, median 33.06 s, 44.7 MB/s, spread 6.5%, calibration
+0.332 s, peak memory 344.4 MB unchanged, load before each invocation 0.76-0.92. The previous
+figure on this same host was 32.44 s. The 1.9% difference is smaller than either measurement's
+own spread, so it is not evidence that JA4S made the engine slower or faster - it is the box,
+and the page states the new figure because that is the figure the current code produced, not
+because it is an improvement.

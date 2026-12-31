@@ -1,5 +1,5 @@
 {
- "commit": "6a9d769",
+ "commit": "7787ab7",
  "measured_at": "2027-01-01",
  "machine": {
   "python": "3.10.12",
@@ -9,7 +9,7 @@
   "cpu_mhz": 2399.998,
   "memory_mb": 1992,
   "calibration": {
-   "arithmetic_seconds": 0.352,
+   "arithmetic_seconds": 0.332,
    "checksum": 516
   }
  },
@@ -19,118 +19,118 @@
  },
  "threads": 1,
  "invocations": [
-  31.09,
-  32.44,
-  33.14
+  32.71,
+  33.06,
+  34.85
  ],
- "invocation_median_seconds": 32.44,
+ "invocation_median_seconds": 33.06,
  "invocation_range_seconds": [
-  31.09,
-  33.14
+  32.71,
+  34.85
  ],
- "invocation_spread_pct": 6.3,
+ "invocation_spread_pct": 6.5,
  "load_before_each_invocation": [
   [
    0.76,
-   0.79,
-   0.5
+   0.82,
+   0.52
   ],
   [
-   0.29,
-   0.74,
-   0.46
+   0.92,
+   0.86,
+   0.56
   ],
   [
-   0.61,
-   0.77,
-   0.48
+   0.86,
+   0.84,
+   0.54
   ]
  ],
  "cache_warmed_bytes": 1477088851,
  "runs": [
-  32.44
+  33.06
  ],
  "spread_pct": 0.0,
  "captures": [
   {
    "id": "mta-2026-01-22-remcos",
-   "cpu_seconds": 0.363,
+   "cpu_seconds": 0.367,
    "bytes": 44942644,
    "packets": 35152,
    "flows": 172,
-   "seconds": 0.367,
-   "packets_per_second": 95852,
-   "megabytes_per_second": 122.5
+   "seconds": 0.376,
+   "packets_per_second": 93575,
+   "megabytes_per_second": 119.6
   },
   {
    "id": "mta-2026-01-29-njrat",
-   "cpu_seconds": 0.028,
+   "cpu_seconds": 0.029,
    "bytes": 1764315,
    "packets": 2621,
    "flows": 109,
-   "seconds": 0.031,
-   "packets_per_second": 83775,
-   "megabytes_per_second": 56.4
+   "seconds": 0.032,
+   "packets_per_second": 81784,
+   "megabytes_per_second": 55.1
   },
   {
    "id": "mta-2026-02-02-ghostweaver",
-   "cpu_seconds": 0.239,
+   "cpu_seconds": 0.241,
    "bytes": 19955333,
    "packets": 25841,
    "flows": 124,
-   "seconds": 0.243,
-   "packets_per_second": 106261,
-   "megabytes_per_second": 82.1
+   "seconds": 0.245,
+   "packets_per_second": 105330,
+   "megabytes_per_second": 81.3
   },
   {
    "id": "mta-2026-03-12-remcos",
-   "cpu_seconds": 0.687,
+   "cpu_seconds": 0.692,
    "bytes": 99008261,
    "packets": 70237,
    "flows": 44,
-   "seconds": 0.698,
-   "packets_per_second": 100612,
-   "megabytes_per_second": 141.8
+   "seconds": 0.709,
+   "packets_per_second": 99011,
+   "megabytes_per_second": 139.6
   },
   {
    "id": "mta-2026-05-22-netsupport",
-   "cpu_seconds": 0.521,
+   "cpu_seconds": 0.535,
    "bytes": 63855660,
    "packets": 51200,
    "flows": 190,
-   "seconds": 0.527,
-   "packets_per_second": 97169,
-   "megabytes_per_second": 121.2
+   "seconds": 0.548,
+   "packets_per_second": 93448,
+   "megabytes_per_second": 116.5
   },
   {
    "id": "mta-2026-05-27-netsupport",
-   "cpu_seconds": 0.431,
+   "cpu_seconds": 0.457,
    "bytes": 38649169,
    "packets": 45281,
    "flows": 245,
-   "seconds": 0.439,
-   "packets_per_second": 103205,
-   "megabytes_per_second": 88.1
+   "seconds": 0.472,
+   "packets_per_second": 95994,
+   "megabytes_per_second": 81.9
   },
   {
    "id": "mta-2026-08-06-remcos",
-   "cpu_seconds": 0.007,
+   "cpu_seconds": 0.008,
    "bytes": 534586,
    "packets": 619,
    "flows": 3,
-   "seconds": 0.01,
-   "packets_per_second": 64309,
-   "megabytes_per_second": 55.5
+   "seconds": 0.011,
+   "packets_per_second": 57013,
+   "megabytes_per_second": 49.2
   },
   {
    "id": "mta-2026-08-12-two-rats",
-   "cpu_seconds": 0.384,
+   "cpu_seconds": 0.396,
    "bytes": 37679936,
    "packets": 41041,
    "flows": 70,
-   "seconds": 0.39,
-   "packets_per_second": 105281,
-   "megabytes_per_second": 96.7
+   "seconds": 0.405,
+   "packets_per_second": 101428,
+   "megabytes_per_second": 93.1
   },
   {
    "id": "mta-2026-09-08-xworm",
@@ -138,159 +138,159 @@
    "bytes": 13279,
    "packets": 146,
    "flows": 1,
-   "seconds": 0.004,
-   "packets_per_second": 33195,
-   "megabytes_per_second": 3.0
+   "seconds": 0.005,
+   "packets_per_second": 31091,
+   "megabytes_per_second": 2.8
   },
   {
    "id": "mta-2026-09-15-meshagent",
-   "cpu_seconds": 0.21,
+   "cpu_seconds": 0.216,
    "bytes": 20403444,
    "packets": 22998,
    "flows": 13,
-   "seconds": 0.215,
-   "packets_per_second": 106839,
-   "megabytes_per_second": 94.8
+   "seconds": 0.226,
+   "packets_per_second": 101974,
+   "megabytes_per_second": 90.5
   },
   {
    "id": "mta-2026-09-30-cncmachinerms",
-   "cpu_seconds": 0.297,
+   "cpu_seconds": 0.305,
    "bytes": 30888655,
    "packets": 32140,
    "flows": 13,
-   "seconds": 0.303,
-   "packets_per_second": 105920,
-   "megabytes_per_second": 101.8
+   "seconds": 0.314,
+   "packets_per_second": 102432,
+   "megabytes_per_second": 98.4
   },
   {
    "id": "mta-2026-11-12-cncmachinerms",
-   "cpu_seconds": 1.076,
+   "cpu_seconds": 1.112,
    "bytes": 111248511,
    "packets": 116982,
    "flows": 165,
-   "seconds": 1.1,
-   "packets_per_second": 106314,
-   "megabytes_per_second": 101.1
+   "seconds": 1.143,
+   "packets_per_second": 102365,
+   "megabytes_per_second": 97.3
   },
   {
    "id": "mta-2026-11-16-netsupport",
-   "cpu_seconds": 0.319,
+   "cpu_seconds": 0.34,
    "bytes": 30017024,
    "packets": 30269,
    "flows": 272,
-   "seconds": 0.324,
-   "packets_per_second": 93396,
-   "megabytes_per_second": 92.6
+   "seconds": 0.349,
+   "packets_per_second": 86830,
+   "megabytes_per_second": 86.1
   },
   {
    "id": "mta-2026-12-01-downthedrain",
-   "cpu_seconds": 0.381,
+   "cpu_seconds": 0.398,
    "bytes": 47616358,
    "packets": 39565,
    "flows": 120,
-   "seconds": 0.389,
-   "packets_per_second": 101839,
-   "megabytes_per_second": 122.6
+   "seconds": 0.412,
+   "packets_per_second": 96120,
+   "megabytes_per_second": 115.7
   },
   {
    "id": "mta-2026-08-06-initial-download",
-   "cpu_seconds": 0.011,
+   "cpu_seconds": 0.013,
    "bytes": 1216167,
    "packets": 1022,
    "flows": 6,
-   "seconds": 0.014,
-   "packets_per_second": 73333,
-   "megabytes_per_second": 87.3
+   "seconds": 0.016,
+   "packets_per_second": 62136,
+   "megabytes_per_second": 73.9
   },
   {
    "id": "mta-2026-11-25-web-server",
-   "cpu_seconds": 8.026,
+   "cpu_seconds": 9.911,
    "bytes": 61205102,
    "packets": 659276,
    "flows": 266294,
-   "seconds": 8.182,
-   "packets_per_second": 80579,
-   "megabytes_per_second": 7.5
+   "seconds": 10.106,
+   "packets_per_second": 65235,
+   "megabytes_per_second": 6.1
   },
   {
    "id": "mta-2026-12-04-web-server",
-   "cpu_seconds": 8.157,
+   "cpu_seconds": 8.215,
    "bytes": 59589792,
    "packets": 628761,
    "flows": 223183,
-   "seconds": 8.415,
-   "packets_per_second": 74720,
+   "seconds": 8.37,
+   "packets_per_second": 75121,
    "megabytes_per_second": 7.1
   },
   {
    "id": "elastic-dns-tunnel-iodine",
-   "cpu_seconds": 0.013,
+   "cpu_seconds": 0.01,
    "bytes": 77524,
    "packets": 438,
    "flows": 1,
-   "seconds": 0.017,
-   "packets_per_second": 26394,
-   "megabytes_per_second": 4.7
+   "seconds": 0.013,
+   "packets_per_second": 33833,
+   "megabytes_per_second": 6.0
   },
   {
    "id": "mta-2024-06-17-matanbuchus",
-   "cpu_seconds": 0.358,
+   "cpu_seconds": 0.339,
    "bytes": 38311052,
    "packets": 31449,
    "flows": 194,
-   "seconds": 0.374,
-   "packets_per_second": 84018,
-   "megabytes_per_second": 102.3
+   "seconds": 0.352,
+   "packets_per_second": 89259,
+   "megabytes_per_second": 108.7
   },
   {
    "id": "cic-ids2017-monday-prefix",
-   "cpu_seconds": 3.182,
+   "cpu_seconds": 2.787,
    "bytes": 209715200,
    "packets": 227932,
    "flows": 6434,
-   "seconds": 3.318,
-   "packets_per_second": 68697,
-   "megabytes_per_second": 63.2
+   "seconds": 2.837,
+   "packets_per_second": 80353,
+   "megabytes_per_second": 73.9
   },
   {
    "id": "cic-ids2017-tuesday-prefix",
-   "cpu_seconds": 3.23,
+   "cpu_seconds": 2.825,
    "bytes": 209715200,
    "packets": 231321,
    "flows": 6116,
-   "seconds": 3.385,
-   "packets_per_second": 68337,
-   "megabytes_per_second": 62.0
+   "seconds": 2.886,
+   "packets_per_second": 80159,
+   "megabytes_per_second": 72.7
   },
   {
    "id": "cic-ids2017-wednesday-prefix",
-   "cpu_seconds": 2.105,
+   "cpu_seconds": 1.835,
    "bytes": 209715200,
    "packets": 167094,
    "flows": 770,
-   "seconds": 2.225,
-   "packets_per_second": 75096,
-   "megabytes_per_second": 94.3
+   "seconds": 1.895,
+   "packets_per_second": 88197,
+   "megabytes_per_second": 110.7
   },
   {
    "id": "mta-2026-12-09-smartapesg",
-   "cpu_seconds": 0.915,
+   "cpu_seconds": 0.869,
    "bytes": 90470901,
    "packets": 95775,
    "flows": 73,
-   "seconds": 0.96,
-   "packets_per_second": 99731,
-   "megabytes_per_second": 94.2
+   "seconds": 0.887,
+   "packets_per_second": 108033,
+   "megabytes_per_second": 102.1
   },
   {
    "id": "mta-2026-12-10-downthedrain",
-   "cpu_seconds": 0.498,
+   "cpu_seconds": 0.445,
    "bytes": 50495538,
    "packets": 45934,
    "flows": 252,
-   "seconds": 0.513,
-   "packets_per_second": 89475,
-   "megabytes_per_second": 98.4
+   "seconds": 0.453,
+   "packets_per_second": 101320,
+   "megabytes_per_second": 111.4
   }
  ],
  "totals": {
@@ -299,11 +299,11 @@
   "megabytes": 1477.1,
   "packets": 2603094,
   "flows": 504864,
-  "seconds": 32.44,
-  "megabytes_per_second": 45.5,
-  "packets_per_second": 80236,
-  "flows_per_second": 15562,
-  "median_capture_seconds": 0.39,
+  "seconds": 33.06,
+  "megabytes_per_second": 44.7,
+  "packets_per_second": 78734,
+  "flows_per_second": 15270,
+  "median_capture_seconds": 0.408,
   "peak_memory_mb": 344.4
  },
  "hosts": [
@@ -323,18 +323,35 @@
    "calibration_note": "not recorded: the calibration loop was added on 2027-01-01, after this host was measured"
   },
   {
-   "host": "sandbox B (2027-01-01)",
+   "host": "sandbox B (2027-01-01, re-measured for the JA4S engine)",
    "cpu": "AMD EPYC 9654 96-Core Processor",
    "invocations": [
-    31.09,
-    32.44,
-    33.14
+    32.71,
+    33.06,
+    34.85
    ],
-   "median_seconds": 32.44,
-   "spread_pct": 6.3,
-   "megabytes_per_second": 45.5,
-   "calibration_seconds": 0.352,
-   "calibration_note": ""
+   "median_seconds": 33.06,
+   "spread_pct": 6.5,
+   "megabytes_per_second": 44.7,
+   "calibration_seconds": 0.332,
+   "calibration_note": "",
+   "load_before_each_invocation": [
+    [
+     0.76,
+     0.82,
+     0.52
+    ],
+    [
+     0.92,
+     0.86,
+     0.56
+    ],
+    [
+     0.86,
+     0.84,
+     0.54
+    ]
+   ]
   }
  ]
 }

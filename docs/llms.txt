@@ -22,7 +22,7 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - DNS tunnelling: the one labelled domain in the corpus, cutoff 50. 1 of 1 found, top score 76.7; 3 DNS flags at that cutoff on benign captures - cic-ids2017-monday-prefix: amazonaws.com at 55.7; cic-ids2017-tuesday-prefix: amazonaws.com at 59.2, amazonaws.com at 52.2 - and none on the three publisher control captures.
 - External captures, not in the corpus: 5 Malware Traffic Analysis captures measured 2026-12-29, 15 published C2 names. 4 of 15 names found (0.267 of the published labels). The misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. results/external.json carries each label and the score of its closest candidate.
 - Declared infrastructure, measured on all 24 captures: 177 findings annotated, 24 of 24 captures with identical flagged counts, 0 ranking changes, combined precision and recall unchanged. The Sigma rule is identical apart from its description and the STIX pattern is unchanged. results/declared.json carries the measurement.
-- Throughput: 1,477.1 MB, 2,603,094 packets, one CPU, Python 3.10. 32.44 s total, 45.5 MB/s, median capture 0.39 s, peak memory 344.4 MB.
+- Throughput: 1,477.1 MB, 2,603,094 packets, one CPU, Python 3.10. 33.06 s total, 44.7 MB/s, median capture 0.41 s, peak memory 344.4 MB.
 
 ## What it does not do
 

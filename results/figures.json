@@ -155,35 +155,35 @@
   },
   {
    "name": "Engine run time",
-   "value": "32.44 s",
+   "value": "33.06 s",
    "file": "results/bench.json",
    "keys": [
     "totals.seconds"
    ],
-   "computed": 32.44,
+   "computed": 33.06,
    "note": "whole corpus, one core, Python 3.10",
    "derivable": true
   },
   {
    "name": "Throughput",
-   "value": "45.5 MB/s",
+   "value": "44.7 MB/s",
    "file": "results/bench.json",
    "keys": [
     "totals.megabytes_per_second"
    ],
-   "computed": 45.5,
+   "computed": 44.7,
    "note": "same run",
    "derivable": true,
    "hub_name": "Throughput megabytes per second"
   },
   {
    "name": "Median capture time",
-   "value": "0.39",
+   "value": "0.408",
    "file": "results/bench.json",
    "keys": [
     "totals.median_capture_seconds"
    ],
-   "computed": 0.39,
+   "computed": 0.408,
    "note": "half the captures finish faster than this",
    "derivable": true
   },
