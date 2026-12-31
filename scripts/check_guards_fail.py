@@ -201,8 +201,11 @@ CASES = [
     # nested run makes the ratchet decision only, through the same function and the same sentence
     # a real run prints.
     ("scripts/check_guards_fail.py", [
+        # The old text carries the case tuple's own punctuation: the bare quoted name appears
+        # in this very line, so the first match would have been the mutation editing itself -
+        # the guard then passed with the fault planted, which is how this was found.
         ("replace", "scripts/check_guards_fail.py",
-         '"scripts/check_suite_delta.py"', '"scripts/check_suite_delta_typo.py"')]),
+         '("scripts/check_suite_delta.py", [', '("scripts/check_suite_delta_typo.py", [')]),
 ]
 
 
