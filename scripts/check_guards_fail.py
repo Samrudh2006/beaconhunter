@@ -196,6 +196,12 @@ HISTORY_CASES = [
     # The guard reads git, so it belongs with the history cases.
     ("scripts/check_checkout_bytes.py", [
         ("replace", ".gitattributes", "* -text", "* text")]),
+    # The port's matched address for a capture, replaced by one no file carries: the table still
+    # claims the original, so the guard has to say the RITA cell and the port disagree. The value
+    # is TEST-NET-3, which is absent from the tree - checked before writing this.
+    ("scripts/check_comparison_table.py", [
+        ("replace", "comparison/results.json",
+         '"c2_matched": [\n    "89.110.110.119"', '"c2_matched": [\n    "203.0.113.77"')]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),

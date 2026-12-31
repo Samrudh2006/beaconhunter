@@ -1,4 +1,4 @@
 {
- "ceiling": 8,
+ "ceiling": 7,
  "note": "guards without a case in scripts/check_guards_fail.py; the number only goes down, and every case added lowers it in the same commit"
 }
