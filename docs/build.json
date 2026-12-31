@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T17:42:52Z",
+ "built": "2026-12-31T19:16:13Z",
  "built_from": "the published commit",
- "commit": "9c9e60c37b213d97002451a86870442215e8ca79",
- "html_sha256": "a5e77a3665a18ee2d3bf74d9a4e22127e163030e75743082e8092f661f812b04",
+ "commit": "1de414df487ed66b46d5ea2b9bb229e04ffa3bbd",
+ "html_sha256": "681a7cce2c7a02908f6ca21b31d6ea25eec1dd3009cd6bd204beefa406bc5ddf",
  "pages": {
-  "docs/demo/index.html": "c5e0eeec727b148761900679b619308660b5bff41914b819c216c2562b5f92b1",
-  "docs/facts.html": "b35af895d66d54818372b46f5987593ebd306a32bd43f137bb1785fb41c84225",
-  "docs/index.html": "a5e77a3665a18ee2d3bf74d9a4e22127e163030e75743082e8092f661f812b04"
+  "docs/demo/index.html": "1af6710b0da5ab077c2dc534fa681c787b8c7f99ecd743827fcc2b6745ef14f1",
+  "docs/facts.html": "cc02d5bda1dfb2287bf52ee726b1b4f74483b4ae62bb6c2f5c66a8d3501cc520",
+  "docs/index.html": "681a7cce2c7a02908f6ca21b31d6ea25eec1dd3009cd6bd204beefa406bc5ddf"
  },
- "short": "9c9e60c",
- "subject": "bench: re-measured at this commit, as the staleness check demands"
+ "short": "1de414d",
+ "subject": "throughput: publish the range across hosts, with each host's calibration"
 }
