@@ -148,6 +148,11 @@ CASES = [
         ("empty", ".github/workflows/publish.yml"),
         ("empty", ".github/workflows/sigma.yml"),
         ("empty", ".github/workflows/action-selftest.yml")]),
+    # A guard that imports a module the job running it does not install: the check passes here
+    # and the CI job fails on import. The mutation is a module name, not a value a source file
+    # carries, so there is no way for it to be accidentally valid.
+    ("scripts/check_ci_installs.py", [
+        ("replace", "scripts/check_page.py", "import json", "import json\nimport yaml")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
