@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T22:17:01Z",
+ "built": "2026-12-31T23:34:15Z",
  "built_from": "the published commit",
- "commit": "391c49506ecea4f10b7d23733226c7c938416f09",
- "html_sha256": "9aabcd91e872ac12a13b7cb536a2fdb20dfc799e4886a80317bbca8e3de5b7e2",
+ "commit": "2becd5978ccc06762c945623f3e55ca15fc56496",
+ "html_sha256": "74bbff9c2f6ec83b17da0024571d21687c0e67d08300cf982924089326c85add",
  "pages": {
-  "docs/demo/index.html": "e6d6530b2974dea46b4db7d22217f7d784fb0d08507cdbae9ecec25fab7872e8",
-  "docs/facts.html": "3266ae9d436d7bb132bf3c0b7dbae17dcdea7f455ab42e6a9992cf050636512c",
-  "docs/index.html": "9aabcd91e872ac12a13b7cb536a2fdb20dfc799e4886a80317bbca8e3de5b7e2"
+  "docs/demo/index.html": "9ce91e3ca70ecd3ba31773b7d0396ff3cc7acdb05e80c63de6cdacf9681e5c46",
+  "docs/facts.html": "ff48d560357c3ab046ce94dec8bd80ad7b83b6b61bfff4aade1d66a6a08385d2",
+  "docs/index.html": "74bbff9c2f6ec83b17da0024571d21687c0e67d08300cf982924089326c85add"
  },
- "short": "391c495",
- "subject": "check_route: bar the route wait's headroom at half the budget, not a tenth"
+ "short": "2becd59",
+ "subject": "harness: the canary's exemption was only true of one of its three canaries"
 }
