@@ -270,6 +270,14 @@ HISTORY_CASES = [
         ("annotated_tag", "v-case", "Instinct Agent", "agent@instinct.com")]),
     ("scripts/check_commit_identity.py", [
         ("trailer", "Co-Authored-By: Claude <noreply@anthropic.com>")]),
+    # Two of the positions the throughput figure is published in, made wrong without naming a
+    # value: prefixing a digit breaks whatever number is there, so the case cannot rot when the
+    # bench is re-measured. The peak-memory one is the position that was unguarded when the guard
+    # read the last file it happened to open.
+    ("scripts/check_throughput.py", [
+        ("replace", "docs/facts.html", "peak memory ", "peak memory 9")]),
+    ("scripts/check_throughput.py", [
+        ("replace", "docs/facts.html", "moved from ", "moved from 9")]),
     # A bench tied to a commit the engine has moved past: the figure still reads as current and
     # describes code that no longer exists. It reads git for the engine's newest commit, so the
     # case belongs with the history cases - in a copy with no repository the guard says it could

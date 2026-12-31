@@ -36,6 +36,10 @@ PEAK = re.compile(r"peak memory ([0-9]+(?:\.[0-9]+)?)\s*MB")
 # The host's speed, as a time for a fixed loop. It is what lets a reader on another machine
 # place themselves, so it is a figure like any other: stated on the page and held to the file.
 CALIB = re.compile(r"calibration ([0-9]+(?:\.[0-9]+)?)\s*s")
+# The median the page publishes for the host it is describing, with the number of invocations
+# behind it, and the two endpoints of the range across hosts.
+HOST_MEDIAN = re.compile(r"([0-9]+(?:\.[0-9]+)?)\s*s median over (\d+) invocations")
+RANGE = re.compile(r"moved from ([0-9]+(?:\.[0-9]+)?)\s*s .*? to ([0-9]+(?:\.[0-9]+)?)\s*s")
 
 
 def surfaces():
@@ -158,11 +162,39 @@ def main() -> int:
                     problems.append("%s states a host calibration of %s s; the bench measured %s s"
                                     % (os.path.relpath(path, ROOT), match.group(1), want_calibration))
 
-    for match in PEAK.finditer(text):
+    # Every peak-memory figure on every surface. This block used to sit outside the loop over
+    # surfaces, reading whatever file the calibration pass had opened last: a peak memory changed
+    # in the facts row passed the guard, which is how it was found.
+    for path in surfaces():
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        where = os.path.relpath(path, ROOT)
+        for match in PEAK.finditer(body):
             checked += 1
             if match.group(1) != want_peak:
                 problems.append("%s states peak memory %s MB; the bench says %s MB"
                                 % (where, match.group(1), want_peak))
+        # The current host's median and the number of invocations behind it, stated together on
+        # the page. A median whose N is not the file's is a different measurement wearing its
+        # name, and the row is where a reader takes both.
+        for match in HOST_MEDIAN.finditer(body):
+            checked += 1
+            if match.group(1) != want_total:
+                problems.append("%s states %s s as the median over invocations; the bench says %s s"
+                                % (where, match.group(1), want_total))
+            elif current and int(match.group(2)) != len(current.get("invocations") or []):
+                problems.append("%s states the median over %s invocation(s); the bench measured %d"
+                                % (where, match.group(2), len(current.get("invocations") or [])))
+        # Both endpoints of the range, against the hosts in the file: the low one is the host that
+        # is not this one, and a range with a wrong endpoint is a range that says the wrong thing
+        # about how much the figure moves.
+        for match in RANGE.finditer(body):
+            checked += 1
+            medians = sorted("%g" % h["median_seconds"] for h in hosts)
+            if (match.group(1), match.group(2)) != (medians[0], medians[-1]):
+                problems.append("%s states the median moving from %s s to %s s; the bench records "
+                                "%s and %s" % (where, match.group(1), match.group(2),
+                                               medians[0], medians[-1]))
 
     if len(rates) > 1:
         problems.append("the same measurement is stated with %d different values: %s"
