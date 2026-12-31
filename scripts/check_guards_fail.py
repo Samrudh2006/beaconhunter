@@ -324,12 +324,7 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
             problems.append("%s: crashed instead of refusing: %s"
                             % (guard, said.splitlines()[-1][:160]))
             continue
-        # The first line is often an advisory; the refusal is the line that names the fault.
-        # Printing the advisory reads as if the guard refused for the wrong reason.
-        lines = [line.strip() for line in said.splitlines() if line.strip()]
-        named = [line for line in lines
-                 if any(word in line for word in ("FAIL", "PROBLEM", "STALE", "drift", "refus"))]
-        print("ok   %-42s refused: %s" % (guard, (named or lines)[0][:90]))
+        print("ok   %-42s refused: %s" % (guard, refusal_line(said)))
     head_after = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                                 text=True).stdout.strip()
     if head_after != head_before:
@@ -412,6 +407,24 @@ def carried_before(value: str) -> bool:
                           ".", ":!scripts/check_guards_fail.py"],
                          capture_output=True, text=True)
     return out.returncode == 0 and bool(out.stdout.strip())
+
+
+def refusal_line(text: str) -> str:
+    """The guard's line, marked as planted so a reader of the log cannot mistake it for a real one.
+
+    A case whose proof is "the guard printed FAIL" writes that FAIL into a log a human reads, and a
+    planted fault then looks exactly like a production one - two lanes on the fleet escalated
+    another lane's test output as a live fault this hour. The words are kept, because they are the
+    evidence that the guard refused for the right reason; the prefix is what makes it a quotation.
+    """
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    named = [line for line in lines
+             if any(word in line for word in ("FAIL", "PROBLEM", "STALE", "drift", "refus"))]
+    picked = (named or lines or ["(no line)"])[0]
+    for marker in ("FAIL ", "PROBLEM ", "- STALE ", "- "):
+        if picked.startswith(marker):
+            picked = picked[len(marker):]
+    return "planted fault: " + picked[:90]
 
 
 def guard_list() -> dict:
@@ -632,8 +645,7 @@ def main(argv: list[str]) -> int:
                 problems.append("%s: crashed instead of refusing: %s"
                                 % (guard, said.splitlines()[-1][:160]))
                 continue
-            print("ok   %-42s refused: %s" % (guard, said.splitlines()[0][:90]
-                                              if said else "(no line)"))
+            print("ok   %-42s refused: %s" % (guard, refusal_line(said)))
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
