@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T04:51:15Z",
+ "built": "2026-12-31T04:56:08Z",
  "built_from": "the published commit",
- "commit": "b40d1500e9e633d9cfee2a73afbc173f39fa733f",
- "html_sha256": "496400061fd3aa49662eef3bf097c0543942a71064aa7349eaf02c0b52705857",
+ "commit": "50974860d80053e503174861da21483c93658a9c",
+ "html_sha256": "a3195f8b9ffd9dc705a117a7e2668f87414811db8ff88593d52681bdd6ec5cd7",
  "pages": {
-  "docs/demo/index.html": "df2d32ca2504b59c2a5e6469b09a5695317568e5392a3ba442778c51e520ea67",
-  "docs/facts.html": "902c9389d6607d1fcbe578c1d9ddf2c0622d49377f46a4c661d3e50f92c1748b",
-  "docs/index.html": "496400061fd3aa49662eef3bf097c0543942a71064aa7349eaf02c0b52705857"
+  "docs/demo/index.html": "89c3c69738387c05d29c600580a0351dd586412eaba3792bdd8e2288158f2248",
+  "docs/facts.html": "f44088b23321e481262bc4ed99d428fdcececa248d48ead6c7031f379551142f",
+  "docs/index.html": "a3195f8b9ffd9dc705a117a7e2668f87414811db8ff88593d52681bdd6ec5cd7"
  },
- "short": "b40d150",
- "subject": "guards_fail: a README table cell that no longer matches its result file"
+ "short": "5097486",
+ "subject": "guards_fail: a document that keeps a figure the results no longer state"
 }
