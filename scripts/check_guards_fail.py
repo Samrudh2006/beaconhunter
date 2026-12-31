@@ -121,6 +121,10 @@ CASES = [
         ("replace", "README.md",
          "`test_every_covered_row_cites_a_function_that_exists`",
          "`test_that_does_not_exist`")]),
+    # A number on the landing page that no longer matches the results it claims: the page is
+    # written by hand, which is how a figure drifts from the result file it reports.
+    ("scripts/check_page.py", [
+        ("replace", "docs/index.html", "504,864", "504,865")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
