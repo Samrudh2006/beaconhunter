@@ -127,6 +127,9 @@ def main() -> int:
                     help="time each capture this many times and keep the best")
     ap.add_argument("--runs", type=int, default=1,
                     help="run the whole corpus this many times and publish the median run")
+    ap.add_argument("--invocations", type=int, default=1,
+                    help="repeat the whole measurement this many times and publish the median "
+                         "invocation with the range it moved over")
     args = ap.parse_args()
 
     with open(args.manifest) as fh:
@@ -137,17 +140,36 @@ def main() -> int:
     # A single pass is not a measurement. The same corpus on this box moved from
     # 17.6 s to 15.1 s between two runs minutes apart, so the published figure is the
     # median run and the spread travels with it.
-    runs = []
-    for i in range(max(1, args.runs)):
-        print(f"run {i + 1} of {max(1, args.runs)}", flush=True)
-        rows = run_once(manifest, args.captures, args.repeat, quiet=args.runs > 1)
-        runs.append({"rows": rows, "seconds": round(sum(r["seconds"] for r in rows), 2)})
-        print(f"  {runs[-1]['seconds']}s", flush=True)
+    # One invocation is not a measurement either. On 2026-12-31 four invocations of the same
+    # corpus on the same box moved 17.30-17.77 s, and the invocation taken straight after a gate
+    # sweep took 19.87 s - 13% off, larger than anything inside a run. So the published figure is
+    # a median across invocations with the range it moved over, and each invocation records the
+    # load the box was under when it started: a range measured on a box doing something else is
+    # a range of the box, not of the tool.
+    invocations = max(1, args.invocations)
+    measured = []
+    for k in range(invocations):
+        if invocations > 1:
+            print("invocation %d of %d" % (k + 1, invocations), flush=True)
+        load = list(os.getloadavg())
+        runs = []
+        for i in range(max(1, args.runs)):
+            print(f"run {i + 1} of {max(1, args.runs)}", flush=True)
+            rows = run_once(manifest, args.captures, args.repeat, quiet=args.runs > 1)
+            runs.append({"rows": rows, "seconds": round(sum(r["seconds"] for r in rows), 2)})
+            print(f"  {runs[-1]['seconds']}s", flush=True)
+        runs.sort(key=lambda r: r["seconds"])
+        picked = runs[len(runs) // 2]
+        measured.append({"rows": picked["rows"], "seconds": picked["seconds"],
+                         "load_before": [round(x, 2) for x in load],
+                         "runs": [r["seconds"] for r in runs]})
+        print(f"  invocation {k + 1}: {picked['seconds']}s, load before {measured[-1]['load_before']}",
+              flush=True)
 
-    runs.sort(key=lambda r: r["seconds"])
-    chosen = runs[len(runs) // 2]
+    measured.sort(key=lambda m: m["seconds"])
+    chosen = measured[len(measured) // 2]
     rows = chosen["rows"]
-    totals_seconds = [r["seconds"] for r in runs]
+    totals_seconds = chosen["runs"]
     spread = 0.0
     if len(totals_seconds) > 1:
         median = statistics.median(totals_seconds)
@@ -176,6 +198,17 @@ def main() -> int:
         # measurements of the same corpus.
         "protocol": {"runs": max(1, args.runs), "repeat": max(1, args.repeat)},
         "threads": 1,
+        # Across invocations: the median is the published figure, the range is what it moved over,
+        # and the load before each one is the condition that has to hold for the range to mean
+        # anything about the tool.
+        "invocations": [m["seconds"] for m in measured],
+        "invocation_median_seconds": chosen["seconds"],
+        "invocation_range_seconds": [min(m["seconds"] for m in measured),
+                                     max(m["seconds"] for m in measured)],
+        "invocation_spread_pct": round(
+            (max(m["seconds"] for m in measured) - min(m["seconds"] for m in measured))
+            / chosen["seconds"] * 100, 1) if len(measured) > 1 else 0.0,
+        "load_before_each_invocation": [m["load_before"] for m in measured],
         # The page cache was filled before the first timed run, so a cold box and a warm one
         # report the same tool. Without this the first run on a fresh sandbox was 50% slower.
         "cache_warmed_bytes": warmed,
