@@ -35,6 +35,12 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RATCHET = os.path.join(ROOT, "results", "guards_fail.json")
 
+SELF = "scripts/check_guards_fail.py"
+# Set on every guard this harness runs. A case for this file runs this file in a copy of the
+# tree, which would run its own case, which would run this file again; the copy is told it is
+# nested and skips the case for itself, so the recursion stops one level down.
+NESTED_ENV = "BH_GUARDS_FAIL_NESTED"
+
 # Guards that cannot have a case in this harness: the reason, and the evidence that backs it.
 # A reason with nothing behind it is a claim, and a false exemption is worse than a broken
 # guard - a broken guard fails, while a false exemption protects nothing and reads as honest.
@@ -166,6 +172,15 @@ CASES = [
          "    return TAB_ORDER[i];")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
+    # The ratchet turned against itself: a case names a guard that is not there, so the guard it
+    # was written for is uncovered while the ceiling says none may be - the fault this file
+    # exists to catch, a guard landing without a case. The mutated name carries no digits, so it
+    # cannot be a value the tree already holds somewhere. The copy has no repository, so the
+    # nested run makes the ratchet decision only, through the same function and the same sentence
+    # a real run prints.
+    ("scripts/check_guards_fail.py", [
+        ("replace", "scripts/check_guards_fail.py",
+         '"scripts/check_theme_contrast.py"', '"scripts/check_theme_contrast_typo.py"')]),
 ]
 
 
@@ -431,6 +446,19 @@ def refusal_line(text: str) -> str:
     return "planted fault: " + picked[:90]
 
 
+def ratchet_refusal(missing: list, ceiling: int) -> str:
+    """The sentence a ceiling below the gaps gets, whether a real run or a nested one prints it.
+
+    One function because the case for this file runs the harness in a copy of the tree, where the
+    copy-based cases cannot run at all: what that nested run decides is the ratchet, and it has to
+    be the same decision this file makes when a guard lands without a case.
+    """
+    if len(missing) <= ceiling:
+        return ""
+    return ("FAIL %d guard(s) have no case here, and the ceiling is %d: a new guard needs "
+            "one, or the ceiling comes down in the same commit" % (len(missing), ceiling))
+
+
 def guard_list() -> dict:
     """Every guard the suite runs, mapped to the arguments it runs with."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -513,7 +541,8 @@ def apply(root: str, mutation) -> str:
 
 def run(guard: str, extra: list, cwd: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, os.path.join(cwd, guard)] + extra, cwd=cwd,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True,
+                          env=dict(os.environ, **{NESTED_ENV: "1"}))
 
 
 def writes_sweep(guards: dict, shard: str = "1/1") -> int:
@@ -587,6 +616,17 @@ def main(argv: list[str]) -> int:
         for line in declared:
             print("FAIL %s" % line, file=sys.stderr)
         return 1
+    if os.environ.get(NESTED_ENV) == "1":
+        # A nested run: this harness started itself from its own case, in a copy of the tracked
+        # tree that has no repository, so the copy cases and the history cases cannot run there -
+        # and running them would recurse. What the case needs from this file is its ratchet, so a
+        # nested run makes that decision and nothing else.
+        refusal = ratchet_refusal(missing, ceiling)
+        if refusal:
+            print(refusal, file=sys.stderr)
+            return 1
+        print("ok   ratchet: %d guard(s) have no case, ceiling %d" % (len(missing), ceiling))
+        return 0
     if args.list:
         for guard, mutations in CASES:
             print("case  %-45s %s" % (guard, mutations[0][0]))
@@ -657,10 +697,9 @@ def main(argv: list[str]) -> int:
         for line in problems:
             print("FAIL %s" % line, file=sys.stderr)
         return 1
-    if len(missing) > ceiling:
-        print("FAIL %d guard(s) have no case here, and the ceiling is %d: a new guard needs "
-              "one, or the ceiling comes down in the same commit"
-              % (len(missing), ceiling), file=sys.stderr)
+    refusal = ratchet_refusal(missing, ceiling)
+    if refusal:
+        print(refusal, file=sys.stderr)
         return 1
     if weak:
         # A tree-wide hit is a candidate for review, not a verdict: a guard whose source is one

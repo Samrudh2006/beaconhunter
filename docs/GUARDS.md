@@ -20,6 +20,15 @@ clean copy and requires it to pass, so a guard that refuses everything cannot pa
 mutation whose old text is gone is an error, never a pass: a case that has rotted must fail
 loudly rather than quietly prove nothing.
 
+**The harness's own case.** `scripts/check_guards_fail.py` is one of the guards, so it needs a
+case like the rest, and its case plants the fault it exists to catch: a case that names a guard
+which is not there, which leaves that guard uncovered while the ceiling says none may be. A copy
+of the tracked tree has no repository, so a nested run cannot run the copy cases or the history
+cases - and running them would recurse into this file. The harness therefore sets
+`BH_GUARDS_FAIL_NESTED=1` on every guard it runs, and a nested run makes the ratchet decision and
+nothing else, through the same function and the same sentence a real run prints. What that case
+proves is the ratchet; the case loop itself is proved by the cases that run above it.
+
 **History.** Four guards cannot be proved in a copy: one reads the index, one asks git whether
 a cited path is tracked, one compares the demo zip with the tree, one compares a page with a
 stamp read from the history. In a copy with no `.git` each of them decides nothing, so a
