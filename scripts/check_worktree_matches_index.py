@@ -74,6 +74,22 @@ def normalise(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
 
+def is_text(data: bytes) -> bool:
+    """Whether line-ending normalisation is meaningful for this content.
+
+    A binary is compared as it is: normalising one would call a file equal to a blob it does not
+    match, which is a false pass - worse than the false red that normalisation exists to remove,
+    because a reader downloads the bytes and never sees the difference.
+    """
+    if b"\0" in data[:8192]:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
 def dirty() -> set:
     """Paths git already reports as modified or staged - those are visible.
 
@@ -111,7 +127,8 @@ def main() -> int:
             # so compare again with line endings normalised before calling it drift.
             with open(full, "rb") as fh:
                 here = fh.read()
-            if normalise(here) == normalise(blob_bytes(want)):
+            theirs = blob_bytes(want)
+            if is_text(here) and is_text(theirs) and normalise(here) == normalise(theirs):
                 line_endings_only += 1
                 continue
             problems.append(path)

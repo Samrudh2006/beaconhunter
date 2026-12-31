@@ -154,6 +154,60 @@ class CrlfCheckout(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("matched after normalising CRLF to LF", result.stdout)
 
+    def test_a_binary_is_compared_as_it_is_not_normalised(self):
+        # A binary whose bytes differ from the blob only by a CRLF must still be drift.
+        # Normalising it would call the file equal to a blob it does not match - a false pass,
+        # and worse than the false red that normalisation exists to remove, because a reader
+        # downloads the bytes and never sees the difference. Driven through main() with the git
+        # lookups stubbed, because the fault is in the comparison, not in git.
+        import importlib.util
+        from unittest import mock
+
+        spec = importlib.util.spec_from_file_location("guard_under_test", GUARD)
+        guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        folder = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(folder, "data"))
+            binary = os.path.join(folder, "data", "capture.bin")
+            with open(binary, "wb") as fh:
+                fh.write(b"\x00\x01\r\n\x02\x03")     # worktree: a CRLF inside a binary
+            with mock.patch.object(guard, "ROOT", folder), \
+                    mock.patch.object(guard, "tracked", lambda: ["data/capture.bin"]), \
+                    mock.patch.object(guard, "index_blobs", lambda: {"data/capture.bin": "deadbeef"}), \
+                    mock.patch.object(guard, "dirty", lambda: set()), \
+                    mock.patch.object(guard, "blob_bytes", lambda _sha: b"\x00\x01\n\n\x02\x03"):
+                code = guard.main()
+            self.assertEqual(code, 1, "a binary that differs only by CRLF must be drift")
+            self.assertFalse(guard.is_text(b"\x00\x01\r\n"))
+            self.assertTrue(guard.is_text(b"host,port\r\n"))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def test_a_text_file_is_still_normalised(self):
+        # The mirror of the test above: for text, a CRLF checkout against an LF blob is not drift.
+        import importlib.util
+        from unittest import mock
+
+        spec = importlib.util.spec_from_file_location("guard_under_test_text", GUARD)
+        guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        folder = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(folder, "data"))
+            with open(os.path.join(folder, "data", "sample.csv"), "wb") as fh:
+                fh.write(b"host,port\r\n10.0.0.5,443\r\n")
+            with mock.patch.object(guard, "ROOT", folder), \
+                    mock.patch.object(guard, "tracked", lambda: ["data/sample.csv"]), \
+                    mock.patch.object(guard, "index_blobs", lambda: {"data/sample.csv": "deadbeef"}), \
+                    mock.patch.object(guard, "dirty", lambda: set()), \
+                    mock.patch.object(guard, "blob_bytes",
+                                      lambda _sha: b"host,port\n10.0.0.5,443\n"):
+                code = guard.main()
+            self.assertEqual(code, 0, "a CRLF checkout of text is not drift")
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
     def test_a_content_change_on_a_crlf_file_is_still_drift(self):
         # Age the file past the "racily clean" window, then let git record its
         # stat, so the index holds the mtime the mutation below restores: that is
