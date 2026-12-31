@@ -1,8 +1,9 @@
 /* system.js - shared motion for the twelve pages. No library.
    The served HTML is the source of truth: every figure is in the DOM at its real
    value, and every section is visible, before this file does anything.
-   Hiding is opt-in: this script arms the page, and a 1.2 s safety timer reveals
-   everything whether or not an observer ever fires. */
+   Hiding is opt-in: this script arms the page, and a safety timer reveals what is on
+   screen when it fires, whether or not an observer ever fires. Nothing below the fold is
+   revealed by it - those sections keep their observer, so the stagger still plays. */
 (function () {
   document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,14 +19,24 @@
   var rules = [];        /* rules that draw themselves */
 
   function reveal(el) { if (el) el.classList.add('in'); }
-  function finishAll() {
-    /* once the net fires, nothing below is mid-transition: a capture or a
-       stalled frame shows the finished page, never a half-faded block. */
-    root.classList.add('mo-done');
-    for (var i = 0; i < armed.length; i++) reveal(armed[i]);
-    for (var b = 0; b < bars.length; b++) { bars[b].el.style.transition = 'none'; bars[b].el.style.width = bars[b].width; }
-    for (var t = 0; t < terminals.length; t++) terminals[t].el.textContent = terminals[t].full;
-    for (var g = 0; g < rules.length; g++) rules[g].classList.add('in');
+  /* The safety net's delay: one constant, declared once and used once. A page that states a
+     delay its timer does not use, or schedules the net twice, has two numbers where it says
+     it has one. */
+  var NET_MS = 1200;
+  function onScreen(el) {
+    var r = el.getBoundingClientRect();
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 0 && r.top < h;
+  }
+  function net() {
+    /* What is on screen when the net fires is finished, whether or not an observer ever ran
+       for it. What is not on screen keeps its observer: revealing the whole page here would
+       cancel every stagger below the fold before a reader could scroll to it. */
+    var i;
+    for (i = 0; i < armed.length; i++) if (onScreen(armed[i])) reveal(armed[i]);
+    for (i = 0; i < bars.length; i++) if (onScreen(bars[i].el)) { bars[i].el.style.transition = 'none'; bars[i].el.style.width = bars[i].width; }
+    for (i = 0; i < terminals.length; i++) if (onScreen(terminals[i].el)) terminals[i].el.textContent = terminals[i].full;
+    for (i = 0; i < rules.length; i++) if (onScreen(rules[i])) rules[i].classList.add('in');
   }
   function watch(el, fn) {
     var io = new IntersectionObserver(function (es) {
@@ -43,19 +54,33 @@
     return s;
   }
 
-  /* 1. hero headline, word by word */
+  /* 1. hero headline, word by word. The words are taken from the headline's text nodes, so a
+     headline carrying markup - an <em>, a <br> - still staggers: the old test skipped the
+     whole effect for any headline with a tag in it, silently, and a stagger nobody sees is a
+     claim the page does not keep. */
   var h1 = document.querySelector('h1');
-  if (h1 && h1.innerHTML.indexOf('<') < 0) {
-    var words = h1.textContent.split(/(\s+)/), out = '', n = 0;
-    for (var i = 0; i < words.length; i++) {
-      if (/^\s+$/.test(words[i]) || !words[i]) { out += words[i]; continue; }
-      out += '<span class="mo-w" style="transition-delay:' + Math.min(n * 24, 240) + 'ms">' + words[i] + '</span>';
-      n++;
+  if (h1) {
+    var made = [], n = 0, nodes = [];
+    var walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, null);
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!/\S/.test(node.nodeValue)) continue;
+      var parts = node.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+      for (var p = 0; p < parts.length; p++) {
+        if (/^\s+$/.test(parts[p]) || !parts[p]) { frag.appendChild(document.createTextNode(parts[p])); continue; }
+        var span = document.createElement('span');
+        span.className = 'mo-w';
+        span.style.transitionDelay = Math.min(n * 24, 240) + 'ms';
+        span.textContent = parts[p];
+        frag.appendChild(span);
+        made.push(span);
+        n++;
+      }
+      node.parentNode.replaceChild(frag, node);
     }
-    h1.innerHTML = out;
-    var ws = h1.querySelectorAll('.mo-w');
-    for (var w = 0; w < ws.length; w++) armed.push(ws[w]);
-    requestAnimationFrame(function () { for (var j = 0; j < ws.length; j++) reveal(ws[j]); });
+    for (var m = 0; m < made.length; m++) armed.push(made[m]);
+    requestAnimationFrame(function () { for (var j = 0; j < made.length; j++) reveal(made[j]); });
   }
 
   /* 2. hero rows stagger after the headline */
@@ -186,9 +211,8 @@
   }
 
 
-  /* the safety net: whatever has not been revealed, is */
-  setTimeout(finishAll, 450);
-  window.addEventListener('load', function () { setTimeout(finishAll, 450); });
+  /* the safety net: what is on screen when it fires is revealed, and nothing else */
+  setTimeout(net, NET_MS);
 })();
 
 /* ---------------------------------------------------------------------------

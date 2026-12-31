@@ -192,6 +192,29 @@ CASES = [
     ("scripts/check_shell_status.py", [
         ("append", ".githooks/pre-commit",
          "\nrc=\"$(grep -c test README.md | wc -l)\"\necho \"rc=$?\"\n")]),
+    # The motion net's contract, one fault per case so each fact is proved on its own. The real
+    # page carried all of them at once: the net scheduled twice at 450 ms while the header said
+    # 1.2 s, the net revealing the whole page, a second net inline in the page, and a headline
+    # split that skipped any headline carrying markup.
+    ("scripts/check_net_contract.py", [
+        ("replace", "docs/system.js", "  setTimeout(net, NET_MS);", "  setTimeout(net, 450);")]),
+    ("scripts/check_net_contract.py", [
+        ("append", "docs/system.js", "\n  setTimeout(finishAll, NET_MS);\n")]),
+    ("scripts/check_net_contract.py", [
+        ("replace", "docs/system.js", "and a safety timer reveals what is on",
+         "and a 1.2 s safety timer reveals what is on")]),
+    ("scripts/check_net_contract.py", [
+        ("replace", "docs/system.js", "if (onScreen(armed[i])) reveal(armed[i]);",
+         "reveal(armed[i]);")]),
+    ("scripts/check_net_contract.py", [
+        ("replace", "docs/system.js", "var NET_MS = 1200;", "var NET_MS = 1200;\n  var NET_MS_OLD = 1200;")]),
+    ("scripts/check_net_contract.py", [
+        ("replace", "docs/system.js",
+         "var walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, null);",
+         "var walk = document.createTreeWalker(h1, NodeFilter.SHOW_ELEMENT, null);")]),
+    ("scripts/check_net_contract.py", [
+        ("insert_before", "docs/facts.html", "</body>",
+         '<script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>')]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
     # The ratchet turned against itself: a case names a guard that is not there, so the guard it
