@@ -555,6 +555,7 @@ def analyze_capture(
         ja3 = None
         ja4 = None
         ja3s = None
+        ja4s = None
         is_quic = False
         sni = None
         alpn: list[str] = []
@@ -595,9 +596,10 @@ def analyze_capture(
             answer = tls.parse_server_hello(f.server_payload)
             if answer:
                 ja3s = answer.ja3s
+                ja4s = answer.ja4s
                 entry_s = ja3s_table.setdefault(ja3s, {
-                    "ja3s": ja3s, "version": answer.tls_version, "cipher": answer.cipher,
-                    "count": 0, "servers": [], "clients": [],
+                    "ja3s": ja3s, "ja4s": answer.ja4s, "version": answer.tls_version,
+                    "cipher": answer.cipher, "count": 0, "servers": [], "clients": [],
                 })
                 entry_s["count"] += 1
                 if f.server not in entry_s["servers"] and len(entry_s["servers"]) < 5:
@@ -668,6 +670,7 @@ def analyze_capture(
             "flow": f,
             "ja3": ja3,
             "ja3s": ja3s,
+            "ja4s": ja4s,
             "quic": is_quic,
             "sni": sni,
             "alpn": alpn,
@@ -827,6 +830,7 @@ def analyze_capture(
             "bytes": f.bytes,
             "ja3": row["ja3"],
             "ja3s": row.get("ja3s"),
+            "ja4s": row.get("ja4s"),
             "quic": row.get("quic", False),
             "sni": row["sni"],
             "alpn": row["alpn"],

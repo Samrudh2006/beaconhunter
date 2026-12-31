@@ -73,6 +73,13 @@ CASES = [
     # both ship in the repository, and they run everywhere. Measured: 2.7 s.
     ("scripts/check_detection_canary.py", [
         ("replace", "bench/positive-detection.json", '"score": 70.1', '"score": 70.2')]),
+    # The extension list hashed in the order the server sent it, not sorted. With one extension
+    # the order cannot matter, and with two the sorted order here happens to equal the sent
+    # order, so the case reverses the list instead: the vector's hash changes and the guard
+    # names the value FoxIO publishes.
+    ("scripts/check_ja4s_vector.py", [
+        ("replace", "beaconhunter/ja4.py", "values = [_hex(e) for e in ext_list]",
+         "values = [_hex(e) for e in reversed(ext_list)]")]),
     ("scripts/check_route.py", [
         ("replace", "docs/demo/app.js",
          r'const hash = location.hash.replace(/^#\/?/, "").split("/");',

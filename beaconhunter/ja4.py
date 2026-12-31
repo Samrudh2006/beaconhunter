@@ -107,6 +107,39 @@ def extension_hash(extensions: Iterable[int], signature_algorithms: Iterable[int
     return hashlib.sha256(joined.encode()).hexdigest()[:12]
 
 
+def build_server(*, transport: str, protocol_version: int, cipher: int,
+                 extensions: Iterable[int], alpn_first: bytes = b"") -> tuple[str, str]:
+    """Return (ja4s, ja4s_raw) for one server hello.
+
+    The server side of JA4, and shorter than the client's because a server chooses one
+    cipher instead of offering a list. Layout::
+
+        t 12 02 00 _ c030 _ 5fbb12310400
+        | |  |  |    |      |
+        | |  |  |    |      extension hash: SHA-256 of the wire-order list, first 12 hex
+        | |  |  |    the one cipher suite the server selected, four lowercase hex digits
+        | |  |  the ALPN the server selected, first and last character, "00" when none
+        | |  extension count
+        | the version the server selected
+        transport: t for TLS over TCP, q for QUIC
+
+    Two things differ from the client fingerprint on purpose. The extension list is hashed in
+    the order the server sent it, not sorted: a server's order is its own, and sorting it would
+    throw away the part that distinguishes one server build from another. And the cipher is
+    written out rather than hashed, because there is only one.
+    """
+    version = VERSION_NAMES.get(protocol_version, "00")
+    ext_list = [e for e in extensions if not is_grease(e)]
+    prefix = "%s%s%02d%s" % (transport, version, min(len(ext_list), 99),
+                             alpn_code(alpn_first))
+    values = [_hex(e) for e in ext_list]
+    ext_hash = (hashlib.sha256(",".join(values).encode()).hexdigest()[:12]
+                if values else EMPTY_HASH)
+    fingerprint = "%s_%s_%s" % (prefix, _hex(cipher), ext_hash)
+    raw = "%s_%s_%s" % (prefix, _hex(cipher), ",".join(values))
+    return fingerprint, raw
+
+
 def build(*, transport: str, protocol_version: int, has_sni: bool,
           ciphers: Iterable[int], extensions: Iterable[int],
           alpn_first: bytes = b"", signature_algorithms: Iterable[int] = (),

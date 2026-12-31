@@ -144,6 +144,11 @@ class ServerHello(NamedTuple):
     extensions: list[int]
     ja3s: str
     ja3s_raw: str
+    # The protocol the server selected, and the server-side JA4 built from this hello. Both are
+    # empty when the hello carries no ALPN extension or the parse stopped before it.
+    alpn: bytes = b""
+    ja4s: str = ""
+    ja4s_raw: str = ""
 
 
 def parse_server_hello(data: bytes) -> Optional[ServerHello]:
@@ -180,6 +185,7 @@ def parse_server_hello(data: bytes) -> Optional[ServerHello]:
         off += 2
         off += 1  # compression method
         extensions: list[int] = []
+        alpn = b""
         if off + 2 <= len(body):
             ext_total = _u16(body, off)
             off += 2
@@ -188,10 +194,24 @@ def parse_server_hello(data: bytes) -> Optional[ServerHello]:
                 ext_type = _u16(body, off)
                 ext_len = _u16(body, off + 2)
                 extensions.append(ext_type)
+                # The ALPN extension in a ServerHello holds one protocol, length-prefixed. It is
+                # read here rather than in a second pass because the walk already knows where
+                # the value starts.
+                if ext_type == ja4mod.ALPN_EXTENSION and ext_len >= 3:
+                    # Same shape as the client's list, read the same way: a two-byte list
+                    # length, then the first entry's two-byte length and its bytes.
+                    ext_data = body[off + 4:off + 4 + ext_len]
+                    if len(ext_data) >= 5:
+                        name_len = _u16(ext_data, 2)
+                        if 0 < name_len <= len(ext_data) - 4:
+                            alpn = ext_data[4:4 + name_len]
                 off += 4 + ext_len
     except (IndexError, ValueError):
         return None
 
     extensions = [e for e in extensions if not _is_grease(e)]
     raw = ",".join([str(version), str(cipher), "-".join(str(e) for e in extensions)])
-    return ServerHello(version, cipher, extensions, hashlib.md5(raw.encode()).hexdigest(), raw)
+    ja4s, ja4s_raw = ja4mod.build_server(transport=ja4mod.TRANSPORT_TCP, protocol_version=version,
+                                      cipher=cipher, extensions=extensions, alpn_first=alpn)
+    return ServerHello(version, cipher, extensions, hashlib.md5(raw.encode()).hexdigest(), raw,
+                       alpn, ja4s, ja4s_raw)

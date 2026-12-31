@@ -100,3 +100,48 @@ class SpecExamples(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ServerFingerprintTests(unittest.TestCase):
+    """JA4S: the server side, which is shorter than the client's and easier to get wrong.
+
+    The published vector lives in scripts/check_ja4s_vector.py, where it runs in the sweep and
+    in CI. These hold the edges the vector cannot reach: the sentinel, the ALPN characters and
+    the one-cipher rule.
+    """
+
+    def test_an_empty_extension_list_writes_the_sentinel_and_no_hash(self):
+        fingerprint, raw = ja4.build_server(transport="t", protocol_version=0x0303,
+                                            cipher=0xC02F, extensions=[])
+        self.assertEqual(fingerprint, "t120000_c02f_000000000000")
+        self.assertEqual(raw, "t120000_c02f_")
+
+    def test_the_cipher_is_written_out_rather_than_hashed(self):
+        fingerprint, _ = ja4.build_server(transport="t", protocol_version=0x0304,
+                                          cipher=0x1301, extensions=[0x002B])
+        self.assertIn("_1301_", fingerprint)
+        self.assertTrue(fingerprint.startswith("t13"))
+
+    def test_the_extension_list_keeps_the_servers_order(self):
+        # Sorted would be 002b,0033; the server sent 0033 first, and that difference is the
+        # reason the fingerprint can tell one server build from another.
+        in_order, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                       extensions=[0x0033, 0x002B])
+        sorted_order, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                           extensions=[0x002B, 0x0033])
+        self.assertNotEqual(in_order, sorted_order)
+
+    def test_the_alpn_characters_come_from_the_selected_protocol(self):
+        fingerprint, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                          extensions=[0x0010], alpn_first=b"h2")
+        self.assertEqual(fingerprint.split("_")[0], "t1201h2")
+        none, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                   extensions=[0x0010])
+        self.assertEqual(none.split("_")[0], "t120100")
+
+    def test_grease_values_are_dropped_before_the_count(self):
+        grease, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                     extensions=[0x0A0A, 0x002B])
+        plain, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
+                                    extensions=[0x002B])
+        self.assertEqual(grease, plain)
