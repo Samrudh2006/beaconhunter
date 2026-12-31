@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T17:37:58Z",
+ "built": "2026-12-31T17:42:52Z",
  "built_from": "the published commit",
- "commit": "d09122c3c034fd8dde4dbad43b0d891e5309a254",
- "html_sha256": "3105b89dd847a92523e37a2e1ed8e7468948da567e2296b57c70b8f81758c2c4",
+ "commit": "9c9e60c37b213d97002451a86870442215e8ca79",
+ "html_sha256": "a5e77a3665a18ee2d3bf74d9a4e22127e163030e75743082e8092f661f812b04",
  "pages": {
-  "docs/demo/index.html": "730a31f97e5adf0045fb0c6ba8c3523a644f155449c5414bdd225ac5ddd103ae",
-  "docs/facts.html": "dc8b877305374d724e712899245b9ec2f0df89acf4ec5f23bdc23c77fe1aed60",
-  "docs/index.html": "3105b89dd847a92523e37a2e1ed8e7468948da567e2296b57c70b8f81758c2c4"
+  "docs/demo/index.html": "c5e0eeec727b148761900679b619308660b5bff41914b819c216c2562b5f92b1",
+  "docs/facts.html": "b35af895d66d54818372b46f5987593ebd306a32bd43f137bb1785fb41c84225",
+  "docs/index.html": "a5e77a3665a18ee2d3bf74d9a4e22127e163030e75743082e8092f661f812b04"
  },
- "short": "d09122c",
- "subject": "eval: the published numbers name the engine that produced them"
+ "short": "9c9e60c",
+ "subject": "bench: re-measured at this commit, as the staleness check demands"
 }
