@@ -69,6 +69,25 @@ class DataStampTest(unittest.TestCase):
         with mock.patch.object(stamp_facts, "write", lambda: 1):
             self.assertEqual(stamp_data_commit.main([]), 1)
 
+    def test_the_writer_leaves_the_pages_byte_identical(self):
+        # These tests run the writer against the repository itself, so the pages are written. If
+        # the write is not byte-exact the tree comes back different from how the test found it,
+        # and the next guard checks a tree this suite wrote - on Windows, open(..., "w") turns
+        # every LF into a CRLF, which is why atomic_io writes with newline="". This asserts the
+        # outcome rather than the mechanism: the bytes are the same after the write as before.
+        import hashlib
+        from unittest import mock
+
+        def digest(path):
+            with open(path, "rb") as handle:
+                return hashlib.sha256(handle.read()).hexdigest()
+
+        before = {name: digest(os.path.join(ROOT, name)) for name in stamp_data_commit.PAGES}
+        with mock.patch.object(stamp_facts, "write", lambda: 0):
+            self.assertEqual(stamp_data_commit.main([]), 0)
+        after = {name: digest(os.path.join(ROOT, name)) for name in stamp_data_commit.PAGES}
+        self.assertEqual(before, after, "the writer changed bytes in a tree it did not own")
+
     def test_a_tree_without_a_repository_cannot_decide(self):
         # results_content returns "" rather than inventing a stamp, and --check then says so and
         # exits 3 - cannot decide - rather than 0, which would claim the question was answered.
