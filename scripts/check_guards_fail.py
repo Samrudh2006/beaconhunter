@@ -125,6 +125,10 @@ CASES = [
     # written by hand, which is how a figure drifts from the result file it reports.
     ("scripts/check_page.py", [
         ("replace", "docs/index.html", "504,864", "504,865")]),
+    # A figure in the README's results table that no longer matches the result file: the
+    # table is the page a reader checks first, and a hand-edited cell is how it drifts.
+    ("scripts/check_readme.py", [
+        ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.477** | 0.409 |")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]

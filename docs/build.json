@@ -2,11 +2,11 @@
  "built": "2026-12-31T04:05:23Z",
  "built_from": "the published commit",
  "commit": "be0973176cbde9f4c5f186fdd117dad2670ce46f",
- "html_sha256": "1b28e8641106c8d0c3070e8567a14369721e692795a6da81764b1a34820500bb",
+ "html_sha256": "20bdd82e0ed80fdef2d041cbb1450ccbec6dab602b33634eb77b0fab1dbe4fad",
  "pages": {
-  "docs/demo/index.html": "a67dba07101233e1e73dd3b13a55878d890652967bcaa3016afcd72c453b362b",
-  "docs/facts.html": "58e893b503e9904fb356439bfecc53ae4b287cbbe7999fb041494cc82bee31dd",
-  "docs/index.html": "1b28e8641106c8d0c3070e8567a14369721e692795a6da81764b1a34820500bb"
+  "docs/demo/index.html": "2a56f8de1a7414117adb057746c69825af8678c7bedc3390dd526821e63cf0a9",
+  "docs/facts.html": "02d5c0345753b3992e24c31abe2cd86c69478020f02187bd738041b08e623554",
+  "docs/index.html": "20bdd82e0ed80fdef2d041cbb1450ccbec6dab602b33634eb77b0fab1dbe4fad"
  },
  "short": "be09731",
  "subject": "guards_fail: a page number that no longer matches the results"
