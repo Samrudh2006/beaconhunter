@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T05:11:33Z",
+ "built": "2026-12-31T05:45:32Z",
  "built_from": "the published commit",
- "commit": "92ebccad6aae1ae41fad20020e278ca36ed232e8",
- "html_sha256": "90e0fe5ab6c9385646476b412090de52530588dd5f9f29f53d064a9f6e2e903e",
+ "commit": "dc78c1ab05c6de50c7c25fc478ed910701f5ef0b",
+ "html_sha256": "da0b2dda87681474a3c11344ca3ec0b0cefd9ac1622b452591a000ae65ebb9b2",
  "pages": {
-  "docs/demo/index.html": "fc3452f744f72a7a7be34305f935d99f0dad8cf0247960c8c6d6e6ab15232082",
-  "docs/facts.html": "41342c9eecc3abbb5fdcf1fa1f1cf77a99eae464c1e3229f77ad88e86b2a51e6",
-  "docs/index.html": "90e0fe5ab6c9385646476b412090de52530588dd5f9f29f53d064a9f6e2e903e"
+  "docs/demo/index.html": "f59ffbb49f8628dc0775c867184dcb545517de84d7517703907a81ca108ccef8",
+  "docs/facts.html": "4904114b98e5203ecc94c6f5524eff454836fc825f9f981f3977c3d1ae076e5a",
+  "docs/index.html": "da0b2dda87681474a3c11344ca3ec0b0cefd9ac1622b452591a000ae65ebb9b2"
  },
- "short": "92ebcca",
- "subject": "parity: a comparison that examined nothing is not a comparison"
+ "short": "dc78c1a",
+ "subject": "guards_fail: a guard importing a module the job does not install"
 }
