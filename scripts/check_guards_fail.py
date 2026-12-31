@@ -47,9 +47,6 @@ NESTED_ENV = "BH_GUARDS_FAIL_NESTED"
 # declaration_problems() below requires one of the evidence tokens to appear in the guard's own
 # source, so "it needs a browser" has to be a guard whose source mentions a browser.
 NO_CASE = {
-    "scripts/check_commit_identity.py": (
-        "reads the commit history, which the copy does not have",
-        ["git"]),
     "scripts/check_route.py": (
         "needs a Chrome binary",
         ["chrome", "CHROME"]),
@@ -252,6 +249,13 @@ HISTORY_CASES = [
     # The fault this guard exists for is the silent one: the file differs and git calls it
     # clean. So the case makes git call it clean - assume-unchanged - rather than leaving a
     # modification git would report, which the guard deliberately leaves alone.
+    # The identity guard reads the commit fields, the tag objects and the messages. Each fault is
+    # planted where it lives: an annotated tag written by a tool, which no commit check covers,
+    # and a commit message crediting somebody else while both identity fields stay clean.
+    ("scripts/check_commit_identity.py", [
+        ("annotated_tag", "v-case", "Instinct Agent", "agent@instinct.com")]),
+    ("scripts/check_commit_identity.py", [
+        ("trailer", "Co-Authored-By: Claude <noreply@anthropic.com>")]),
     ("scripts/check_worktree_matches_index.py", [
         ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa"),
         ("assume_unchanged", "docs/theme.css")]),
@@ -382,9 +386,18 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
                 apply(tree, mutation)
             # Commit the fault in the clone, so a guard that reads HEAD sees it. The clone's own
             # object store takes the commit; the repository the reader sees is untouched.
-            subprocess.run(["git", "-C", tree, "-c", "user.name=mutation",
-                            "-c", "user.email=mutation@example.invalid",
-                            "commit", "-qam", "the fault this case plants"],
+            # The scaffolding commit carries the identity the base commit carries, not a
+            # "mutation" identity of its own: a case for the guard that reads identities would
+            # otherwise be refused by the harness's own commit and prove nothing about its fault.
+            who = subprocess.run(["git", "-C", tree, "log", "-1", "--format=%an%x00%ae"],
+                                 capture_output=True, text=True).stdout.strip().split("\x00")
+            message = "the fault this case plants"
+            for mutation in mutations:
+                if mutation[0] == "trailer":
+                    message += "\n\n" + mutation[1]
+            subprocess.run(["git", "-C", tree, "-c", "user.name=%s" % (who[0] if who else "mutation"),
+                            "-c", "user.email=%s" % (who[1] if len(who) > 1 else "mutation@example.invalid"),
+                            "commit", "-q", "-a", "--allow-empty", "-m", message],
                            capture_output=True, text=True)
             broken = run(guard, guards[guard], tree)
         finally:
@@ -554,6 +567,18 @@ def digest(path: str) -> str:
 
 def apply(root: str, mutation) -> str:
     kind, path = mutation[0], os.path.join(root, mutation[1])
+    if kind == "annotated_tag":
+        # A tag is a separate object with its own tagger identity, which no commit check covers.
+        # The mutation writes one with the identity a tool would leave behind.
+        name, who, email = mutation[1], mutation[2], mutation[3]
+        subprocess.run(["git", "-C", root, "tag", "-a", name, "-m", "the fault this case plants"],
+                       capture_output=True,
+                       env=dict(os.environ, GIT_COMMITTER_NAME=who, GIT_COMMITTER_EMAIL=email))
+        return "annotated tag"
+    if kind == "trailer":
+        # Consumed where the case commits: the message is the fault, so there is nothing to write
+        # in a file and nothing for the byte comparison below to see.
+        return "trailer"
     if kind == "assume_unchanged":
         subprocess.run(["git", "update-index", "--assume-unchanged", mutation[1]], cwd=root,
                        capture_output=True, check=False)

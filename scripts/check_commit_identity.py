@@ -124,6 +124,61 @@ def check_history(limit: Optional[int] = None) -> List[str]:
     return problems
 
 
+# A trailer that credits somebody else, in a commit message or a tag message. The commit
+# identity is not the only place a second name gets written: one commit here was clean in both
+# fields and still carried "Co-Authored-By: Claude <noreply@anthropic.com>" in its body, and a
+# tag is a separate object with its own tagger and its own message.
+CO_AUTHOR = re.compile(r"^\s*Co-Authored-By:", re.I | re.M)
+
+
+def annotated_tags(root: str = ROOT) -> List[Tuple[str, str, str, str]]:
+    """(name, tagger name, tagger email, message) for every annotated tag.
+
+    A lightweight tag records no tagger at all, so there is no identity to check and it is
+    skipped; an annotated tag has one, and nothing else in this repository reads it.
+    """
+    out = subprocess.run(
+        ["git", "-C", root, "for-each-ref",
+         "--format=%(refname:short)%00%(objecttype)%00%(taggername)%00%(taggeremail)%00%(contents)",
+         "refs/tags"],
+        capture_output=True, text=True)
+    if out.returncode != 0:
+        return []
+    tags = []
+    for line in out.stdout.splitlines():
+        parts = line.split("\x00")
+        if len(parts) == 5 and parts[1] == "tag":
+            tags.append((parts[0], parts[2], parts[3], parts[4]))
+    return tags
+
+
+def tag_problems(root: str = ROOT) -> List[str]:
+    problems: List[str] = []
+    for name, tagger_name, tagger_email, message in annotated_tags(root):
+        problems += identity_problems(tagger_name, tagger_email, "tagger", name)
+        if CO_AUTHOR.search(message):
+            problems.append("tag %s carries a Co-Authored-By trailer: a tag is not covered by the "
+                            "commit check, and its message is as public as the commit's" % name)
+    return problems
+
+
+def trailer_problems(root: str = ROOT) -> List[str]:
+    out = subprocess.run(["git", "-C", root, "log", "--format=%h%x01%B%x02"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return []
+    problems: List[str] = []
+    for record in out.stdout.split("\x02"):
+        record = record.strip("\n")
+        if not record or "\x01" not in record:
+            continue
+        ref, _, body = record.partition("\x01")
+        if CO_AUTHOR.search(body):
+            problems.append("commit %s carries a Co-Authored-By trailer; no commit here credits "
+                            "anybody but him" % ref.strip())
+    return problems
+
+
 def staged_identity() -> List[str]:
     """What the next commit would record, before it is made.
 
@@ -167,7 +222,8 @@ def main(argv=None) -> int:
               "green while seeing one. Fetch the full history - actions/checkout with "
               "fetch-depth: 0, or git fetch --unshallow - and run again.", file=sys.stderr)
         return 3
-    problems = staged_identity() if args.staged_identity else check_history(args.limit)
+    problems = staged_identity() if args.staged_identity else (
+        check_history(args.limit) + tag_problems() + trailer_problems())
     if problems:
         for problem in problems:
             print("FAIL: %s" % problem, file=sys.stderr)
@@ -181,7 +237,9 @@ def main(argv=None) -> int:
         commits = history(args.limit)
         where = ("all %d commits" % len(commits)) if args.limit is None else \
                 ("the last %d commits" % min(args.limit, len(commits)))
-        print("every one of %s is %s <%s> as author and committer" % (where, NAME, EMAIL))
+        print("every one of %s is %s <%s> as author and committer, %d annotated tag(s) carry "
+              "his tagger identity, and no message carries a Co-Authored-By trailer"
+              % (where, NAME, EMAIL, len(annotated_tags())))
     return 0
 
 
