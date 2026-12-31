@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T22:07:34Z",
+ "built": "2026-12-31T22:17:01Z",
  "built_from": "the published commit",
- "commit": "325c78e6655eea87783a08519575537b2451cf43",
- "html_sha256": "d7925093c70a9b34d98c5997737cf2cea287a057310a6858696f025c8f1e6507",
+ "commit": "391c49506ecea4f10b7d23733226c7c938416f09",
+ "html_sha256": "9aabcd91e872ac12a13b7cb536a2fdb20dfc799e4886a80317bbca8e3de5b7e2",
  "pages": {
-  "docs/demo/index.html": "645cbcfc14390c9fad18e6ab7371eb21f6db303edc9cda4257ae383ec3eb7e4e",
-  "docs/facts.html": "467561656085ced010af337d9803a9b12c0d00a51b09acc228032c2a2d25c307",
-  "docs/index.html": "d7925093c70a9b34d98c5997737cf2cea287a057310a6858696f025c8f1e6507"
+  "docs/demo/index.html": "e6d6530b2974dea46b4db7d22217f7d784fb0d08507cdbae9ecec25fab7872e8",
+  "docs/facts.html": "3266ae9d436d7bb132bf3c0b7dbae17dcdea7f455ab42e6a9992cf050636512c",
+  "docs/index.html": "9aabcd91e872ac12a13b7cb536a2fdb20dfc799e4886a80317bbca8e3de5b7e2"
  },
- "short": "325c78e",
- "subject": "check_route: give the route its own short wait, and the guard its case"
+ "short": "391c495",
+ "subject": "check_route: bar the route wait's headroom at half the budget, not a tenth"
 }
