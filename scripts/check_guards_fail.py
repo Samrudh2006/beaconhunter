@@ -47,12 +47,19 @@ NESTED_ENV = "BH_GUARDS_FAIL_NESTED"
 # declaration_problems() below requires one of the evidence tokens to appear in the guard's own
 # source, so "it needs a browser" has to be a guard whose source mentions a browser.
 NO_CASE = {
+    # Both of these run in this box: Chrome and node are here, and each was measured today. The
+    # reasons below are what is actually in the way, not the first thing that came to mind - the
+    # old reason for both was "needs a Chrome binary", which the measurements below contradict.
     "scripts/check_route.py": (
-        "needs a Chrome binary",
-        ["chrome", "CHROME"]),
+        "needs a Chrome binary, and the planted fault it exists for - a route the console ignores - "
+        "makes the probe wait out its own per-case timeout: the run was still going at 110 s, so a "
+        "case here would cost minutes of every gate run",
+        ["CHROME", "chrome"]),
     "scripts/check_declared_console.py": (
-        "needs a Chrome binary",
-        ["chrome", "CHROME"]),
+        "needs a Chrome binary, and no falsifying fault is known yet: three planted faults - "
+        "annotate() returning before it annotates, matchDeclaration() returning null in the source, "
+        "and the same in the built app.js - all left it green with the note still rendered",
+        ["CHROME", "chrome"]),
     "scripts/check_readme_render.py": (
         "makes HEAD requests to cited URLs",
         ["urlopen"]),
