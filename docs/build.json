@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T04:56:08Z",
+ "built": "2026-12-31T04:59:36Z",
  "built_from": "the published commit",
- "commit": "50974860d80053e503174861da21483c93658a9c",
- "html_sha256": "a35ece94ff9fbb3b963292abb567721949df134d257219ef0817831f60876092",
+ "commit": "225505155d5ebfcd2184ab33a4fa5d3c9c9af62d",
+ "html_sha256": "9ebaf1cfd9220866f04a69200a14e5258a73dbc22a3d4fb2f3b85562b6460579",
  "pages": {
-  "docs/demo/index.html": "8c1ef5e79ce2243d85a4de108107201aeeb8048f80254a4957d6cc841aa5c3ed",
-  "docs/facts.html": "31478b933a4c4f1dda1c0bd6f50fe587f889cdd8e570d25af943a710330d17b4",
-  "docs/index.html": "a35ece94ff9fbb3b963292abb567721949df134d257219ef0817831f60876092"
+  "docs/demo/index.html": "2ceac70ddbbd6913eccc82f3600d9bf3321a71e7770a7b6e4943d5381305537f",
+  "docs/facts.html": "12397ee1f57680bdc68fb8b001297601606e50e21822d058421aa6da9321d18c",
+  "docs/index.html": "9ebaf1cfd9220866f04a69200a14e5258a73dbc22a3d4fb2f3b85562b6460579"
  },
- "short": "5097486",
- "subject": "guards_fail: a document that keeps a figure the results no longer state"
+ "short": "2255051",
+ "subject": "guards_fail: a page description that claims a corpus it did not measure"
 }
