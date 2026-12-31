@@ -232,6 +232,10 @@ CASES = [
         ("replace", "beaconhunter/web/app.js",
          "function declaredLine(raw) {\n  const d = raw && raw.declared;",
          "function declaredLine(raw) {\n  return \"\";\n  const d = raw && raw.declared;")]),
+    # One byte changed in an engine module after the published evaluation was taken: the file
+    # still names the engine it was measured on, and the tree is no longer that engine.
+    ("scripts/check_eval_freshness.py", [
+        ("replace", "beaconhunter/analyze.py", "THRESHOLD_CEILING", "THRESHOLD_CEILING ")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
     # The ratchet turned against itself: a case names a guard that is not there, so the guard it

@@ -461,6 +461,10 @@ def cmd_eval(args) -> int:
                        ja3_path=args.ja3,
                        asn_path=None if args.no_intel else args.asn,
                        require_intel=not args.no_intel)
+    # The address of the number: which engine bytes and which commit produced it. Without
+    # this a published precision describes whatever code happened to be in the tree that day.
+    from . import provenance
+    out["provenance"] = provenance.describe()
     with open(os.path.join(args.out, "eval.json"), "w") as fh:
         json.dump(out, fh, indent=1)
     intel = out["intel"]
