@@ -50,6 +50,36 @@ def _supports(path: str, flag: str) -> bool:
         return False
 
 
+# The words a guard uses when it is telling you it could not look. A literal list of whole
+# sentences is a list of the cases one author thought of: this matched the single phrase
+# "cannot decide:" on stdout, so a guard saying "skipped: no browser" to stderr and returning 0
+# was counted as a guard that ran. What matters is not the sentence but the branch: a guard that
+# could not look must not be counted as one that did. So the first printed word decides, on
+# either stream.
+#
+# "no" is deliberately not in the list. The first run of this rule classified
+# check_no_agent_names as a skip, because its pass line reads "no agent name on any of 36
+# user-facing surfaces" - a real result with a real count, starting with a negation. Prose
+# cannot be classified by its first word alone, so the words here are the ones that mean "I
+# could not look" rather than "I looked and found none".
+SKIP_WORDS = ("cannot", "can't", "skip", "skipped", "skipping", "could", "unverified",
+              "not", "unable", "nothing")
+
+
+def skip_reason(result) -> str:
+    """The guard's own line when it could not decide, or "" when it made a decision."""
+    if result.returncode != 0:
+        return ""
+    for stream in (result.stdout or "", result.stderr or ""):
+        for line in stream.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            first = line.split()[0].strip(":.,;").lower()
+            return line[:120] if first in SKIP_WORDS else ""
+    return ""
+
+
 def guards() -> list:
     """Every check script, plus every renderer that can verify without writing."""
     found = [(p, []) for p in _python_files("check_*.py") if not p.endswith("check_all.py")]
@@ -208,11 +238,12 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
             continue
-        if result.returncode == 0 and (result.stdout or "").startswith("cannot decide:"):
+        skip = skip_reason(result)
+        if skip:
             # A guard that needs a browser cannot decide on a box without one. It says so
             # rather than claiming a pass, and it is not counted as one: a sweep that
             # counted it would report more guards than it actually examined.
-            print("skip %s  %s" % (name, (result.stdout or "").strip().splitlines()[0]))
+            print("skip %s  %s" % (name, skip))
             continue
         ran += 1
         if result.returncode != 0:
