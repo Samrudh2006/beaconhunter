@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T07:11:37Z",
+ "built": "2026-12-31T07:15:02Z",
  "built_from": "the published commit",
- "commit": "b0199e7fa36d2db0c9f1dccad0c477e1005d6171",
- "html_sha256": "efb475363e80c6a02afbd3ea49b52cc80eb90029575c0579758722a4187469c2",
+ "commit": "543affa42b865381bbffe79056a5fad67c5fda28",
+ "html_sha256": "1d58e5517ab6344b014b532051b052acbafe6bfb139896e3ed1173ef87827154",
  "pages": {
-  "docs/demo/index.html": "5e04a20995a1d065bdf44c878e8a416bb65bacfabaab65826540c83d05153de3",
-  "docs/facts.html": "8546af57d4f38d1f717cc8b8614382bbb938b84544d7033006300d8deecb12ab",
-  "docs/index.html": "efb475363e80c6a02afbd3ea49b52cc80eb90029575c0579758722a4187469c2"
+  "docs/demo/index.html": "c3957f5d67b4b45fb07ef651fcc88d4b45e5c429e43ade111d09c4515edb289e",
+  "docs/facts.html": "d084daadc2fd1b8c42103ad6265d82388a902607de697037bf816ee74fb931ab",
+  "docs/index.html": "1d58e5517ab6344b014b532051b052acbafe6bfb139896e3ed1173ef87827154"
  },
- "short": "b0199e7",
- "subject": "guards_fail: plant the fault in a clone, so a guard that reads HEAD can see it"
+ "short": "543affa",
+ "subject": "guards_fail: a README row changed to a figure no result file carries"
 }
