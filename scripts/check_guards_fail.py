@@ -202,6 +202,11 @@ HISTORY_CASES = [
     ("scripts/check_comparison_table.py", [
         ("replace", "comparison/results.json",
          '"c2_matched": [\n    "89.110.110.119"', '"c2_matched": [\n    "203.0.113.77"')]),
+    # The manifest's own count of what the committed slice contains, moved by one: the reader
+    # parses the slice, so it reports 301 and the manifest would say 302. The mutated value is
+    # absent from the manifest before the mutation, which is checked by the harness's own line.
+    ("scripts/check_eve_slice.py", [
+        ("replace", "interop/eve/manifest.json", '"alerts": 301', '"alerts": 302')]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
