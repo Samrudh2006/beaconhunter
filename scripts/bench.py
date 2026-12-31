@@ -62,12 +62,20 @@ def run_once(manifest: dict, captures: str, repeat: int, quiet: bool = False) ->
         result = None
         for _ in range(repeat):
             started = time.perf_counter()
+            cpu_started = time.process_time()
             result = analyze.analyze_capture(path)
             elapsed = time.perf_counter() - started
+            cpu_elapsed = time.process_time() - cpu_started
             best = elapsed if best is None else min(best, elapsed)
+            best_cpu = cpu_elapsed if best is None or best == elapsed else best_cpu
         size = os.path.getsize(path)
         rows.append({
             "id": entry["id"],
+            # Wall time and CPU time both: on 2027-01-01 the same code on the same corpus took
+            # 17.4 s on one sandbox instance and 30.5 s on another, with the same CPU model,
+            # count, clock and memory in /proc - the host was simply giving this one less. CPU
+            # time is the part of the run the tool controls; wall time is what a reader waits.
+            "cpu_seconds": round(best_cpu, 3),
             "bytes": size,
             "packets": result["packets_total"],
             "flows": result["flows"],
@@ -81,6 +89,28 @@ def run_once(manifest: dict, captures: str, repeat: int, quiet: bool = False) ->
     return rows
 
 
+def _cpu_mhz() -> float:
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if line.lower().startswith("cpu mhz"):
+                    return float(line.split(":", 1)[1].strip())
+    except (OSError, ValueError):
+        pass
+    return 0.0
+
+
+def _memory_mb() -> int:
+    try:
+        with open("/proc/meminfo", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if line.startswith("MemTotal:"):
+                    return int(line.split()[1]) // 1024
+    except (OSError, ValueError):
+        pass
+    return 0
+
+
 def _cpu_model() -> str:
     """The CPU's model name, or "" where the kernel does not publish one."""
     try:
@@ -91,6 +121,25 @@ def _cpu_model() -> str:
     except OSError:
         pass
     return ""
+
+
+def calibrate() -> dict:
+    """Time a fixed piece of arithmetic, so the box's speed is a number and not a name.
+
+    On 2027-01-01 the same code and corpus took 17.4 s on one sandbox instance and 30.5 s on
+    another. Both reported the same CPU model, the same clock, the same core count and the same
+    memory, and on both the process used about 98% of a CPU - so it was not contention in this
+    process, the host was simply slower per instruction. A throughput figure whose host cannot be
+    measured cannot be compared with anything, so this records the host: a fixed loop, timed, in
+    the same units as the benchmark. Two boxes whose calibration differs by 75% will report
+    throughputs that differ by 75%, and a reader can see that instead of guessing.
+    """
+    started = time.perf_counter()
+    total = 0
+    for i in range(3_000_000):
+        total += (i * 7919) % 1000003
+    return {"arithmetic_seconds": round(time.perf_counter() - started, 3),
+            "checksum": total % 997}
 
 
 def warm_cache(manifest: dict, captures: str) -> int:
@@ -192,7 +241,9 @@ def main() -> int:
         # field here was identical between them. A machine field that cannot tell two boxes
         # apart cannot say whether a difference is the code or the box.
         "machine": {"python": platform.python_version(), "platform": platform.platform(),
-                    "cpu_count": os.cpu_count(), "cpu": _cpu_model()},
+                    "cpu_count": os.cpu_count(), "cpu": _cpu_model(),
+                    "cpu_mhz": _cpu_mhz(), "memory_mb": _memory_mb(),
+                    "calibration": calibrate()},
         # The protocol, because "the median of three runs" says nothing about the per-capture
         # repeat: best-of-three per capture and a single pass per capture are different
         # measurements of the same corpus.
