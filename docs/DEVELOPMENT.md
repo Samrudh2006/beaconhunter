@@ -1461,8 +1461,9 @@ was in the probe, not in the fault: one 12 s wait served both "the page booted" 
 applied", so four routed cases spent 48 s per viewport saying the same thing. Split, and
 measured at both widths over the seven cases: boot 136-192 ms, route 0-112 ms. The route now
 gets 3 s, 26 times the slowest healthy wait, and the guard checks that headroom against what the
-probe reported rather than trusting the comment - a case that used more than a tenth of the
-budget is a fault in the guard. The probe also stops at the first routed link that never opens
+probe reported rather than trusting the comment - a case that used more than half the
+budget is a fault in the guard. Half, not a tenth: this box applies a route in 112 ms and a CI
+runner can be several times slower, so a tenth would red a guard whose verdict was fine. The probe also stops at the first routed link that never opens
 its capture, because a console that reads no routes cannot tell anything new in the cases after
 it, and says which case stopped it. The boot wait stays at 12 s: that one belongs to the
 browser. The planted fault (`const hash = []` where the parser reads `location.hash`) now
