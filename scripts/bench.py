@@ -81,6 +81,43 @@ def run_once(manifest: dict, captures: str, repeat: int, quiet: bool = False) ->
     return rows
 
 
+def _cpu_model() -> str:
+    """The CPU's model name, or "" where the kernel does not publish one."""
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if line.lower().startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return ""
+
+
+def warm_cache(manifest: dict, captures: str) -> int:
+    """Read every capture once before anything is timed, and report how many bytes that was.
+
+    Measured on 2026-12-31, same box, same corpus, same commit: the first run after a sandbox
+    restart took 29.15 s and the next took 19.34 s, because the first was reading 1.4 GB from
+    disk and the second from the page cache. A published throughput that depends on whether
+    the reader has read the corpus yet is not a measurement of the tool, so the warm-up is part
+    of the measurement and the bytes it read are recorded with the result.
+    """
+    total = 0
+    for entry in manifest["captures"]:
+        path = find_capture(captures, entry["file"])
+        if not path:
+            continue
+        with open(path, "rb") as handle:
+            while True:
+                chunk = handle.read(8 << 20)
+                if not chunk:
+                    break
+                total += len(chunk)
+    print("warmed the page cache: read %d capture(s), %.1f MB" % (len(manifest["captures"]),
+                                                                  total / 1e6), flush=True)
+    return total
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="data/manifest.json")
@@ -94,6 +131,8 @@ def main() -> int:
 
     with open(args.manifest) as fh:
         manifest = json.load(fh)
+
+    warmed = warm_cache(manifest, args.captures)
 
     # A single pass is not a measurement. The same corpus on this box moved from
     # 17.6 s to 15.1 s between two runs minutes apart, so the published figure is the
@@ -126,9 +165,20 @@ def main() -> int:
         # one looks exactly like a fresh one.
         "commit": _git_commit(),
         "measured_at": time.strftime("%Y-%m-%d"),
+        # The CPU model, not only the count: on 2026-12-31 the committed bench said 15.61 s and
+        # this box measured 19.0-19.4 s for the same commit and the same protocol, and every
+        # field here was identical between them. A machine field that cannot tell two boxes
+        # apart cannot say whether a difference is the code or the box.
         "machine": {"python": platform.python_version(), "platform": platform.platform(),
-                    "cpu_count": os.cpu_count()},
+                    "cpu_count": os.cpu_count(), "cpu": _cpu_model()},
+        # The protocol, because "the median of three runs" says nothing about the per-capture
+        # repeat: best-of-three per capture and a single pass per capture are different
+        # measurements of the same corpus.
+        "protocol": {"runs": max(1, args.runs), "repeat": max(1, args.repeat)},
         "threads": 1,
+        # The page cache was filled before the first timed run, so a cold box and a warm one
+        # report the same tool. Without this the first run on a fresh sandbox was 50% slower.
+        "cache_warmed_bytes": warmed,
         "runs": totals_seconds,
         "spread_pct": spread,
         "captures": rows,
