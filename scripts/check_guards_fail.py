@@ -160,6 +160,13 @@ HISTORY_CASES = [
          "Every fact on this page describes commit <code>8a5b4a2</code> and is generated")]),
     ("scripts/stamp_facts.py", [
         ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.655')]),
+    # The build stamp names a commit a reader can check. It reads that commit from git, so a
+    # copy with no .git would decide nothing and pass: the case belongs here, against the
+    # repository, and the fault is a page naming a different commit than the newest published
+    # one - the shape a deploy leaves behind when it bundles a page with a later commit.
+    ("scripts/stamp_build.py", [
+        ("replace", "docs/index.html", '<meta name="build" content="',
+         '<meta name="build" content="0000000')]),
 ]
 
 

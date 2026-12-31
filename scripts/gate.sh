@@ -127,6 +127,7 @@ regen() {
     "scripts/render_declared_section.py --write" \
     "scripts/build_static.py" \
     "scripts/stamp_data_commit.py" \
+    "scripts/stamp_build.py" \
     "scripts/check_test_count.py --write"; do
     echo "regen: python3 $step"
     # Bare, no pipe: the step's own status is the status, and the first non-zero stops.

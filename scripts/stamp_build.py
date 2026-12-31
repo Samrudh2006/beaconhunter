@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Name the commit the served site corresponds to, and the bytes a reader is served.
+
+A reader of the published page has no clone and no tool. What they need is two facts they can
+check with curl and a hash: which commit these bytes came from, and what those bytes hash to.
+
+    <meta name="build" content="<full sha>">
+    docs/build.json   {"commit": ..., "short": ..., "built": ..., "built_from": ...,
+                       "html_sha256": ..., "pages": {path: sha256}}
+
+Two rules decide the sha, and both were learned the hard way.
+
+The named commit is the newest one that changed a file the site publishes - not HEAD, and not
+the deploy run. The stamp's own files are excluded from "published": the pages that carry the
+meta tag and build.json itself. Without that exclusion the stamp commit is always the newest
+published commit and the stamp can only ever name itself.
+
+The hash is over the bytes exactly as served, read as bytes. A normalised hash (line endings,
+whitespace) gives a reader a false negative, and a check that fails on correct content teaches
+people to stop checking.
+
+SOURCE_DATE_EPOCH dates a build, never a measurement. This file is a build artefact, so it
+reads the epoch - but an epoch earlier than the repository's first commit is an environment
+leak rather than a date, so it is printed, named against that first commit, refused, and the
+newest published commit's own time is used instead. Whichever path produced the date is printed
+beside it, so a reader can tell a build time from a measurement time.
+
+    python3 scripts/stamp_build.py            # write the stamp
+    python3 scripts/stamp_build.py --check    # verify it, as a reader would
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+import atomic_io
+import stage  # noqa: E402  (sibling module: points the index at what was written)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGES = ["docs/index.html", "docs/facts.html", "docs/demo/index.html"]
+BUILD_JSON = "docs/build.json"
+TAG = re.compile(r'<meta name="build" content="([^"]*)">')
+# The stamp's own files. Excluded from "published", or the stamp names itself.
+STAMP_FILES = set(PAGES) | {BUILD_JSON}
+
+
+def git(*args: str) -> str:
+    out = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def is_shallow() -> bool:
+    return git("rev-parse", "--is-shallow-repository") == "true"
+
+
+def published_paths() -> list:
+    """Every tracked file the site publishes, minus the stamp's own files."""
+    tracked = git("ls-files", "docs", "results").splitlines()
+    return [path for path in tracked if path not in STAMP_FILES]
+
+
+def published_commit() -> tuple:
+    """(sha, subject) of the newest commit that changed a published file."""
+    paths = ["docs", "results"] + [":!" + path for path in sorted(STAMP_FILES)]
+    out = git("log", "-1", "--format=%H%x09%s", "--", *paths)
+    if not out:
+        return "", ""
+    sha, _, subject = out.partition("\t")
+    return sha, subject
+
+
+def first_commit_time() -> int:
+    root = git("rev-list", "--max-parents=0", "HEAD").split()
+    if not root:
+        return 0
+    stamp = git("show", "-s", "--format=%ct", root[-1])
+    return int(stamp) if stamp.isdigit() else 0
+
+
+def built_date(commit: str) -> tuple:
+    """(date, source) - and the source is printed, so a reader knows what kind of time it is."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
+    first = first_commit_time()
+    if epoch.isdigit():
+        value = int(epoch)
+        if first and value < first:
+            print("SOURCE_DATE_EPOCH %d is earlier than the first commit (%s); it is an "
+                  "environment leak, not a build date, so it is refused"
+                  % (value, time.strftime("%Y-%m-%d", time.gmtime(first))), file=sys.stderr)
+        else:
+            return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(value)), "SOURCE_DATE_EPOCH"
+    when = git("show", "-s", "--format=%ct", commit) if commit else ""
+    if when.isdigit():
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(when))), "the published commit"
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(os.path.join(ROOT, PAGES[0])))), "the page's mtime"
+
+
+def sha256_of(path: str) -> str:
+    with open(os.path.join(ROOT, path), "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def expected() -> dict:
+    commit, subject = published_commit()
+    date, source = built_date(commit)
+    return {
+        "commit": commit,
+        "short": commit[:7],
+        "subject": subject,
+        "built": date,
+        "built_from": source,
+        "pages": {path: sha256_of(path) for path in PAGES},
+        "html_sha256": sha256_of(PAGES[0]),
+    }
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="verify instead of writing")
+    args = parser.parse_args(argv)
+    want = expected()
+    if not want["commit"]:
+        print("cannot decide: no git, or nothing published to name; the stamp is not checked here.")
+        return 0
+    problems = []
+    for path in PAGES:
+        full = os.path.join(ROOT, path)
+        if not os.path.exists(full):
+            continue
+        text = open(full, encoding="utf-8").read()
+        found = TAG.search(text)
+        if args.check:
+            if not found:
+                problems.append("%s carries no build stamp" % path)
+            elif found.group(1) != want["commit"]:
+                problems.append("%s names %s, the newest published commit is %s"
+                                % (path, found.group(1)[:12], want["commit"][:12]))
+            continue
+        tag = '<meta name="build" content="%s">' % want["commit"]
+        text = TAG.sub(tag, text, count=1) if found else text.replace("</head>", tag + "\n</head>", 1)
+        atomic_io.write_text(full, text)
+        stage.refresh(full)
+        # The hash is of the bytes after the tag is written: that is what a reader is served.
+        want["pages"][path] = sha256_of(path)
+    if PAGES and want["html_sha256"]:
+        want["html_sha256"] = want["pages"][PAGES[0]]
+    target = os.path.join(ROOT, BUILD_JSON)
+    if args.check:
+        if not os.path.exists(target):
+            problems.append("%s is not there" % BUILD_JSON)
+        else:
+            have = json.load(open(target, encoding="utf-8"))
+            for key in ("commit", "short", "built", "built_from", "html_sha256", "pages"):
+                if have.get(key) != want[key]:
+                    problems.append("%s %s is %r, the tree says %r"
+                                    % (BUILD_JSON, key, have.get(key), want[key]))
+        for problem in problems:
+            print("STALE: " + problem)
+        print("%d page(s) and %s examined, %d problem(s); the newest published commit is %s"
+              % (len(PAGES), BUILD_JSON, len(problems), want["short"]))
+        return 1 if problems else 0
+    atomic_io.write_text(target, json.dumps(want, indent=1, sort_keys=True) + "\n")
+    stage.refresh(target)
+    print("%d page(s) stamped with build %s (%s), built %s from %s"
+          % (len(PAGES), want["short"], want["subject"][:48], want["built"], want["built_from"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
