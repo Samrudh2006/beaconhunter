@@ -100,6 +100,10 @@ CASES = [
     # The zeek interop fixture against the manifest that records what it contains.
     ("scripts/check_zeek_fixture.py", [
         ("replace", "interop/zeek/manifest.json", '"connections": 5', '"connections": 6')]),
+    # A date on a page that no result file states - the caption that said 2026-12-27 while
+    # results/live.json said 2026-12-29.
+    ("scripts/check_measured_dates.py", [
+        ("replace", "docs/index.html", "measured 2026-12-29", "measured 2026-12-27")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
