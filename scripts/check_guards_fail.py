@@ -223,6 +223,11 @@ HISTORY_CASES = [
     # 0.657 precision while every result file says 0.656, and 0.657 is absent from the results.
     ("scripts/check_svg_claims.py", [
         ("replace", "docs/img/beaconhunter-header.svg", ">0.656 / 0.955<", ">0.657 / 0.955<")]),
+    # A figure in the README's results table changed to one no result file carries: 0.481 appears
+    # nowhere in results/, so the guard has to call the row stale. It reads the row at HEAD, which
+    # the clone makes possible.
+    ("scripts/check_readme_row_numbers.py", [
+        ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.481** | 0.409 |")]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
