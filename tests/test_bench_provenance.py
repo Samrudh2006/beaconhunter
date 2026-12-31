@@ -31,15 +31,30 @@ class BenchProvenance(unittest.TestCase):
         self.assertIn("measured_at", self.bench, "bench.json carries no measured_at")
         self.assertRegex(self.bench["measured_at"], r"^\d{4}-\d{2}-\d{2}$")
 
-    def test_the_published_figure_is_a_median_of_runs(self):
-        runs = self.bench.get("runs")
-        self.assertIsInstance(runs, list, "bench.json carries no list of runs")
-        self.assertGreaterEqual(len(runs), 3,
-                                "a published throughput needs at least three runs, got %d" % len(runs or []))
+    def test_the_published_figure_is_a_median_of_measurements(self):
+        # A measurement is a run inside an invocation or an invocation on its own, and the figure
+        # has to be the median of at least three of them: one reading of a host-dependent
+        # quantity is the shape this file exists to retire.
+        runs = self.bench.get("runs") or []
+        invocations = self.bench.get("invocations") or []
+        self.assertGreaterEqual(max(len(runs), len(invocations)), 3,
+                                "a published throughput needs at least three measurements, got "
+                                "%d runs and %d invocations" % (len(runs), len(invocations)))
         self.assertIn("spread_pct", self.bench, "bench.json carries no spread")
-        median = sorted(runs)[len(runs) // 2]
+        sample = invocations if len(invocations) >= len(runs) else runs
+        median = sorted(sample)[len(sample) // 2]
         self.assertAlmostEqual(self.bench["totals"]["seconds"], median, delta=0.05,
-                               msg="published seconds are not the median run")
+                               msg="published seconds are not the median measurement")
+
+    def test_the_host_can_be_placed_against_another(self):
+        # A throughput on a host whose speed is not recorded is a number with no scale: the same
+        # code measured 17.4 s and 32.4 s on two hosts whose other fields were identical.
+        hosts = self.bench.get("hosts")
+        self.assertIsInstance(hosts, list, "bench.json carries no host records")
+        self.assertTrue(hosts, "bench.json records no hosts")
+        for entry in hosts:
+            self.assertTrue(entry.get("calibration_seconds") or entry.get("calibration_note"),
+                            "%s carries no calibration and no note saying why" % entry.get("host"))
 
 
 class LivePathProvenance(unittest.TestCase):
