@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T16:17:24Z",
+ "built": "2026-12-31T17:37:58Z",
  "built_from": "the published commit",
- "commit": "735af4fa4d20f935a23e113ae84df4aefb65a50f",
- "html_sha256": "e50b398f2abdb1ede60ed07ce8c440ccd32802eeb7015d0bbc375549f534b6b9",
+ "commit": "d09122c3c034fd8dde4dbad43b0d891e5309a254",
+ "html_sha256": "3105b89dd847a92523e37a2e1ed8e7468948da567e2296b57c70b8f81758c2c4",
  "pages": {
-  "docs/demo/index.html": "dd701eac7b31338c6c3e2c102a4e3b4f1c3a6e20f23c5b360b3838bc46df855a",
-  "docs/facts.html": "fab91fdc3942a9f86db576ad223610266982e8e5fc25c5d67a4a5f3fc3f43795",
-  "docs/index.html": "e50b398f2abdb1ede60ed07ce8c440ccd32802eeb7015d0bbc375549f534b6b9"
+  "docs/demo/index.html": "730a31f97e5adf0045fb0c6ba8c3523a644f155449c5414bdd225ac5ddd103ae",
+  "docs/facts.html": "dc8b877305374d724e712899245b9ec2f0df89acf4ec5f23bdc23c77fe1aed60",
+  "docs/index.html": "3105b89dd847a92523e37a2e1ed8e7468948da567e2296b57c70b8f81758c2c4"
  },
- "short": "735af4f",
- "subject": "throughput: republish on a named machine, and withdraw the figure nobody can attribute"
+ "short": "d09122c",
+ "subject": "eval: the published numbers name the engine that produced them"
 }
