@@ -746,6 +746,7 @@ def main(argv: list[str]) -> int:
 
     problems = []
     weak: list[str] = []
+    undecided: list = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
     copy = os.path.join(folder, "tree")
     os.makedirs(copy)
@@ -764,6 +765,13 @@ def main(argv: list[str]) -> int:
                 problems.append("%s: the guard is not in the copy" % guard)
                 continue
             clean = run(guard, guards[guard], copy)
+            if clean.returncode == 3:
+                # The guard cannot decide in this copy - it needs a corpus this box has not
+                # staged, or a binary it does not have. That is not the case failing and not the
+                # guard refusing: it is a case that could not run here, and it is named as such
+                # so a green line never means more than it did.
+                undecided.append((guard, (clean.stderr or clean.stdout).strip().splitlines()[-1:]))
+                continue
             if clean.returncode != 0:
                 problems.append("%s: refuses the clean tree, so its case proves nothing: %s"
                                 % (guard, (clean.stderr or clean.stdout).strip()[:160]))
@@ -800,6 +808,9 @@ def main(argv: list[str]) -> int:
     if refusal:
         print(refusal, file=sys.stderr)
         return 1
+    if undecided:
+        print("note %d case(s) could not run here and were not proved: %s"
+              % (len(undecided), ", ".join(guard for guard, _line in undecided)))
     if weak:
         # A tree-wide hit is a candidate for review, not a verdict: a guard whose source is one
         # resolved pointer is not made weak by the same number appearing in a stylesheet. What the
@@ -807,8 +818,11 @@ def main(argv: list[str]) -> int:
         # assumed. The precise form - asking the guard's own resolver - is the next change.
         print("note %d case(s) mutate to a value the tree carries somewhere, so each needs its "
               "own source checked before it counts: %s" % (len(weak), ", ".join(weak)))
-    print("ok   %d of %d guard(s) seen refusing their own fault, %d without a case (ceiling %d)"
-          % (len(covered), len(guards), len(missing), ceiling))
+    proved = len(covered) - len(undecided)
+    print("ok   %d of %d guard(s) have a case, %d of them were seen refusing their own fault here, "
+          "%d without a case (ceiling %d)%s"
+          % (len(covered), len(guards), proved, len(missing), ceiling,
+             ", %d case(s) could not run here" % len(undecided) if undecided else ""))
     return 0
 
 

@@ -81,7 +81,13 @@ def cli_lines():
     """The terminal block, from a real run of the real CLI on a real capture."""
     pcap = os.path.join(CORPUS, CLI_CAPTURE)
     if not os.path.exists(pcap):
-        raise SystemExit("no capture at %s; set BH_CORPUS to the corpus directory" % pcap)
+        # A missing corpus is not a wrong measurement, it is a measurement that cannot be taken
+        # here: the captures are fetched, not committed, and a CI job that has not staged them
+        # would otherwise get a red for a guard that is doing its job. Exit 3 is the fleet's
+        # "cannot decide", which the sweep reports as undecided instead of failed.
+        print("cannot decide: no capture at %s; set BH_CORPUS to the corpus directory" % pcap,
+              file=sys.stderr)
+        raise SystemExit(3)
     # A real filename, not a temp name: the terminal line prints it, and the page quotes it.
     workdir = tempfile.mkdtemp(prefix="declared-")
     path = os.path.join(workdir, "operator-infrastructure.json")

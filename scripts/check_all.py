@@ -165,6 +165,12 @@ PROFILES = {
         "scripts/check_detection_canary.py": (
             "needs the fetched corpus, which this job does not download",
             "nightly.yml, which caches /tmp/bh-captures and fetches it"),
+        # Added when the sweep began running it: the measurement replays every capture in the
+        # corpus, and this job fetches none, so the guard would fail for a missing input rather
+        # than for a wrong number. Named here so the gap is on the record, not a red step.
+        "scripts/measure_declared.py": (
+            "replays every capture in the corpus, which this job does not download",
+            "locally with BH_CORPUS set, and nightly.yml, which fetches the corpus"),
         "scripts/check_readme_render.py": (
             "makes HEAD requests to the cited URLs, and the job has no network budget for that",
             "nightly.yml, which runs with network"),
