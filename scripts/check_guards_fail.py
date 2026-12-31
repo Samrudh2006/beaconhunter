@@ -114,6 +114,13 @@ CASES = [
     # results/live.json said 2026-12-29.
     ("scripts/check_measured_dates.py", [
         ("replace", "docs/index.html", "measured 2026-12-29", "measured 2026-12-27")]),
+    # A limit in the README that names a test the suite does not have: the table maps each
+    # limit to what holds it, so a renamed test is a limit held by nothing. Not a deleted
+    # bullet or a missing section - those prove the guard notices a shape, not a claim.
+    ("scripts/check_limits_backed.py", [
+        ("replace", "README.md",
+         "`test_every_covered_row_cites_a_function_that_exists`",
+         "`test_that_does_not_exist`")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
