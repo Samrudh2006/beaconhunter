@@ -219,6 +219,10 @@ HISTORY_CASES = [
     # with the history cases.
     ("scripts/stamp_data_commit.py", [
         ("replace", "results/index.json", '"captures"', '"captures_unused"')]),
+    # A figure drawn into the header image that no longer matches the results: the picture claims
+    # 0.657 precision while every result file says 0.656, and 0.657 is absent from the results.
+    ("scripts/check_svg_claims.py", [
+        ("replace", "docs/img/beaconhunter-header.svg", ">0.656 / 0.955<", ">0.657 / 0.955<")]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
@@ -254,23 +258,28 @@ def history_sweep(guards: dict, fsck: bool = False) -> int:
     problems = []
     scratch = tempfile.mkdtemp(prefix="bh-history-")
     tree = os.path.join(scratch, "tree")
-    added = subprocess.run(["git", "-C", ROOT, "worktree", "add", "--detach", tree, "HEAD"],
+    # A clone, not a worktree: some guards read the content through git at HEAD (the SVG claims,
+    # the README row numbers), so a fault planted in the working tree is invisible to them - the
+    # case then passes with the fault planted, which is worse than no case. A clone has its own
+    # object store, so the mutation can be committed there and the guard sees it at HEAD, while
+    # nothing is written into the repository the reader is looking at.
+    added = subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", ROOT, tree],
                            capture_output=True, text=True)
     if added.returncode != 0:
         shutil.rmtree(scratch, ignore_errors=True)
         print("FAIL could not make a scratch worktree, so no history case could run: %s"
               % (added.stderr or "").strip()[:160], file=sys.stderr)
         return 3
+    base = subprocess.run(["git", "-C", tree, "rev-parse", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
     try:
-        return _history_cases_in(tree, guards, problems, head_before, status_before, fsck)
+        return _history_cases_in(tree, guards, problems, head_before, status_before, fsck, base)
     finally:
-        subprocess.run(["git", "-C", ROOT, "worktree", "remove", "--force", tree],
-                       capture_output=True)
         shutil.rmtree(scratch, ignore_errors=True)
 
 
 def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
-                      status_before: str, fsck: bool) -> int:
+                      status_before: str, fsck: bool, base: str) -> int:
     """The cases themselves, run inside the scratch worktree."""
     for guard, mutations in HISTORY_CASES:
         clean = run(guard, guards[guard], tree)
@@ -281,13 +290,25 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
         try:
             for mutation in mutations:
                 apply(tree, mutation)
+            # Commit the fault in the clone, so a guard that reads HEAD sees it. The clone's own
+            # object store takes the commit; the repository the reader sees is untouched.
+            subprocess.run(["git", "-C", tree, "-c", "user.name=mutation",
+                            "-c", "user.email=mutation@example.invalid",
+                            "commit", "-qam", "the fault this case plants"],
+                           capture_output=True, text=True)
             broken = run(guard, guards[guard], tree)
         finally:
             for mutation in mutations:
                 if mutation[0] == "assume_unchanged":
                     subprocess.run(["git", "update-index", "--no-assume-unchanged",
                                     mutation[1]], cwd=tree, capture_output=True)
-            subprocess.run(["git", "checkout", "--", "."], cwd=tree, capture_output=True)
+            # Back to the sha the clone started at, not HEAD~1: a case whose mutation produced
+            # no change makes no commit, and HEAD~1 would then walk past the real tip and leave
+            # every later case reading a clone that is one commit behind.
+            subprocess.run(["git", "-C", tree, "reset", "-q", "--hard", base],
+                           capture_output=True)
+            subprocess.run(["git", "-C", tree, "checkout", "--", "."], cwd=tree,
+                           capture_output=True)
         if broken.returncode == 0:
             problems.append("%s: passed with the fault planted" % guard)
             continue
@@ -298,7 +319,12 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
             problems.append("%s: crashed instead of refusing: %s"
                             % (guard, said.splitlines()[-1][:160]))
             continue
-        print("ok   %-42s refused: %s" % (guard, said.splitlines()[0][:90]))
+        # The first line is often an advisory; the refusal is the line that names the fault.
+        # Printing the advisory reads as if the guard refused for the wrong reason.
+        lines = [line.strip() for line in said.splitlines() if line.strip()]
+        named = [line for line in lines
+                 if any(word in line for word in ("FAIL", "PROBLEM", "STALE", "drift", "refus"))]
+        print("ok   %-42s refused: %s" % (guard, (named or lines)[0][:90]))
     head_after = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                                 text=True).stdout.strip()
     if head_after != head_before:
