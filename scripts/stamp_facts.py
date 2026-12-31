@@ -80,6 +80,30 @@ def stamp(text: str, digest: str, count: int) -> str:
     return new
 
 
+def write() -> int:
+    """Rewrite the provenance sentence. Called by stamp_data_commit as well as here."""
+    digest, count = results_digest()
+    with open(PAGE, encoding="utf-8") as fh:
+        text = fh.read()
+    expected = stamp(text, digest, count)
+    if expected != text:
+        atomic_io.write_text(PAGE, expected)
+        stage.refresh(PAGE)
+    print("facts page stamped from %d result files at content %s" % (count, digest))
+    return 0
+
+
+def check() -> int:
+    digest, count = results_digest()
+    with open(PAGE, encoding="utf-8") as fh:
+        text = fh.read()
+    if stamp(text, digest, count) != text:
+        print("facts page cites stale result content; run scripts/stamp_facts.py --write")
+        return 1
+    print("facts page cites the result content it was derived from (%s)" % digest)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
@@ -87,22 +111,7 @@ def main() -> int:
     args = parser.parse_args()
     if not (args.write or args.check):
         parser.error("pass --write or --check")
-
-    digest, count = results_digest()
-    with open(PAGE, encoding="utf-8") as fh:
-        text = fh.read()
-    expected = stamp(text, digest, count)
-    if args.write:
-        if expected != text:
-            atomic_io.write_text(PAGE, expected)
-            stage.refresh(PAGE)
-        print("facts page stamped from %d result files at content %s" % (count, digest))
-        return 0
-    if expected != text:
-        print("facts page cites stale result content; run scripts/stamp_facts.py --write")
-        return 1
-    print("facts page cites the result content it was derived from (%s)" % digest)
-    return 0
+    return write() if args.write else check()
 
 
 if __name__ == "__main__":

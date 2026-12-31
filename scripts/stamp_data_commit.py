@@ -36,6 +36,7 @@ import subprocess
 import sys
 import atomic_io
 import stage  # noqa: E402  (sibling module: points the index at what was written)
+import stamp_facts  # noqa: E402  (sibling module: the second stamp over the same content)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ("docs/index.html", "docs/facts.html", "docs/demo/index.html")
@@ -99,7 +100,14 @@ def main(argv: list[str]) -> int:
         print("%d page(s) examined, %d problem(s); results/ is at %s" % (examined, len(problems), want))
         return 1 if problems or examined == 0 else 0
     print("%d page(s) stamped with the results content %s" % (examined, want))
-    return 0 if examined else 1
+    if not examined:
+        return 1
+    # One writer for one change. The facts page carries a second stamp over the same content,
+    # and leaving it to a separate command meant a results/ change landed in two commits
+    # because the gate caught the second stamp afterwards. Regenerating both here is what
+    # makes "a patch and regenerating are one operation" true by construction rather than by
+    # remembering. The two guards still check the two stamps independently.
+    return stamp_facts.write()
 
 
 if __name__ == "__main__":

@@ -47,6 +47,28 @@ class DataStampTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("STALE", buffer.getvalue())
 
+    def test_the_writer_regenerates_both_stamps(self):
+        # One writer for one change. A results/ change used to need two commands, and the
+        # gate is what taught me the second one: the facts page kept citing the old content
+        # while the three pages were stamped. So the page writer must write the facts stamp
+        # too, and pass its status back - a writer that swallows the second stamp's failure
+        # leaves the same hole with a shorter path to it.
+        from unittest import mock
+        calls = []
+
+        def fake_write():
+            calls.append(True)
+            return 0
+
+        with mock.patch.object(stamp_facts, "write", fake_write):
+            self.assertEqual(stamp_data_commit.main([]), 0)
+        self.assertEqual(calls, [True])
+
+    def test_the_writer_reports_a_failed_second_stamp(self):
+        from unittest import mock
+        with mock.patch.object(stamp_facts, "write", lambda: 1):
+            self.assertEqual(stamp_data_commit.main([]), 1)
+
     def test_a_tree_without_a_repository_cannot_decide(self):
         # results_content returns "" rather than inventing a stamp, and --check then says so
         # instead of failing: a guard that cannot decide must not report a fault.
