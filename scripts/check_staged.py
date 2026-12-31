@@ -57,6 +57,39 @@ def blob(path: str) -> str:
     return git("hash-object", path)
 
 
+def is_text(data: bytes) -> bool:
+    """Whether line-ending normalisation is meaningful for this content.
+
+    A binary is compared as it is: normalising one would call a file equal to a blob it does not
+    match, which is a false pass on a file a reader downloads.
+    """
+    if b"\0" in data[:8192]:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def same_content(path: str, sha: str) -> bool:
+    """Is the working file the same content as that blob, line endings aside?
+
+    A Windows checkout with core.autocrlf=true writes CRLF where the blob holds LF, so the hashes
+    differ and this guard would call a clean tree unstaged. That is the false red the worktree
+    guard already handles; this is the same decision in the pre-commit guard.
+    """
+    out = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True)
+    if out.returncode != 0:
+        return False
+    theirs = out.stdout
+    with open(os.path.join(REPO, path), "rb") as fh:
+        here = fh.read()
+    if not (is_text(here) and is_text(theirs)):
+        return False
+    return here.replace(b"\r\n", b"\n") == theirs.replace(b"\r\n", b"\n")
+
+
 def at_head(path: str) -> str | None:
     result = subprocess.run(["git", "-C", REPO, "-c", "core.quotePath=false",
                              "rev-parse", "--verify", "--quiet", "HEAD:%s" % path],
@@ -222,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
             if not staged(path):
                 problems.append("%s is new and not staged" % path)
             continue
-        elif working == head:
+        elif working == head or same_content(path, head):
             # A chmod keeps the blob identical, so a mode-only change is invisible to a hash
             # comparison. Compare the mode too, or the guard blocks a commit that only sets a
             # file executable - which is exactly how a hook arrives non-executable.
@@ -235,8 +268,9 @@ def main(argv: list[str] | None = None) -> int:
                         % (path, head_mode, work_mode))
                 continue
             problems.append(
-                "%s is byte-identical to HEAD, so the commit cannot change it - if you edited "
-                "it, git's stat cache skipped it: run touch %s and stage it again" % (path, path))
+                "%s is the same content as HEAD (line endings aside), so the commit cannot "
+                "change it - if you edited it, git's stat cache skipped it: run touch %s and "
+                "stage it again" % (path, path))
             continue
         if not staged(path):
             problems.append("%s differs from HEAD but is not staged" % path)

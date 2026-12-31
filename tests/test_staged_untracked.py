@@ -77,5 +77,56 @@ class UntrackedTest(unittest.TestCase):
         self.assertNotIn("the tree matches HEAD", said)
         self.assertNotIn("nothing is untracked", said)
 
+class CrlfCheckoutTest(unittest.TestCase):
+    """A Windows checkout must not read as an unstaged edit.
+
+    With core.autocrlf=true the working file holds CRLF and the blob holds LF, so the two blob ids
+    differ while the content does not. The worktree guard handles this; the pre-commit guard did
+    not, and would have told a Windows user that every file they touched was unstaged.
+    """
+
+    def setUp(self):
+        self.repo = tempfile.mkdtemp()
+        self.git("init", "-q")
+        self.git("config", "core.autocrlf", "true")
+        self.write("notes.txt", "alpha\nbeta\n")
+        self.git("add", "notes.txt")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                 "commit", "-q", "-m", "first")
+        os.remove(os.path.join(self.repo, "notes.txt"))
+        self.git("checkout", "--", "notes.txt")          # a Windows-style CRLF checkout
+
+    def tearDown(self):
+        shutil.rmtree(self.repo, ignore_errors=True)
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", self.repo] + list(args), check=True,
+                              capture_output=True, text=True).stdout
+
+    def write(self, name, text):
+        with open(os.path.join(self.repo, name), "w", encoding="utf-8", newline="") as handle:
+            handle.write(text)
+
+    def run_check(self):
+        buffer = StringIO()
+        with redirect_stderr(buffer), redirect_stdout(buffer):
+            code = check_staged.main(["--intends-all", "--root", self.repo])
+        return code, buffer.getvalue()
+
+    def test_a_crlf_checkout_is_not_an_unstaged_edit(self):
+        with open(os.path.join(self.repo, "notes.txt"), "rb") as handle:
+            self.assertIn(b"\r\n", handle.read(), "the checkout did not convert line endings")
+        code, said = self.run_check()
+        self.assertEqual(code, 0, said)
+        self.assertNotIn("is not staged", said)
+        self.assertIn("nothing staged, nothing to check", said)
+
+    def test_a_real_edit_on_a_crlf_file_is_still_caught(self):
+        self.write("notes.txt", "alpha\r\ngamma\r\n")
+        code, said = self.run_check()
+        self.assertEqual(code, 1, said)
+        self.assertIn("notes.txt", said)
+
+
 if __name__ == "__main__":
     unittest.main()
