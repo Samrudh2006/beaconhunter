@@ -53,4 +53,18 @@ fi
 
 # 4. And read it back, because the point is the commit, not the command.
 git log -1 --format='committed %h by %an <%ae> (committer %cn)'
-python3 scripts/check_commit_identity.py --limit 1
+python3 scripts/check_commit_identity.py --limit 1 || exit $?
+
+# 5. A commit that changed a published file cannot name itself, so the build stamp needs the
+#    commit that follows it. Doing that here makes it one command instead of a rule to remember -
+#    I forgot it twice, and both times the gate found it after the fact.
+if [ -z "${BH_NO_STAMP_FOLLOWUP:-}" ] && [ -f scripts/stamp_build.py ]; then
+  if ! python3 scripts/stamp_build.py --check >/dev/null 2>&1; then
+    python3 scripts/stamp_build.py || exit $?
+    if [ -n "$(git status --porcelain)" ]; then
+      git add -A
+      BH_NO_STAMP_FOLLOWUP=1 bash "$ROOT/scripts/commit.sh" -m "build stamp: name the content commit" \
+        || exit $?
+    fi
+  fi
+fi
