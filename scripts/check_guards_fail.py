@@ -192,6 +192,10 @@ HISTORY_CASES = [
     # copy with no .git would decide nothing and pass: the case belongs here, against the
     # repository, and the fault is a page naming a different commit than the newest published
     # one - the shape a deploy leaves behind when it bundles a page with a later commit.
+    # The attribute that pins every checkout's bytes, changed to the one that lets git convert.
+    # The guard reads git, so it belongs with the history cases.
+    ("scripts/check_checkout_bytes.py", [
+        ("replace", ".gitattributes", "* -text", "* text")]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
