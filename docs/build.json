@@ -2,11 +2,11 @@
  "built": "2026-12-31T04:56:08Z",
  "built_from": "the published commit",
  "commit": "50974860d80053e503174861da21483c93658a9c",
- "html_sha256": "a3195f8b9ffd9dc705a117a7e2668f87414811db8ff88593d52681bdd6ec5cd7",
+ "html_sha256": "a35ece94ff9fbb3b963292abb567721949df134d257219ef0817831f60876092",
  "pages": {
-  "docs/demo/index.html": "89c3c69738387c05d29c600580a0351dd586412eaba3792bdd8e2288158f2248",
-  "docs/facts.html": "f44088b23321e481262bc4ed99d428fdcececa248d48ead6c7031f379551142f",
-  "docs/index.html": "a3195f8b9ffd9dc705a117a7e2668f87414811db8ff88593d52681bdd6ec5cd7"
+  "docs/demo/index.html": "8c1ef5e79ce2243d85a4de108107201aeeb8048f80254a4957d6cc841aa5c3ed",
+  "docs/facts.html": "31478b933a4c4f1dda1c0bd6f50fe587f889cdd8e570d25af943a710330d17b4",
+  "docs/index.html": "a35ece94ff9fbb3b963292abb567721949df134d257219ef0817831f60876092"
  },
  "short": "5097486",
  "subject": "guards_fail: a document that keeps a figure the results no longer state"

@@ -134,6 +134,11 @@ CASES = [
     ("scripts/check_doc_results.py", [
         ("replace", "docs/DEVELOPMENT.md", "run over all 24 captures",
          "run over all 23 captures")]),
+    # The page's own description, against the captures the results actually hold: a hand-edited
+    # summary sentence is how a page starts claiming a corpus it did not measure.
+    ("scripts/check_page_claims.py", [
+        ("replace", "docs/index.html", "measured on 24 public captures",
+         "measured on 23 public captures")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
