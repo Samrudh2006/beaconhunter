@@ -2,11 +2,11 @@
  "built": "2026-12-31T06:55:48Z",
  "built_from": "the published commit",
  "commit": "27ef2578f1c1da07e957aada805d3b0a2a8a228a",
- "html_sha256": "894e7192cde6f98eff19e55e9f69267e63f6f55b819953f6c30ded57a6b6ece8",
+ "html_sha256": "ed235f36c05f11e900cbe228d4fde52c735dbe434971008392adff42bdb697d9",
  "pages": {
-  "docs/demo/index.html": "ba9f67fd0c2a512af443ca3bf870c15503df1d7dc991fc8e597ccce9971a347a",
-  "docs/facts.html": "3bc01b5133838c6b52d121962a287cfd8a77ea9e45844c99897a248b4a938c6b",
-  "docs/index.html": "894e7192cde6f98eff19e55e9f69267e63f6f55b819953f6c30ded57a6b6ece8"
+  "docs/demo/index.html": "674fc48fc8acf5aa2eeb65fdacd72312a4acc0c0f192d684d68a391c617b9125",
+  "docs/facts.html": "13c9381ca793148e5d7e79849f75a76c72fb7e161c1c7fa0ba41e83cbc5190f0",
+  "docs/index.html": "ed235f36c05f11e900cbe228d4fde52c735dbe434971008392adff42bdb697d9"
  },
  "short": "27ef257",
  "subject": "guards_fail: a slice manifest that claims one alert more than the slice holds"
