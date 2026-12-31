@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T08:06:02Z",
+ "built": "2026-12-31T08:35:52Z",
  "built_from": "the published commit",
- "commit": "61fef9e6469e0bed0739c4e595ab5c6a265f0808",
- "html_sha256": "b97606f716076882eed81605e914d1293add87d0f322d782d7aa747f130a4ab6",
+ "commit": "d288cbd254ce3e0fe2be0cea0924cf7754fc05ab",
+ "html_sha256": "6449b3840f0a01d328563da980ba1b098caa1d1d5b53df9d81016dd490664f85",
  "pages": {
-  "docs/demo/index.html": "3ca614a21ef19906832942d44379492d131282282ed14d9c942acd20886886e3",
-  "docs/facts.html": "969e73bb8258904958f9684a9b6ed041abf6160ffa6b14be262b01d22fdd1998",
-  "docs/index.html": "b97606f716076882eed81605e914d1293add87d0f322d782d7aa747f130a4ab6"
+  "docs/demo/index.html": "6614acbcf7181a9a201b0895ca70ed6abe1e9b34dd92f7974f90ba695bff80e8",
+  "docs/facts.html": "cdbb7ebc337c850b25f8a03ca9200ff9306b2519c50c0a9c3f88ddd0606d95ed",
+  "docs/index.html": "6449b3840f0a01d328563da980ba1b098caa1d1d5b53df9d81016dd490664f85"
  },
- "short": "61fef9e",
- "subject": "guard case: the dark theme's button label made white on the pale accent"
+ "short": "d288cbd",
+ "subject": "guard case: the harness refuses a ceiling below its own gaps"
 }
