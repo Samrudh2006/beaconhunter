@@ -239,7 +239,7 @@ class Fails(unittest.TestCase):
 class CannotDecideIsNotAPass(unittest.TestCase):
     """A browser that stalls must not read as a pass, and must not hang the sweep."""
 
-    def test_a_stalled_browser_returns_cannot_decide_and_exits_zero(self):
+    def test_a_stalled_browser_returns_cannot_decide_and_exits_three(self):
         import contextlib
         import io
         from unittest import mock
@@ -251,7 +251,11 @@ class CannotDecideIsNotAPass(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 status = check_route.main()
-        self.assertEqual(status, 0, "a stall is not a red build: nothing was measured")
+        # The fleet standard: 0 verified, 1 wrong, 2 usage error, 3 cannot decide. A stall is
+        # not a red build, but it is not a green one either - nothing was measured, and a code
+        # that says "verified" over an unmeasured question is the fault this whole class of
+        # guard exists to remove. The sweep reads 3 as a skip and names it.
+        self.assertEqual(status, 3, "a stall is not a red build, and not a green one either")
         self.assertIn("cannot decide: the browser never answered", out.getvalue())
         self.assertIn("skipped, not counted", out.getvalue())
 

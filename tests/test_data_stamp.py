@@ -70,8 +70,8 @@ class DataStampTest(unittest.TestCase):
             self.assertEqual(stamp_data_commit.main([]), 1)
 
     def test_a_tree_without_a_repository_cannot_decide(self):
-        # results_content returns "" rather than inventing a stamp, and --check then says so
-        # instead of failing: a guard that cannot decide must not report a fault.
+        # results_content returns "" rather than inventing a stamp, and --check then says so and
+        # exits 3 - cannot decide - rather than 0, which would claim the question was answered.
         source = open(os.path.join(ROOT, "scripts", "stamp_data_commit.py"),
                       encoding="utf-8").read()
         self.assertIn('print("cannot decide:', source)
