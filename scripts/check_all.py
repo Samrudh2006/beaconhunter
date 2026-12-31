@@ -266,9 +266,14 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     excluded = profile_exclusions(profile, [os.path.relpath(p, ROOT) for p, _x in every])
     for line in excluded_lines(profile, excluded):
         print(line)
+    # Every script that can be a guard: the check_*.py files on disk plus the ones the explicit
+    # list names, which are guards the glob cannot see. Without the second half an exclusion of
+    # a named guard - measure_declared.py, stamp_build.py - was refused as "not a guard on disk
+    # any more", which is the register saying a guard is gone when it is right there.
     on_disk = {os.path.relpath(os.path.join(ROOT, "scripts", name), ROOT)
                for name in os.listdir(os.path.join(ROOT, "scripts"))
                if name.startswith("check_") and name.endswith(".py")}
+    on_disk |= {os.path.relpath(path, ROOT) for path, _extra in every}
     register = register_problems(on_disk, {os.path.relpath(p, ROOT) for p, _ in every},
                                  excluded, NEVER_RUN)
     print("guards on disk: %d, run: %d, excluded by this profile: %d, never run (named): %d"
