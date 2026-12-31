@@ -55,11 +55,6 @@ NO_CASE = {
         "makes the probe wait out its own per-case timeout: the run was still going at 110 s, so a "
         "case here would cost minutes of every gate run",
         ["CHROME", "chrome"]),
-    "scripts/check_declared_console.py": (
-        "needs a Chrome binary, and no falsifying fault is known yet: three planted faults - "
-        "annotate() returning before it annotates, matchDeclaration() returning null in the source, "
-        "and the same in the built app.js - all left it green with the note still rendered",
-        ["CHROME", "chrome"]),
     "scripts/check_readme_render.py": (
         "makes HEAD requests to cited URLs",
         ["urlopen"]),
@@ -229,6 +224,14 @@ CASES = [
     ("scripts/check_net_contract.py", [
         ("insert_before", "docs/facts.html", "</body>",
          '<script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>')]),
+    # The console's declared note, silenced. The guard's own note comes from declaredLine(), which
+    # is the function that turns a row's declared field into the sentence a reader sees; the three
+    # faults planted before this one - annotate() returning early, matchDeclaration() returning
+    # null - were in code this guard never exercises, which is why they left it green.
+    ("scripts/check_declared_console.py", [
+        ("replace", "beaconhunter/web/app.js",
+         "function declaredLine(raw) {\n  const d = raw && raw.declared;",
+         "function declaredLine(raw) {\n  return \"\";\n  const d = raw && raw.declared;")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
     # The ratchet turned against itself: a case names a guard that is not there, so the guard it
@@ -528,9 +531,15 @@ def refusal_line(text: str) -> str:
     evidence that the guard refused for the right reason; the prefix is what makes it a quotation.
     """
     lines = [line.strip() for line in text.splitlines() if line.strip()]
+    # "DIFFERENCES" is in the list because a guard that compares two renderings says it that way:
+    # without it the quoted line was the build chatter above it, which reads like a pass.
     named = [line for line in lines
-             if any(word in line for word in ("FAIL", "PROBLEM", "STALE", "drift", "refus"))]
-    picked = (named or lines or ["(no line)"])[0]
+             if any(word in line for word in ("FAIL", "PROBLEM", "STALE", "drift", "refus",
+                                              "DIFFERENCES"))]
+    # A guard that lists what differs puts the reason on a "- " line under its count; quote that
+    # rather than the count, because "DIFFERENCES: 6" says how many and not what.
+    detail = [line for line in lines if line.startswith("- ")]
+    picked = (detail + named + lines or ["(no line)"])[0]
     for marker in ("FAIL ", "PROBLEM ", "- STALE ", "- "):
         if picked.startswith(marker):
             picked = picked[len(marker):]
