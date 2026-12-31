@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T19:23:19Z",
+ "built": "2026-12-31T22:07:34Z",
  "built_from": "the published commit",
- "commit": "7dc829b9847045308578a0ef7ca5c9f4931853a8",
- "html_sha256": "320bb876710315319a10a772bca835111a8a3ab8980e18c859ffb61a004ee339",
+ "commit": "325c78e6655eea87783a08519575537b2451cf43",
+ "html_sha256": "d7925093c70a9b34d98c5997737cf2cea287a057310a6858696f025c8f1e6507",
  "pages": {
-  "docs/demo/index.html": "cc4623bebd26db93b1106f5760fe91765ec6119071475ead9ecfee93d09df463",
-  "docs/facts.html": "b6ca8f907e915057feae797b0ed8c8b7ab433c15727a8d0df56287a34606e333",
-  "docs/index.html": "320bb876710315319a10a772bca835111a8a3ab8980e18c859ffb61a004ee339"
+  "docs/demo/index.html": "645cbcfc14390c9fad18e6ab7371eb21f6db303edc9cda4257ae383ec3eb7e4e",
+  "docs/facts.html": "467561656085ced010af337d9803a9b12c0d00a51b09acc228032c2a2d25c307",
+  "docs/index.html": "d7925093c70a9b34d98c5997737cf2cea287a057310a6858696f025c8f1e6507"
  },
- "short": "7dc829b",
- "subject": "declare the renamed bench test, and move the README count to 746"
+ "short": "325c78e",
+ "subject": "check_route: give the route its own short wait, and the guard its case"
 }
