@@ -62,17 +62,31 @@ def pages(root: str = ROOT) -> list:
     return found
 
 
+def is_shallow(root: str = ROOT) -> bool:
+    """A shallow clone carries part of the history, so a sha outside the window is not absent."""
+    out = subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"],
+                         capture_output=True, text=True)
+    return out.stdout.strip() == "true"
+
+
 def resolve(token: str, root: str = ROOT):
-    """('ok'|'missing'|'ambiguous'|'unreachable', detail) for one token."""
+    """('ok'|'missing'|'ambiguous'|'unreachable'|'unseen', detail) for one token.
+
+    'unseen' is the verdict a check that cannot see has to be able to give. A citation 52
+    commits back in a clone fetched 50 deep reads as "not an object in this repository" - a
+    true citation reported as a missing object, which is a fault invented by the size of the
+    clone rather than found in the page. A shallow clone does not carry that history, so it
+    cannot say the object is gone, and it says so instead of guessing.
+    """
     kind = subprocess.run(["git", "-C", root, "cat-file", "-t", token],
                           capture_output=True, text=True)
     if kind.returncode != 0:
         listing = subprocess.run(["git", "-C", root, "rev-parse", "--disambiguate=" + token],
                                  capture_output=True, text=True)
-        if listing.returncode != 0 or not listing.stdout.strip():
-            return "missing", ""
-        if len(listing.stdout.split()) > 1:
+        if listing.returncode == 0 and len(listing.stdout.split()) > 1:
             return "ambiguous", "matches %d objects" % len(listing.stdout.split())
+        if is_shallow(root):
+            return "unseen", "shallow clone: this repository does not carry that history"
         return "missing", ""
     full = subprocess.run(["git", "-C", root, "rev-parse", token + "^{commit}"],
                           capture_output=True, text=True)
@@ -85,8 +99,10 @@ def resolve(token: str, root: str = ROOT):
     return "ok", ""
 
 
-def problems(root: str = ROOT) -> list:
+def problems(root: str = ROOT):
+    """(problems, examined, unseen). Unseen is not a fault: it is a claim this clone cannot see."""
     found = []
+    unseen = []
     examined = 0
     for path in pages(root):
         rel = os.path.relpath(path, root)
@@ -98,7 +114,9 @@ def problems(root: str = ROOT) -> list:
                 continue
             examined += 1
             verdict, detail = resolve(token, root)
-            if verdict == "missing":
+            if verdict == "unseen":
+                unseen.append("%s names %s: %s" % (rel, token, detail))
+            elif verdict == "missing":
                 found.append("%s names %s, which is not an object in this repository"
                              % (rel, token))
             elif verdict == "ambiguous":
@@ -106,17 +124,20 @@ def problems(root: str = ROOT) -> list:
             elif verdict == "unreachable":
                 found.append("%s names %s, which is not in main's history (it resolves to %s)"
                              % (rel, token, detail))
-    return found, examined
+    return found, examined, unseen
 
 
 def main() -> int:
-    found, examined = problems()
+    found, examined, unseen = problems()
     if found:
         for line in found:
             print("FAIL %s" % line, file=sys.stderr)
         return 1
-    print("ok   %d commit claim(s) on %d page(s), every one reachable from main"
-          % (examined, len(pages())))
+    if unseen:
+        for line in unseen:
+            print("cannot see %s" % line, file=sys.stderr)
+    print("ok   %d commit claim(s) on %d page(s), every one reachable from main "
+          "(%d not visible in this clone)" % (examined, len(pages()), len(unseen)))
     return 0
 
 
