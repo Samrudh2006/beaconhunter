@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +47,7 @@ class UntrackedTest(unittest.TestCase):
 
     def run_check(self):
         buffer = StringIO()
-        with redirect_stderr(buffer):
+        with redirect_stderr(buffer), redirect_stdout(buffer):
             code = check_staged.main(["--intends-all", "--root", self.repo])
         return code, buffer.getvalue()
 
@@ -63,12 +63,13 @@ class UntrackedTest(unittest.TestCase):
         code, said = self.run_check()
         self.assertEqual(code, 0, said)
 
-    def test_the_strong_sentence_is_printed_when_it_is_true(self):
-        # Nothing changed and nothing untracked: the sentence is true, so it is printed and the
-        # run fails for the reason it gives rather than passing as "0 checks, ok".
+    def test_a_clean_tree_is_not_a_fault(self):
+        # Nothing changed and nothing untracked: the sentence is true and the exit says so. A
+        # guard that is red on a clean tree is a guard people learn to ignore, which is how a
+        # real red gets waved through.
         code, said = self.run_check()
-        self.assertEqual(code, 1)
-        self.assertIn("nothing is untracked", said)
+        self.assertEqual(code, 0)
+        self.assertIn("nothing staged, nothing to check", said)
 
     def test_the_strong_sentence_is_not_printed_when_it_is_false(self):
         self.write("new_module.py", "x = 1\n")
