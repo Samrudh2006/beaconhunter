@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T07:04:26Z",
+ "built": "2026-12-31T07:11:37Z",
  "built_from": "the published commit",
- "commit": "8b615c1186651040fb8bbcd0445e0ef35b3a834e",
- "html_sha256": "73784ed68c2e2482d3c134e0334cf6a3597057682f2bb1f4ac1c9071f8843dc8",
+ "commit": "b0199e7fa36d2db0c9f1dccad0c477e1005d6171",
+ "html_sha256": "efb475363e80c6a02afbd3ea49b52cc80eb90029575c0579758722a4187469c2",
  "pages": {
-  "docs/demo/index.html": "afefd172a67f250134bc62a21cc4dcf24d137e7d87448cbc74db1b604c2a7603",
-  "docs/facts.html": "1e4cafc946076aa5b06b550962e99dd8619762acf3f29c6bb3c5747c9410346b",
-  "docs/index.html": "73784ed68c2e2482d3c134e0334cf6a3597057682f2bb1f4ac1c9071f8843dc8"
+  "docs/demo/index.html": "5e04a20995a1d065bdf44c878e8a416bb65bacfabaab65826540c83d05153de3",
+  "docs/facts.html": "8546af57d4f38d1f717cc8b8614382bbb938b84544d7033006300d8deecb12ab",
+  "docs/index.html": "efb475363e80c6a02afbd3ea49b52cc80eb90029575c0579758722a4187469c2"
  },
- "short": "8b615c1",
- "subject": "guards_fail: the console's tab rule, made to open on an empty tab"
+ "short": "b0199e7",
+ "subject": "guards_fail: plant the fault in a clone, so a guard that reads HEAD can see it"
 }
