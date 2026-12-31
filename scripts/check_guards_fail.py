@@ -275,7 +275,7 @@ HISTORY_CASES = [
     # case belongs with the history cases - in a copy with no repository the guard says it could
     # not compare and passes, which is a true statement and proves nothing about this fault.
     ("scripts/check_throughput.py", [
-        ("replace", "results/bench.json", '"commit": "bca4a4b', '"commit": "8f933e6')]),
+        ("json_field", "results/bench.json", "commit", "0000000")]),
     ("scripts/check_worktree_matches_index.py", [
         ("replace", "docs/theme.css", "--paper:#eef3fb", "--paper:#eef3fa"),
         ("assume_unchanged", "docs/theme.css")]),
@@ -598,6 +598,19 @@ def digest(path: str) -> str:
 
 def apply(root: str, mutation) -> str:
     kind, path = mutation[0], os.path.join(root, mutation[1])
+    if kind == "json_field":
+        # A field set to a value the case chooses, rather than a literal that rots: a case that
+        # replaces "commit": "<this week's sha>" stops matching the moment the file is re-measured,
+        # and the harness then reports a rotted case as a failure of the guard.
+        path = os.path.join(root, mutation[1])
+        with open(path, encoding="utf-8") as handle:
+            body = json.load(handle)
+        before = digest(path)
+        body[mutation[2]] = mutation[3]
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(body, handle, indent=1)
+            handle.write("\n")
+        return before
     if kind == "annotated_tag":
         # A tag is a separate object with its own tagger identity, which no commit check covers.
         # The mutation writes one with the identity a tool would leave behind.
