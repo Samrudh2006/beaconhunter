@@ -207,6 +207,11 @@ HISTORY_CASES = [
     # absent from the manifest before the mutation, which is checked by the harness's own line.
     ("scripts/check_eve_slice.py", [
         ("replace", "interop/eve/manifest.json", '"alerts": 301', '"alerts": 302')]),
+    # A results file changed without the pages being re-stamped: the pages then claim a results
+    # content that is no longer the tree's. The stamp reads the tracked content, so this belongs
+    # with the history cases.
+    ("scripts/stamp_data_commit.py", [
+        ("replace", "results/index.json", '"captures"', '"captures_unused"')]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
