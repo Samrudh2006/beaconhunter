@@ -14,7 +14,7 @@ So this holds five facts about the file, each of which drifted once:
   2. the net is scheduled from that constant, and nothing schedules `finishAll`
   3. the net reveals only what is on screen when it fires, so the stagger below it plays
   4. the header states what the timer does and carries no delay of its own
-  5. no page carries a second net of its own
+  5. no page carries a second net of its own, in a script or as a rule waiting for a class
 
 It also holds the headline split: words are taken from the headline's text nodes, so a headline
 carrying markup still staggers instead of silently losing the effect.
@@ -124,17 +124,22 @@ def main(argv: list) -> int:
         problems.append("the headline split is skipped when the headline carries markup: a tag "
                         "in the headline is not a reason to drop the effect")
 
-    # 6. no page carries a second net of its own
+    # 6. no page carries a net of its own, in a script or as a rule waiting for a class
     checks += 1
     found_pages = pages(os.path.join(root, "docs"))
     for page in found_pages:
         with open(page, encoding="utf-8") as handle:
             text = handle.read()
-        for script_body in re.findall(r"<script[^>]*>(.*?)</script>", text, re.S):
-            if "mo-done" in script_body:
-                problems.append("%s carries its own net: a script there adds mo-done, which "
-                                "reveals the whole page on its own timer"
-                                % os.path.relpath(page, root))
+        if "mo-done" not in text:
+            continue
+        where = os.path.relpath(page, root)
+        if "mo-done" in "".join(re.findall(r"<script[^>]*>(.*?)</script>", text, re.S)):
+            problems.append("%s carries its own net: a script there adds mo-done, which reveals "
+                            "the whole page on its own timer" % where)
+        else:
+            problems.append("%s still carries a mo-done rule, and nothing adds that class any "
+                            "more: a rule that forces every animated element visible at once is "
+                            "a trap for whatever adds it next" % where)
 
     for line in problems:
         print("FAIL %s" % line, file=sys.stderr)

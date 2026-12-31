@@ -212,6 +212,11 @@ CASES = [
         ("replace", "docs/system.js",
          "var walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, null);",
          "var walk = document.createTreeWalker(h1, NodeFilter.SHOW_ELEMENT, null);")]),
+    # The rule without the timer: the class is gone from every page, and a leftover rule that
+    # forces every animated element visible at once is what the next page to add the class gets.
+    ("scripts/check_net_contract.py", [
+        ("insert_before", "docs/facts.html", "</body>",
+         "<style>html.mo-done .mo{opacity:1 !important}</style>")]),
     ("scripts/check_net_contract.py", [
         ("insert_before", "docs/facts.html", "</body>",
          '<script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>')]),
