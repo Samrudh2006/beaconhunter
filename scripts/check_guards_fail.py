@@ -129,6 +129,11 @@ CASES = [
     # table is the page a reader checks first, and a hand-edited cell is how it drifts.
     ("scripts/check_readme.py", [
         ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.477** | 0.409 |")]),
+    # A document that quotes a result file: the number moves, the document does not. The guard
+    # exists so a doc cannot keep claiming a figure the results no longer state.
+    ("scripts/check_doc_results.py", [
+        ("replace", "docs/DEVELOPMENT.md", "run over all 24 captures",
+         "run over all 23 captures")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]

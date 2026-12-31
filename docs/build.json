@@ -2,11 +2,11 @@
  "built": "2026-12-31T04:51:15Z",
  "built_from": "the published commit",
  "commit": "b40d1500e9e633d9cfee2a73afbc173f39fa733f",
- "html_sha256": "977dc108bc51aaeba610b279f59e1cee1b8e2832f319395875d160505b1a9394",
+ "html_sha256": "496400061fd3aa49662eef3bf097c0543942a71064aa7349eaf02c0b52705857",
  "pages": {
-  "docs/demo/index.html": "037f5f540d6cf5bade57b0ade307e32766b21e4f54fa1bbbb81d73a9c4f36286",
-  "docs/facts.html": "783e6680262f2a8a89e324e600e8fb269f5d15ebf5a271e2554b6b96dcb2728f",
-  "docs/index.html": "977dc108bc51aaeba610b279f59e1cee1b8e2832f319395875d160505b1a9394"
+  "docs/demo/index.html": "df2d32ca2504b59c2a5e6469b09a5695317568e5392a3ba442778c51e520ea67",
+  "docs/facts.html": "902c9389d6607d1fcbe578c1d9ddf2c0622d49377f46a4c661d3e50f92c1748b",
+  "docs/index.html": "496400061fd3aa49662eef3bf097c0543942a71064aa7349eaf02c0b52705857"
  },
  "short": "b40d150",
  "subject": "guards_fail: a README table cell that no longer matches its result file"
