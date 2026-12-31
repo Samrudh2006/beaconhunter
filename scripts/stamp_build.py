@@ -139,7 +139,7 @@ def main(argv: list[str]) -> int:
         if args.check:
             if not found:
                 problems.append("%s carries no build stamp" % path)
-            elif found.group(1) != want["commit"]:
+            elif found.group(1) != want["commit"] and not is_shallow():
                 problems.append("%s names %s, the newest published commit is %s"
                                 % (path, found.group(1)[:12], want["commit"][:12]))
             continue
@@ -152,19 +152,30 @@ def main(argv: list[str]) -> int:
     if PAGES and want["html_sha256"]:
         want["html_sha256"] = want["pages"][PAGES[0]]
     target = os.path.join(ROOT, BUILD_JSON)
+    shallow = is_shallow()
     if args.check:
         if not os.path.exists(target):
             problems.append("%s is not there" % BUILD_JSON)
         else:
             have = json.load(open(target, encoding="utf-8"))
-            for key in ("commit", "short", "built", "built_from", "html_sha256", "pages"):
+            # A shallow clone cannot answer "which commit is the newest published one": its
+            # boundary commit carries every file as newly added, so the answer is always HEAD
+            # and a correct stamp reads as stale. The hashes do not need history, so they are
+            # still checked, and the commit fields are named as unchecked rather than passed.
+            keys = ("pages", "html_sha256") if shallow else (
+                "commit", "short", "built", "built_from", "html_sha256", "pages")
+            for key in keys:
                 if have.get(key) != want[key]:
                     problems.append("%s %s is %r, the tree says %r"
                                     % (BUILD_JSON, key, have.get(key), want[key]))
         for problem in problems:
             print("STALE: " + problem)
-        print("%d page(s) and %s examined, %d problem(s); the newest published commit is %s"
-              % (len(PAGES), BUILD_JSON, len(problems), want["short"]))
+        if shallow:
+            print("%d page(s) and %s examined, %d problem(s); the commit cannot be checked in a "
+                  "shallow clone, so only the hashes were" % (len(PAGES), BUILD_JSON, len(problems)))
+        else:
+            print("%d page(s) and %s examined, %d problem(s); the newest published commit is %s"
+                  % (len(PAGES), BUILD_JSON, len(problems), want["short"]))
         return 1 if problems else 0
     atomic_io.write_text(target, json.dumps(want, indent=1, sort_keys=True) + "\n")
     stage.refresh(target)

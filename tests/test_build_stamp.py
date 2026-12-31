@@ -43,6 +43,20 @@ class BuildStampTest(unittest.TestCase):
                             hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
                             if b"\r\n" in raw else "same-bytes")
 
+    def test_a_shallow_clone_checks_the_hashes_and_names_the_commit_unchecked(self):
+        # A depth-1 clone's boundary commit carries every file as newly added, so "newest
+        # published commit" always answers HEAD there and a correct stamp reads as stale. The
+        # hashes need no history, so they are still checked, and the commit is named unchecked
+        # rather than passed or failed on an answer the clone cannot give.
+        import io
+        from contextlib import redirect_stdout
+        buffer = io.StringIO()
+        with mock.patch.object(stamp_build, "is_shallow", return_value=True):
+            with redirect_stdout(buffer):
+                code = stamp_build.main(["--check"])
+        self.assertEqual(code, 0, buffer.getvalue())
+        self.assertIn("cannot be checked in a shallow clone", buffer.getvalue())
+
     def test_an_epoch_earlier_than_the_first_commit_is_refused(self):
         first = stamp_build.first_commit_time()
         self.assertGreater(first, 0, "this clone has no first commit to compare against")
