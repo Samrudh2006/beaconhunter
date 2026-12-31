@@ -273,8 +273,18 @@ def main():
             with open(OUT, "w", encoding="utf-8") as fh:
                 fh.write(text)
             print("wrote results/declared.json")
-        elif current != text:
-            problems.append("results/declared.json is stale: run --write")
+        else:
+            # Compared on what was measured, not on the file's bytes: the date it was written on
+            # is in the file, and comparing the text made the check fail at midnight with nothing
+            # measured changing - a red build every morning for a line the reader is told is a
+            # record, not a measurement.
+            on_disk = None
+            try:
+                on_disk = json.loads(current) if current else None
+            except ValueError:
+                on_disk = None
+            if on_disk is None or digest_of(on_disk) != measured["sha256"]:
+                problems.append("results/declared.json is stale: run --write")
     if problems:
         for problem in problems:
             print("PROBLEM: " + problem)
