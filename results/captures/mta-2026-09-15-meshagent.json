@@ -12,9 +12,9 @@
  "duration_s": 503.3,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.148,
-  "scoring_s": 0.015,
-  "total_s": 0.163
+  "ingest_s": 0.188,
+  "scoring_s": 0.023,
+  "total_s": 0.211
  },
  "monitored_hosts": [
   "10.9.15.207"
@@ -221,6 +221,7 @@
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
+   "ja4s": "t120200_1302_a56c5b993250",
    "version": 771,
    "cipher": 4866,
    "count": 5,
@@ -235,6 +236,7 @@
   },
   {
    "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "ja4s": "t120200_1302_234ea6891581",
    "version": 771,
    "cipher": 4866,
    "count": 1,
@@ -278,7 +280,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1

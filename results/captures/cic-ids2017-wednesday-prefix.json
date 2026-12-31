@@ -10,11 +10,11 @@
  "start_ts": 1499254962.084,
  "end_ts": 1499255166.049,
  "duration_s": 204.0,
- "elapsed_s": 1.1,
+ "elapsed_s": 1.9,
  "timing": {
-  "ingest_s": 0.993,
-  "scoring_s": 0.155,
-  "total_s": 1.148
+  "ingest_s": 1.638,
+  "scoring_s": 0.26,
+  "total_s": 1.899
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -51,6 +51,7 @@
    "bytes": 3118,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -127,6 +128,7 @@
    "bytes": 2626,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -199,6 +201,7 @@
    "bytes": 3301,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -264,6 +267,7 @@
    "bytes": 5928,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -330,6 +334,7 @@
    "bytes": 3040,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -401,6 +406,7 @@
    "bytes": 1346,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -464,6 +470,7 @@
    "bytes": 2655,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -528,6 +535,7 @@
    "bytes": 3942,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -597,6 +605,7 @@
    "bytes": 1901,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -655,6 +664,7 @@
    "bytes": 224755,
    "ja3": "dd755af715117e3882c5365690ce7bd2",
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": "fe2.update.microsoft.com",
    "alpn": [],
@@ -785,6 +795,7 @@
    "bytes": 3142,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -852,6 +863,7 @@
    "bytes": 25048,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1884,6 +1896,7 @@
  "ja3s": [
   {
    "ja3s": "649d6810e8392f63dc311eecb6b7098b",
+   "ja4s": "t120200_c028_5333cdffa7d9",
    "version": 771,
    "cipher": 49192,
    "count": 17,
@@ -1901,6 +1914,7 @@
   },
   {
    "ja3s": "15381d64ba148f31a70eb87b53085230",
+   "ja4s": "t120300_c028_09f674154ab3",
    "version": 771,
    "cipher": 49192,
    "count": 14,
@@ -1918,6 +1932,7 @@
   },
   {
    "ja3s": "303951d4c50efb2e991652225a6f02b1",
+   "ja4s": "t120200_c02f_344b4dce5a52",
    "version": 771,
    "cipher": 49199,
    "count": 12,
@@ -1936,6 +1951,7 @@
   },
   {
    "ja3s": "84480cf8cf0e732666092640e581e1a5",
+   "ja4s": "t120500_c02b_eea78c4b2103",
    "version": 771,
    "cipher": 49195,
    "count": 6,
@@ -1952,6 +1968,7 @@
   },
   {
    "ja3s": "e35df3e00ca4ef31d42b34bebaa2f86e",
+   "ja4s": "t120300_c030_bec8bdbaef8a",
    "version": 771,
    "cipher": 49200,
    "count": 5,
@@ -1968,6 +1985,7 @@
   },
   {
    "ja3s": "d26ba888ffd53c3914cfbd00cf174690",
+   "ja4s": "t120300_c028_7b8393cc4720",
    "version": 771,
    "cipher": 49192,
    "count": 3,
@@ -1981,6 +1999,7 @@
   },
   {
    "ja3s": "184d532a16876b78846ae6a03f654890",
+   "ja4s": "t100200_c013_344b4dce5a52",
    "version": 769,
    "cipher": 49171,
    "count": 2,
@@ -1995,6 +2014,7 @@
   },
   {
    "ja3s": "5136dab1dccc3355c7b75aab8de09126",
+   "ja4s": "t120200_003c_5333cdffa7d9",
    "version": 771,
    "cipher": 60,
    "count": 2,
@@ -2008,6 +2028,7 @@
   },
   {
    "ja3s": "76cc3e2d3028143b23ec18e27dbd7ca9",
+   "ja4s": "t120600_c02f_fa08cfe1f2ae",
    "version": 771,
    "cipher": 49199,
    "count": 2,
@@ -2020,6 +2041,7 @@
   },
   {
    "ja3s": "ea615e28cb25adfb2f261151eab3314f",
+   "ja4s": "t120200_c02f_8fe157b277d7",
    "version": 771,
    "cipher": 49199,
    "count": 1,
@@ -2189,7 +2211,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1

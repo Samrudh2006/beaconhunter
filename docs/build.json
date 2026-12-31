@@ -2,11 +2,11 @@
  "built": "2026-12-31T23:45:13Z",
  "built_from": "the published commit",
  "commit": "2cf168fc72c07ea3ca2ae2669785a19a9daa0166",
- "html_sha256": "7f3ccc1920aadaa3112747c0620287beeb3bb895ae68099d8ab3bfb5eca61919",
+ "html_sha256": "9775c6d790ba1aa2cacf2886953c7e166a59f3e003a67877f93c09b2549dd910",
  "pages": {
-  "docs/demo/index.html": "c63a4eaf808c33d99e42f246ad8ff9f78402fd700d23921d3dd22352537cd9a4",
-  "docs/facts.html": "340cae6671acc8561acb7647339c0b466ff689705a4334a4ee73a113e0bc1b72",
-  "docs/index.html": "7f3ccc1920aadaa3112747c0620287beeb3bb895ae68099d8ab3bfb5eca61919"
+  "docs/demo/index.html": "50a746b108d6bcc5c1fe1eb36bc07755905aab12bae821fb8a59f766193c2ec0",
+  "docs/facts.html": "846c68d530c2d974908f18d842a06ebf1c2f7f7d739295d6f962b5f570417de3",
+  "docs/index.html": "9775c6d790ba1aa2cacf2886953c7e166a59f3e003a67877f93c09b2549dd910"
  },
  "short": "2cf168f",
  "subject": "republish the throughput for the JA4S engine: 33.06 s median over 3 invocations"

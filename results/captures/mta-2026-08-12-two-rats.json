@@ -10,11 +10,11 @@
  "start_ts": 1786496121.509,
  "end_ts": 1786496729.311,
  "duration_s": 607.8,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.203,
-  "scoring_s": 0.032,
-  "total_s": 0.234
+  "ingest_s": 0.339,
+  "scoring_s": 0.049,
+  "total_s": 0.388
  },
  "monitored_hosts": [
   "10.8.12.152"
@@ -388,6 +388,7 @@
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
+   "ja4s": "t120200_1302_a56c5b993250",
    "version": 771,
    "cipher": 4866,
    "count": 13,
@@ -404,6 +405,7 @@
   },
   {
    "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "ja4s": "t120400_c030_b252f78b95f6",
    "version": 771,
    "cipher": 49200,
    "count": 10,
@@ -420,6 +422,7 @@
   },
   {
    "ja3s": "7d8fd34fdb13a7fff30d5a52846b6c4c",
+   "ja4s": "t120400_c030_4e8089b08790",
    "version": 771,
    "cipher": 49200,
    "count": 5,
@@ -433,6 +436,7 @@
   },
   {
    "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "ja4s": "t120300_1302_0ee26285a86f",
    "version": 771,
    "cipher": 4866,
    "count": 3,
@@ -446,6 +450,7 @@
   },
   {
    "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "ja4s": "t120200_1302_234ea6891581",
    "version": 771,
    "cipher": 4866,
    "count": 3,
@@ -459,6 +464,7 @@
   },
   {
    "ja3s": "f590053ff246338aff7c203dbe7164d6",
+   "ja4s": "t120300_1302_6bbbaf601ed8",
    "version": 771,
    "cipher": 4866,
    "count": 2,
@@ -471,6 +477,7 @@
   },
   {
    "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "ja4s": "t120200_c030_5333cdffa7d9",
    "version": 771,
    "cipher": 49200,
    "count": 2,
@@ -483,6 +490,7 @@
   },
   {
    "ja3s": "5deff56d75697caa937c30eae4aeaf84",
+   "ja4s": "t120700_c030_cf25e267ce22",
    "version": 771,
    "cipher": 49200,
    "count": 2,
@@ -495,6 +503,7 @@
   },
   {
    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "ja4s": "t120200_1301_a56c5b993250",
    "version": 771,
    "cipher": 4865,
    "count": 1,
@@ -507,6 +516,7 @@
   },
   {
    "ja3s": "fcb2d4d0991292272fcb1e464eedfd43",
+   "ja4s": "t120300_1301_0ee26285a86f",
    "version": 771,
    "cipher": 4865,
    "count": 1,
@@ -519,6 +529,7 @@
   },
   {
    "ja3s": "678aeaf909676262acfb913ccb78a126",
+   "ja4s": "t120300_c030_7b8393cc4720",
    "version": 771,
    "cipher": 49200,
    "count": 1,
@@ -531,6 +542,7 @@
   },
   {
    "ja3s": "87b9bed0515be16c82bdc44d88a4a0ec",
+   "ja4s": "t120400_c02c_b252f78b95f6",
    "version": 771,
    "cipher": 49196,
    "count": 1,
@@ -543,6 +555,7 @@
   },
   {
    "ja3s": "98f6b31fe171e77414f0ac03122e4896",
+   "ja4s": "t120200_c02c_5333cdffa7d9",
    "version": 771,
    "cipher": 49196,
    "count": 1,
@@ -586,7 +599,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1

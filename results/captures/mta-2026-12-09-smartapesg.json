@@ -10,11 +10,11 @@
  "start_ts": 1796840682.674,
  "end_ts": 1796841764.601,
  "duration_s": 1081.9,
- "elapsed_s": 0.6,
+ "elapsed_s": 0.9,
  "timing": {
-  "ingest_s": 0.475,
-  "scoring_s": 0.075,
-  "total_s": 0.55
+  "ingest_s": 0.793,
+  "scoring_s": 0.106,
+  "total_s": 0.899
  },
  "monitored_hosts": [
   "10.12.9.101"
@@ -33,6 +33,7 @@
    "bytes": 45347,
    "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": "shared1hub.net",
    "alpn": [],
@@ -110,6 +111,7 @@
    "bytes": 7393,
    "ja3": "40adfd923eb82b89d8836ba37a19bca1",
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": "nevercenter.com",
    "alpn": [],
@@ -488,6 +490,7 @@
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
+   "ja4s": "t120200_1302_a56c5b993250",
    "version": 771,
    "cipher": 4866,
    "count": 17,
@@ -504,6 +507,7 @@
   },
   {
    "ja3s": "f590053ff246338aff7c203dbe7164d6",
+   "ja4s": "t120300_1302_6bbbaf601ed8",
    "version": 771,
    "cipher": 4866,
    "count": 10,
@@ -519,6 +523,7 @@
   },
   {
    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "ja4s": "t120200_1301_a56c5b993250",
    "version": 771,
    "cipher": 4865,
    "count": 10,
@@ -534,6 +539,7 @@
   },
   {
    "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "ja4s": "t120300_1302_0ee26285a86f",
    "version": 771,
    "cipher": 4866,
    "count": 8,
@@ -549,6 +555,7 @@
   },
   {
    "ja3s": "907bf3ecef1c987c889946b737b43de8",
+   "ja4s": "t120200_1302_234ea6891581",
    "version": 771,
    "cipher": 4866,
    "count": 4,
@@ -564,6 +571,7 @@
   },
   {
    "ja3s": "fcb2d4d0991292272fcb1e464eedfd43",
+   "ja4s": "t120300_1301_0ee26285a86f",
    "version": 771,
    "cipher": 4865,
    "count": 2,
@@ -576,6 +584,7 @@
   },
   {
    "ja3s": "2ab44dd8c27bdce434a961463587356a",
+   "ja4s": "t120500_c02f_6471ab80eb72",
    "version": 771,
    "cipher": 49199,
    "count": 1,
@@ -588,6 +597,7 @@
   },
   {
    "ja3s": "ae4edc6faf64d08308082ad26be60767",
+   "ja4s": "t120200_c030_5333cdffa7d9",
    "version": 771,
    "cipher": 49200,
    "count": 1,
@@ -631,7 +641,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1

@@ -10,11 +10,11 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 5.3,
+ "elapsed_s": 8.4,
  "timing": {
-  "ingest_s": 4.942,
-  "scoring_s": 0.369,
-  "total_s": 5.31
+  "ingest_s": 7.789,
+  "scoring_s": 0.605,
+  "total_s": 8.394
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -35,6 +35,7 @@
    "bytes": 9,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -94,6 +95,7 @@
    "bytes": 48,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -153,6 +155,7 @@
    "bytes": 98,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -213,6 +216,7 @@
    "bytes": 12,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -688,7 +692,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1

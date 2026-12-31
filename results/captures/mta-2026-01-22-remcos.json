@@ -10,11 +10,11 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.2,
+ "elapsed_s": 0.5,
  "timing": {
-  "ingest_s": 0.196,
-  "scoring_s": 0.039,
-  "total_s": 0.235
+  "ingest_s": 0.395,
+  "scoring_s": 0.059,
+  "total_s": 0.455
  },
  "monitored_hosts": [
   "10.1.22.101"
@@ -33,6 +33,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -94,6 +95,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -155,6 +157,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -216,6 +219,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -277,6 +281,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -338,6 +343,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -399,6 +405,7 @@
    "bytes": 284,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -459,6 +466,7 @@
    "bytes": 563,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -520,6 +528,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -580,6 +589,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -640,6 +650,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -700,6 +711,7 @@
    "bytes": 365,
    "ja3": null,
    "ja3s": null,
+   "ja4s": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1457,6 +1469,7 @@
  "ja3s": [
   {
    "ja3s": "15af977ce25de452b96affa2addb1036",
+   "ja4s": "t120200_1302_a56c5b993250",
    "version": 771,
    "cipher": 4866,
    "count": 22,
@@ -1473,6 +1486,7 @@
   },
   {
    "ja3s": "9863df3920deeb021f85dce0f0a23aa2",
+   "ja4s": "t120100_1301_052bfcbedb83",
    "version": 771,
    "cipher": 4865,
    "count": 15,
@@ -1489,6 +1503,7 @@
   },
   {
    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
+   "ja4s": "t120200_1301_a56c5b993250",
    "version": 771,
    "cipher": 4865,
    "count": 9,
@@ -1505,6 +1520,7 @@
   },
   {
    "ja3s": "571a2a4a7055ea71ed4837caf1c0d445",
+   "ja4s": "t120100_1302_052bfcbedb83",
    "version": 771,
    "cipher": 4866,
    "count": 7,
@@ -1517,6 +1533,7 @@
   },
   {
    "ja3s": "0f14538e1c9070becdad7739c67d6363",
+   "ja4s": "t120600_c030_044dc9b3196d",
    "version": 771,
    "cipher": 49200,
    "count": 6,
@@ -1532,6 +1549,7 @@
   },
   {
    "ja3s": "d154fcfa5bb4f0748e1dd1992c681104",
+   "ja4s": "t120600_c030_17136cd5846b",
    "version": 771,
    "cipher": 49200,
    "count": 6,
@@ -1545,6 +1563,7 @@
   },
   {
    "ja3s": "2253c82f03b621c5144709b393fde2c9",
+   "ja4s": "t120300_1302_0ee26285a86f",
    "version": 771,
    "cipher": 4866,
    "count": 5,
@@ -1560,6 +1579,7 @@
   },
   {
    "ja3s": "67bfe5d15ae567fb35fd7837f0116eec",
+   "ja4s": "t120400_c030_47a7b74a77ff",
    "version": 771,
    "cipher": 49200,
    "count": 2,
@@ -1573,6 +1593,7 @@
   },
   {
    "ja3s": "7d8fd34fdb13a7fff30d5a52846b6c4c",
+   "ja4s": "t120400_c030_4e8089b08790",
    "version": 771,
    "cipher": 49200,
    "count": 2,
@@ -1585,6 +1606,7 @@
   },
   {
    "ja3s": "2fe9b0e731d3d41b2b84e8e1d6186836",
+   "ja4s": "t120400_c030_b252f78b95f6",
    "version": 771,
    "cipher": 49200,
    "count": 2,
@@ -1597,6 +1619,7 @@
   },
   {
    "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+   "ja4s": "t120200_1301_234ea6891581",
    "version": 771,
    "cipher": 4865,
    "count": 1,
@@ -1640,7 +1663,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "567b72d223d336aa68073ea76f843a05ec9b85d2"
+  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
  },
  "linktypes": [
   1
