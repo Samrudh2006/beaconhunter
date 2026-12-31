@@ -91,6 +91,27 @@ def skip_reason(result) -> str:
     return "cannot decide (exit 3)" if result.returncode == 3 else ""
 
 
+# Guards on disk that the sweep does not run, each with the reason and where it does run. A guard
+# in no list is checked by nothing, and it looks like coverage because the file exists.
+NEVER_RUN = {
+    "scripts/check_all.py": "the runner: running itself would run every guard twice",
+    "scripts/check_staged.py": "the pre-commit shape: it needs the index as it stands before a "
+                               "commit; runs from .githooks/pre-commit",
+}
+
+
+def register_problems(on_disk, run_names, excluded, never_run) -> list:
+    """Both directions: a guard run by nothing, and an exclusion naming a guard that is gone."""
+    found = []
+    unlisted = sorted(set(on_disk) - set(run_names) - set(excluded) - set(never_run))
+    for name in unlisted:
+        found.append("%s is on disk and in no list, so nothing runs it" % name)
+    for name in sorted(set(excluded) | set(never_run)):
+        if name not in on_disk:
+            found.append("%s is excluded or never-run, and is not a guard on disk any more" % name)
+    return found
+
+
 def guards() -> list:
     """Every check script, plus every renderer that can verify without writing."""
     found = [(p, []) for p in _python_files("check_*.py") if not p.endswith("check_all.py")]
@@ -236,6 +257,16 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     excluded = profile_exclusions(profile, [os.path.relpath(p, ROOT) for p, _x in every])
     for line in excluded_lines(profile, excluded):
         print(line)
+    on_disk = {os.path.relpath(os.path.join(ROOT, "scripts", name), ROOT)
+               for name in os.listdir(os.path.join(ROOT, "scripts"))
+               if name.startswith("check_") and name.endswith(".py")}
+    register = register_problems(on_disk, {os.path.relpath(p, ROOT) for p, _ in every},
+                                 excluded, NEVER_RUN)
+    print("guards on disk: %d, run: %d, excluded by this profile: %d, never run (named): %d"
+          % (len(on_disk), len(every), len(excluded), len(NEVER_RUN)))
+    for problem in register:
+        failures += 1
+        print("FAIL " + problem, file=sys.stderr)
     for path, extra in every:
         name = os.path.relpath(path, ROOT)
         if name in excluded:
