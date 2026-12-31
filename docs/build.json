@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T11:42:59Z",
+ "built": "2026-12-31T16:17:24Z",
  "built_from": "the published commit",
- "commit": "84859a9a6b4a0a2b0db65b340adf37408a185273",
- "html_sha256": "787d30401316116616b39456e0efd04f16c270e5c4ec84cbd57f28632a63ee98",
+ "commit": "735af4fa4d20f935a23e113ae84df4aefb65a50f",
+ "html_sha256": "e50b398f2abdb1ede60ed07ce8c440ccd32802eeb7015d0bbc375549f534b6b9",
  "pages": {
-  "docs/demo/index.html": "8090143ffaf6e9d71487fc0bd8ef9ec8297f06a5c56263c365a7a6b1448843b7",
-  "docs/facts.html": "283fdd958a170fc4f50241f1edf27c8a922cb16f28b68075f325c60a887ffd6f",
-  "docs/index.html": "787d30401316116616b39456e0efd04f16c270e5c4ec84cbd57f28632a63ee98"
+  "docs/demo/index.html": "26d9d0182d3dbebf837216a83da8f1237b91d1ac01157918bab8902ea5f34ba8",
+  "docs/facts.html": "fab91fdc3942a9f86db576ad223610266982e8e5fc25c5d67a4a5f3fc3f43795",
+  "docs/index.html": "e50b398f2abdb1ede60ed07ce8c440ccd32802eeb7015d0bbc375549f534b6b9"
  },
- "short": "84859a9",
- "subject": "the published digest is over the measurement, not over the day it was taken"
+ "short": "735af4f",
+ "subject": "throughput: republish on a named machine, and withdraw the figure nobody can attribute"
 }
