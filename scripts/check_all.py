@@ -126,6 +126,9 @@ def guards() -> list:
     explicit = [
         ("stamp_facts.py", ["--check"]),
         ("measure_telemetry_gate.py", ["--check"]),
+        # The declaration measurement re-runs and compares itself to results/declared.json; the
+        # page quotes its numbers and its digest, and until this line nothing ran it.
+        ("measure_declared.py", ["--check"]),
         # The shared SVG check reads HEAD, so a picture's numbers are checked as the
         # commit states them; docs/svg-claims.json names the figures it draws.
         ("check_svg_claims.py", ["--repo", "."]),

@@ -89,6 +89,13 @@ def claims() -> list[tuple[str, str, list[str]]]:
            decl.get("captures", 0), decl.get("ranking_changes", 0)),
     ]))
 
+    # The digest the landing page publishes as its determinism evidence, against the file that
+    # states it. The page carried a 16-character digest nothing compared to the file, and the
+    # file's own digest was over a date as well, so it went stale at midnight either way.
+    out.append(("results/declared.json", "docs/index.html", [
+        "sha256 <code>%s</code>" % decl.get("sha256", "")[:16],
+    ]))
+
     gate = load("results/telemetry_gate.json")
     gated = gate.get("gated", {})
     out.append(("results/telemetry_gate.json", "docs/FALSE-POSITIVES.md", [

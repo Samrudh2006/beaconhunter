@@ -209,3 +209,36 @@ class Loading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishedDigest(unittest.TestCase):
+    """The digest on the page is over what was measured, not over the day it was measured.
+
+    It used to be over both, so the published evidence of determinism changed at midnight with
+    nothing measured changing: a determinism claim whose evidence expires every night is not
+    evidence, and nothing ran the measurement to notice.
+    """
+
+    def setUp(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import measure_declared
+        self.digest_of = measure_declared.digest_of
+
+    def measured(self, **overrides):
+        base = {"captures": 24, "findings_annotated": 177, "measured_at": "2026-12-30",
+                "runs": 2, "identical_across_runs": True, "sha256": "0" * 64}
+        base.update(overrides)
+        return base
+
+    def test_the_date_it_was_measured_on_does_not_move_the_digest(self):
+        self.assertEqual(self.digest_of(self.measured()),
+                         self.digest_of(self.measured(measured_at="2026-12-31")))
+
+    def test_the_run_bookkeeping_does_not_move_the_digest(self):
+        self.assertEqual(self.digest_of(self.measured()),
+                         self.digest_of(self.measured(runs=3, sha256="1" * 64)))
+
+    def test_a_measured_number_does_move_the_digest(self):
+        self.assertNotEqual(self.digest_of(self.measured()),
+                            self.digest_of(self.measured(findings_annotated=176)))

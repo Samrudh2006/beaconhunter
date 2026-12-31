@@ -161,11 +161,24 @@ def measure():
     first = measure_once()
     second = measure_once()
     same = json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
-    digest = hashlib.sha256(json.dumps(first, sort_keys=True).encode("utf-8")).hexdigest()
+    digest = digest_of(first)
     first["runs"] = 2
     first["identical_across_runs"] = same
     first["sha256"] = digest
     return first
+
+
+# The fields that are about the run rather than about what was measured. The digest is over the
+# measurement, so the day it was taken and the run bookkeeping stay out of it: hashing the date
+# made the published digest change at midnight with nothing measured changing, and a determinism
+# claim whose evidence expires every night is not evidence.
+VOLATILE = ("measured_at", "runs", "identical_across_runs", "sha256")
+
+
+def digest_of(measured: dict) -> str:
+    """The digest of what was measured, with the run's own bookkeeping left out."""
+    stable = {key: value for key, value in measured.items() if key not in VOLATILE}
+    return hashlib.sha256(json.dumps(stable, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def measure_once():

@@ -196,6 +196,11 @@ CASES = [
     # page carried all of them at once: the net scheduled twice at 450 ms while the header said
     # 1.2 s, the net revealing the whole page, a second net inline in the page, and a headline
     # split that skipped any headline carrying markup.
+    # The declaration measurement's own check, which the sweep now runs: a results file whose
+    # numbers no longer match a fresh measurement is stale, and the page quotes them.
+    ("scripts/measure_declared.py", [
+        ("replace", "results/declared.json", '"findings_annotated": 177',
+         '"findings_annotated": 176')]),
     ("scripts/check_net_contract.py", [
         ("replace", "docs/system.js", "  setTimeout(net, NET_MS);", "  setTimeout(net, 450);")]),
     ("scripts/check_net_contract.py", [
