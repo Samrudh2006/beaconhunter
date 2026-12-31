@@ -99,7 +99,11 @@ CASES = [
         ("replace", "results/telemetry_gate.json", '"fp": 6', '"fp": 5')]),
     # The Python floor the project promises, against the floor its files hold.
 
-    # A colour that reads on the light ground and disappears on the dark one.
+    # A colour that reads on the light ground and disappears on the dark one: the dark theme's
+    # button label set to white on the pale dark-theme accent - the 2.06:1 the guard's docstring
+    # names, on the one control a visitor is meant to press.
+    ("scripts/check_theme_contrast.py", [
+        ("replace", "docs/index.html", "--cta-ink:#141210", "--cta-ink:#ffffff")]),
     # The one throughput the repository publishes, against the committed bench.
     ("scripts/check_throughput.py", [
         ("replace", "results/bench.json", '"totals"', '"totals_unused"')]),
