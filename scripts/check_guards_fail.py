@@ -153,6 +153,13 @@ CASES = [
     # carries, so there is no way for it to be accidentally valid.
     ("scripts/check_ci_installs.py", [
         ("replace", "scripts/check_page.py", "import json", "import json\nimport yaml")]),
+    # The console's tab rule, made to open on the default tab whatever the capture holds: the
+    # guard exists because a capture with findings opened on a tab that had none. The mutation is
+    # a line of JavaScript, so there is no value for the source to carry by accident.
+    ("scripts/check_console_tabs.py", [
+        ("replace", "beaconhunter/web/tabs.js",
+         "    if ((counts[TAB_ORDER[i]] || 0) > 0) return TAB_ORDER[i];",
+         "    return TAB_ORDER[i];")]),
     ("scripts/check_assets.py", [
         ("insert_before", "docs/index.html", "</body>", '<img src="nope.png" alt="missing">')]),
 ]
