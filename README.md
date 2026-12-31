@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/beaconhunter/actions"><img alt="CI" src="https://github.com/Samrudh2006/beaconhunter/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="tests: 746" src="https://img.shields.io/badge/tests-746-0f5c4a?style=flat-square">
+  <img alt="tests: 750" src="https://img.shields.io/badge/tests-750-0f5c4a?style=flat-square">
   <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0f5c4a?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f5c4a?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.25574281"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25574281.svg"></a>
 </p>
 
-**746 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
+**750 tests**, CI green - `python -m pytest` runs them on every push, and `scripts/check_test_count.py` fails when this line stops matching what the suite collects.
 
 **BeaconHunter scores a packet capture for command and control, and shows the arithmetic.** It reads pcap and pcapng, builds flows, and ranks the ones that look like an implant checking in: periodicity with jitter, sessions held open against a bare address, DNS tunnel structure, and JA3/JA3S fingerprints. Every finding carries the components of its score, so an analyst can disagree with a number instead of a verdict. It is for the analyst who has a capture and no intel feed, and for the one who has both and wants the evidence to survive review.
 
@@ -504,7 +504,7 @@ held and how many are still stated as gaps.
 | Limit | Held by |
 |---|---|
 | No ATT&CK mapping, on purpose | `test_every_covered_row_cites_a_function_that_exists` and `test_a_gap_must_say_what_it_would_take` - a technique id must cite a function that exists, and a gap must say what it would take |
-| The throughput figure is a property of the machine, not only of the tool | `scripts/bench.py` and `scripts/check_throughput.py` - the figure is the median of three runs on a named CPU with the page cache warmed, the bench records the commit it measured and the guard refuses when beaconhunter/ has changed since, and the same corpus on a cold cache measured 29.15 s against 19.34 s warm. Each host record carries a calibration loop so a reader can place their own machine against it |
+| The throughput figure is a property of the machine, not only of the tool | `scripts/bench.py` and `scripts/check_throughput.py` - the figure is the median of three runs on a named CPU with the page cache warmed, the bench records the commit it measured and the guard refuses when a module the bench times has changed since, and the same corpus on a cold cache measured 29.15 s against 19.34 s warm. Each host record carries a calibration loop so a reader can place their own machine against it |
 | 4 of 15 published labels outside the corpus | `scripts/external_check.py` - the measurement, with every label and its closest score in `results/external.json`; a world claim, dated 2026-12-30 rather than tested |
 | Interactive C2 is not a beacon | `tests/test_interactive_c2.py` - the 23 labelled endpoints split 12 session-only, 6 both, 4 beacon-only and 1 neither, recomputed from results/eval.json; the DowntheDrain endpoint is one of the session-only ones. The scope boundary stays a statement: this corpus has no capture of a human-driven shell |
 | Short polls are caught by the session detector, not the beacon detector | `tests/test_short_polls.py` - the beacon score 45.7 under its cutoff of 55, the session score 55.0 over its cutoff of 50, the check-in addressed by IP literal, and the same endpoint caught in both DowntheDrain captures. The half that stays unmeasured is the host-name short poll: no capture in this corpus has one, and inventing one would test the fixture rather than the corpus |
