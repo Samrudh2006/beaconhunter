@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T09:36:57Z",
+ "built": "2026-12-31T11:42:59Z",
  "built_from": "the published commit",
- "commit": "1b55fcdbd431bb7cf630278fc184ef71da88c1e5",
- "html_sha256": "bf59f71e6a90ec3a660e253d91818c47e00f240c12fbcc1110b81eadb9fdabe8",
+ "commit": "84859a9a6b4a0a2b0db65b340adf37408a185273",
+ "html_sha256": "787d30401316116616b39456e0efd04f16c270e5c4ec84cbd57f28632a63ee98",
  "pages": {
-  "docs/demo/index.html": "b56bc9ce097aed93d2afa614b35ced943d1c0e1cbb1b223c9a04a88e46c2f3ff",
-  "docs/facts.html": "2df4ad938156fcb8d7626b3c553d3f8b6bf45cacf710dac1a64965a8a79f42d7",
-  "docs/index.html": "bf59f71e6a90ec3a660e253d91818c47e00f240c12fbcc1110b81eadb9fdabe8"
+  "docs/demo/index.html": "8090143ffaf6e9d71487fc0bd8ef9ec8297f06a5c56263c365a7a6b1448843b7",
+  "docs/facts.html": "283fdd958a170fc4f50241f1edf27c8a922cb16f28b68075f325c60a887ffd6f",
+  "docs/index.html": "787d30401316116616b39456e0efd04f16c270e5c4ec84cbd57f28632a63ee98"
  },
- "short": "1b55fcd",
- "subject": "the motion net: one delay, an on-screen reveal, and a headline split that keeps markup"
+ "short": "84859a9",
+ "subject": "the published digest is over the measurement, not over the day it was taken"
 }
