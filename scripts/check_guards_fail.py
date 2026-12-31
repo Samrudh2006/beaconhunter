@@ -277,7 +277,8 @@ HISTORY_CASES = [
     ("scripts/check_throughput.py", [
         ("replace", "docs/facts.html", "peak memory ", "peak memory 9")]),
     ("scripts/check_throughput.py", [
-        ("replace", "docs/facts.html", "moved from ", "moved from 9")]),
+        ("replace", "docs/facts.html", "Across the two hosts measured the median moved from ",
+         "Across the two hosts measured the median moved from 9")]),
     # A bench tied to a commit the engine has moved past: the figure still reads as current and
     # describes code that no longer exists. It reads git for the engine's newest commit, so the
     # case belongs with the history cases - in a copy with no repository the guard says it could
