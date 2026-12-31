@@ -58,6 +58,25 @@ class GuardsFailHarnessTest(unittest.TestCase):
         missing = [guard for guard, _m in harness.CASES if guard not in guards]
         self.assertEqual(missing, [])
 
+    def test_every_excuse_has_evidence_behind_it(self):
+        # A reason with nothing behind it is a claim, and a false exemption is worse than a
+        # broken guard: a broken guard fails, and a false exemption protects nothing.
+        self.assertEqual(harness.declaration_problems(harness.guard_list()), [])
+
+    def test_an_excuse_with_no_evidence_is_refused(self):
+        from unittest import mock
+        bogus = {"scripts/check_theme_contrast.py": ("needs a Chrome binary", ["no_such_token"])}
+        with mock.patch.object(harness, "NO_CASE", bogus):
+            found = harness.declaration_problems(harness.guard_list())
+        self.assertTrue(any("mentions none of" in line for line in found), found)
+
+    def test_an_excuse_for_a_guard_that_is_gone_is_refused(self):
+        from unittest import mock
+        bogus = {"scripts/check_gone.py": ("needs a browser", ["chrome"])}
+        with mock.patch.object(harness, "NO_CASE", bogus):
+            found = harness.declaration_problems(harness.guard_list())
+        self.assertTrue(any("not a guard any more" in line for line in found), found)
+
     def test_the_ceiling_is_not_looser_than_the_gaps(self):
         import json
         with open(os.path.join(ROOT, "results", "guards_fail.json"), encoding="utf-8") as handle:

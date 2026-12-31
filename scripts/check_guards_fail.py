@@ -35,17 +35,27 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RATCHET = os.path.join(ROOT, "results", "guards_fail.json")
 
-# Guards that cannot have a case in this harness, with the reason. A guard that needs git
-# history, a browser or the network is measured somewhere else; naming them here keeps the
-# ratchet honest instead of quietly counting them as covered.
+# Guards that cannot have a case in this harness: the reason, and the evidence that backs it.
+# A reason with nothing behind it is a claim, and a false exemption is worse than a broken
+# guard - a broken guard fails, while a false exemption protects nothing and reads as honest.
+# declaration_problems() below requires one of the evidence tokens to appear in the guard's own
+# source, so "it needs a browser" has to be a guard whose source mentions a browser.
 NO_CASE = {
-    "scripts/check_commit_identity.py": "reads the commit history, which the copy does not have",
-    "scripts/check_ci_parity.py": "reads the workflow files and the guard list, and its own "
-                                  "cases live in tests/test_check_all_profile.py",
-    "scripts/check_route.py": "needs a Chrome binary",
-    "scripts/check_declared_console.py": "needs a Chrome binary",
-    "scripts/check_readme_render.py": "makes HEAD requests to cited URLs",
-    "scripts/check_detection_canary.py": "needs the fetched capture corpus",
+    "scripts/check_commit_identity.py": (
+        "reads the commit history, which the copy does not have",
+        ["git"]),
+    "scripts/check_route.py": (
+        "needs a Chrome binary",
+        ["chrome", "CHROME"]),
+    "scripts/check_declared_console.py": (
+        "needs a Chrome binary",
+        ["chrome", "CHROME"]),
+    "scripts/check_readme_render.py": (
+        "makes HEAD requests to cited URLs",
+        ["urlopen"]),
+    "scripts/check_detection_canary.py": (
+        "needs the fetched capture corpus",
+        ["bh-captures"]),
 }
 
 # (guard, [(mutation, ...)]), where a mutation is one of
@@ -213,6 +223,31 @@ def history_sweep(guards: dict, fsck: bool = False) -> int:
     return 1 if problems else 0
 
 
+def declaration_problems(guards: dict) -> list:
+    """Every NO_CASE reason has something behind it.
+
+    A reason is a claim, and a claim with no check behind it is what the rest of this harness
+    exists to remove. Each one is checked against the guard's own source: "it needs a browser"
+    has to be a guard whose source mentions a browser, and a guard that no longer exists cannot
+    be excused at all.
+    """
+    found = []
+    for guard, (reason, evidence) in NO_CASE.items():
+        if guard not in guards:
+            found.append("%s is excused with %r and is not a guard any more" % (guard, reason))
+            continue
+        path = os.path.join(ROOT, guard)
+        if not os.path.exists(path):
+            found.append("%s is excused and is not there" % guard)
+            continue
+        with open(path, encoding="utf-8") as handle:
+            source = handle.read()
+        if not any(token in source for token in evidence):
+            found.append("%s is excused with %r, and its source mentions none of %s"
+                         % (guard, reason, evidence))
+    return found
+
+
 def guard_list() -> dict:
     """Every guard the suite runs, mapped to the arguments it runs with."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -359,11 +394,18 @@ def main(argv: list[str]) -> int:
     missing = [g for g in guards if g not in covered and g not in NO_CASE]
     with open(RATCHET, encoding="utf-8") as handle:
         ceiling = json.load(handle)["ceiling"]
+    declared = declaration_problems(guards)
+    if declared:
+        for line in declared:
+            print("FAIL %s" % line, file=sys.stderr)
+        return 1
     if args.list:
         for guard, mutations in CASES:
             print("case  %-45s %s" % (guard, mutations[0][0]))
         for guard in missing:
             print("none  %s" % guard)
+        for guard, (reason, _evidence) in NO_CASE.items():
+            print("n/c   %-45s %s" % (guard, reason))
         print("%d of %d guard(s) have a case, %d without, ceiling %d"
               % (len(covered), len(guards), len(missing), ceiling))
         return 0
