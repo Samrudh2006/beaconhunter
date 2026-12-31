@@ -47,16 +47,14 @@ NESTED_ENV = "BH_GUARDS_FAIL_NESTED"
 # declaration_problems() below requires one of the evidence tokens to appear in the guard's own
 # source, so "it needs a browser" has to be a guard whose source mentions a browser.
 NO_CASE = {
-    # What is left here is what is actually in the way, not the first thing that came to mind.
-    # check_route used to sit in this table with "needs a Chrome binary": Chrome and node are
-    # both here and it has a case now, so the reason was never the binary - it was that the
-    # probe's single 12 s wait made the case cost two minutes of every gate run.
+    # One entry left, and the reason is the one thing this box cannot supply. Two others were
+    # here this morning with reasons that turned out to be wrong: check_route said "needs a
+    # Chrome binary" (Chrome and node are both here; what was in the way was a 12 s wait) and
+    # check_detection_canary said "needs the fetched capture corpus" (two of its three canaries
+    # ship in the repository and run anywhere). Both have cases now.
     "scripts/check_readme_render.py": (
         "makes HEAD requests to cited URLs",
         ["urlopen"]),
-    "scripts/check_detection_canary.py": (
-        "needs the fetched capture corpus",
-        ["bh-captures"]),
 }
 
 # (guard, [(mutation, ...)]), where a mutation is one of
@@ -69,6 +67,12 @@ CASES = [
     # 48 s per viewport saying the same thing. The probe now waits for the boot with the generous
     # budget and for the route with a short one, and stops at the first routed link that never
     # opens its capture - so this fault is refused in seconds and the exemption is gone.
+    # The canary record is the guard's subject: a score the capture does not produce must be
+    # refused. This guard used to be exempt as "needs the fetched capture corpus", which was
+    # only ever true of one of its three canaries - the iodine tunnel and the beacon fixture
+    # both ship in the repository, and they run everywhere. Measured: 2.7 s.
+    ("scripts/check_detection_canary.py", [
+        ("replace", "bench/positive-detection.json", '"score": 70.1', '"score": 70.2')]),
     ("scripts/check_route.py", [
         ("replace", "docs/demo/app.js",
          r'const hash = location.hash.replace(/^#\/?/, "").split("/");',

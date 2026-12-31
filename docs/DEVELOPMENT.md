@@ -1469,6 +1469,16 @@ it, and says which case stopped it. The boot wait stays at 12 s: that one belong
 browser. The planted fault (`const hash = []` where the parser reads `location.hash`) now
 refuses in 16.3 s, naming the case and both numbers, and the exemption is gone.
 
+**The other exemption's reason was also only true of one canary.** `check_detection_canary.py`
+was in the same table as "needs the fetched capture corpus". Two of its three canaries ship in
+the repository - the iodine tunnel the demo carries and the constructed beacon fixture - and
+they run on any machine; the corpus canary is the one that needs the download, and the guard
+already says plainly when it cannot run it. The case plants a score the capture does not
+produce in `bench/positive-detection.json`, and the guard refuses in 2.7 s, naming the record,
+the capture and the alerts it did produce. What is left in that table is
+`check_readme_render.py`, which makes HEAD requests to cited URLs: this box has no route to
+them, so a case here would prove nothing.
+
 **A row is a control, and its selected state rendered at 1.07:1.** The console opens a row's
 detail below the table when the row is clicked, and a shareable route can name that row. Both
 were unreadable. Measured on the built page at 1440x1000, scroll 0, from
