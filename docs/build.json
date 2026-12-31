@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T19:16:13Z",
+ "built": "2026-12-31T19:23:19Z",
  "built_from": "the published commit",
- "commit": "1de414df487ed66b46d5ea2b9bb229e04ffa3bbd",
- "html_sha256": "681a7cce2c7a02908f6ca21b31d6ea25eec1dd3009cd6bd204beefa406bc5ddf",
+ "commit": "7dc829b9847045308578a0ef7ca5c9f4931853a8",
+ "html_sha256": "320bb876710315319a10a772bca835111a8a3ab8980e18c859ffb61a004ee339",
  "pages": {
-  "docs/demo/index.html": "1af6710b0da5ab077c2dc534fa681c787b8c7f99ecd743827fcc2b6745ef14f1",
-  "docs/facts.html": "cc02d5bda1dfb2287bf52ee726b1b4f74483b4ae62bb6c2f5c66a8d3501cc520",
-  "docs/index.html": "681a7cce2c7a02908f6ca21b31d6ea25eec1dd3009cd6bd204beefa406bc5ddf"
+  "docs/demo/index.html": "cc4623bebd26db93b1106f5760fe91765ec6119071475ead9ecfee93d09df463",
+  "docs/facts.html": "ba8c5931b35bf5fae1b202aaaf640e35f5c18dd1ddbfcbbeaa705129e800bd9b",
+  "docs/index.html": "320bb876710315319a10a772bca835111a8a3ab8980e18c859ffb61a004ee339"
  },
- "short": "1de414d",
- "subject": "throughput: publish the range across hosts, with each host's calibration"
+ "short": "7dc829b",
+ "subject": "declare the renamed bench test, and move the README count to 746"
 }
