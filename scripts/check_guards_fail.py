@@ -194,44 +194,68 @@ HISTORY_CASES = [
 
 
 def history_sweep(guards: dict, fsck: bool = False) -> int:
-    """Run the cases that need a repository, against the repository.
+    """Run the cases that need a repository, in a throwaway worktree of it.
 
-    Planting a fault in the repository you are standing in has one rule that matters more than
-    the rest: nothing here may write to the object store. No commit, no checkout -b, no reset.
-    The cases edit tracked files, and the restore is `git checkout -- .`, which reads objects
-    and writes worktree files. A harness elsewhere on the fleet left a half-written loose
-    object behind and `git reset --hard` then failed with "inflate: data stream error", which
-    nobody would connect to a test harness an hour later.
+    These cases need git - a stamp read from history decides nothing in a copy - and the earlier
+    version planted the fault in the working tree itself, restoring with `git checkout -- .` in a
+    finally. A finally covers a normal exit and an exception; it does not cover a kill. A harness
+    that dies mid-case leaves a corrupted artefact behind, and the next run reads a tree the last
+    one damaged. Two lanes on the fleet were bitten by exactly that today.
 
-    HEAD is recorded before and after, and the tree has to come back clean; both are cheap.
-    The deep check is `git fsck --connectivity-only`, which takes minutes on this filesystem,
-    so it is a flag the nightly passes rather than something every local run pays for.
+    So the fault is planted in `git worktree add --detach` of HEAD instead: same objects, same
+    history, its own working tree. Nothing here can touch the tree the reader is looking at, there
+    is no restore to get right, and a kill leaves a temporary directory rather than a damaged
+    artefact. The real tree is still checked afterwards - HEAD unmoved, worktree clean - which is
+    now a stronger claim than before, because the run had no business touching it at all.
+
+    The deep check is `git fsck --connectivity-only`, which takes minutes on this filesystem, so
+    it is a flag the nightly passes rather than something every local run pays for.
     """
-    status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
-                            capture_output=True, text=True)
-    if status.stdout.strip():
-        print("FAIL the tree is not clean, so a case here could not be undone: %s"
-              % status.stdout.strip().splitlines()[0], file=sys.stderr)
-        return 1
+    # The tree does not have to be clean any more, and that is the point of the worktree: the
+    # cases run against HEAD in a scratch copy, so uncommitted work in the real tree is neither
+    # at risk nor in the way. What is checked afterwards is that the run left the real tree
+    # exactly as it found it.
+    status_before = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                                   capture_output=True, text=True).stdout
     head_before = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                                  text=True).stdout.strip()
     problems = []
+    scratch = tempfile.mkdtemp(prefix="bh-history-")
+    tree = os.path.join(scratch, "tree")
+    added = subprocess.run(["git", "-C", ROOT, "worktree", "add", "--detach", tree, "HEAD"],
+                           capture_output=True, text=True)
+    if added.returncode != 0:
+        shutil.rmtree(scratch, ignore_errors=True)
+        print("FAIL could not make a scratch worktree, so no history case could run: %s"
+              % (added.stderr or "").strip()[:160], file=sys.stderr)
+        return 3
+    try:
+        return _history_cases_in(tree, guards, problems, head_before, status_before, fsck)
+    finally:
+        subprocess.run(["git", "-C", ROOT, "worktree", "remove", "--force", tree],
+                       capture_output=True)
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
+                      status_before: str, fsck: bool) -> int:
+    """The cases themselves, run inside the scratch worktree."""
     for guard, mutations in HISTORY_CASES:
-        clean = run(guard, guards[guard], ROOT)
+        clean = run(guard, guards[guard], tree)
         if clean.returncode != 0:
             problems.append("%s: refuses the clean tree, so its case proves nothing: %s"
                             % (guard, (clean.stderr or clean.stdout).strip()[:160]))
             continue
         try:
             for mutation in mutations:
-                apply(ROOT, mutation)
-            broken = run(guard, guards[guard], ROOT)
+                apply(tree, mutation)
+            broken = run(guard, guards[guard], tree)
         finally:
             for mutation in mutations:
                 if mutation[0] == "assume_unchanged":
                     subprocess.run(["git", "update-index", "--no-assume-unchanged",
-                                    mutation[1]], cwd=ROOT, capture_output=True)
-            subprocess.run(["git", "checkout", "--", "."], cwd=ROOT, capture_output=True)
+                                    mutation[1]], cwd=tree, capture_output=True)
+            subprocess.run(["git", "checkout", "--", "."], cwd=tree, capture_output=True)
         if broken.returncode == 0:
             problems.append("%s: passed with the fault planted" % guard)
             continue
@@ -248,11 +272,12 @@ def history_sweep(guards: dict, fsck: bool = False) -> int:
     if head_after != head_before:
         problems.append("the run moved HEAD from %s to %s: a harness must not commit in the "
                         "repository it is checking" % (head_before[:7], head_after[:7]))
-    left = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
-                          text=True).stdout.strip()
-    if left:
-        problems.append("the run left the tree dirty: %s" % left.splitlines()[0])
-        subprocess.run(["git", "checkout", "--", "."], cwd=ROOT, capture_output=True)
+    status_after = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                                  capture_output=True, text=True).stdout
+    if status_after != status_before:
+        problems.append("the run changed the tree it was standing in: %s"
+                        % (set(status_after.splitlines()) - set(status_before.splitlines()) or
+                           {"something was cleaned up"}))
     if fsck:
         check = subprocess.run(["git", "fsck", "--connectivity-only"], cwd=ROOT,
                                capture_output=True, text=True)
@@ -426,7 +451,12 @@ def main(argv: list[str]) -> int:
                         help="also run git fsck --connectivity-only after a history run; "
                              "minutes on a fuse mount, so the nightly passes it")
     parser.add_argument("--history", action="store_true",
-                        help="run the cases that need a repository, against the repository")
+                        help="run the history cases too (they run by default; kept so an old "
+                             "caller still works)")
+    parser.add_argument("--no-history", action="store_true",
+                        help="skip the history cases; they run by default because the coverage "
+                             "this file reports counts them, and a count that includes cases the "
+                             "run does not execute is a claim with nothing behind it")
     parser.add_argument("--writes", action="store_true",
                         help="run every guard against the repository and fail if one changes it")
     args = parser.parse_args(argv)
@@ -453,8 +483,10 @@ def main(argv: list[str]) -> int:
 
     if args.writes:
         return writes_sweep(guards, args.shard)
-    if args.history:
-        return history_sweep(guards, args.fsck)
+    if not args.no_history:
+        code = history_sweep(guards, args.fsck)
+        if code != 0:
+            return code
 
     problems = []
     folder = tempfile.mkdtemp(prefix="bh-guards-fail-")
