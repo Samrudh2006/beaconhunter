@@ -402,6 +402,11 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
             broken = run(guard, guards[guard], tree)
         finally:
             for mutation in mutations:
+                if mutation[0] == "annotated_tag":
+                    # A tag is not part of the working tree, so the reset below leaves it behind
+                    # and the next case starts in a clone that is already refusing.
+                    subprocess.run(["git", "-C", tree, "tag", "-d", mutation[1]],
+                                   capture_output=True)
                 if mutation[0] == "assume_unchanged":
                     subprocess.run(["git", "update-index", "--no-assume-unchanged",
                                     mutation[1]], cwd=tree, capture_output=True)
