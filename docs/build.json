@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:59:33Z",
+ "built": "2027-01-01T09:01:34Z",
  "built_from": "the published commit",
- "commit": "3cb0a5931dc6d2ab28c3b993802af22532ebccda",
- "html_sha256": "4ff2fa4b73f2848e4c0d588fc5de162d7788fadc0a05c9cb3ac4639954312fe5",
+ "commit": "b0de52cfbc3051f456eac4c79f5c0a0d2b22d2b7",
+ "html_sha256": "035eb7389de71ea5cf0b02fb4b155ffa5a4f49ddbf92c76a015db7b7dd24de93",
  "pages": {
-  "docs/demo/index.html": "03e501e0b31a7a2c80cb9f3552b9086b395016f76a2c6487f1d7f6e53b017d3b",
-  "docs/facts.html": "ba51bda798b3fd45ebb3cc86e093b5ff52f720f2bb99f9e99f7b98695e52cba7",
-  "docs/index.html": "4ff2fa4b73f2848e4c0d588fc5de162d7788fadc0a05c9cb3ac4639954312fe5"
+  "docs/demo/index.html": "a9a3d3fba1736c47f5049121aaa748db1c1646b768e20ff97b6e891cf939a6ae",
+  "docs/facts.html": "dd5bd398a72852394d055b098c9ead9d529628f00c0ff7f2a2713266fa954ad2",
+  "docs/index.html": "035eb7389de71ea5cf0b02fb4b155ffa5a4f49ddbf92c76a015db7b7dd24de93"
  },
- "short": "3cb0a59",
- "subject": "sweep tests/ too, and fix the copies the discount moved"
+ "short": "b0de52c",
+ "subject": "re-baseline the two reds with the reason, and record how the destination class resolved"
 }
