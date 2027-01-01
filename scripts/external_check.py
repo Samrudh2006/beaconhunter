@@ -39,7 +39,7 @@ import os
 import sys
 import zipfile
 
-from beaconhunter import analyze, asn as asnmod, fetch
+from beaconhunter import analyze, asn as asnmod, fetch, provenance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BEACON_CUTOFF = 55.0
@@ -106,6 +106,10 @@ def measure(path: str, entry: dict) -> dict:
     return {
         "measured": _date.today().isoformat(),
         "commit": _git_commit(),
+        # The commit says where the row was measured; the digest says what measured it. Without
+        # the digest a row survives an engine change that moved its numbers, which is exactly
+        # what happened to results/eval.json before check_eval_freshness.py existed.
+        "engine_digest": provenance.engine_digest(ROOT),
         "id": entry["id"],
         "packets": result["packets_total"],
         "flows": result["flows"],

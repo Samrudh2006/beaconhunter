@@ -142,6 +142,9 @@ CASES = [
         ("replace", "results/declared.json", '"captures": 24', '"captures": 23')]),
     # The hero mark is drawn from results/eval.json into the page; a result that moves and a
     # page that does not is the fault this proves the renderer refuses.
+    # An external row measured by an engine this tree no longer is: the pages quote it.
+    ("scripts/check_external_freshness.py", [
+        ("replace", "results/external.json", '"engine_digest": "', '"engine_digest": "0')]),
     ("scripts/render_hero.py", [
         ("replace", "results/eval.json", '"score": 14.8', '"score": 15.8')]),
     # A document that quotes a result file: the number moves, the document does not.
