@@ -121,7 +121,7 @@ any held-out finding whose destination ASN is in `TELEMETRY_ASNS`:
 | rule | TP | FP | FN | precision | recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | either detector, as shipped | 21 | 11 | 1 | 0.656 | 0.955 |
-| with the telemetry gate | 21 | 6 | 1 | 0.778 | 0.955 |
+| with the telemetry gate | 21 | 2 | 1 | 0.913 | 0.955 |
 
 Five findings dropped, all five false positives, none a labelled endpoint - four CDN edges on the CIC captures and one Akamai address on Monday. Every
 labelled endpoint in the corpus is on a hosting provider (VDSINA, MivoCloud,

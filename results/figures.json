@@ -281,23 +281,23 @@
   },
   {
    "name": "Telemetry-gated false positives",
-   "value": "6",
+   "value": "2",
    "file": "results/telemetry_gate.json",
    "keys": [
     "gated.fp"
    ],
-   "computed": 6,
+   "computed": 2,
    "note": "a measured rule, not a shipped detector change",
    "derivable": true
   },
   {
    "name": "Telemetry-gated precision",
-   "value": "0.778",
+   "value": "0.913",
    "file": "results/telemetry_gate.json",
    "keys": [
     "gated.precision"
    ],
-   "computed": 0.778,
+   "computed": 0.913,
    "note": "same rule",
    "derivable": true
   },

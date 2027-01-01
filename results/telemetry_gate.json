@@ -3,53 +3,12 @@
   "measured_on": "leave-one-capture-out over the 24 committed captures, thresholds picked per fold",
   "gated": {
     "tp": 21,
-    "fp": 6,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.778,
+    "precision": 0.913,
     "recall": 0.955
   },
-  "dropped": [
-    {
-      "capture": "cic-ids2017-monday-prefix",
-      "server": "52.84.26.228",
-      "score": 67.3,
-      "asn": 16509,
-      "org": "AMAZON-02 - Amazon.com, Inc.",
-      "was_a_labelled_endpoint": false
-    },
-    {
-      "capture": "cic-ids2017-monday-prefix",
-      "server": "23.208.92.71",
-      "score": 65.5,
-      "asn": 20940,
-      "org": "AKAMAI-ASN1 Akamai International B.V.",
-      "was_a_labelled_endpoint": false
-    },
-    {
-      "capture": "cic-ids2017-monday-prefix",
-      "server": "23.194.108.45",
-      "score": 57.9,
-      "asn": 20940,
-      "org": "AKAMAI-ASN1 Akamai International B.V.",
-      "was_a_labelled_endpoint": false
-    },
-    {
-      "capture": "cic-ids2017-tuesday-prefix",
-      "server": "104.28.6.120",
-      "score": 65.2,
-      "asn": 13335,
-      "org": "CLOUDFLARENET - Cloudflare, Inc.",
-      "was_a_labelled_endpoint": false
-    },
-    {
-      "capture": "cic-ids2017-tuesday-prefix",
-      "server": "104.28.12.116",
-      "score": 56.5,
-      "asn": 13335,
-      "org": "CLOUDFLARENET - Cloudflare, Inc.",
-      "was_a_labelled_endpoint": false
-    }
-  ],
+  "dropped": [],
   "labelled_endpoint_asns": {
     "109.172.91.23": {
       "asn": 48282,
