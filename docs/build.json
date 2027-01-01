@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T23:38:57Z",
+ "built": "2027-01-01T23:51:03Z",
  "built_from": "the published commit",
- "commit": "6c920c4444d37213a5d8d2ce2a71eb7ee40b2951",
- "html_sha256": "e1893af6ec1fd3cbfc8927735d1148ad8904fb349c4a002d580a479288e628bf",
+ "commit": "401eb429bc8f8e46229833c8235700a7ab9ffd66",
+ "html_sha256": "5c584f477b68d51c53c55c499a752c4afa900922b66fd2a0e8223e609afc77b7",
  "pages": {
-  "docs/demo/index.html": "7e123efec9ebcce4c9691c75fcd9677091838fff080e7135eaaa4b3b47f987af",
-  "docs/facts.html": "49946e5c844c09f9c6f12060532ebcb44a17445ed97a6e468bead35b7139d1cc",
-  "docs/index.html": "e1893af6ec1fd3cbfc8927735d1148ad8904fb349c4a002d580a479288e628bf"
+  "docs/demo/index.html": "0df38e1b9839365d2316c0ebefef6c31ac255b3468b48d51fbaca507be360c0b",
+  "docs/facts.html": "4685ad35b9f4b3dac32bdc868ac8871bc375a69f03e36d4629a6575175f6203c",
+  "docs/index.html": "5c584f477b68d51c53c55c499a752c4afa900922b66fd2a0e8223e609afc77b7"
  },
- "short": "6c920c4",
+ "short": "401eb42",
  "subject": "measure the slow-beat shape, and leave the decision open"
 }
