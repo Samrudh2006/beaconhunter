@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:26:20Z",
+ "built": "2027-01-01T08:36:34Z",
  "built_from": "the published commit",
- "commit": "c2fd72ff90f151e32524322bd817a58835d2ac4b",
- "html_sha256": "ba57fdc0fe86fa7192d3fd01b28c223ec137cf9cf78b47c6807d9f81705971ed",
+ "commit": "57f59873be8106b86fd095b1b79e7376341c78ed",
+ "html_sha256": "60544ed57ddbb4a456230c2f23ed69790a99721c79b59af79a6736abdad6c130",
  "pages": {
-  "docs/demo/index.html": "33a310da2f9519d0716c8c74193ce0b4948749eb0af208242ab00e0b3b410795",
-  "docs/facts.html": "5d4a0cb286ba518560e699e3b3c0e2991af402f6bf923e078a62e381a7baab3a",
-  "docs/index.html": "ba57fdc0fe86fa7192d3fd01b28c223ec137cf9cf78b47c6807d9f81705971ed"
+  "docs/demo/index.html": "06c8a8b093587daef3840f49e9b55ad7b7e59f565b547de15b1a753869a46c3e",
+  "docs/facts.html": "08622d99e52a8fc8d2ffe2b20ca0999decaeeaaee662813e83efcb43bc842bb1",
+  "docs/index.html": "60544ed57ddbb4a456230c2f23ed69790a99721c79b59af79a6736abdad6c130"
  },
- "short": "c2fd72f",
- "subject": "publish the precision the fix produced, and stop Jekyll eating underscore paths"
+ "short": "57f5987",
+ "subject": "throughput: re-measure after the engine change, as host B's replacement"
 }
