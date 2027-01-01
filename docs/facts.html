@@ -165,7 +165,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
       <li>On 5 external captures the tool finds 4 of 15 published names. A detector built on timing and session structure cannot reach one-shot payload delivery.</li>
       <li>The three negative captures are publisher traces, not a representative sample of clean workstation traffic; an unmatched flow is a candidate, not proof it is benign.</li>
       <li>The folds separate captures, not campaigns, endpoints or malware families; related activity can stay in the training folds.</li>
-      <li>The archived summary holds at most 12 beacon and 6 session candidates per capture, so the replay checks threshold selection, not the full candidate population.</li>
+      <li>The archived summary holds at most 40 beacon and 12 session candidates per capture, and the cap is proved never to reach a score the replay can see: on the worst capture, 7 beacon candidates score at or above the lowest threshold the replay scans (40) against a cap of 40, and 3 session candidates against a cap of 12. <code>scripts/check_candidate_cap.py</code> recomputes that for every capture and fails if a cap ever cuts into them.</li>
       <li>JA3 alone is unstable: Chrome permutes TLS extension order, giving 20 distinct JA3s from 161 ClientHellos where JA4 gives 9.</li>
 </ul>
 

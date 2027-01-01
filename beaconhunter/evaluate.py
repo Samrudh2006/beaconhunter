@@ -71,6 +71,14 @@ def digest(path: str | None) -> str | None:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# How many candidates of each detector the archived summary keeps per capture. The
+# replay in scripts/holdout.py reads that archive, so a cap that cuts into the scores
+# a threshold can see would make the held-out figures a measurement of the cap rather
+# than of the detector. scripts/check_candidate_cap.py proves the cut never reaches
+# them, and reads these two numbers rather than keeping its own copy.
+BEACON_ARCHIVE_CAP = 40
+SESSION_ARCHIVE_CAP = 12
+
 
 def _name(path: str | None) -> str | None:
     """Repository-relative path, so a committed result stays readable."""
@@ -382,14 +390,14 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                         "is_c2": any(b["server"] == c["ip"] and c.get("port") in (None, b["server_port"])
                                      for c in cap.get("c2", [])),
                     }
-                    for b in cap.get("result", {}).get("beacons", [])[:40]
+                    for b in cap.get("result", {}).get("beacons", [])[:BEACON_ARCHIVE_CAP]
                 ],
                 "sessions": [
                     {"server": x["server"], "port": x["server_port"], "score": x["score"],
                      "packets": x["packets"], "duration_s": x["duration_s"],
                      "is_c2": any(x["server"] == c["ip"] and c.get("port") in (None, x["server_port"])
                                   for c in cap.get("c2", []))}
-                    for x in cap.get("result", {}).get("sessions", [])[:12]
+                    for x in cap.get("result", {}).get("sessions", [])[:SESSION_ARCHIVE_CAP]
                 ],
                 "dns_top": cap.get("result", {}).get("dns_tunnels", [])[:3],
                 "tunnel_domain": cap.get("tunnel_domain"),

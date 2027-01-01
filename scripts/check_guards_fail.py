@@ -246,6 +246,13 @@ CASES = [
     # The console's tab rule, made to open on the default tab whatever the capture holds: the
     # guard exists because a capture with findings opened on a tab that had none. The mutation is
     # a line of JavaScript, so there is no value for the source to carry by accident.
+    # A cap that cuts into the scores the held-out replay can see. The mutation shrinks the
+    # beacon cap below the worst capture's count at the lowest scanned threshold, which is the
+    # fault the guard exists to catch: an endpoint above the threshold ranked below the cut
+    # would be published as a miss the detector never had a chance at.
+    ("scripts/check_candidate_cap.py", [
+        ("replace", "beaconhunter/evaluate.py",
+         "BEACON_ARCHIVE_CAP = 40", "BEACON_ARCHIVE_CAP = 5")]),
     ("scripts/check_console_tabs.py", [
         ("replace", "beaconhunter/web/tabs.js",
          "    if ((counts[TAB_ORDER[i]] || 0) > 0) return TAB_ORDER[i];",
