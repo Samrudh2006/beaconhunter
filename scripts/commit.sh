@@ -36,6 +36,17 @@ if ! python3 scripts/check_commit_identity.py --staged-identity; then
 fi
 
 # 2. Nothing staged that git would silently leave out.
+#    First make the staging true: git add skips a file whose stat the index remembers (this box
+#    sets core.checkStat=false) and skips an assume-unchanged path whatever its bytes are, so
+#    check_staged can refuse work the lane did stage - and a lane refused here commits by hand.
+#    index_repair compares the index blob with the hash of the bytes on disk and stages what
+#    differs, so a refusal below means the repair failed, not that the lane should retry.
+if [ -f scripts/index_repair.py ]; then
+  if ! python3 scripts/index_repair.py; then
+    echo "refusing to commit: the index could not be made to carry the working tree" >&2
+    exit 1
+  fi
+fi
 if [ -f scripts/check_staged.py ]; then
   if ! python3 scripts/check_staged.py --intends-all; then
     echo "refusing to commit: the index does not match the working tree" >&2
