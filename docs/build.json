@@ -2,11 +2,11 @@
  "built": "2027-01-01T13:06:21Z",
  "built_from": "the published commit",
  "commit": "6c689d7776bb35848319a9007d0990ff91e5d05b",
- "html_sha256": "f8bdfb3a2fe3fc3c536df832792a68fdeb8d4a15ab7a6a1deca3704ba3f59b3a",
+ "html_sha256": "049285384283e5c9db94924c07f6e7db567b7eab2df097b795e5406d0e992956",
  "pages": {
   "docs/demo/index.html": "c0524c81d2b373319dd8ad29cacb3dbdb72f7962596a1820c14aa903e5b4093c",
   "docs/facts.html": "0cf0f65ea4119ab2f36b0f33edded5e7fa5135e8a9df3d49fcb2c267ad26265d",
-  "docs/index.html": "f8bdfb3a2fe3fc3c536df832792a68fdeb8d4a15ab7a6a1deca3704ba3f59b3a"
+  "docs/index.html": "049285384283e5c9db94924c07f6e7db567b7eab2df097b795e5406d0e992956"
  },
  "short": "6c689d7",
  "subject": "design: the WebGL hero, drawn from the results and measured with the context refused"
