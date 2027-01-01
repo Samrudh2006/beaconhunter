@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T16:07:47Z",
+ "built": "2027-01-01T16:13:14Z",
  "built_from": "the published commit",
- "commit": "e5638507c3ba5b716b43c99464b462436bc7dad7",
- "html_sha256": "0060db8ffd66d6193f367f052c480a0c9e200bee10c873dd71a10a97b231c211",
+ "commit": "a12cc3039db61ee75394934435828bfc80da96a7",
+ "html_sha256": "d0c7bbe7fbb4dc0b717da918e1094885b4ef6f73720877fc920cc0c771f0f106",
  "pages": {
-  "docs/demo/index.html": "598224ef0a8383d82721fc738fae11b6735a2d10ed3b3159338ff3c778b4c727",
-  "docs/facts.html": "44e5ad7b97eadc8724460e87889273e91825fee02d93ee38dd0c436ab274caa0",
-  "docs/index.html": "0060db8ffd66d6193f367f052c480a0c9e200bee10c873dd71a10a97b231c211"
+  "docs/demo/index.html": "612356d70871148e2da84c7867f6362637f847fb4344673e738d4d82bb6588e0",
+  "docs/facts.html": "39d78ed786a560b4a3dbcec3acf4b8131a5b96d38de0b39cba3123c479f0d395",
+  "docs/index.html": "d0c7bbe7fbb4dc0b717da918e1094885b4ef6f73720877fc920cc0c771f0f106"
  },
- "short": "e563850",
- "subject": "external rows name the engine that measured them, and a guard says when it moves"
+ "short": "a12cc30",
+ "subject": "llms: regenerate after the external rows gained their engine digest"
 }
