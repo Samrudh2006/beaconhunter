@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:50:10Z",
+ "built": "2027-01-01T13:06:21Z",
  "built_from": "the published commit",
- "commit": "b61544d81cedcef8559cb46cb13c0cec12f6e931",
- "html_sha256": "6554a466092cd29af83c3f4d12f9013656431e870a220e40ab5f1e600c75644c",
+ "commit": "6c689d7776bb35848319a9007d0990ff91e5d05b",
+ "html_sha256": "05f40b5e867b35e57bfaab3ba255d83a203c7f1053be6b6586fcb6507536c5c6",
  "pages": {
-  "docs/demo/index.html": "584ca1edd26ef7f3490587b856499d73513422912af0f7d1136af5fa9eb680b7",
-  "docs/facts.html": "450932a6d1e2f966f0bc86208f55554d4282c03805e86115fbabbd94c38a771f",
-  "docs/index.html": "6554a466092cd29af83c3f4d12f9013656431e870a220e40ab5f1e600c75644c"
+  "docs/demo/index.html": "c0524c81d2b373319dd8ad29cacb3dbdb72f7962596a1820c14aa903e5b4093c",
+  "docs/facts.html": "0cf0f65ea4119ab2f36b0f33edded5e7fa5135e8a9df3d49fcb2c267ad26265d",
+  "docs/index.html": "05f40b5e867b35e57bfaab3ba255d83a203c7f1053be6b6586fcb6507536c5c6"
  },
- "short": "b61544d",
- "subject": "design: build the twelve-track grid with named spans on the landing page"
+ "short": "6c689d7",
+ "subject": "design: the WebGL hero, drawn from the results and measured with the context refused"
 }
