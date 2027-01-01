@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T07:54:50Z",
+ "built": "2027-01-01T08:05:54Z",
  "built_from": "the published commit",
- "commit": "3f4280cdf7f1bc3ef4124bad8cc7b9f3cf979a9a",
- "html_sha256": "3a1adfd04dd7f9f1f95bcd3edbd8cb02f00760a9302f1d51574fafa861a5c66a",
+ "commit": "b5a8dddb098a4a8717b64127550dd63ba609e8e8",
+ "html_sha256": "f8457011078b8d246a7eb2618988cda2ea4d19fb1b3705437f4b5f154853a7c4",
  "pages": {
-  "docs/demo/index.html": "4248fb87566ce85c2d3054d46b8ae32b1b57ec25f1abfca7dcde9ec7be9a2c64",
-  "docs/facts.html": "95d580e2ba84431b0a66f1b578efa39c16f18915d007552e33ba639d9046a8e7",
-  "docs/index.html": "3a1adfd04dd7f9f1f95bcd3edbd8cb02f00760a9302f1d51574fafa861a5c66a"
+  "docs/demo/index.html": "20a5da6731abc310e0eab5d92d858d8e29e8fbaf8e9424cb9dd18457ffc460bd",
+  "docs/facts.html": "fdcbd941ecee9b0f56f40e7c69e9988706c4fe465a7a11134502714995c9b764",
+  "docs/index.html": "f8457011078b8d246a7eb2618988cda2ea4d19fb1b3705437f4b5f154853a7c4"
  },
- "short": "3f4280c",
- "subject": "demo: rebuild the bundle and the facts page for quic_crypto"
+ "short": "b5a8ddd",
+ "subject": "design: measure the three items the standard names, and record the before row"
 }
