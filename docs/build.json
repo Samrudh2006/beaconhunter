@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:08:28Z",
+ "built": "2027-01-01T10:16:59Z",
  "built_from": "the published commit",
- "commit": "8de92bfa5841a118ff9a8bfaf806dca6d4bd5416",
- "html_sha256": "5838b92ba0e5377e5d0777df01a69644262e9482279d8de1e58bf92ed283ae2e",
+ "commit": "5910118cb75ea3877840a0b5a93760de237aba22",
+ "html_sha256": "98667db0837b875337c2d74ad7c168fbb3f8ac9dd06f357f652ddb1f986b9489",
  "pages": {
-  "docs/demo/index.html": "f8bec71c164e80e90c77f5b68b88dbe7bbc82a285389ea195301e53ee87537ff",
-  "docs/facts.html": "d3164dc391470de6ada61e160367b1c12b0d3964689c7c8ea74da9a186041240",
-  "docs/index.html": "5838b92ba0e5377e5d0777df01a69644262e9482279d8de1e58bf92ed283ae2e"
+  "docs/demo/index.html": "6e5a05f32c73b894670c954d5f45ec76465c3397caeffb50aa46df159986914d",
+  "docs/facts.html": "b40d2c2084e45660acb362d546363a092932d70f598716bb1c6231a924f2efed",
+  "docs/index.html": "98667db0837b875337c2d74ad7c168fbb3f8ac9dd06f357f652ddb1f986b9489"
  },
- "short": "8de92bf",
- "subject": "write down the second half of the rule: a test that recomputes the value tests the formula"
+ "short": "5910118",
+ "subject": "RITA: one measured column and a stated gap, not a symmetric table"
 }
