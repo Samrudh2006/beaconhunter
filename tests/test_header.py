@@ -34,8 +34,11 @@ class HeaderTest(unittest.TestCase):
         with open(os.path.join(ROOT, "results", "eval.json"), encoding="utf-8") as fh:
             combined = json.load(fh)["combined"]
         values = header.figures()
-        self.assertEqual(values["precision"],
-                         "%.3f" % (combined["tp"] / (combined["tp"] + combined["fp"])))
+        # The stored figure, not arithmetic on the counts: tp/(tp+fp) is the benign-asserted
+        # denominator now that ambiguous flows are held separately, and the header draws the
+        # published strict precision. This assertion used to demand the recomputation, which is
+        # how the test kept the defect alive after the header was fixed.
+        self.assertEqual(values["precision"], "%.3f" % combined["precision"])
         self.assertEqual(values["recall"],
                          "%.3f" % (combined["tp"] / (combined["tp"] + combined["fn"])))
         self.assertEqual(values["detected"], combined["captures_detected"])
