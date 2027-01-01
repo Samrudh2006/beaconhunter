@@ -256,6 +256,13 @@ def main(argv: list[str]) -> int:
                             "that are in no commit"
                             % (BUILD_JSON, path, str(digest)[:12], named[:7], examined))
                     for path in sorted((have.get("pages") or {})):
+                        # If the record's digest is the blob at HEAD, the record describes exactly
+                        # these bytes and nothing can have changed after it: the diff below has
+                        # nothing to add, and for a generated page - whose content moves when a
+                        # result file is added, without moving the published commit - it would
+                        # otherwise refuse a record that is true.
+                        if blob_sha256(path, "HEAD") == str((have.get("pages") or {})[path]):
+                            continue
                         if os.path.basename(path) == os.path.basename(BUILD_JSON):
                             continue
                         diff = subprocess.run(["git", "-C", ROOT, "diff", "-U0", named, "HEAD",
