@@ -73,7 +73,12 @@ class TheCommittedCorpus(unittest.TestCase):
         # been re-scored, so a file without provenance is now a file that was written by
         # something other than `beaconhunter eval`, which is the thing worth failing on.
         paths = sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json")))
-        self.assertEqual(len(paths), 24, "the committed corpus is 24 captures")
+        # Derived, not typed: the corpus size is a measured value, and a test that carries its
+        # own copy of it fails on the next capture for a reason that is not a defect.
+        with open(os.path.join(ROOT, "results", "eval.json"), encoding="utf-8") as fh:
+            expected = len(json.load(fh)["captures"])
+        self.assertEqual(len(paths), expected,
+                         "the committed corpus is %d captures" % expected)
         for path in paths:
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh) or {}
