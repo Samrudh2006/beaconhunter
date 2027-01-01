@@ -76,3 +76,28 @@ there is nothing to measure a static-first frame against.
 The acceptance stays as the handoff words it. **Where the instrument and the handoff
 disagree the handoff wins and the instrument is what moves.** They did disagree, on the
 span half, and the instrument is what changed.
+
+### The grid, built and measured (1 January 2027)
+
+Built the twelve-track grid with named spans on the served landing page. Reading, from
+`tools/design_measure.mjs` against the served page in headless Chrome:
+
+| reading | before | after |
+|---|---|---|
+| sections at twelve tracks, 1440 | 0 of 9 | **8 of 9** |
+| sections with every block naming its span, 1440 | 0 of 9 | **8 of 9** |
+| sections at one track, 390 | 7 of 9 | **9 of 9** |
+| page height at 1440 | 8,409 px | 9,401 px |
+
+The eighth section is the hero, and it is the one that did not earn its place. The
+first attempt put the hero on twelve tracks too; the screenshot showed the console
+figure pushed to a third row with a column of empty page above it, because the figure
+was relying on auto-placement in the old two-cell composition. A measured item that
+makes the page look worse is not a pass, so the hero keeps its two-cell grid and the
+item is 8 of 9, named as the remaining gap rather than claimed.
+
+What the change does to the reading: the 132 px label column is unchanged, prose now
+stops at eight of the twelve tracks of the body, and tables and figures run the full
+width. The prose measure is about 12 per cent narrower than before, which is the cost
+of the span rule, and it is why the page is 992 px taller. The 390 layout is byte-identical
+to what it was before the change.

@@ -238,6 +238,36 @@ section.stats{display:flex;flex-wrap:wrap}
 /* the hero's two cells end on the same line; the figure fills its cell and the
    screenshot crops from the top rather than leaving 88 px of nothing beside the copy */
 .hero{align-items:start}
+/* The grid item, from soc-suite's land-gate handoff at e94967e: every section is twelve
+   resolved tracks at 1440 and one at 390, and each block names its span, so tables run full
+   width while prose stops at eight columns. The reading column stays 132px - the item asks for
+   spans on top of the layout, not for a different reading measure - so the first track is the
+   label and the other eleven share the rest, and the body is itself a twelve-track grid where
+   prose takes eight and tables and figures take all twelve. Every block names its span: no
+   wildcard rule and no !important collapse. */
+@media(min-width:821px){
+  section:not(.hero):not(.stats){grid-template-columns:132px repeat(11,minmax(0,1fr))}
+  section:not(.hero):not(.stats) > .rtype{grid-column:1 / span 1}
+  section:not(.hero):not(.stats) > div:not(.rtype){grid-column:2 / span 11;
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;align-content:start}
+  section:not(.hero):not(.stats) > div:not(.rtype) > p,
+  section:not(.hero):not(.stats) > div:not(.rtype) > h2,
+  section:not(.hero):not(.stats) > div:not(.rtype) > ol,
+  section:not(.hero):not(.stats) > div:not(.rtype) > ul,
+  section:not(.hero):not(.stats) > div:not(.rtype) > pre,
+  section:not(.hero):not(.stats) > div:not(.rtype) > .declared-numbers,
+  section:not(.hero):not(.stats) > div:not(.rtype) > .cta-note{grid-column:1 / span 8}
+  section:not(.hero):not(.stats) > div:not(.rtype) > table,
+  section:not(.hero):not(.stats) > div:not(.rtype) > figure,
+  section:not(.hero):not(.stats) > div:not(.rtype) > .mech-hud{grid-column:1 / -1}
+  section.stats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:0}
+  section.stats > .stat{grid-column:span 3;flex:none}
+}
+@media(max-width:820px){
+  /* the same two sections, one track, so the item's "one at 390" holds for every section */
+  section.hero,section.stats{display:grid;grid-template-columns:minmax(0,1fr);column-gap:0}
+}
+}
 </style><meta name="beaconhunter-data" content="res-b8c7e528457f">
 <meta name="build" content="3cefa9196b7fd20483903fde575622cc80e9460f">
 </head>
