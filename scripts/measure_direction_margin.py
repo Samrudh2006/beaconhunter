@@ -91,6 +91,9 @@ def rows():
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="write results/direction_margin.json")
+    ap.add_argument("--check", action="store_true",
+                    help="write nothing and exit 1 when the committed file is not what this "
+                         "would write; the sweep runs this form")
     args = ap.parse_args()
 
     weight = term_weight()
@@ -113,6 +116,22 @@ def main() -> int:
                  "figure can be reconciled with the code."),
     }
     text = json.dumps(body, indent=1, sort_keys=True) + "\n"
+    if args.check:
+        path = os.path.join(ROOT, "results", "direction_margin.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                committed = fh.read()
+        except OSError:
+            print("FAIL results/direction_margin.json is missing, so the limit it backs cannot be "
+                  "checked: run python3 scripts/measure_direction_margin.py --write")
+            return 1
+        if committed != text:
+            print("FAIL results/direction_margin.json is not what this script produces from the "
+                  "committed results: run python3 scripts/measure_direction_margin.py --write")
+            return 1
+        print("results/direction_margin.json matches the committed results (%d row(s), %d host(s))"
+              % (len(found), len(hosts)))
+        return 0
     if args.write:
         with open(os.path.join(ROOT, "results", "direction_margin.json"), "w", encoding="utf-8") as fh:
             fh.write(text)

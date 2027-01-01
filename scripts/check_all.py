@@ -37,6 +37,19 @@ def _python_files(pattern: str) -> list:
     return sorted(found)
 
 
+def _name_to(path: str, name: str) -> None:
+    """Append one guard name to a landing gate's list, if this run was given one.
+
+    The gate reads these files rather than splitting this output on whitespace: a name recovered
+    from a sentence is a name that will one day be the wrong word, and a gate that took "the"
+    for a guard deferred a failing suite.
+    """
+    if not path:
+        return
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(name + "\n")
+
+
 def _run(path: str, *extra: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, path] + list(extra), cwd=ROOT,
                           capture_output=True, text=True)
@@ -129,6 +142,10 @@ def guards() -> list:
         # The declaration measurement re-runs and compares itself to results/declared.json; the
         # page quotes its numbers and its digest, and until this line nothing ran it.
         ("measure_declared.py", ["--check"]),
+        # The direction margin backs a sentence in the README's limits section, and it had no
+        # refusing form at all: a --write and nothing else, so a stale file could land and no
+        # sweep would notice. check_generator_checks.py is what found it.
+        ("measure_direction_margin.py", ["--check"]),
         # The shared SVG check reads HEAD, so a picture's numbers are checked as the
         # commit states them; docs/svg-claims.json names the figures it draws.
         ("check_svg_claims.py", ["--repo", "."]),
@@ -239,7 +256,9 @@ def _tree_state() -> str:
 
 
 def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = False,
-            profile: str = "full") -> int:
+            profile: str = "full", failed_path: str | None = None,
+            undecided_path: str | None = None, only: str | None = None,
+            no_suite: bool = False) -> int:
     failures = 0
     ran = 0
     skipped: list[tuple[str, str]] = []
@@ -281,6 +300,15 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     for problem in register:
         failures += 1
         print("FAIL " + problem, file=sys.stderr)
+    wanted = None
+    if only:
+        wanted = {part.strip() for part in only.split(",") if part.strip()}
+        every = [(path, extra) for path, extra in every
+                 if os.path.relpath(path, ROOT) in wanted or os.path.basename(path) in wanted]
+        if not every:
+            print("FAIL --only named no guard in this tree: %s" % only, file=sys.stderr)
+            _name_to(failed_path, "--only named no guard")
+            return 1
     for path, extra in every:
         name = os.path.relpath(path, ROOT)
         if name in excluded:
@@ -299,6 +327,10 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
         skip = skip_reason(result)
         if skip:
             skipped.append((name, skip))
+            # A guard that could not decide has not passed. The sweep still continues - one
+            # undecided guard should not hide the rest - but the landing gate is told the name,
+            # and at that gate it refuses unless the lane has declared it in land_skip.json.
+            _name_to(undecided_path, name)
             # A guard that needs a browser cannot decide on a box without one. It says so
             # rather than claiming a pass, and it is not counted as one: a sweep that
             # counted it would report more guards than it actually examined.
@@ -308,6 +340,7 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
         if result.returncode != 0:
             failures += 1
             record("fail", name)
+            _name_to(failed_path, name)
             print("FAIL %s" % name, file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
@@ -319,12 +352,17 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
         if verbose:
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
+    if no_suite:
+        print("ok   the test suite  skipped by --no-suite, so this run proves the guards and "
+              "nothing about the suite")
+        return 0 if failures == 0 else 1
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
     unittest_ran = re.search(r"Ran (\d+) test", tests.stderr or "")
     unittest_count = int(unittest_ran.group(1)) if unittest_ran else 0
     if tests.returncode != 0:
         failures += 1
+        _name_to(failed_path, "the test suite")
         print("FAIL the test suite", file=sys.stderr)
         for line in (tests.stderr or tests.stdout).strip().splitlines()[-8:]:
             print("     " + line, file=sys.stderr)
@@ -340,6 +378,7 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
               file=sys.stderr)
     elif pytest_seen > unittest_count:
         failures += 1
+        _name_to(failed_path, "the test suite")
         print("FAIL %d test(s) pytest collects are invisible to unittest, the runner CI uses"
               % (pytest_seen - unittest_count), file=sys.stderr)
     else:
@@ -527,13 +566,26 @@ def main(argv=None) -> int:
                         help="record each guard as it passes, so a killed run can be resumed")
     parser.add_argument("--profile", default="full", choices=sorted(PROFILES),
                         help="which environment this run is standing in: full (local) or ci")
+    parser.add_argument("--only", default=None,
+                        help="run only these guards, comma separated; the suite still runs unless "
+                             "--no-suite is given. For a landing gate's selftest, which has to "
+                             "prove the refusal path in a minute rather than in five")
+    parser.add_argument("--no-suite", action="store_true",
+                        help="skip the test suite; only meaningful beside --only")
+    parser.add_argument("--failed-file", metavar="PATH", default=None,
+                        help="write the names of the guards that failed to this file, one per "
+                             "line, so a landing gate reads names instead of parsing this output")
+    parser.add_argument("--undecided-file", metavar="PATH", default=None,
+                        help="write the names of the guards that could not decide to this file: "
+                             "at a landing gate a guard that could not run has not passed")
     parser.add_argument("--resume", action="store_true",
                         help="skip the guards this run's state file already records as green")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
     return run_all(verbose=not args.quiet, state_path=args.state, resume=args.resume,
-                   profile=args.profile)
+                   profile=args.profile, failed_path=args.failed_file,
+                   undecided_path=args.undecided_file, only=args.only, no_suite=args.no_suite)
 
 
 if __name__ == "__main__":

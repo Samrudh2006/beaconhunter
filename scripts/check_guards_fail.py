@@ -79,6 +79,12 @@ CASES = [
     # names the value FoxIO publishes.
     # The header names hashed as the client wrote them. Lower-casing them is the mistake that
     # looks right - it is what a header lookup usually does - and the vector's hash changes.
+    # A generator whose refusing form the gate stopped running. This is the shape of the four
+    # reds across three lanes in one night: the file is generated, the generator is a hand-run
+    # step, and nothing in the sweep refuses a stale one.
+    ("scripts/check_generator_checks.py", [
+        ("replace", "scripts/check_all.py", '("measure_direction_margin.py", ["--check"]),',
+         '("measure_direction_margin.py", []),')]),
     ("scripts/check_ja4h_vector.py", [
         ("replace", "beaconhunter/ja4.py", 'header_hash = (hashlib.sha256(",".join(names).encode()).hexdigest()[:12]',
          'header_hash = (hashlib.sha256(",".join(n.lower() for n in names).encode()).hexdigest()[:12]')]),

@@ -1,0 +1,35 @@
+{
+ "_note": "beaconhunter's landing settings. The gate runs in the working tree by default; --shallow runs it in a depth-1 clone with the landing applied, the way CI checks the tree out. The gate command carries {failed} and {undecided}, and scripts/check_all.py writes the guard names to those paths so this gate reads names rather than parsing prose. The push command is a script outside the tree because it reads the deploy token from the vault, and this file holds no credential.",
+ "gate": [
+  "python3",
+  "scripts/check_all.py",
+  "--profile",
+  "full",
+  "--failed-file",
+  "{failed}",
+  "--undecided-file",
+  "{undecided}"
+ ],
+ "skip": "scripts/land_skip.json",
+ "push": [
+  "bash",
+  "/workspace/bh-push.sh",
+  "{root}"
+ ],
+ "push_env": {},
+ "browser_guards": [
+  "scripts/check_route.py",
+  "scripts/check_declared_console.py"
+ ],
+ "hidden_binaries": [
+  "chromium",
+  "chromium-browser",
+  "google-chrome",
+  "google-chrome-stable",
+  "chrome",
+  "node",
+  "nodejs",
+  "npx"
+ ],
+ "env": {}
+}
