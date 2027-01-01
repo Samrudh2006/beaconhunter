@@ -1685,3 +1685,28 @@ class made that arithmetic 1.000 while the published precision stayed 0.913, the
 header was fixed and the test failed - a test that demanded the wrong
 computation does not merely miss the defect, it makes the defect permanent,
 because the fix no longer passes. It now asserts against `combined.precision`.
+
+## The slow beat: measured, and not shipped
+
+The corpus's only false negative is a shape the beacon detector has no floor for. The
+Matanbuchus endpoint 34.130.217.52 checks in nine times at a median gap of 184 s with a
+0.1% jitter, carries about 1.2 MB per check-in, and scores 36.2 against a cutoff of 55.
+The volume term cannot reward nine beats, and the burst shape cannot see them because its
+intervals are minutes rather than seconds.
+
+`scripts/measure_slow_beat.py` sweeps every committed capture for that shape - eight to
+twenty check-ins, at least 60 s apart, jitter at or under 1%, at least 20 bytes per event -
+and records what a floor of 58 would do. On the 25 captures: seven candidates match the
+shape, four would be flagged, and those four are the labelled Matanbuchus endpoint plus
+three unlabelled addresses in malware captures. None is in a benign capture, because every
+benign candidate with this timing is a single-packet UDP probe carrying a dozen bytes.
+
+It is not shipped, and the reason is the price rather than the mechanism. Lifting those
+four takes the corpus from 21 true positives and 1 miss to 22 and none, which is recall
+1.000; it also takes the ambiguous count from 2 to 4, and the published precision from
+0.913 to 0.846, because a flag on an unlabelled address counts as false however plausible
+the address is. That is a product decision about what this tool is for - every labelled
+endpoint found, or the higher precision - and it belongs to the owner, not to a passing
+commit. `results/slow_beat_rule.json` holds the sweep so the decision can be made against
+measured numbers rather than an argument.
+
