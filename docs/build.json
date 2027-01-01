@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T19:53:05Z",
+ "built": "2027-01-01T20:09:07Z",
  "built_from": "the published commit",
- "commit": "ca33b2ea68c7d37f6cf2ebc6a3f87535daafe6c5",
- "html_sha256": "5cb673f9b916f566607b20ebdf8ea2adfad1ced39ca66847b3f9a8040b85a2c9",
+ "commit": "7222c463676d76f38cb0173f0dc4543159a51c1f",
+ "html_sha256": "68ff72fc8c6394306585ad0a2267d1fd58b741154fe74a7248fe3a3ebc10e25b",
  "pages": {
-  "docs/demo/index.html": "292e96b0b7786cd318cc475818ce05a28017520bf70beac9f9e736afeb0250e9",
-  "docs/facts.html": "0cc020f8067bfb221948425b283f7d1de311a0e0ee73be9329d025a0947c5042",
-  "docs/index.html": "5cb673f9b916f566607b20ebdf8ea2adfad1ced39ca66847b3f9a8040b85a2c9"
+  "docs/demo/index.html": "50825a722af7a3ec7b5833298863d010896ff3b383b610226bff6e39defdeb7a",
+  "docs/facts.html": "496649ded9dc2fe16e3e3879b26e509e12fb6e8e4253b0bc356911fb901fb053",
+  "docs/index.html": "68ff72fc8c6394306585ad0a2267d1fd58b741154fe74a7248fe3a3ebc10e25b"
  },
- "short": "ca33b2e",
- "subject": "charts: the corpus size in the chart titles follows eval.json to 25"
+ "short": "7222c46",
+ "subject": "attack matrix: regenerated on the 25-capture evaluation"
 }
