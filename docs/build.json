@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:22:48Z",
+ "built": "2027-01-01T08:26:20Z",
  "built_from": "the published commit",
- "commit": "df0472feb37ea2806485181667b3f68232ac6fac",
- "html_sha256": "09d3854167974af7492ed23a78518ada5d4df73c0f873a5ff8ed956f9a4fe731",
+ "commit": "c2fd72ff90f151e32524322bd817a58835d2ac4b",
+ "html_sha256": "ba57fdc0fe86fa7192d3fd01b28c223ec137cf9cf78b47c6807d9f81705971ed",
  "pages": {
-  "docs/demo/index.html": "eeb2b9cbf662f4c38afb30ca92aafe1201b1d2fb218ba0513437a12c863a8eaf",
-  "docs/facts.html": "bcfe3bb07ed77d7cfd96987f17ccacfe24437958a8b76744dfcac9b67f7564c0",
-  "docs/index.html": "09d3854167974af7492ed23a78518ada5d4df73c0f873a5ff8ed956f9a4fe731"
+  "docs/demo/index.html": "33a310da2f9519d0716c8c74193ce0b4948749eb0af208242ab00e0b3b410795",
+  "docs/facts.html": "5d4a0cb286ba518560e699e3b3c0e2991af402f6bf923e078a62e381a7baab3a",
+  "docs/index.html": "ba57fdc0fe86fa7192d3fd01b28c223ec137cf9cf78b47c6807d9f81705971ed"
  },
- "short": "df0472f",
- "subject": "precision: a single HTTP fetch is not a check-in schedule"
+ "short": "c2fd72f",
+ "subject": "publish the precision the fix produced, and stop Jekyll eating underscore paths"
 }
