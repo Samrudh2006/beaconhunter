@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T22:12:23Z",
+ "built": "2027-01-01T23:38:57Z",
  "built_from": "the published commit",
- "commit": "bd946df66586bd31beab83c552139196696f0198",
- "html_sha256": "ae5ae296b8bc57c05bb76716f9e3aec2239091a6d3500563148a88e0130db1fd",
+ "commit": "6c920c4444d37213a5d8d2ce2a71eb7ee40b2951",
+ "html_sha256": "e1893af6ec1fd3cbfc8927735d1148ad8904fb349c4a002d580a479288e628bf",
  "pages": {
-  "docs/demo/index.html": "4b727f9f90aa548f34593291e0abfd14700ed67a6f51a26c9358eca31c63ad89",
-  "docs/facts.html": "fe0f20ae52657d245e1fd73f1f7c6658dcf433e959f4af77baa33b078d8727ec",
-  "docs/index.html": "ae5ae296b8bc57c05bb76716f9e3aec2239091a6d3500563148a88e0130db1fd"
+  "docs/demo/index.html": "7e123efec9ebcce4c9691c75fcd9677091838fff080e7135eaaa4b3b47f987af",
+  "docs/facts.html": "49946e5c844c09f9c6f12060532ebcb44a17445ed97a6e468bead35b7139d1cc",
+  "docs/index.html": "e1893af6ec1fd3cbfc8927735d1148ad8904fb349c4a002d580a479288e628bf"
  },
- "short": "bd946df",
- "subject": "llms: re-render the machine summary on the re-measured external rows"
+ "short": "6c920c4",
+ "subject": "measure the slow-beat shape, and leave the decision open"
 }
