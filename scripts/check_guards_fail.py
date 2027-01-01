@@ -257,6 +257,11 @@ CASES = [
     # beacon cap below the worst capture's count at the lowest scanned threshold, which is the
     # fault the guard exists to catch: an endpoint above the threshold ranked below the cut
     # would be published as a miss the detector never had a chance at.
+    # The slow-beat sweep's own check: a stored sweep that no longer matches a fresh one is
+    # a decision recorded against numbers the tree does not produce. The field is set rather
+    # than a literal replaced, so the case cannot rot when the sweep's counts change.
+    ("scripts/measure_slow_beat.py", [
+        ("json_field", "results/slow_beat_rule.json", "would_be_flagged", 99)]),
     ("scripts/check_candidate_cap.py", [
         ("replace", "beaconhunter/evaluate.py",
          "BEACON_ARCHIVE_CAP = 40", "BEACON_ARCHIVE_CAP = 5")]),
