@@ -57,6 +57,21 @@ class BuildStampTest(unittest.TestCase):
         self.assertEqual(code, 0, buffer.getvalue())
         self.assertIn("cannot be checked in a shallow clone", buffer.getvalue())
 
+    def test_a_digest_is_resolved_to_a_blob_in_the_history(self):
+        # A record can describe bytes no commit contains: a stamp written over an edit that is
+        # still in the working tree matches that tree and passes every comparison with it. The
+        # digest therefore has to be a blob at the named commit, or at a later commit whose only
+        # change to the page since then is the stamp - which is the stamp commit, because a page
+        # that bakes its label in cannot contain the label of the commit that contains it.
+        named = stamp_build.published_commit()[0]
+        page = stamp_build.PAGES[0]
+        absent, examined = stamp_build.digest_commit(page, "0" * 64, named)
+        self.assertEqual(absent, "", "a digest no blob carries resolved to a commit")
+        self.assertGreater(examined, 0, "the resolution examined no commit")
+        commit, _ = stamp_build.digest_commit(page, stamp_build.sha256_of(page), named)
+        self.assertTrue(commit, "the page's own digest resolves to no commit")
+        self.assertEqual(stamp_build.blob_sha256(page, commit), stamp_build.sha256_of(page))
+
     def test_an_epoch_earlier_than_the_first_commit_is_refused(self):
         first = stamp_build.first_commit_time()
         self.assertGreater(first, 0, "this clone has no first commit to compare against")

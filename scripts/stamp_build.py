@@ -22,6 +22,16 @@ The hash is over the bytes exactly as served, read as bytes. A normalised hash (
 whitespace) gives a reader a false negative, and a check that fails on correct content teaches
 people to stop checking.
 
+Each hash is also resolved to a blob that is in the history, not only compared with the working
+tree. A tree comparison answers "does the file on disk hash to this", and a stamp written over
+an edit that was never committed hashes those bytes and matches it: the record then describes a
+page no commit contains, and a reader who fetches that commit cannot reproduce the hash. So the
+digest has to be the blob of the named commit, or of a later commit reachable from HEAD whose
+only change to that page since the named commit is the stamp. It is the second case in practice,
+because the label is inside the page's own bytes: a page that bakes its label in cannot contain
+the label of the commit that contains it. The record's own file is exempt, since it is the thing
+that would have to hash itself.
+
 SOURCE_DATE_EPOCH dates a build, never a measurement. This file is a build artefact, so it
 reads the epoch - but an epoch earlier than the repository's first commit is an environment
 leak rather than a date, so it is printed, named against that first commit, refused, and the
@@ -117,6 +127,28 @@ def sha256_of(path: str) -> str:
         return hashlib.sha256(handle.read()).hexdigest()
 
 
+def blob_sha256(path: str, commit: str) -> str:
+    """The hash of `path` as committed at `commit`, or "" when that commit has no such file."""
+    out = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", "%s:%s" % (commit, path)],
+                         capture_output=True)
+    return hashlib.sha256(out.stdout).hexdigest() if out.returncode == 0 else ""
+
+
+def digest_commit(path: str, digest: str, named: str) -> tuple:
+    """(commit, examined) - the first commit at or after `named` whose blob hashes to `digest`.
+
+    "" for the commit when none does, which is what a record of uncommitted bytes looks like.
+    The chain is the named commit and then, in order, the commits after it that touched the
+    path: the stamp commit is one of them, and nothing else should be.
+    """
+    chain = [named] + git("log", "--reverse", "--format=%H", "%s..HEAD" % named,
+                          "--", path).split()
+    for commit in chain:
+        if blob_sha256(path, commit) == digest:
+            return commit, len(chain)
+    return "", len(chain)
+
+
 def expected() -> dict:
     commit, subject = published_commit()
     date, source = built_date(commit)
@@ -140,6 +172,7 @@ def main(argv: list[str]) -> int:
         print("cannot decide: no git, or nothing published to name; the stamp is not checked here.")
         return 3
     problems = []
+    resolved: dict = {}
     for path in PAGES:
         full = os.path.join(ROOT, path)
         if not os.path.exists(full):
@@ -207,6 +240,21 @@ def main(argv: list[str]) -> int:
                     problems.append("%s names %s, which is not an ancestor of HEAD: the record is "
                                     "from another history" % (BUILD_JSON, named[:7]))
                 else:
+                    # Each digest has to be a blob this history contains. The comparisons above
+                    # are against the working tree, and a stamp written over an uncommitted edit
+                    # matches it while no commit holds those bytes.
+                    for path, digest in sorted((have.get("pages") or {}).items()):
+                        if os.path.basename(path) == os.path.basename(BUILD_JSON):
+                            continue  # the record's own file: it cannot hash itself
+                        commit, examined = digest_commit(path, str(digest), named)
+                        if commit:
+                            resolved[path] = commit
+                            continue
+                        problems.append(
+                            "%s records %s as %s, and no blob at or after %s in this history "
+                            "hashes to it (%d commit(s) examined): the record describes bytes "
+                            "that are in no commit"
+                            % (BUILD_JSON, path, str(digest)[:12], named[:7], examined))
                     for path in sorted((have.get("pages") or {})):
                         if os.path.basename(path) == os.path.basename(BUILD_JSON):
                             continue
@@ -239,6 +287,12 @@ def main(argv: list[str]) -> int:
         else:
             print("%d page(s) and %s examined, %d problem(s); the newest published commit is %s"
                   % (len(PAGES), BUILD_JSON, len(problems), want["short"]))
+            hashed = [path for path in (have.get("pages") or {})
+                      if os.path.basename(path) != os.path.basename(BUILD_JSON)]
+            if hashed:
+                where = ", ".join(sorted({commit[:7] for commit in resolved.values()}))
+                print("%d of %d page digest(s) resolve to a blob in this history%s"
+                      % (len(resolved), len(hashed), (": at " + where) if where else ""))
         return 1 if problems else 0
     atomic_io.write_text(target, json.dumps(want, indent=1, sort_keys=True) + "\n")
     stage.refresh(target)

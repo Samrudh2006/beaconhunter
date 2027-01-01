@@ -1602,6 +1602,18 @@ checks the two entry points and measures the mechanism: in a clone with no confi
 `git config --get gc.auto` answers nothing without the environment and 0 with it - and the guard
 strips the overrides before that probe, because the sweep now runs it inside them.
 
+*Every digest resolves to a blob.* docs/build.json carries the commit the served bytes came from
+and a sha256 per page, and the checks compared those with the working tree - which answers a
+different question. A stamp written over an edit that is still uncommitted hashes that edit and
+matches the tree, so the record can describe a page no commit contains and a reader who fetches
+the named commit cannot reproduce the hash. Each digest is now resolved to a blob in the history:
+the named commit's own, or the blob at a later commit reachable from HEAD whose only change to
+that page since the named commit is the stamp. It is the second case in practice, and the record
+prints which commit the bytes are at. The record's own file is exempt, since it would have to
+hash itself. Both shapes refuse: a stamp over an uncommitted edit fails the resolution ("no blob
+at or after 4a16552 in this history hashes to it"), and an edit committed together with the
+record fails the label check ("changed after it in a way that is not the stamp").
+
 *The label has to be true.* Every hash comparison in stamp_build.py --check compared the record
 with the working tree, and a stamp that runs before the commit carrying the change names one commit
 while hashing another's bytes: every comparison passes and the page renders a commit it is not.
