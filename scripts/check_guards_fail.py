@@ -247,7 +247,7 @@ CASES = [
     # numbers no longer match a fresh measurement is stale, and the page quotes them.
     ("scripts/measure_declared.py", [
         ("replace", "results/declared.json", '"findings_annotated": 176',
-         '"findings_annotated": 176')]),
+         '"findings_annotated": 175')]),
     ("scripts/check_net_contract.py", [
         ("replace", "docs/system.js", "  setTimeout(net, NET_MS);", "  setTimeout(net, 450);")]),
     ("scripts/check_net_contract.py", [
