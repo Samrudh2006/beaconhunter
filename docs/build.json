@@ -2,11 +2,11 @@
  "built": "2027-01-01T22:05:10Z",
  "built_from": "the published commit",
  "commit": "ecb606e49c6da90dde0d2e2f71e84b6172cf8f60",
- "html_sha256": "2858cd1bff91c7400fb029dcd2bbea497bbaa9f7d00a5c100a36b3bbaffbe42d",
+ "html_sha256": "bd174ccd433da55e830c9a6fb4caf18222426ac7a69dd284d61055ea0395b49d",
  "pages": {
-  "docs/demo/index.html": "ee7c531fc7471d3abb69810e60eacbf2be165284d5fc0edbe38d004ea61a9599",
-  "docs/facts.html": "3738d7c7df73cd1d5e8d41c47a91cd6b4a13c9ef7ea50c4837da2b70ebee7087",
-  "docs/index.html": "2858cd1bff91c7400fb029dcd2bbea497bbaa9f7d00a5c100a36b3bbaffbe42d"
+  "docs/demo/index.html": "beaa4c02fc1a648f4b652e6035d6ea65d91066448526b9198fdf9887c5d5a14c",
+  "docs/facts.html": "a6123be51348b94a38b6201e6c03e67675a708d465db6f42e1abdab5efb02fcd",
+  "docs/index.html": "bd174ccd433da55e830c9a6fb4caf18222426ac7a69dd284d61055ea0395b49d"
  },
  "short": "ecb606e",
  "subject": "demo: rebuild the shipped bundle with the named archive caps"
