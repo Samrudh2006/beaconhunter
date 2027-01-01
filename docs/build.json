@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:01:34Z",
+ "built": "2027-01-01T09:04:14Z",
  "built_from": "the published commit",
- "commit": "b0de52cfbc3051f456eac4c79f5c0a0d2b22d2b7",
- "html_sha256": "035eb7389de71ea5cf0b02fb4b155ffa5a4f49ddbf92c76a015db7b7dd24de93",
+ "commit": "ff8b29ef074d3a0c1c44bd3d557a821e1be8ff9d",
+ "html_sha256": "898cf37ad28880b3b34c875f08da050e80b159b89c79fc5229961c4dcd3bcb0e",
  "pages": {
-  "docs/demo/index.html": "a9a3d3fba1736c47f5049121aaa748db1c1646b768e20ff97b6e891cf939a6ae",
-  "docs/facts.html": "dd5bd398a72852394d055b098c9ead9d529628f00c0ff7f2a2713266fa954ad2",
-  "docs/index.html": "035eb7389de71ea5cf0b02fb4b155ffa5a4f49ddbf92c76a015db7b7dd24de93"
+  "docs/demo/index.html": "8b65f88bbeb46d79b490312397aff6ef72d56f39b1599eb820053c79ebe52c97",
+  "docs/facts.html": "1d98f915b66af7fbb6f2562379a7945d6658a9416079734bf45f4a8ea123c036",
+  "docs/index.html": "898cf37ad28880b3b34c875f08da050e80b159b89c79fc5229961c4dcd3bcb0e"
  },
- "short": "b0de52c",
- "subject": "re-baseline the two reds with the reason, and record how the destination class resolved"
+ "short": "ff8b29e",
+ "subject": "pages: the destination-class rows after the class separated"
 }
