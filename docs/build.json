@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:36:34Z",
+ "built": "2027-01-01T08:46:04Z",
  "built_from": "the published commit",
- "commit": "57f59873be8106b86fd095b1b79e7376341c78ed",
- "html_sha256": "60544ed57ddbb4a456230c2f23ed69790a99721c79b59af79a6736abdad6c130",
+ "commit": "3d36f0777e7c8140e954ab1f7bffa11b932b3902",
+ "html_sha256": "844e0ec6adca68ab2627c57216403795be13acf070ceee463b95ffd052eb1fe6",
  "pages": {
-  "docs/demo/index.html": "06c8a8b093587daef3840f49e9b55ad7b7e59f565b547de15b1a753869a46c3e",
-  "docs/facts.html": "08622d99e52a8fc8d2ffe2b20ca0999decaeeaaee662813e83efcb43bc842bb1",
-  "docs/index.html": "60544ed57ddbb4a456230c2f23ed69790a99721c79b59af79a6736abdad6c130"
+  "docs/demo/index.html": "2ed31f7dc7f9cba6a68f32f8e22cb2881286c8e74cfd92081b364b23807fec24",
+  "docs/facts.html": "8b1a8d40f6eb78d67d4a9d4afd744384ded0676f86dd4521c6c5dfb3b8625679",
+  "docs/index.html": "844e0ec6adca68ab2627c57216403795be13acf070ceee463b95ffd052eb1fe6"
  },
- "short": "57f5987",
- "subject": "throughput: re-measure after the engine change, as host B's replacement"
+ "short": "3d36f07",
+ "subject": "guards: read the figure from the file, and sweep for guards that carry a copy"
 }
