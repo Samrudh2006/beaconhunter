@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:39:56Z",
+ "built": "2027-01-01T10:50:10Z",
  "built_from": "the published commit",
- "commit": "3cefa9196b7fd20483903fde575622cc80e9460f",
- "html_sha256": "301c832972d82f447b08f1d6169c1b1ef930cb138241a62f94553c588b922e4e",
+ "commit": "b61544d81cedcef8559cb46cb13c0cec12f6e931",
+ "html_sha256": "6554a466092cd29af83c3f4d12f9013656431e870a220e40ab5f1e600c75644c",
  "pages": {
-  "docs/demo/index.html": "fad07a0393c40b0494def4e688f8ddd6bee4670fa0b3953b34f574c7ff72aa63",
-  "docs/facts.html": "43e19d00feaff7e276441a206261e654b9d40e803f56b5923e091554d56b66d7",
-  "docs/index.html": "301c832972d82f447b08f1d6169c1b1ef930cb138241a62f94553c588b922e4e"
+  "docs/demo/index.html": "584ca1edd26ef7f3490587b856499d73513422912af0f7d1136af5fa9eb680b7",
+  "docs/facts.html": "450932a6d1e2f966f0bc86208f55554d4282c03805e86115fbabbd94c38a771f",
+  "docs/index.html": "6554a466092cd29af83c3f4d12f9013656431e870a220e40ab5f1e600c75644c"
  },
- "short": "3cefa91",
- "subject": "design: keep the rule in the words it was given in"
+ "short": "b61544d",
+ "subject": "design: build the twelve-track grid with named spans on the landing page"
 }
