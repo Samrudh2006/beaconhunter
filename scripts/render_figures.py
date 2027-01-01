@@ -90,9 +90,13 @@ SPEC = [
     ("Malware captures detected", "results/eval.json",
      ["combined.captures_detected", "combined.malware_captures"], _of,
      "17 malware captures in the corpus", True),
-    ("Held-out F1", "results/eval.json", ["combined.precision", "combined.recall"],
-     lambda values: "%.3f" % (2 * values[0] * values[1] / (values[0] + values[1])),
-     "computed from precision and recall; no field holds it", False),
+    # This entry used to recompute the F1 from the rounded precision and recall, which gives
+    # 0.934 where the counts give 0.933 - the same arithmetic error that put two values for one
+    # figure on the pages. The evaluator stores combined.f1 now, computed from the counts, so the
+    # figure resolves to a field and is derivable again.
+    ("Held-out F1", "results/eval.json", ["combined.f1"],
+     lambda value: "%.3f" % value,
+     "computed by the evaluator from the counts: 2TP/(2TP+FP+FN)", True),
     ("Corpus megabytes through the engine", "results/bench.json", ["totals.megabytes"], _mb,
      "24 captures, one core", True),
     ("Corpus captures", "results/bench.json", ["totals.captures"], _plain,
