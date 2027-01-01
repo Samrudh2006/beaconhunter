@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:50:34Z",
+ "built": "2027-01-01T08:58:59Z",
  "built_from": "the published commit",
- "commit": "23d6dd74c867a50b85180572a59d19e1ce8d5a79",
- "html_sha256": "b30eb4282c076244b9af52441f398c9bfe94faf2f266c09db2a39bdbd1580f4a",
+ "commit": "1e82814285c9d32b1d922cf81db92a78ca283447",
+ "html_sha256": "3ab9cdd1c69630515f3c6a83dc6d85b71bf61ebd61df8242003ada5d51dc53ce",
  "pages": {
-  "docs/demo/index.html": "0940cd2caf8021dfdd8ef4a0d5e745d5685eccacc2648149a46246d4ce3e8a72",
-  "docs/facts.html": "336df584ddc8667d3a77a3863945d62a0813dd3f859dbf8d6353ee9549307d93",
-  "docs/index.html": "b30eb4282c076244b9af52441f398c9bfe94faf2f266c09db2a39bdbd1580f4a"
+  "docs/demo/index.html": "010f9da1eb7e5bc0a17a9d7649f601df764a08c80278cd47e3e5012bbd4e292a",
+  "docs/facts.html": "6ce9795a3704b36b7e8a0d25ff9c7848662b22f9cd4ad305f6d9b5a1ef8ded58",
+  "docs/index.html": "3ab9cdd1c69630515f3c6a83dc6d85b71bf61ebd61df8242003ada5d51dc53ce"
  },
- "short": "23d6dd7",
- "subject": "results: re-measure the telemetry gate and the direction margin against the new engine"
+ "short": "1e82814",
+ "subject": "wip: regenerate the pages the discount moved, and pin the short-poll score"
 }
