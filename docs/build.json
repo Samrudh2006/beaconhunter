@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T20:09:08Z",
+ "built": "2027-01-01T20:16:38Z",
  "built_from": "the published commit",
- "commit": "2656a5e3f306980d8e1e071d1bc5cd0f362fff7d",
- "html_sha256": "db6acee2579bfede66b516a30edf156057815bb2357834c75186cb123af58d70",
+ "commit": "881aa51903d4ea0c6ff0c44e5383a57131488f32",
+ "html_sha256": "84f6747fc1f32b1c13c3db86234aade6c3ec33e3bbfee30430953c587fa92fd6",
  "pages": {
-  "docs/demo/index.html": "518dc8fd85459652f3c2e946e6987e0f674c893e73d86e20755649662fa7e2a1",
-  "docs/facts.html": "361fa3c66abcadd305026963cb8d6c65fba4083ea6fe0384c4a8f6a915c4b1cb",
-  "docs/index.html": "db6acee2579bfede66b516a30edf156057815bb2357834c75186cb123af58d70"
+  "docs/demo/index.html": "f8f70c8df1bc291719a6c32fb8741cf2a74a58980ab6b50b7e90836874176b52",
+  "docs/facts.html": "4c6cc6dd73e43a3953752a54ecbafd8c1baadcaa23dcfd0dfbcab66d00f1537e",
+  "docs/index.html": "84f6747fc1f32b1c13c3db86234aade6c3ec33e3bbfee30430953c587fa92fd6"
  },
- "short": "2656a5e",
- "subject": "attack matrix: regenerated on the 25-capture evaluation"
+ "short": "881aa51",
+ "subject": "guards: write down how to run the gate, including the env line it needs"
 }
