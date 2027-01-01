@@ -273,12 +273,26 @@ def main(argv: list[str]) -> int:
                             return line[1:].strip() if line[:1] in ("+", "-") else line.strip()
                         removed = [stripped(l) for l in changed if l.startswith("-")]
                         added = [stripped(l) for l in changed if l.startswith("+")]
-                        not_stamp = [line for line in added if line not in removed]
+                        # A line that is nothing but the stamp leaves nothing behind, so it is
+                        # a stamp line whether it replaced an old one or was added on its own:
+                        # a meta tag inserted on a fresh line is exactly that, and treating it
+                        # as content refused a correct stamp the first time this ran against a
+                        # page whose stamp line had to be created rather than rewritten.
+                        not_stamp = [line for line in added if line and line not in removed]
+                        dropped = [line for line in removed if line and line not in added]
                         if not_stamp:
                             problems.append("%s names %s, and %s changed after it in a way that is "
                                             "not the stamp (%r): the record describes bytes from "
                                             "another commit" % (BUILD_JSON, named[:7], path,
                                                                 not_stamp[0][:70]))
+                        elif dropped:
+                            # The same test the other way: a line of content removed after the
+                            # record was written is a change too, and only checking additions
+                            # would let a page lose a paragraph and still name this commit.
+                            problems.append("%s names %s, and %s lost a line after it that is "
+                                            "not the stamp (%r): the record describes bytes from "
+                                            "another commit" % (BUILD_JSON, named[:7], path,
+                                                                dropped[0][:70]))
         for problem in problems:
             print("STALE: " + problem)
         if shallow:
