@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:46:04Z",
+ "built": "2027-01-01T08:50:34Z",
  "built_from": "the published commit",
- "commit": "3d36f0777e7c8140e954ab1f7bffa11b932b3902",
- "html_sha256": "844e0ec6adca68ab2627c57216403795be13acf070ceee463b95ffd052eb1fe6",
+ "commit": "23d6dd74c867a50b85180572a59d19e1ce8d5a79",
+ "html_sha256": "b30eb4282c076244b9af52441f398c9bfe94faf2f266c09db2a39bdbd1580f4a",
  "pages": {
-  "docs/demo/index.html": "2ed31f7dc7f9cba6a68f32f8e22cb2881286c8e74cfd92081b364b23807fec24",
-  "docs/facts.html": "8b1a8d40f6eb78d67d4a9d4afd744384ded0676f86dd4521c6c5dfb3b8625679",
-  "docs/index.html": "844e0ec6adca68ab2627c57216403795be13acf070ceee463b95ffd052eb1fe6"
+  "docs/demo/index.html": "0940cd2caf8021dfdd8ef4a0d5e745d5685eccacc2648149a46246d4ce3e8a72",
+  "docs/facts.html": "336df584ddc8667d3a77a3863945d62a0813dd3f859dbf8d6353ee9549307d93",
+  "docs/index.html": "b30eb4282c076244b9af52441f398c9bfe94faf2f266c09db2a39bdbd1580f4a"
  },
- "short": "3d36f07",
- "subject": "guards: read the figure from the file, and sweep for guards that carry a copy"
+ "short": "23d6dd7",
+ "subject": "results: re-measure the telemetry gate and the direction margin against the new engine"
 }
