@@ -41,8 +41,11 @@ Three readings follow from that and none of them is a claim about intent:
 - The one fixed bar on `index.html` reads scaleX 1 at every scroll position, so it is not the
   element carrying the reading position - and reading only that bar is exactly the false
   negative the corrected acceptance was written to stop. Measured the other way, elements do
-  change a computed value across the sweep (SECTION#rule, SECTION#mechanisms, SECTION#declared
-  and DIV.sys-prog), so scroll-linked motion is **present** here and is not work this page owes.
+  change a computed value across the sweep - the sections carrying the reveal class, named by the
+  tool as SECTION#measured.mo, SECTION#declared.mo, SECTION#fp.mo, SECTION#limits.mo and
+  SECTION#run.mo at 1440, plus SECTION#mechanisms.mo at 390 - so scroll-linked motion is
+  **present** here and is not work this page owes. The parent's own re-measure names the same
+  item present with its own list of elements, which is the same finding from two sweeps.
   The bar measurement stays in the table because it is the reading that was wrong.
 
 The before row stays in this file after the work lands, so the change is a diff and not a claim.
