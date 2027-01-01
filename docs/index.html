@@ -658,6 +658,7 @@ sample-beacon.pcap  (23m, 0.0 MB, 144 packets, 24 flows, 10.0.0.5)
 canvas once a frame has actually drawn. No context, no reduced-motion consent, no circles:
 the static SVG is what the reader sees and it already has every mark on it. */
 (function () {
+  try {
   var canvas = document.querySelector('.hero-canvas');
   if (!canvas) return;
   var svg = canvas.previousElementSibling;
@@ -698,5 +699,9 @@ the static SVG is what the reader sees and it already has every mark on it. */
   requestAnimationFrame(function () {
     if (gl.getError() === gl.NO_ERROR) canvas.classList.add('drew');
   });
+  } catch (e) {
+    /* A reader that stubs the DOM - the build-line check does - must not be stopped by this
+       script: the static SVG is already the frame, and the build line below has to render. */
+  }
 })();</script>
 </body></html>
