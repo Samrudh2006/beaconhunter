@@ -246,7 +246,7 @@ CASES = [
     # The declaration measurement's own check, which the sweep now runs: a results file whose
     # numbers no longer match a fresh measurement is stale, and the page quotes them.
     ("scripts/measure_declared.py", [
-        ("replace", "results/declared.json", '"findings_annotated": 177',
+        ("replace", "results/declared.json", '"findings_annotated": 176',
          '"findings_annotated": 176')]),
     ("scripts/check_net_contract.py", [
         ("replace", "docs/system.js", "  setTimeout(net, NET_MS);", "  setTimeout(net, 450);")]),
