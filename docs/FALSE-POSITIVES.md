@@ -235,16 +235,16 @@ per check-in.
 | | true positives (10) | false positives (11) |
 |---|---|---|
 | port | 443 in 7, 7007, 7492, 10042 in the rest; none on 80 | 80 in 9, 443 and 59619 in the rest |
-| TLS fingerprint recorded (JA3 or JA3S) | 2 of 10 | 1 of 11 |
-| destination named (SNI or Host) | 1 of 10 | 1 of 11 |
+| TLS fingerprint recorded (JA3 or JA3S) | 2 of 10 | 1 of 2 |
+| destination named (SNI or Host) | 1 of 10 | 1 of 2 |
 | network | hosting and VPS providers: DigitalOcean, VDSINA, MivoCloud, BlatantHost, Omniline | content delivery and consumer ISPs: Akamai, CloudFront, Cloudflare, Aptum, Ucom |
 | connections per destination | 1 in 7, 6, 12, 97 in the rest | 1 in 9, 10, 15 in the rest |
-| bytes per check-in | 5 to 9,540, median 266 | 108 to 73,955, median 504 |
+| bytes per check-in | 5 to 9,540, median 266 | 108 to 73,955, median 37,032 |
 
 Read plainly: **none of the timing or volume signals separates them.** Connections
 per destination overlaps (both sides have one-connection and many-connection
 beacons), bytes per check-in overlaps, payload consistency overlaps, and the
-absence of a name is true of 9 of 10 true positives and 10 of 11 false positives -
+absence of a name is true of 9 of 10 true positives and 1 of 2 false positives -
 so "unnamed destination" cannot be the rule. A rule on any of those would have
 dropped true positives to remove false positives, and the held-out split says the
 same thing.
@@ -257,7 +257,7 @@ rather than argued (`scripts/destination_class_audit.py`, committed output in
 
 | public source | true positives it covers | false positives it covers |
 |---|---:|---:|
-| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 10 | 1 of 11 |
+| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 10 | 0 of 2 |
 | PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 4 of 10 | 4 of 11 |
 | PeeringDB, every other class | 6 of 10 | 7 of 11 |
 
