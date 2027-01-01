@@ -12,9 +12,9 @@
  "duration_s": 4465.5,
  "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.377,
-  "scoring_s": 0.062,
-  "total_s": 0.439
+  "ingest_s": 0.372,
+  "scoring_s": 0.063,
+  "total_s": 0.435
  },
  "monitored_hosts": [
   "10.5.27.101"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -119,6 +120,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -198,6 +200,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1649,6 +1652,125 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "he11nn050000_619756059573_000000000000_000000000000",
+   "method": "HEAD",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 3,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "msedge.b.tlu.dl.delivery.mp.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 3,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_03d30df0bb40_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 2,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "au.download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_c128eaa8c37e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "geo.netsupportsoftware.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_191a69779a8b_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "msedge.b.tlu.dl.delivery.mp.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_c85b58844c39_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_1307977dc9e5_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "c.pki.goog"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_e026a923116e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.5.27.101"
+   ],
+   "hosts": [
+    "msedge.b.tlu.dl.delivery.mp.microsoft.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 8,
   "initial": 8,
@@ -1756,7 +1878,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

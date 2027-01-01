@@ -522,6 +522,8 @@ def analyze_capture(
     flow_meta: dict[int, dict] = {}
     session_rows: dict[tuple, dict] = {}
     ja3_table: dict[str, dict] = {}
+    ja4h_table: dict[str, dict] = {}
+    http_fingerprint: dict[int, str] = {}
     ja4_table: dict[str, dict] = {}
     ja3s_table: dict[str, dict] = {}
     quic_flows: list[dict] = []
@@ -592,6 +594,21 @@ def analyze_capture(
                     entry["snis"].append(sni)
                 if f.client not in entry["clients"] and len(entry["clients"]) < 5:
                     entry["clients"].append(f.client)
+        if f.proto == 6 and f.client_payload:
+            request_here = httpmod.parse_request(f.client_payload)
+            if request_here is not None and request_here.ja4h:
+                http_fingerprint[id(f)] = request_here.ja4h
+                entry_h = ja4h_table.setdefault(request_here.ja4h, {
+                    "ja4h": request_here.ja4h, "method": request_here.method,
+                    "version": request_here.version, "headers": len(request_here.header_names),
+                    "count": 0, "clients": [], "hosts": [],
+                })
+                entry_h["count"] += 1
+                if f.client not in entry_h["clients"] and len(entry_h["clients"]) < 5:
+                    entry_h["clients"].append(f.client)
+                host = request_here.host or request_here.target
+                if host and host not in entry_h["hosts"] and len(entry_h["hosts"]) < 5:
+                    entry_h["hosts"].append(host)
         if f.proto == 6 and f.server_payload:
             answer = tls.parse_server_hello(f.server_payload)
             if answer:
@@ -663,7 +680,8 @@ def analyze_capture(
         )
         _apply_penalties(score, len(dest_ports[(f.client, f.server)]))
         scored_flows.append(f)
-        flow_meta[id(f)] = {"ja4": ja4, "sni": sni, "anomaly": anomaly_evidence,
+        flow_meta[id(f)] = {"ja4": ja4, "ja4h": http_fingerprint.get(id(f)),
+                            "sni": sni, "anomaly": anomaly_evidence,
                             "reasons": list(reasons), "benign": benign_evidence,
                             "benign_reasons": list(benign_reasons)}
         flow_rows.append({
@@ -671,6 +689,7 @@ def analyze_capture(
             "ja3": ja3,
             "ja3s": ja3s,
             "ja4s": ja4s,
+            "ja4h": flow_meta[id(f)].get("ja4h"),
             "quic": is_quic,
             "sni": sni,
             "alpn": alpn,
@@ -831,6 +850,7 @@ def analyze_capture(
             "ja3": row["ja3"],
             "ja3s": row.get("ja3s"),
             "ja4s": row.get("ja4s"),
+            "ja4h": row.get("ja4h"),
             "quic": row.get("quic", False),
             "sni": row["sni"],
             "alpn": row["alpn"],
@@ -936,6 +956,7 @@ def analyze_capture(
         "ja3": sorted(ja3_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "ja4": sorted(ja4_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "ja3s": sorted(ja3s_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
+        "ja4h": sorted(ja4h_table.values(), key=lambda e: e["count"], reverse=True)[:keep],
         "quic": {
             "flows": len(quic_flows),
             "initial": sum(1 for q in quic_flows if q["packet_type"] == "initial"),

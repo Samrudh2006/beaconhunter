@@ -10,11 +10,11 @@
  "start_ts": 1499082958.598,
  "end_ts": 1499084060.016,
  "duration_s": 1101.4,
- "elapsed_s": 2.8,
+ "elapsed_s": 3.1,
  "timing": {
-  "ingest_s": 2.367,
-  "scoring_s": 0.469,
-  "total_s": 2.836
+  "ingest_s": 2.527,
+  "scoring_s": 0.578,
+  "total_s": 3.105
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -52,6 +52,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -123,6 +124,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr08enus_4727c33422dc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -194,6 +196,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_48a25fa48119_49a3acbe718c",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -269,6 +272,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -531,6 +535,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -601,6 +606,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -688,6 +694,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_48a25fa48119_49a3acbe718c",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -760,6 +767,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_48a25fa48119_49a3acbe718c",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -820,6 +828,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -883,6 +892,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_631241574da1_5c7b50ac0ffb",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -951,6 +961,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1022,6 +1033,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1087,6 +1099,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1160,6 +1173,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1339,6 +1353,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1411,6 +1426,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_827b9c38f54f_508a1c002ee4",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1482,6 +1498,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1552,6 +1569,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1631,6 +1649,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1728,6 +1747,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1810,6 +1830,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1884,6 +1905,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr07enus_d25b5d4ad058_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1959,6 +1981,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_ef5b16a20bed_a6e3b40531e5",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2034,6 +2057,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_0ee72240bfcc_f0d7eb0941f0",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2098,6 +2122,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2170,6 +2195,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cn05enus_107daf92ca44_0d4b415e9ee0_d7ada6e84dd7",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2238,6 +2264,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2314,6 +2341,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2385,6 +2413,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2457,6 +2486,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_329bd859d8b2_c119d26586cb",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2555,6 +2585,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2626,6 +2657,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2692,6 +2724,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2759,6 +2792,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_e1f5d6541c4f_5e12805368fb",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2830,6 +2864,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11cr06enus_a89d28968959_b3059f6a902d_48ae6c6691d0",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2904,6 +2939,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2976,6 +3012,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn07enus_484c43910ad1_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -3072,6 +3109,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -3155,6 +3193,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn07enus_484c43910ad1_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -3221,6 +3260,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -5844,6 +5884,594 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 128,
+   "clients": [
+    "192.168.10.12",
+    "192.168.10.9",
+    "192.168.10.14",
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "clients1.google.com",
+    "ocsp.digicert.com",
+    "ocsp.sca1b.amazontrust.com",
+    "ocsp.int-x3.letsencrypt.org",
+    "ss.symcd.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nr06enus_a89d28968959_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 57,
+   "clients": [
+    "192.168.10.16",
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "assets.adobedtm.com",
+    "www.googletagmanager.com",
+    "www.googleadservices.com",
+    "js.bizographics.com",
+    "sync.adap.tv"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 34,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.14",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com",
+    "s2.symcb.com",
+    "ocsp.verisign.com",
+    "download.windowsupdate.com",
+    "crl.verisign.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn050000_422ad79cadcc_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 14,
+   "clients": [
+    "192.168.10.50",
+    "192.168.10.12",
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "archive.canonical.com",
+    "security.ubuntu.com",
+    "ca.archive.ubuntu.com",
+    "ppa.launchpad.net"
+   ]
+  },
+  {
+   "ja4h": "po11nn060000_83ab7680c88d_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 14,
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "go.microsoft.com",
+    "dmd.metaservices.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn06enus_a89d28968959_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 12,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.14",
+    "192.168.10.12"
+   ],
+   "hosts": [
+    "ciscobinary.openh264.org",
+    "ilosm.cdnize.com",
+    "www.iloveoldschoolmusic.com",
+    "sync.srv.stackadapt.com",
+    "img.digiket.net"
+   ]
+  },
+  {
+   "ja4h": "po11nn060000_36ae3789aad2_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 8,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "g2.symcb.com",
+    "gn.symcd.com",
+    "s2.symcb.com",
+    "sv.symcd.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 7,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.14",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 7,
+   "clients": [
+    "192.168.10.12",
+    "192.168.10.9",
+    "192.168.10.14",
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "detectportal.firefox.com"
+   ]
+  },
+  {
+   "ja4h": "he11nn050000_619756059573_000000000000_000000000000",
+   "method": "HEAD",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 6,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "www.download.windowsupdate.com",
+    "dl.delivery.mp.microsoft.com",
+    "tlu.dl.delivery.mp.microsoft.com",
+    "g.live.com",
+    "au.download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_675ea50f0ac6_83eb19089e96",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 5,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "www.lg.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_2e32fec82212_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 5,
+   "clients": [
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "en-US.appex-rf.msn.com",
+    "finance.services.appex.bing.com",
+    "cdf-anon.xboxlive.com",
+    "service.weather.microsoft.com",
+    "foodanddrink.tile.appex.bing.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nr08enus_4727c33422dc_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 9,
+   "count": 5,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "r.disneybaby.com",
+    "r.babble.com",
+    "r.starwars.com",
+    "r.disneyjunior.com",
+    "r.disneystore.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_9ab90a797ba7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 3,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "www.msftncsi.com",
+    "tile-service.weather.microsoft.com",
+    "cdn.content.prod.cms.msn.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_48a25fa48119_49a3acbe718c",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 3,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "o2.eyereturn.com",
+    "p3.eyereturn.com",
+    "cm.eyereturn.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_9c92c06c9d71_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 2,
+   "clients": [
+    "192.168.10.14",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "blob.weather.microsoft.com",
+    "img.stb.s-msn.com"
+   ]
+  },
+  {
+   "ja4h": "he11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "HEAD",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 2,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "ds.download.windowsupdate.com",
+    "download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn07enus_484c43910ad1_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "disney.com",
+    "www.disney.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_329bd859d8b2_c119d26586cb",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "aglobal.go.com",
+    "ctologger01.analytics.go.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_b3059f6a902d_48ae6c6691d0",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "www.google.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_ef5b16a20bed_a6e3b40531e5",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "cdn.unid.go.com",
+    "w88.go.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_e1f5d6541c4f_5e12805368fb",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "b.scorecardresearch.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_76d8d3598e09_031b342409e5",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "w88.go.com",
+    "ctologger01.analytics.go.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn020000_d5c75abc5c2c_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 2,
+   "count": 2,
+   "clients": [
+    "192.168.10.51"
+   ],
+   "hosts": [
+    "geoip.ubuntu.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_2394b3d0fe93_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "go.microsoft.com",
+    "wscont.apps.microsoft.com.edgesuite.net"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_7e51f25b65a5_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "192.168.10.9"
+   ],
+   "hosts": [
+    "crl.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_dc6a7675c1f6_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "192.168.10.50"
+   ],
+   "hosts": [
+    "changelogs.ubuntu.com"
+   ]
+  },
+  {
+   "ja4h": "ge10nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.0",
+   "headers": 4,
+   "count": 1,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "login.live.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cn06enus_a89d28968959_ffd6dff175c8_611069b3564a",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "rtb.gumgum.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cn07enus_484c43910ad1_1e64b3851016_0dd32fae0d7b",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "www.lg.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_ddbc8d0f9bbc_bf811b199bae",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "omniture.lg.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_9af5cc9fca86_23859499e02b",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "omniture.lg.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_3e3c5caa2804_0c3d3874e408",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "pixel.rubiconproject.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_3d3a47c9fd45_f6cbf0c9c866",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "cm.g.doubleclick.net"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_c994852e1964_7c35defcf263",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "match.adsrvr.org"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_827b9c38f54f_508a1c002ee4",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "sync.search.spotxchange.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_0ee72240bfcc_f0d7eb0941f0",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "sync.adaptv.advertising.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_0dcafe73ad3e_5b6b764f0cb4",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "ib.adnxs.com"
+   ]
+  },
+  {
+   "ja4h": "ge11cr06enus_a89d28968959_631241574da1_5c7b50ac0ffb",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "ums.adtechus.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_191a69779a8b_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "192.168.10.5"
+   ],
+   "hosts": [
+    "img.stb.s-msn.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -6002,7 +6630,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

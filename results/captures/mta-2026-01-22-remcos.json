@@ -10,11 +10,11 @@
  "start_ts": 1769097859.87,
  "end_ts": 1769098096.625,
  "duration_s": 236.8,
- "elapsed_s": 0.5,
+ "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.395,
-  "scoring_s": 0.059,
-  "total_s": 0.455
+  "ingest_s": 0.327,
+  "scoring_s": 0.06,
+  "total_s": 0.387
  },
  "monitored_hosts": [
   "10.1.22.101"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -96,6 +97,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -158,6 +160,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -220,6 +223,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -282,6 +286,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -344,6 +349,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -406,6 +412,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -467,6 +474,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -529,6 +537,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -590,6 +599,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -651,6 +661,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -712,6 +723,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1631,6 +1643,34 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn07enus_5a812b908f75_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "10.1.22.101"
+   ],
+   "hosts": [
+    "98.142.251.63"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_b0d6a43aa599_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.1.22.101"
+   ],
+   "hosts": [
+    "98.142.251.63"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -1663,7 +1703,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

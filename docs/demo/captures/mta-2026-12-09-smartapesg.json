@@ -12,9 +12,9 @@
  "duration_s": 1081.9,
  "elapsed_s": 0.9,
  "timing": {
-  "ingest_s": 0.793,
-  "scoring_s": 0.106,
-  "total_s": 0.899
+  "ingest_s": 0.79,
+  "scoring_s": 0.105,
+  "total_s": 0.895
  },
  "monitored_hosts": [
   "10.12.9.101"
@@ -34,6 +34,7 @@
    "ja3": "68b3ecfaf0034bb9fcbecd518b5ab8d4",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "shared1hub.net",
    "alpn": [],
@@ -112,6 +113,7 @@
    "ja3": "40adfd923eb82b89d8836ba37a19bca1",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "nevercenter.com",
    "alpn": [],
@@ -609,6 +611,36 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 3,
+   "clients": [
+    "10.12.9.101"
+   ],
+   "hosts": [
+    "x2.c.lencr.org",
+    "ye.c.lencr.org",
+    "ye1.c.lencr.org"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_fe444ad14866_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "10.12.9.101"
+   ],
+   "hosts": [
+    "reachpearl.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -641,7 +673,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

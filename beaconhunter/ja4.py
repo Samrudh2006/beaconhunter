@@ -107,6 +107,117 @@ def extension_hash(extensions: Iterable[int], signature_algorithms: Iterable[int
     return hashlib.sha256(joined.encode()).hexdigest()[:12]
 
 
+# The method codes are the Wireshark dissector's table, which the JA4H specification adopts: the
+# first two letters of the method, with PRI and PURGE sharing "pr" because the table does. A
+# method outside it writes "00" rather than an invented code.
+METHOD_CODES = {
+    "ACL": "ac", "BASELINE-CONTROL": "ba", "BIND": "bi", "CHECKIN": "cn", "CHECKOUT": "ct",
+    "CONNECT": "co", "COPY": "cy", "DELETE": "de", "GET": "ge", "HEAD": "he", "LABEL": "la",
+    "LINK": "li", "LOCK": "lo", "MERGE": "me", "MKACTIVITY": "ma", "MKCALENDAR": "mc",
+    "MKCOL": "ml", "MKREDIRECTREF": "mr", "MKWORKSPACE": "mw", "MOVE": "mo", "M-SEARCH": "ms",
+    "NOTIFY": "no", "OPTIONS": "op", "PATCH": "pa", "POST": "po", "PRI": "pr", "PROPFIND": "pf",
+    "PROPPATCH": "pp", "PURGE": "pr", "PUT": "pu", "REBIND": "rb", "REPORT": "rp", "SEARCH": "se",
+    "SUBSCRIBE": "su", "TRACE": "tr", "UNBIND": "ub", "UNCHECKOUT": "uc", "UNLINK": "ui",
+    "UNLOCK": "uo", "UNSUBSCRIBE": "un", "UPDATE": "up", "UPDATEREDIRECTREF": "ur",
+    "VERSION-CONTROL": "ve",
+}
+
+# Cookie and Referer are excluded from the header hash and counted by their own two characters,
+# so the header list the count and the hash read is the same list.
+_JA4H_EXCLUDED = {"cookie", "referer"}
+
+
+def _http_version_code(version: str) -> str:
+    """Two characters for the HTTP version: "HTTP/1.1" is 11, "HTTP/1.0" is 10."""
+    text = version.split("/", 1)[-1].replace(".", "")
+    digits = "".join(c for c in text if c.isdigit())
+    return (digits + "00")[:2] if digits else "00"
+
+
+def _language_code(first: Optional[str]) -> str:
+    """The first Accept-Language value in four characters, "0000" when absent.
+
+    A letter is written in lower case, a hyphen and whitespace are skipped, and every other
+    character is written as two hex digits - so "en-US" is enus and "*" is 2a00.
+    """
+    if not first:
+        return "0000"
+    text = first.split(",")[0].strip()
+    out = ""
+    for char in text:
+        if char in " \t-":
+            continue
+        if char.isalpha() and char.isascii():
+            out += char.lower()
+        else:
+            out += "%02x" % ord(char)
+        if len(out) >= 4:
+            break
+    return (out + "0000")[:4]
+
+
+def build_http(*, method: str, version: str, header_names: Iterable[str],
+               cookie: Optional[str] = None, referer: Optional[str] = None,
+               accept_language: Optional[str] = None) -> tuple[str, str, str]:
+    """Return (ja4h, ja4h_raw, ja4h_raw_original_order) for one HTTP request.
+
+    Layout::
+
+        ge 11 c r 06 enus _ 8c2f9ef95269 _ 2a79f5d9f8b3 _ 7b4d78c057bc
+        |  |  | |  |  |      |              |              |
+        |  |  | |  |  |      |              |              hash of the sorted cookie pairs
+        |  |  | |  |  |      |              hash of the sorted cookie names
+        |  |  | |  |  |      hash of the header names, in wire order
+        |  |  | |  |  the first Accept-Language value
+        |  |  | |  header count, Cookie and Referer excluded
+        |  |  | Referer present (r) or absent (n)
+        |  |  Cookie present (c) or absent (n)
+        |  the HTTP version
+        method code
+
+    Header names are hashed as the client wrote them, in the order it wrote them: the published
+    vector for a single "User-Agent" header is b8bcd45ac095, which is that string's hash, not
+    its lower-case form's. Cookie names and pairs are sorted, because a browser's cookie order
+    follows the path and would otherwise make one client look like several.
+    """
+    names = [name for name in header_names if name.strip().lower() not in _JA4H_EXCLUDED]
+    has_cookie = bool(cookie)
+    pairs = []
+    if has_cookie:
+        for item in (cookie or "").split(";"):
+            name, _, value = item.partition("=")
+            name = name.strip()
+            if name:
+                pairs.append((name, value.strip()))
+    prefix = "%s%s%s%s%02d%s" % (
+        METHOD_CODES.get(method.upper(), "00"),
+        _http_version_code(version),
+        "c" if has_cookie else "n",
+        "r" if referer else "n",
+        min(len(names), 99),
+        _language_code(accept_language),
+    )
+    header_hash = (hashlib.sha256(",".join(names).encode()).hexdigest()[:12]
+                   if names else hashlib.sha256(b"").hexdigest()[:12])
+    if pairs:
+        cookie_names = hashlib.sha256(
+            ",".join(sorted(name for name, _ in pairs)).encode()).hexdigest()[:12]
+        cookie_values = hashlib.sha256(
+            ",".join(sorted("%s=%s" % (name, value) for name, value in pairs)).encode()
+        ).hexdigest()[:12]
+    else:
+        cookie_names = cookie_values = EMPTY_HASH
+    fingerprint = "%s_%s_%s_%s" % (prefix, header_hash, cookie_names, cookie_values)
+    sorted_names = ",".join(sorted(name for name, _ in pairs))
+    sorted_pairs = ",".join(sorted("%s=%s" % (name, value) for name, value in pairs))
+    raw = "%s_%s_%s_%s" % (prefix, ",".join(names), sorted_names, sorted_pairs)
+    raw_original = "%s_%s_%s_%s" % (
+        prefix, ",".join(names),
+        ",".join(name for name, _ in pairs),
+        ",".join("%s=%s" % (name, value) for name, value in pairs))
+    return fingerprint, raw, raw_original
+
+
 def build_server(*, transport: str, protocol_version: int, cipher: int,
                  extensions: Iterable[int], alpn_first: bytes = b"") -> tuple[str, str]:
     """Return (ja4s, ja4s_raw) for one server hello.

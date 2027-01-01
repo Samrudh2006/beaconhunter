@@ -12,9 +12,9 @@
  "duration_s": 1329.2,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.264,
+  "ingest_s": 0.259,
   "scoring_s": 0.034,
-  "total_s": 0.298
+  "total_s": 0.293
  },
  "monitored_hosts": [
   "10.9.30.101"
@@ -241,6 +241,21 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn030000_fe444ad14866_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "10.9.30.101"
+   ],
+   "hosts": [
+    "copseandonyx.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -273,7 +288,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

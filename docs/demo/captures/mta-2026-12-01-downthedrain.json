@@ -12,9 +12,9 @@
  "duration_s": 741.1,
  "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.338,
-  "scoring_s": 0.057,
-  "total_s": 0.395
+  "ingest_s": 0.327,
+  "scoring_s": 0.062,
+  "total_s": 0.389
  },
  "monitored_hosts": [
   "10.12.1.234"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn070000_4f0d6b7d30b5_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -105,6 +106,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn040000_e1d2031bdfea_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -373,6 +375,86 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "po11nn060000_0e7c68b73c37_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 39,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "83.141.88.113:8133"
+   ]
+  },
+  {
+   "ja4h": "po11nn070000_4f0d6b7d30b5_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 25,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "83.141.88.113:8133"
+   ]
+  },
+  {
+   "ja4h": "po11nn050000_77502f93b4d3_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 4,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "83.141.88.113:8133"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_fe444ad14866_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "2.56.127.220"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_e1d2031bdfea_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 1,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "ip-api.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn120000_2643e65ada3f_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 12,
+   "count": 1,
+   "clients": [
+    "10.12.1.234"
+   ],
+   "hosts": [
+    "83.141.88.113:8133"
+   ]
+  }
+ ],
  "quic": {
   "flows": 4,
   "initial": 4,
@@ -444,7 +526,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

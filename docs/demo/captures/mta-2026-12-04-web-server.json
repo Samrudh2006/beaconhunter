@@ -10,11 +10,11 @@
  "start_ts": 1795814800.831,
  "end_ts": 1796428794.472,
  "duration_s": 613993.6,
- "elapsed_s": 7.7,
+ "elapsed_s": 7.4,
  "timing": {
-  "ingest_s": 7.152,
-  "scoring_s": 0.556,
-  "total_s": 7.708
+  "ingest_s": 6.861,
+  "scoring_s": 0.538,
+  "total_s": 7.399
  },
  "monitored_hosts": [
   "195.3.223.177",
@@ -209,6 +209,7 @@
  "ja3": [],
  "ja4": [],
  "ja3s": [],
+ "ja4h": [],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -514,7 +515,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

@@ -10,11 +10,11 @@
  "start_ts": 1718663912.525,
  "end_ts": 1718665795.4,
  "duration_s": 1882.9,
- "elapsed_s": 0.3,
+ "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.277,
-  "scoring_s": 0.059,
-  "total_s": 0.336
+  "ingest_s": 0.323,
+  "scoring_s": 0.058,
+  "total_s": 0.382
  },
  "monitored_hosts": [
   "10.6.17.101"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -94,6 +95,7 @@
    "ja3": "3c293bdf2a25c07559b560ba86debc77",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "ahazko.com",
    "alpn": [],
@@ -217,6 +219,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -674,6 +677,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn05en00_6f8992deff94_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -734,6 +738,7 @@
    "ja3": "5919f6108f098e14c2f37619021ebd4d",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "ecs.office.com",
    "alpn": [],
@@ -1599,6 +1604,90 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "po11nn05frca_58d874d81738_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 15,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "ahazko.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 8,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "x1.c.lencr.org",
+    "r3.o.lencr.org",
+    "certera.crt.sectigo.com",
+    "crt.usertrust.com",
+    "ocsp.comodoca.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn05en00_6f8992deff94_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 1,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "cacerts.geotrust.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_9ab90a797ba7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "www.msftconnecttest.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_2394b3d0fe93_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.6.17.101"
+   ],
+   "hosts": [
+    "adl.windows.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 1,
   "initial": 1,
@@ -1643,7 +1732,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

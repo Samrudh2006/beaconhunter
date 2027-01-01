@@ -726,6 +726,14 @@ function renderTls(wrap) {
       <td data-label="flows" class="mono">${j.count}</td>
       <td data-label="servers seen" class="mono">${esc((j.servers || []).slice(0, 3).join(", ") || "-")}</td></tr>`).join("")}
     </tbody></table><p class="note">JA3S is the server's answer: version, chosen cipher and extension list. A server keeps one value across every connection it accepts. JA4S is the same answer in FoxIO's JA4 shape: the cipher is written out rather than hashed because a server selects one, and the extension list is hashed in the order the server sent it rather than sorted, because that order separates one server build from another. Two edges, stated rather than hidden: a ServerHello whose ALPN value is not shaped as RFC 7301 says gets the 00 ALPN code, where other tooling may read those bytes differently, and JA4S over QUIC and DTLS is not computed here.</p>` : "";
+  const ja4h = (state.data && state.data.ja4h) || [];
+  const httpTable = ja4h.length ? `<h3 class="sub">HTTP client fingerprints (JA4H)</h3><table><thead><tr><th>JA4H</th><th>method</th><th>headers</th><th>requests</th><th>hosts</th></tr></thead><tbody>
+    ${ja4h.map((j) => `<tr><td data-label="JA4H" class="mono">${esc(j.ja4h)}</td>
+      <td data-label="method" class="mono">${esc(j.method || "-")}</td>
+      <td data-label="headers" class="mono">${j.headers}</td>
+      <td data-label="requests" class="mono">${j.count}</td>
+      <td data-label="hosts" class="mono">${esc((j.hosts || []).slice(0, 2).join(", ") || "-")}</td></tr>`).join("")}
+    </tbody></table><p class="note">JA4H is the request's shape: the method, the HTTP version, whether a Cookie and a Referer came with it, the header count and the Accept-Language, then three hashes - the header names in the order the client wrote them, the sorted cookie names and the sorted pairs. Two edges, stated rather than hidden: a method outside the specification's table writes 00, and a request the parser cannot read produces no fingerprint rather than a partial one.</p>` : "";
   const ja4 = (state.data && state.data.ja4) || [];
   const clientJa4 = ja4.length ? `<h3 class="sub">Client fingerprints (JA4)</h3><table><thead><tr><th>JA4</th><th>flows</th><th>JA3 behind it</th><th>SNI seen</th></tr></thead><tbody>
     ${ja4.map((j) => `<tr><td data-label="JA4" class="mono">${esc(j.ja4)}</td>
@@ -736,7 +744,7 @@ function renderTls(wrap) {
   const quicNote = quic.flows
     ? `<p class="note">${quic.flows} QUIC flow${quic.flows === 1 ? "" : "s"} (${esc((quic.versions || []).join(", ") || "unknown version")}), ${quic.initial} of them Initial. The header is read; the handshake inside it is encrypted, so these flows are scored on timing and packet sizes and carry no TLS fingerprint.</p>`
     : (quic.unparsed_udp ? `<p class="note">${quic.unparsed_udp} UDP flow(s) to a QUIC port did not parse as QUIC and were not fingerprinted.</p>` : "");
-  wrap.innerHTML = client + server + clientJa4 + quicNote;
+  wrap.innerHTML = client + server + clientJa4 + httpTable + quicNote;
 }
 
 /* ----------------------------------------------------------------- detail */

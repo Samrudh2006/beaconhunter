@@ -12,9 +12,9 @@
  "duration_s": 3002.4,
  "elapsed_s": 1.1,
  "timing": {
-  "ingest_s": 0.969,
-  "scoring_s": 0.127,
-  "total_s": 1.096
+  "ingest_s": 0.945,
+  "scoring_s": 0.126,
+  "total_s": 1.071
  },
  "monitored_hosts": [
   "10.11.12.57"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -104,6 +105,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -176,6 +178,7 @@
    "ja3": "57030f97471f55faaa0b0d3f58bccd55",
    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8",
    "ja4s": "t120200_1301_a56c5b993250",
+   "ja4h": null,
    "quic": false,
    "sni": "ws.hotjar.com",
    "alpn": [
@@ -292,6 +295,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1296,6 +1300,88 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 3,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "x2.c.lencr.org",
+    "ye.c.lencr.org",
+    "ye1.c.lencr.org"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_03d30df0bb40_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 2,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "msedge.b.tlu.dl.delivery.mp.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_fe444ad14866_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "orchardandbarite.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 2,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_c85b58844c39_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "dl.delivery.mp.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn070000_7e51f25b65a5_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 1,
+   "clients": [
+    "10.11.12.57"
+   ],
+   "hosts": [
+    "x1.c.lencr.org"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -1328,7 +1414,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

@@ -10,11 +10,11 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 8.4,
+ "elapsed_s": 8.3,
  "timing": {
-  "ingest_s": 7.789,
-  "scoring_s": 0.605,
-  "total_s": 8.394
+  "ingest_s": 7.698,
+  "scoring_s": 0.641,
+  "total_s": 8.339
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -36,6 +36,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -96,6 +97,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -156,6 +158,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -217,6 +220,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -387,6 +391,21 @@
  "ja3": [],
  "ja4": [],
  "ja3s": [],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn010000_4a823118b9ba_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 1,
+   "count": 1,
+   "clients": [
+    "141.98.83.48"
+   ],
+   "hosts": [
+    "pussy.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -692,7 +711,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

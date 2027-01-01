@@ -12,9 +12,9 @@
  "duration_s": 314.0,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.252,
+  "ingest_s": 0.207,
   "scoring_s": 0.058,
-  "total_s": 0.31
+  "total_s": 0.266
  },
  "monitored_hosts": [
   "10.2.2.37"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn020000_d5c75abc5c2c_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -112,6 +113,7 @@
    "ja3": "07af4aa9e4d215a5ee63f9a0a277fbe3",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -208,6 +210,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -271,6 +274,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -334,6 +338,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -397,6 +402,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -459,6 +465,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -521,6 +528,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -580,6 +588,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -639,6 +648,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -1371,6 +1381,64 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn030000_b0d6a43aa599_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 3,
+   "clients": [
+    "10.2.2.37"
+   ],
+   "hosts": [
+    "85.137.253.64:3456",
+    "sbwur1.top",
+    "gecdfcjcbcmmakk.top"
+   ]
+  },
+  {
+   "ja4h": "ge11nn020000_d5c75abc5c2c_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 2,
+   "count": 3,
+   "clients": [
+    "10.2.2.37"
+   ],
+   "hosts": [
+    "checkip.dyndns.org",
+    "ipinfo.io",
+    "www.google.com"
+   ]
+  },
+  {
+   "ja4h": "po11nn040000_34ff31ba9dfa_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 1,
+   "clients": [
+    "10.2.2.37"
+   ],
+   "hosts": [
+    "85.137.253.64:3456"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_9ab90a797ba7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.2.2.37"
+   ],
+   "hosts": [
+    "www.msftconnecttest.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 1,
   "initial": 1,
@@ -1415,7 +1483,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

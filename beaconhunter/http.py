@@ -23,6 +23,8 @@ from __future__ import annotations
 import ipaddress
 from typing import NamedTuple, Optional
 
+from . import ja4 as ja4mod
+
 MAX_PREFIX = 8  # NUL bytes tolerated in front of the request line
 MAX_HEAD = 8192  # header block cap; a longer one is not a request we can read
 
@@ -41,6 +43,15 @@ class HttpRequest(NamedTuple):
     content_type: Optional[str]
     content_length: Optional[int]
     nul_prefix: int
+    # The header names in the order the client wrote them, and the three headers JA4H reads
+    # beyond the request line. All of them are already in the head this parser walked, so
+    # keeping them costs nothing.
+    header_names: tuple = ()
+    cookie: Optional[str] = None
+    referer: Optional[str] = None
+    accept_language: Optional[str] = None
+    ja4h: str = ""
+    ja4h_raw: str = ""
 
     @property
     def host_is_ip(self) -> bool:
@@ -111,13 +122,34 @@ def parse_request(data: bytes, *, max_prefix: int = MAX_PREFIX) -> Optional[Http
             content_length = int(raw_length)
         except ValueError:
             content_length = None
+    names = []
+    for line in head.split(b"\r\n")[1:]:
+        if not line or line[:1] in (b" ", b"\t"):
+            continue  # blank, or a continuation of the line above
+        key = line.split(b":", 1)[0].strip()
+        if key:
+            names.append(key.decode("latin-1"))
+    cookie = _header_value(head, b"cookie")
+    referer = _header_value(head, b"referer")
+    language = _header_value(head, b"accept-language")
+    text_version = version.decode("latin-1")
+    text_method = method.decode("latin-1")
+    ja4h, ja4h_raw, _original = ja4mod.build_http(
+        method=text_method, version=text_version, header_names=names,
+        cookie=cookie, referer=referer, accept_language=language)
     return HttpRequest(
-        method=method.decode("latin-1"),
+        method=text_method,
         target=target.decode("latin-1"),
-        version=version.decode("latin-1"),
+        version=text_version,
         host=_header_value(head, b"host"),
         user_agent=_header_value(head, b"user-agent"),
         content_type=_header_value(head, b"content-type"),
         content_length=content_length,
         nul_prefix=prefix,
+        header_names=tuple(names),
+        cookie=cookie,
+        referer=referer,
+        accept_language=language,
+        ja4h=ja4h,
+        ja4h_raw=ja4h_raw,
     )

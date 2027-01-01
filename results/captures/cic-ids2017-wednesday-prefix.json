@@ -12,9 +12,9 @@
  "duration_s": 204.0,
  "elapsed_s": 1.9,
  "timing": {
-  "ingest_s": 1.638,
-  "scoring_s": 0.26,
-  "total_s": 1.899
+  "ingest_s": 1.655,
+  "scoring_s": 0.258,
+  "total_s": 1.913
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -52,6 +52,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -129,6 +130,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -202,6 +204,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -268,6 +271,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -335,6 +339,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -407,6 +412,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -471,6 +477,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -536,6 +543,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -606,6 +614,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -665,6 +674,7 @@
    "ja3": "dd755af715117e3882c5365690ce7bd2",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "fe2.update.microsoft.com",
    "alpn": [],
@@ -796,6 +806,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -864,6 +875,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": "ge11nn060000_9c92c06c9d71_000000000000_000000000000",
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -2053,6 +2065,165 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "po11nn08enus_5cf06e82e613_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 11,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "clients1.google.com",
+    "ocsp.digicert.com"
+   ]
+  },
+  {
+   "ja4h": "he11nn050000_619756059573_000000000000_000000000000",
+   "method": "HEAD",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 3,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "au.download.windowsupdate.com",
+    "packages.dmd.metaservices.microsoft.com",
+    "au.b1.download.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn08enus_7999742e1bbc_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 8,
+   "count": 3,
+   "clients": [
+    "192.168.10.9",
+    "192.168.10.12",
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "detectportal.firefox.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn050000_422ad79cadcc_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 3,
+   "clients": [
+    "192.168.10.12"
+   ],
+   "hosts": [
+    "ca.archive.ubuntu.com",
+    "security.ubuntu.com",
+    "ppa.launchpad.net"
+   ]
+  },
+  {
+   "ja4h": "po11nn060000_83ab7680c88d_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 3,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "go.microsoft.com",
+    "dmd.metaservices.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_2394b3d0fe93_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "go.microsoft.com",
+    "wscont.apps.microsoft.com.edgesuite.net"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_ae2590be4883_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "download.windowsupdate.com",
+    "ocsp.msocsp.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_9ab90a797ba7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "cdn.content.prod.cms.msn.com",
+    "tile-service.weather.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_9c92c06c9d71_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 2,
+   "clients": [
+    "192.168.10.14"
+   ],
+   "hosts": [
+    "img-s-msn-com.akamaized.net",
+    "blob.weather.microsoft.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn020000_818f42cc3fd7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 2,
+   "count": 1,
+   "clients": [
+    "192.168.10.16"
+   ],
+   "hosts": [
+    "ca.archive.ubuntu.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 1,
+   "clients": [
+    "192.168.10.15"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -2211,7 +2382,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

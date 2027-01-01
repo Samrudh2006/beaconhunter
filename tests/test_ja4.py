@@ -145,3 +145,42 @@ class ServerFingerprintTests(unittest.TestCase):
         plain, _ = ja4.build_server(transport="t", protocol_version=0x0303, cipher=0xC02F,
                                     extensions=[0x002B])
         self.assertEqual(grease, plain)
+
+
+class HttpFingerprintTests(unittest.TestCase):
+    """JA4H: the client's request, which is mostly about what the hash leaves out.
+
+    The published vector runs in scripts/check_ja4h_vector.py, in the sweep and in CI. These
+    hold the rules the vector cannot reach: what is excluded from the header list, how cookies
+    are ordered, and the sentinel for a request that carries none.
+    """
+
+    def test_cookie_and_referer_are_excluded_from_the_header_hash_and_counted(self):
+        with_both, _, _ = ja4.build_http(method="GET", version="HTTP/1.1",
+                                         header_names=["Host", "Cookie", "Referer"],
+                                         cookie="a=1", referer="http://x/")
+        without, _, _ = ja4.build_http(method="GET", version="HTTP/1.1", header_names=["Host"])
+        self.assertTrue(with_both.startswith("ge11cr01"), with_both)
+        self.assertTrue(without.startswith("ge11nn01"), without)
+        # The header hash sees the same list the count does.
+        self.assertEqual(with_both.split("_")[1], without.split("_")[1])
+
+    def test_cookie_pairs_are_sorted_so_one_client_keeps_one_fingerprint(self):
+        first, _, _ = ja4.build_http(method="GET", version="HTTP/1.1", header_names=["Host"],
+                                     cookie="b=2; a=1")
+        second, _, _ = ja4.build_http(method="GET", version="HTTP/1.1", header_names=["Host"],
+                                      cookie="a=1; b=2")
+        self.assertEqual(first, second)
+
+    def test_a_request_with_no_cookie_writes_the_sentinel_in_both_cookie_parts(self):
+        fingerprint, _, _ = ja4.build_http(method="GET", version="HTTP/1.0",
+                                           header_names=["User-Agent"])
+        self.assertEqual(fingerprint, "co10nn010000_b8bcd45ac095_000000000000_000000000000"
+                         .replace("co10", "ge10"))
+        self.assertEqual(fingerprint.split("_")[2], ja4.EMPTY_HASH)
+        self.assertEqual(fingerprint.split("_")[3], ja4.EMPTY_HASH)
+
+    def test_the_version_is_two_digits(self):
+        for version, code in (("HTTP/1.1", "11"), ("HTTP/1.0", "10")):
+            fingerprint, _, _ = ja4.build_http(method="GET", version=version, header_names=[])
+            self.assertTrue(fingerprint.startswith("ge" + code), fingerprint)

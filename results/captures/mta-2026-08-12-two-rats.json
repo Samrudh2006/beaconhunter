@@ -12,9 +12,9 @@
  "duration_s": 607.8,
  "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.339,
+  "ingest_s": 0.333,
   "scoring_s": 0.049,
-  "total_s": 0.388
+  "total_s": 0.382
  },
  "monitored_hosts": [
   "10.8.12.152"
@@ -567,6 +567,34 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn030000_fe444ad14866_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 2,
+   "clients": [
+    "10.8.12.152"
+   ],
+   "hosts": [
+    "tarnandvermilion.com"
+   ]
+  },
+  {
+   "ja4h": "po11nn050000_9977b27102a2_000000000000_000000000000",
+   "method": "POST",
+   "version": "HTTP/1.1",
+   "headers": 5,
+   "count": 1,
+   "clients": [
+    "10.8.12.152"
+   ],
+   "hosts": [
+    "5.252.177.69"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -599,7 +627,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1

@@ -77,6 +77,11 @@ CASES = [
     # the order cannot matter, and with two the sorted order here happens to equal the sent
     # order, so the case reverses the list instead: the vector's hash changes and the guard
     # names the value FoxIO publishes.
+    # The header names hashed as the client wrote them. Lower-casing them is the mistake that
+    # looks right - it is what a header lookup usually does - and the vector's hash changes.
+    ("scripts/check_ja4h_vector.py", [
+        ("replace", "beaconhunter/ja4.py", 'header_hash = (hashlib.sha256(",".join(names).encode()).hexdigest()[:12]',
+         'header_hash = (hashlib.sha256(",".join(n.lower() for n in names).encode()).hexdigest()[:12]')]),
     ("scripts/check_ja4s_vector.py", [
         ("replace", "beaconhunter/ja4.py", "values = [_hex(e) for e in ext_list]",
          "values = [_hex(e) for e in reversed(ext_list)]")]),

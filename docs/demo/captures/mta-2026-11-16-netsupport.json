@@ -12,9 +12,9 @@
  "duration_s": 19131.7,
  "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.264,
-  "scoring_s": 0.062,
-  "total_s": 0.327
+  "ingest_s": 0.26,
+  "scoring_s": 0.064,
+  "total_s": 0.324
  },
  "monitored_hosts": [
   "10.11.16.128"
@@ -34,6 +34,7 @@
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": null,
    "alpn": [],
@@ -413,6 +414,7 @@
    "ja3": "6a5d235ee78c6aede6a61448b4e9ff1e",
    "ja3s": "ae4edc6faf64d08308082ad26be60767",
    "ja4s": "t120200_c030_5333cdffa7d9",
+   "ja4h": null,
    "quic": false,
    "sni": "client.wns.windows.com",
    "alpn": [],
@@ -597,6 +599,7 @@
    "ja3": "6634ba84945fce7cc2d7864edc49b103",
    "ja3s": null,
    "ja4s": null,
+   "ja4h": null,
    "quic": false,
    "sni": "ecs.office.com",
    "alpn": [],
@@ -1532,6 +1535,74 @@
    ]
   }
  ],
+ "ja4h": [
+  {
+   "ja4h": "ge11nn070000_7e51f25b65a5_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 7,
+   "count": 10,
+   "clients": [
+    "10.11.16.128"
+   ],
+   "hosts": [
+    "x1.c.lencr.org",
+    "yr.c.lencr.org"
+   ]
+  },
+  {
+   "ja4h": "ge11nn060000_f5bfdc93ac7e_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 6,
+   "count": 5,
+   "clients": [
+    "10.11.16.128"
+   ],
+   "hosts": [
+    "ctldl.windowsupdate.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_b0d6a43aa599_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.11.16.128"
+   ],
+   "hosts": [
+    "anycheckgocap.com"
+   ]
+  },
+  {
+   "ja4h": "ge11nn040000_5b1e8b5f4d2d_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 4,
+   "count": 1,
+   "clients": [
+    "10.11.16.128"
+   ],
+   "hosts": [
+    "94.26.0.162"
+   ]
+  },
+  {
+   "ja4h": "ge11nn030000_9ab90a797ba7_000000000000_000000000000",
+   "method": "GET",
+   "version": "HTTP/1.1",
+   "headers": 3,
+   "count": 1,
+   "clients": [
+    "10.11.16.128"
+   ],
+   "hosts": [
+    "www.msftconnecttest.com"
+   ]
+  }
+ ],
  "quic": {
   "flows": 0,
   "initial": 0,
@@ -1564,7 +1635,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "1c769e1e5b3f33670b437d4dd998328e5e68fe18"
+  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
  },
  "linktypes": [
   1
