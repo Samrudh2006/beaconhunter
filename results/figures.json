@@ -3,7 +3,7 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "5cf0f785bab25f42e2e4c9538b1442056f35d514",
+ "engine_commit": "6c899d90ba0e23eab72453330eafe4c23ec86096",
  "figures": [
   {
    "name": "Combined precision",
@@ -40,12 +40,12 @@
   },
   {
    "name": "Combined false positives",
-   "value": "2",
+   "value": "0",
    "file": "results/eval.json",
    "keys": [
     "combined.fp"
    ],
-   "computed": 2,
+   "computed": 0,
    "note": "nine of them on the three benign CIC-IDS2017 prefixes",
    "derivable": true
   },

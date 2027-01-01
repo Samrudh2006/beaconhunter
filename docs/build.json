@@ -2,11 +2,11 @@
  "built": "2027-01-01T09:39:40Z",
  "built_from": "the published commit",
  "commit": "8fe0200f5c6534c66aae8c38562958a9f358ecaa",
- "html_sha256": "38785d3da6537568ba27b30589111e3bc00791168bec7ff7609012df9b6239b8",
+ "html_sha256": "38149229d536037e3448b047a9a7bb30700c33995dde300c98a5b91dc44d1df0",
  "pages": {
-  "docs/demo/index.html": "abcd6c18d66aa377359557720cf25e46449dcd1a2b4db5ca42eed2f3753a0fcd",
-  "docs/facts.html": "b678483793dbaaf001133a252999e875ca28a09a78998c6e965514a5a7358fdb",
-  "docs/index.html": "38785d3da6537568ba27b30589111e3bc00791168bec7ff7609012df9b6239b8"
+  "docs/demo/index.html": "ae8d1bf407a2f3f77cd81b261a6505e8d0a93549ff33187fde43793d5ed427c9",
+  "docs/facts.html": "eb24eff1b6e73f34dc6341c0215a83bc86c9e8b073a19a6ed0a758b955e32c7a",
+  "docs/index.html": "38149229d536037e3448b047a9a7bb30700c33995dde300c98a5b91dc44d1df0"
  },
  "short": "8fe0200",
  "subject": "write the rule down, and guard that the flagged flows add up"

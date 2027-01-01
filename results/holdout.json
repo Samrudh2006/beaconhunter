@@ -702,9 +702,11 @@
   "detector": "beacons or sessions",
   "folds": 24,
   "tp": 21,
-  "fp": 2,
+  "fp": 0,
+  "fp_ambiguous": 2,
   "fn": 1,
   "precision": 0.913,
+  "precision_benign_denominator": 1.0,
   "recall": 0.955,
   "f1": 0.933,
   "per_fold": [
@@ -857,7 +859,7 @@
     "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 0,
-    "fp": 2,
+    "fp": 0,
     "fn": 1
    },
    {

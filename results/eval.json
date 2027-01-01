@@ -6,13 +6,16 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "5cf0f785bab25f42e2e4c9538b1442056f35d514"
+  "commit": "6c899d90ba0e23eab72453330eafe4c23ec86096"
  },
  "combined": {
   "threshold": 55.0,
   "tp": 21,
-  "fp": 2,
+  "fp": 0,
+  "fp_ambiguous": 2,
   "fn": 1,
+  "tp_flows": 28,
+  "flagged_flows": 30,
   "captures_detected": 16,
   "malware_captures": 17,
   "endpoints": [
@@ -231,6 +234,7 @@
   "endpoints_matched": 21,
   "endpoints_total": 22,
   "precision": 0.913,
+  "precision_benign_denominator": 1.0,
   "recall": 0.955,
   "f1": 0.933
  },
@@ -3929,8 +3933,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "14e8f710bf2c98b68838611ac4ced4e78fd5c7057a5459b1c04f594747cee1d8",
-  "commit": "5cf0f78",
+  "engine_digest": "e53d3833e25f7c9d9f0f473b68516bcdabea45453d1b31b0d9990845cf033336",
+  "commit": "6c899d9",
   "measured_at": "2027-01-01"
  }
 }

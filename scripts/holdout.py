@@ -30,6 +30,14 @@ import os
 import sys
 from collections import defaultdict
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+# The combined row is the same derived figure the evaluator publishes, so it is computed by the
+# same code. Before this, holdout counted its own false positives and its own F1 - a second
+# implementation of one figure, which is exactly how the F1 came to be published as two values.
+from beaconhunter.evaluate import classify_flows, f1_from_counts  # noqa: E402
+
 THRESHOLDS = list(range(40, 95, 5))
 # How close a missed endpoint has to score to its threshold to count as a near
 # miss rather than a candidate the engine ranked as something else.
@@ -117,7 +125,7 @@ def cross_validate_combined(captures: list[dict], label_map: dict) -> dict:
     flags it. This is the number that matches the product claim; the per-detector
     folds say how each half does alone.
     """
-    tp = fp = fn = 0
+    tp = fp = fn = ambiguous = 0
     folds = []
     for i, held in enumerate(captures):
         train = captures[:i] + captures[i + 1:]
@@ -129,19 +137,26 @@ def cross_validate_combined(captures: list[dict], label_map: dict) -> dict:
         found = {ip for ip, port in labelled
                  if any(c["server"] == ip and (port is None or port == c.get("port", c.get("server_port")))
                         for c in flagged)}
-        misses_fp = sum(1 for c in flagged if not hit(c, labelled))
+        _matched_flows, misses_fp, misses_ambiguous = classify_flows(
+            [(c["server"], c.get("port", c.get("server_port")), None, c["score"]) for c in flagged],
+            labelled, held.get("kind"))
         a, b, c = len(found), misses_fp, len({ip for ip, _ in labelled}) - len(found)
         tp += a
         fp += b
+        ambiguous += misses_ambiguous
         fn += c
         folds.append({"held_out": held["id"], "beacon_threshold": picked_beacon["threshold"],
                       "session_threshold": picked_session["threshold"],
                       "tp": a, "fp": b, "fn": c})
-    precision = tp / (tp + fp) if tp + fp else 0.0
+    precision = tp / (tp + fp + ambiguous) if tp + fp + ambiguous else 0.0
+    benign_denominator = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
-    return {"detector": "beacons or sessions", "folds": len(folds), "tp": tp, "fp": fp, "fn": fn,
-            "precision": round(precision, 3), "recall": round(recall, 3),
-            "f1": round(2 * precision * recall / (precision + recall), 3) if precision + recall else 0.0,
+    return {"detector": "beacons or sessions", "folds": len(folds), "tp": tp, "fp": fp,
+            "fp_ambiguous": ambiguous, "fn": fn,
+            "precision": round(precision, 3),
+            "precision_benign_denominator": round(benign_denominator, 3),
+            "recall": round(recall, 3),
+            "f1": f1_from_counts(tp, fp, ambiguous, fn),
             "per_fold": folds}
 
 

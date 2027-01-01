@@ -18,6 +18,39 @@ from collections import defaultdict
 from . import analyze, asn
 
 
+def classify_flows(flagged, labelled, kind):
+    """The three classes of a flagged flow, decided in one place.
+
+    `flagged` is an iterable of (server, port, detector, score); `labelled` is the capture's
+    own [(ip, port or None)] from the publisher's label.
+
+    - matched to a labelled endpoint: a true-positive flow.
+    - on a capture whose label asserts benign traffic: a false positive, because the label says
+      nothing bad is in this traffic.
+    - on a capture whose label names its C2 endpoints and not this server: ambiguous. The label
+      asserts those endpoints and is silent about this host, so calling the flow benign is a
+      claim the label never made.
+
+    Every surface that counts flagged flows calls this, so the classes cannot drift between the
+    published row and the held-out row.
+    """
+    matched = fp = ambiguous = 0
+    for server, port, _detector, _score in flagged:
+        if any(server == ip and (p is None or p == port) for ip, p in labelled):
+            matched += 1
+        elif kind == "benign":
+            fp += 1
+        else:
+            ambiguous += 1
+    return matched, fp, ambiguous
+
+
+def f1_from_counts(tp, fp, fp_ambiguous, fn):
+    """F1 from the counts, never from figures that have already been rounded."""
+    denom = 2 * tp + fp + fp_ambiguous + fn
+    return round(2 * tp / denom, 3) if denom else 0.0
+
+
 def find_capture(root: str, filename: str) -> str | None:
     for dirpath, _dirnames, filenames in os.walk(root):
         if filename in filenames:
@@ -226,7 +259,14 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     session_metrics["recall"] = round(session_metrics["endpoints_matched"] / denom, 3) if denom else 0.0
 
     # Combined view: an endpoint is covered if either detector flags it.
-    combined = {"threshold": 55.0, "tp": 0, "fp": 0, "fn": 0, "captures_detected": 0,
+    # Three classes, not two. A flagged flow on a capture whose label asserts benign traffic is a
+    # false positive: the label says nothing bad is there. A flagged flow on a capture whose label
+    # names its C2 endpoints, but on a server that is not one of them, is ambiguous: the label
+    # asserts those endpoints and says nothing about this host, so calling it benign is a claim
+    # nobody made. The published precision keeps counting ambiguous as false - the strict reading -
+    # and the lenient figure is published beside it with its own name.
+    combined = {"threshold": 55.0, "tp": 0, "fp": 0, "fp_ambiguous": 0, "fn": 0,
+                "tp_flows": 0, "flagged_flows": 0, "captures_detected": 0,
                 "malware_captures": 0, "endpoints": []}
     for cap in per_capture:
         if cap["status"] != "ok":
@@ -240,14 +280,17 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                 found.append((x["server"], x["server_port"], "session", x["score"]))
         if cap["kind"] == "malware":
             combined["malware_captures"] += 1
+            combined["flagged_flows"] += len(found)
+            matched_flows, _fp, ambiguous = classify_flows(
+                found, [(c["ip"], c.get("port")) for c in cap["c2"]], cap["kind"])
+            combined["tp_flows"] += matched_flows
+            combined["fp_ambiguous"] += ambiguous
             matched = set()
             for server, port, detector, sc in found:
                 hit = next((c["ip"] for c in cap["c2"]
                             if server == c["ip"] and c.get("port") in (None, port)), None)
                 if hit:
                     matched.add(hit)
-                else:
-                    combined["fp"] += 1
             combined["tp"] += len(matched)
             combined["endpoints_matched"] = combined.get("endpoints_matched", 0) + len(matched)
             combined["endpoints_total"] = combined.get("endpoints_total", 0) + len({c["ip"] for c in cap["c2"]})
@@ -262,9 +305,13 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
                                          if server == c["ip"] and c.get("port") in (None, port)}),
                 })
         elif cap["kind"] == "benign":
+            combined["flagged_flows"] += len(found)
             combined["fp"] += len(found)
-    denom = combined["tp"] + combined["fp"]
+    denom = combined["tp"] + combined["fp"] + combined["fp_ambiguous"]
     combined["precision"] = round(combined["tp"] / denom, 3) if denom else 0.0
+    benign_denom = combined["tp"] + combined["fp"]
+    combined["precision_benign_denominator"] = (round(combined["tp"] / benign_denom, 3)
+                                                if benign_denom else 0.0)
     combined["fn"] = combined.get("endpoints_total", 0) - combined.get("endpoints_matched", 0)
     denom = combined.get("endpoints_total", 0)
     combined["recall"] = round(combined["endpoints_matched"] / denom, 3) if denom else 0.0
@@ -272,8 +319,8 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     # is 0.9335 and rounds to 0.934, while the same row's own counts give 42/45 = 0.9333, which
     # rounds to 0.933. One surface recomputed it from the rounded pair and published 0.934 for a
     # month; the fix is to compute it once, here, where the counts are.
-    f1_denom = 2 * combined["tp"] + combined["fp"] + combined["fn"]
-    combined["f1"] = round(2 * combined["tp"] / f1_denom, 3) if f1_denom else 0.0
+    combined["f1"] = f1_from_counts(combined["tp"], combined["fp"],
+                                    combined["fp_ambiguous"], combined["fn"])
 
     # The count alone said "3 benign false positives" and left a reader to guess
     # which captures they were on; the pages then said "no DNS flags on the three
