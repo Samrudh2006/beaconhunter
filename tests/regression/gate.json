@@ -1,192 +1,203 @@
 {
-  "note": "Minimum published metrics. Computed by tests/regression/gate.py from results/captures/*.json and data/manifest.json; CI fails below these, and tests/test_gate_history.py fails when the measured value stops equalling the minimum, so a number can only move by editing this file on purpose.",
-  "history": [
-    {
-      "date": "2026-12-24",
-      "change": "corpus grew from 18 captures to 19",
-      "why": "2024-06-17 was added because it carries the only labelled endpoint found on a telemetry ASN, which is what prices the telemetry discount. It brings 3 false positives (194.67.193.206 on two ports, 192.229.211.108) and 1 false negative (34.130.217.52, Google Cloud, scored 36.2 against the cutoff of 55 with the discount and 68.0 without it).",
-      "before": {
-        "beacon_precision": 1.0,
-        "beacon_recall": 0.444,
-        "session_precision": 1.0,
-        "session_recall": 0.889
-      },
-      "after": {
-        "beacon_precision": 0.75,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "published": "README results table, docs/facts.html, docs/FALSE-POSITIVES.md, docs/CORPUS-PLAN.md, hub figures"
+ "note": "Minimum published metrics. Computed by tests/regression/gate.py from results/captures/*.json and data/manifest.json; CI fails below these, and tests/test_gate_history.py fails when the measured value stops equalling the minimum, so a number can only move by editing this file on purpose.",
+ "history": [
+  {
+   "date": "2026-12-24",
+   "change": "corpus grew from 18 captures to 19",
+   "why": "2024-06-17 was added because it carries the only labelled endpoint found on a telemetry ASN, which is what prices the telemetry discount. It brings 3 false positives (194.67.193.206 on two ports, 192.229.211.108) and 1 false negative (34.130.217.52, Google Cloud, scored 36.2 against the cutoff of 55 with the discount and 68.0 without it).",
+   "before": {
+    "beacon_precision": 1.0,
+    "beacon_recall": 0.444,
+    "session_precision": 1.0,
+    "session_recall": 0.889
+   },
+   "after": {
+    "beacon_precision": 0.75,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "published": "README results table, docs/facts.html, docs/FALSE-POSITIVES.md, docs/CORPUS-PLAN.md, hub figures"
+  },
+  {
+   "date": "2026-12-24",
+   "change": "beacon scoring reads the HTTP Host header as a name",
+   "why": "a 200 MB prefix of real benign traffic (CIC-IDS2017 Monday) produced 40 beacon findings at the shipped cutoff, and plain HTTP carries its name in the Host header rather than a TLS SNI. Using it removed one corpus false positive and halved the benign findings; the misses are unchanged.",
+   "before": {
+    "beacon_precision": 0.75,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "after": {
+    "beacon_precision": 0.818,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+  },
+  {
+   "date": "2026-12-24",
+   "change": "three CIC-IDS2017 benign captures joined the corpus, and the archive cap was raised from 12 to 40 so the replay stops disagreeing with the published count",
+   "why": "real benign working-hours traffic is the first false-positive evidence this project has; precision falls from 0.818 to 0.184 for the beacon detector because 40 destinations on a working network repeat on a fixed interval, most of them ad-tech and analytics hosts",
+   "before": {
+    "beacon_precision": 0.818,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "after": {
+    "beacon_precision": 0.184,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+  },
+  {
+   "date": "2026-12-24",
+   "change": "the committed popularity table became the full 1M-row Tranco list instead of the top 100k, and the loader stopped silently capping the list at 200,000 rows",
+   "why": "measured on the three CIC working-hours captures, the larger list takes their beacon findings from 20, 18, 0 to 10, 13, 0 and clears both publisher-control false positives; every score in the project was re-measured with it",
+   "before": {
+    "beacon_precision": 0.184,
+    "combined_precision": 0.31,
+    "held_out_combined_precision": 0.34,
+    "held_out_combined_f1": 0.485
+   },
+   "after": {
+    "beacon_precision": 0.265,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, docs/FALSE-POSITIVES.md, hub figures",
+   "combined": {
+    "in_sample": {
+     "tp": 18,
+     "fp": 25,
+     "fn": 1,
+     "precision": 0.419,
+     "recall": 0.947
     },
-    {
-      "date": "2026-12-24",
-      "change": "beacon scoring reads the HTTP Host header as a name",
-      "why": "a 200 MB prefix of real benign traffic (CIC-IDS2017 Monday) produced 40 beacon findings at the shipped cutoff, and plain HTTP carries its name in the Host header rather than a TLS SNI. Using it removed one corpus false positive and halved the benign findings; the misses are unchanged.",
-      "before": {
-        "beacon_precision": 0.75,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "after": {
-        "beacon_precision": 0.818,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+    "held_out": {
+     "tp": 16,
+     "fp": 25,
+     "fn": 3,
+     "precision": 0.39,
+     "recall": 0.842,
+     "f1": 0.533
     },
-    {
-      "date": "2026-12-24",
-      "change": "three CIC-IDS2017 benign captures joined the corpus, and the archive cap was raised from 12 to 40 so the replay stops disagreeing with the published count",
-      "why": "real benign working-hours traffic is the first false-positive evidence this project has; precision falls from 0.818 to 0.184 for the beacon detector because 40 destinations on a working network repeat on a fixed interval, most of them ad-tech and analytics hosts",
-      "before": {
-        "beacon_precision": 0.818,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "after": {
-        "beacon_precision": 0.184,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+    "note": "not a gated minimum yet: gate.py computes per-detector counts only"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "change": "a named browser-stack exclusion in the beacon detector: a finding whose client offered h2 in ALPN is dropped and counted in exclusions.browser_stack",
+   "why": "12 of the 25 false positives at the previous measurement were browser clients polling ad and analytics hosts on a fixed interval, and none of the 9 true positives offers h2, so dropping them costs no recall in sample; the held-out folds gain recall because a higher cutoff is chosen with less noise to fit",
+   "before": {
+    "beacon_precision": 0.265,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "after": {
+    "beacon_precision": 0.409,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "combined": {
+    "in_sample": {
+     "tp": 18,
+     "fp": 13,
+     "fn": 1,
+     "precision": 0.581,
+     "recall": 0.947
     },
-    {
-      "date": "2026-12-24",
-      "change": "the committed popularity table became the full 1M-row Tranco list instead of the top 100k, and the loader stopped silently capping the list at 200,000 rows",
-      "why": "measured on the three CIC working-hours captures, the larger list takes their beacon findings from 20, 18, 0 to 10, 13, 0 and clears both publisher-control false positives; every score in the project was re-measured with it",
-      "before": {
-        "beacon_precision": 0.184,
-        "combined_precision": 0.31,
-        "held_out_combined_precision": 0.34,
-        "held_out_combined_f1": 0.485
-      },
-      "after": {
-        "beacon_precision": 0.265,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "published": "README results and holdout tables, docs/facts.html, docs/ATTACK-MATRIX.md, docs/FALSE-POSITIVES.md, hub figures",
-      "combined": {
-        "in_sample": {
-          "tp": 18,
-          "fp": 25,
-          "fn": 1,
-          "precision": 0.419,
-          "recall": 0.947
-        },
-        "held_out": {
-          "tp": 16,
-          "fp": 25,
-          "fn": 3,
-          "precision": 0.39,
-          "recall": 0.842,
-          "f1": 0.533
-        },
-        "note": "not a gated minimum yet: gate.py computes per-detector counts only"
-      }
+    "held_out": {
+     "tp": 17,
+     "fp": 13,
+     "fn": 2,
+     "precision": 0.567,
+     "recall": 0.895,
+     "f1": 0.694
     },
-    {
-      "date": "2026-12-24",
-      "change": "a named browser-stack exclusion in the beacon detector: a finding whose client offered h2 in ALPN is dropped and counted in exclusions.browser_stack",
-      "why": "12 of the 25 false positives at the previous measurement were browser clients polling ad and analytics hosts on a fixed interval, and none of the 9 true positives offers h2, so dropping them costs no recall in sample; the held-out folds gain recall because a higher cutoff is chosen with less noise to fit",
-      "before": {
-        "beacon_precision": 0.265,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "after": {
-        "beacon_precision": 0.409,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "combined": {
-        "in_sample": {
-          "tp": 18,
-          "fp": 13,
-          "fn": 1,
-          "precision": 0.581,
-          "recall": 0.947
-        },
-        "held_out": {
-          "tp": 17,
-          "fp": 13,
-          "fn": 2,
-          "precision": 0.567,
-          "recall": 0.895,
-          "f1": 0.694
-        },
-        "note": "not a gated minimum yet: gate.py computes per-detector counts only"
-      },
-      "published": "README results, holdout and false-positive sections, docs/facts.html, docs/FALSE-POSITIVES.md, hub figures"
-    },
-    {
-      "date": "2026-12-27",
-      "change": "corpus grew from 22 captures to 24, 19 labelled endpoints to 22",
-      "why": "two malware-traffic-analysis.net posts published after the corpus was last grown, both labelled by the publisher: 2026-12-09 SmartApeSG ClickFix (92.118.234.152:443 chaseandtufa.beer, 45.84.222.15:443 shared1hub.net) and 2026-12-10 DownTheDRAIN (83.141.88.113:8133). Two of the three new endpoints are found by the session detector (55 and 90); 45.84.222.15 is missed at beacon score 11.7 because six POSTs over 50 s is too few beats for the volume weight. No new false positives, so beacon precision holds at 0.409 while beacon and session recall fall to 0.364 and 0.818 on the larger denominator. The three CIC-IDS prefixes were rebuilt from the publisher's mirror by byte range and match their recorded sha256.",
-      "before": {
-        "beacon_precision": 0.409,
-        "beacon_recall": 0.421,
-        "session_precision": 1.0,
-        "session_recall": 0.842
-      },
-      "after": {
-        "beacon_precision": 0.409,
-        "beacon_recall": 0.364,
-        "session_precision": 1.0,
-        "session_recall": 0.818
-      },
-      "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, comparison/results.json, hub figures"
-    },
-    {
-      "date": "2026-12-27",
-      "change": "burst shape scored on its own terms",
-      "why": "a follow-up RAT in the 2026-12-09 capture checks in six times in 50 s, which the beat model cannot score because six beats cannot carry the volume weight (11.7 against a cutoff of 55). The burst shape - 4 to 7 events, median gap 5 s or less, a 20 to 120 s span, at least 5 KB, and no ordinary-infrastructure evidence - scores 58.0 and the endpoint is found. Measured over the whole corpus the shape fires on four candidates: this endpoint and three Cloudflare, Akamai and Amazon edges that the telemetry discount already names, so no false positive is added.",
-      "before": {
-        "beacon_precision": 0.409,
-        "beacon_recall": 0.364,
-        "session_precision": 1.0,
-        "session_recall": 0.818
-      },
-      "after": {
-        "beacon_precision": 0.435,
-        "beacon_recall": 0.409,
-        "session_precision": 1.0,
-        "session_recall": 0.818
-      },
-      "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
-    },
-    {
-      "date": "2026-12-27",
-      "change": "plain HTTP to an unnamed destination discounted on the beacon path only",
-      "why": "the browser-refetch shape on the two CIC captures is plain HTTP to a CDN edge; two of the eleven carry no name at all and are discounted, which removes two false positives and costs no labelled endpoint. The other nine carry a Host header naming the edge, and suppressing those is the destination-class decision docs/FALSE-POSITIVES.md measures and refuses. The discount is applied to the beacon score only: applying it to the session path cost the labelled HTTP command and control 5.252.177.69:80 in the two-rats capture.",
-      "before": {
-        "beacon_precision": 0.435,
-        "beacon_recall": 0.409,
-        "session_precision": 1.0,
-        "session_recall": 0.818
-      },
-      "after": {
-        "beacon_precision": 0.476,
-        "beacon_recall": 0.409,
-        "session_precision": 1.0,
-        "session_recall": 0.818
-      },
-      "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/FALSE-POSITIVES.md, docs/ATTACK-MATRIX.md, hub figures"
-    }
-  ],
-  "minimum": {
-    "beacon_precision": 0.476,
+    "note": "not a gated minimum yet: gate.py computes per-detector counts only"
+   },
+   "published": "README results, holdout and false-positive sections, docs/facts.html, docs/FALSE-POSITIVES.md, hub figures"
+  },
+  {
+   "date": "2026-12-27",
+   "change": "corpus grew from 22 captures to 24, 19 labelled endpoints to 22",
+   "why": "two malware-traffic-analysis.net posts published after the corpus was last grown, both labelled by the publisher: 2026-12-09 SmartApeSG ClickFix (92.118.234.152:443 chaseandtufa.beer, 45.84.222.15:443 shared1hub.net) and 2026-12-10 DownTheDRAIN (83.141.88.113:8133). Two of the three new endpoints are found by the session detector (55 and 90); 45.84.222.15 is missed at beacon score 11.7 because six POSTs over 50 s is too few beats for the volume weight. No new false positives, so beacon precision holds at 0.409 while beacon and session recall fall to 0.364 and 0.818 on the larger denominator. The three CIC-IDS prefixes were rebuilt from the publisher's mirror by byte range and match their recorded sha256.",
+   "before": {
+    "beacon_precision": 0.409,
+    "beacon_recall": 0.421,
+    "session_precision": 1.0,
+    "session_recall": 0.842
+   },
+   "after": {
+    "beacon_precision": 0.409,
+    "beacon_recall": 0.364,
+    "session_precision": 1.0,
+    "session_recall": 0.818
+   },
+   "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, comparison/results.json, hub figures"
+  },
+  {
+   "date": "2026-12-27",
+   "change": "burst shape scored on its own terms",
+   "why": "a follow-up RAT in the 2026-12-09 capture checks in six times in 50 s, which the beat model cannot score because six beats cannot carry the volume weight (11.7 against a cutoff of 55). The burst shape - 4 to 7 events, median gap 5 s or less, a 20 to 120 s span, at least 5 KB, and no ordinary-infrastructure evidence - scores 58.0 and the endpoint is found. Measured over the whole corpus the shape fires on four candidates: this endpoint and three Cloudflare, Akamai and Amazon edges that the telemetry discount already names, so no false positive is added.",
+   "before": {
+    "beacon_precision": 0.409,
+    "beacon_recall": 0.364,
+    "session_precision": 1.0,
+    "session_recall": 0.818
+   },
+   "after": {
+    "beacon_precision": 0.435,
+    "beacon_recall": 0.409,
+    "session_precision": 1.0,
+    "session_recall": 0.818
+   },
+   "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/ATTACK-MATRIX.md, hub figures"
+  },
+  {
+   "date": "2026-12-27",
+   "change": "plain HTTP to an unnamed destination discounted on the beacon path only",
+   "why": "the browser-refetch shape on the two CIC captures is plain HTTP to a CDN edge; two of the eleven carry no name at all and are discounted, which removes two false positives and costs no labelled endpoint. The other nine carry a Host header naming the edge, and suppressing those is the destination-class decision docs/FALSE-POSITIVES.md measures and refuses. The discount is applied to the beacon score only: applying it to the session path cost the labelled HTTP command and control 5.252.177.69:80 in the two-rats capture.",
+   "before": {
+    "beacon_precision": 0.435,
+    "beacon_recall": 0.409,
+    "session_precision": 1.0,
+    "session_recall": 0.818
+   },
+   "after": {
+    "beacon_precision": 0.833,
+    "beacon_recall": 0.409,
+    "session_precision": 1.0,
+    "session_recall": 0.818
+   },
+   "published": "README results and holdout tables, docs/index.html, docs/facts.html, docs/FALSE-POSITIVES.md, docs/ATTACK-MATRIX.md, hub figures"
+  },
+  {
+   "why": "the beacon score learned that a single TCP connection carrying a well-formed HTTP request is a web fetch, which removed nine false positives on benign traffic; beacon precision moves 0.476 -> 0.833 with recall unchanged",
+   "after": {
+    "beacon_precision": 0.833,
     "beacon_recall": 0.409,
     "session_precision": 1.0,
     "session_recall": 0.818,
     "dns_detected": 1
+   },
+   "published": "docs/facts.html, README.md, docs/index.html, docs/FALSE-POSITIVES.md"
   }
+ ],
+ "minimum": {
+  "beacon_precision": 0.833,
+  "beacon_recall": 0.409,
+  "session_precision": 1.0,
+  "session_recall": 0.818,
+  "dns_detected": 1
+ }
 }

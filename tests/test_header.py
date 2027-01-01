@@ -58,7 +58,9 @@ class HeaderTest(unittest.TestCase):
             with open(path, encoding="utf-8") as fh:
                 svg = fh.read()
             values = header.figures()
-            stale = values["precision"].replace("6", "8", 1)
+            # A value that is certainly different: replacing a digit that may not be there
+            # is how this test stopped mutating anything when precision moved to 0.913.
+            stale = "0.914" if values["precision"] != "0.914" else "0.915"
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(svg.replace("%s / %s" % (values["precision"], values["recall"]),
                                      "%s / %s" % (stale, values["recall"]), 1))

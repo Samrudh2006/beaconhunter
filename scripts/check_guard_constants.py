@@ -67,13 +67,27 @@ def result_numbers() -> set:
     return {value for value in found if len(value) >= MIN_LENGTH}
 
 
-def guard_literals() -> list:
-    """(script, literal) for every numeric literal a guard quotes that a result file also holds."""
+def guard_literals(folders=("scripts",)) -> list:
+    """(path, line, literal) for every numeric literal a check quotes that a result file holds.
+
+    tests/ is swept too, and for the same reason: a test that pins a score the engine produces is
+    a copy of a measured number, and a change to the engine turns ten of them red at once - which
+    is what happened when the beacon score learned that a single HTTP connection is a web fetch.
+    The list is the point, not a verdict on any one line: a test may legitimately pin a value it
+    just measured, and the ceiling makes the growth visible rather than forbidding it.
+    """
     numbers = result_numbers()
     hits = []
-    scripts = os.path.join(ROOT, "scripts")
+    for folder_name in folders:
+        hits.extend(_literals_in(os.path.join(ROOT, folder_name), numbers, folder_name))
+    return hits
+
+
+def _literals_in(scripts: str, numbers: set, prefix: str) -> list:
+    hits = []
     for name in sorted(os.listdir(scripts)):
-        if not (name.startswith("check_") and name.endswith(".py")):
+        wanted = (name.startswith("check_") or prefix == "tests") and name.endswith(".py")
+        if not wanted:
             continue
         if name == "check_guards_fail.py":
             # The harness is exempt, and it is the one exemption with a reason: a mutation case
@@ -89,7 +103,7 @@ def guard_literals() -> list:
             if len(value) < MIN_LENGTH or value not in numbers:
                 continue
             line = text[:match.start()].count("\n") + 1
-            hits.append(("scripts/" + name, line, value))
+            hits.append((prefix + "/" + name, line, value))
     return hits
 
 
@@ -97,7 +111,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="lower the ceiling to today's count")
     args = parser.parse_args(argv)
-    hits = guard_literals()
+    hits = guard_literals(("scripts", "tests"))
     ceiling = None
     if os.path.exists(CEILING):
         with open(CEILING, encoding="utf-8") as handle:
@@ -105,8 +119,8 @@ def main(argv: list[str]) -> int:
     if args.write:
         with open(CEILING, "w", encoding="utf-8") as handle:
             json.dump({"ceiling": len(hits),
-                       "note": "guards that quote a number a result file also holds; the count "
-                               "only goes down, and every one removed is a guard that now reads "
+                       "note": "checks and tests that quote a number a result file also holds; the count "
+                               "only goes down, and every one removed is a check or a test that now reads "
                                "its figure from the file instead of carrying a copy"},
                       handle, indent=1)
             handle.write("\n")

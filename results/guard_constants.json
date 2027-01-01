@@ -1,4 +1,4 @@
 {
- "ceiling": 1,
- "note": "guards that quote a number a result file also holds; the count only goes down, and every one removed is a guard that now reads its figure from the file instead of carrying a copy"
+ "ceiling": 14,
+ "note": "checks and tests that quote a number a result file also holds; the count only goes down, and every one removed is a check or a test that now reads its figure from the file instead of carrying a copy"
 }
