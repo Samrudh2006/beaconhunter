@@ -90,8 +90,12 @@ CASES = [
     # The page's build line made to name a commit the record does not: the writer and the tree
     # still agree, so stamp_build.py --check passes, and the reader meets a build that is not
     # the one they are reading. That is the fault the reader check exists for.
+    # The console rendering a field as undefined. The writer and the tree still agree, so
+    # stamp_build.py --check passes and only a reader sees it - which is the fault, and the one
+    # ganana shipped. The mutation names no sha, so it does not rot when the build moves.
     ("scripts/check_build_reader.py", [
-        ("replace", "docs/index.html", "<code data-build>", "<code data-build>deadbee</code><code data-build>")]),
+        ("replace", "docs/demo/app.js", 'slot.textContent = "build " + short;',
+         'slot.textContent = "build " + undefined;')]),
     ("scripts/check_generator_checks.py", [
         ("replace", "scripts/check_all.py", '("measure_direction_margin.py", ["--check"]),',
          '("measure_direction_margin.py", []),')]),
