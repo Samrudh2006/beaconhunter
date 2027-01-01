@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:16:59Z",
+ "built": "2027-01-01T10:24:27Z",
  "built_from": "the published commit",
- "commit": "5910118cb75ea3877840a0b5a93760de237aba22",
- "html_sha256": "98667db0837b875337c2d74ad7c168fbb3f8ac9dd06f357f652ddb1f986b9489",
+ "commit": "5b67d260e0c2318113f87cf71ebf92185b19d038",
+ "html_sha256": "d8af10cb30131dfa7c90fd63afc3767332d9adaadf0bbbfff79ca6c0269100d5",
  "pages": {
-  "docs/demo/index.html": "6e5a05f32c73b894670c954d5f45ec76465c3397caeffb50aa46df159986914d",
-  "docs/facts.html": "b40d2c2084e45660acb362d546363a092932d70f598716bb1c6231a924f2efed",
-  "docs/index.html": "98667db0837b875337c2d74ad7c168fbb3f8ac9dd06f357f652ddb1f986b9489"
+  "docs/demo/index.html": "4ec4ae1abb2faf7a07d3faafd91100e0c0fc832788b8e178e9fd302b5adedd61",
+  "docs/facts.html": "fc81be65577c76bfa10f86f66e0bcbfc815902b1f31abe580f2efdf77a01ad45",
+  "docs/index.html": "d8af10cb30131dfa7c90fd63afc3767332d9adaadf0bbbfff79ca6c0269100d5"
  },
- "short": "5910118",
- "subject": "RITA: one measured column and a stated gap, not a symmetric table"
+ "short": "5b67d26",
+ "subject": "the port's number is not RITA's score, and say which lack would move it"
 }
