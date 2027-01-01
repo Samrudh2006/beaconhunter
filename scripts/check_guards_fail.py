@@ -121,9 +121,9 @@ CASES = [
     ("scripts/check_test_count.py", [
         ("decrement", "README.md", r"\*\*(\d+) tests\*\*")]),
     ("scripts/check_figures.py", [
-        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.657')]),
+        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.914')]),
     ("scripts/render_figures.py", [
-        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.657')]),
+        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.914')]),
     ("scripts/check_asset_stamps.py", [
         ("append", "docs/theme.css", "\n/* a byte the stamp does not know about */\n")]),
     ("scripts/check_page_complete.py", [
@@ -174,8 +174,8 @@ CASES = [
         ("replace", "results/bench.json", '"totals"', '"totals_unused"')]),
     # The header image's alt text against the results it claims.
     ("scripts/check_header.py", [
-        ("replace", "README.md", "precision 0.656 and recall 0.955",
-         "precision 0.656 and recall 0.954")]),
+        ("replace", "README.md", "precision 0.913 and recall 0.955",
+         "precision 0.913 and recall 0.954")]),
     # The zeek interop fixture against the manifest that records what it contains.
     ("scripts/check_zeek_fixture.py", [
         ("replace", "interop/zeek/manifest.json", '"connections": 5', '"connections": 6')]),
@@ -353,7 +353,7 @@ HISTORY_CASES = [
         ("replace", "docs/facts.html", "Every fact on this page is generated",
          "Every fact on this page describes commit <code>8a5b4a2</code> and is generated")]),
     ("scripts/stamp_facts.py", [
-        ("replace", "results/eval.json", '"precision": 0.656', '"precision": 0.655')]),
+        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.912')]),
     # The build stamp names a commit a reader can check. It reads that commit from git, so a
     # copy with no .git would decide nothing and pass: the case belongs here, against the
     # repository, and the fault is a page naming a different commit than the newest published
@@ -386,9 +386,9 @@ HISTORY_CASES = [
     ("scripts/stamp_data_commit.py", [
         ("replace", "results/index.json", '"captures"', '"captures_unused"')]),
     # A figure drawn into the header image that no longer matches the results: the picture claims
-    # 0.657 precision while every result file says 0.656, and 0.657 is absent from the results.
+    # 0.914 precision while every result file says 0.913, and 0.914 is absent from the results.
     ("scripts/check_svg_claims.py", [
-        ("replace", "docs/img/beaconhunter-header.svg", ">0.656 / 0.955<", ">0.657 / 0.955<")]),
+        ("replace", "docs/img/beaconhunter-header.svg", ">0.913 / 0.955<", ">0.914 / 0.955<")]),
     # A figure in the README's results table changed to one no result file carries: 0.481 appears
     # nowhere in results/, so the guard has to call the row stale. It reads the row at HEAD, which
     # the clone makes possible.
