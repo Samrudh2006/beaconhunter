@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:58:59Z",
+ "built": "2027-01-01T08:59:33Z",
  "built_from": "the published commit",
- "commit": "1e82814285c9d32b1d922cf81db92a78ca283447",
- "html_sha256": "3ab9cdd1c69630515f3c6a83dc6d85b71bf61ebd61df8242003ada5d51dc53ce",
+ "commit": "3cb0a5931dc6d2ab28c3b993802af22532ebccda",
+ "html_sha256": "4ff2fa4b73f2848e4c0d588fc5de162d7788fadc0a05c9cb3ac4639954312fe5",
  "pages": {
-  "docs/demo/index.html": "010f9da1eb7e5bc0a17a9d7649f601df764a08c80278cd47e3e5012bbd4e292a",
-  "docs/facts.html": "6ce9795a3704b36b7e8a0d25ff9c7848662b22f9cd4ad305f6d9b5a1ef8ded58",
-  "docs/index.html": "3ab9cdd1c69630515f3c6a83dc6d85b71bf61ebd61df8242003ada5d51dc53ce"
+  "docs/demo/index.html": "03e501e0b31a7a2c80cb9f3552b9086b395016f76a2c6487f1d7f6e53b017d3b",
+  "docs/facts.html": "ba51bda798b3fd45ebb3cc86e093b5ff52f720f2bb99f9e99f7b98695e52cba7",
+  "docs/index.html": "4ff2fa4b73f2848e4c0d588fc5de162d7788fadc0a05c9cb3ac4639954312fe5"
  },
- "short": "1e82814",
- "subject": "wip: regenerate the pages the discount moved, and pin the short-poll score"
+ "short": "3cb0a59",
+ "subject": "sweep tests/ too, and fix the copies the discount moved"
 }
