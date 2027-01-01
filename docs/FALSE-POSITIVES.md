@@ -268,10 +268,23 @@ the same thing, so its `Content` class holds four true positives for four false
 positives. Akamai publishes no machine-readable range list, so its addresses could
 not be classified from its own source either.
 
-That is the honest end of this line of work for now: on this corpus, no public
-classification separates a benign destination from a C2 destination without
-suppressing detections. The detector's blind spot is the CDN-fronted C2, and it is
-written into docs/METHOD.md rather than hidden behind a rule.
+That was the honest end of this line of work at the time: on that corpus, no public
+classification separated a benign destination from a C2 destination without suppressing
+detections. The detector's blind spot was the CDN-fronted C2, and it is written into
+docs/METHOD.md rather than hidden behind a rule.
+
+**How it resolved.** The refusal above was right about the address and wrong about the only
+thing left to weigh. The precision fix of 1 January removed the nine false positives this
+section was arguing about, and with them the split it was measuring: the audit now finds the
+PeeringDB Content class holding true positives and no false positive at all, and no false
+positive inside a published CDN range, because the two that remain are both inside malware
+captures. So the class separated cleanly in the end - not because a classification improved,
+but because the false positives were not about the destination in the first place. They were
+one HTTP exchange each, and the beacon score was reading the page's own refresh cadence.
+
+The decision the refusal recorded still stands for what it was protecting: nothing here
+suppresses a finding by destination class, and the CDN-fronted C2 is still a blind spot that
+no rule in this tool closes.
 
 ## The exchange, not the address (2027-01-01)
 

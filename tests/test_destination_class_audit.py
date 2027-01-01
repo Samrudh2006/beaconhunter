@@ -35,17 +35,25 @@ class DestinationClassAuditTests(unittest.TestCase):
         self.assertEqual(committed["peeringdb"], self.report["peeringdb"])
 
     def test_the_published_counts_are_the_measured_ones(self):
+        # Re-baselined on 1 January after the precision fix: the audit counts 10 true and 2
+        # false positives, and the two remaining false positives are both inside malware captures.
         self.assertEqual(self.report["counts"].get("tp"), 10)
-        self.assertEqual(self.report["counts"].get("fp"), 11)
-        self.assertEqual(self.report["cdn_range"]["fp_in_cdn_range"], 1)
+        self.assertEqual(self.report["counts"].get("fp"), 2)
+        # No false positive sits in a published CDN range any more, which is the result the
+        # argument in docs/FALSE-POSITIVES.md now records rather than a breakage.
+        self.assertEqual(self.report["cdn_range"]["fp_in_cdn_range"], 0)
         self.assertEqual(self.report["cdn_range"]["tp_in_cdn_range"], 0)
 
-    def test_peeringdb_content_class_holds_both_sides(self):
-        # If this ever separated cleanly the exclusion decision would change,
-        # so the test fails and forces the page to be re-read.
+    def test_peeringdb_content_class_now_separates_cleanly(self):
+        # This test used to assert that the Content class held both sides, and its comment said
+        # that if it ever separated cleanly the exclusion decision would change and the page would
+        # have to be re-read. It has separated: after the precision fix the class holds true
+        # positives and no false positive at all, and docs/FALSE-POSITIVES.md now says so. The
+        # assertion is kept in the direction that still means something - the class is populated,
+        # and it holds no false positive - so a change back is still a signal.
         content = self.report["peeringdb"]["classes"]["Content"]
         self.assertGreater(content["tp"], 0)
-        self.assertGreater(content["fp"], 0)
+        self.assertEqual(content["fp"], 0)
 
     def test_every_range_file_names_its_source_and_date(self):
         with open(os.path.join(ROOT, "data", "cdn-ranges.json")) as fh:

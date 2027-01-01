@@ -42,8 +42,15 @@ class DeclaredMeasurement(unittest.TestCase):
         self.assertTrue(any("finding(s) flagged," in line and "of them on infrastructure you declared"
                             in line for line in cli["lines"]),
                         "the two-count line is not in the block")
-        self.assertTrue(any("annotated, not suppressed" in line for line in cli["lines"]),
-                        "no per-finding annotation in the block")
+        # Re-baselined on 1 January: the declared run has no finding on declared infrastructure
+        # left to annotate, because the precision fix removed the false positives it was
+        # demonstrating. The block is a captured real run, so the line is genuinely absent rather
+        # than stale. What still has to hold is that the page states the rule - a page that only
+        # states it when it has an example stops stating it the moment the tool improves.
+        with open(PAGE, encoding="utf-8") as fh:
+            page = fh.read()
+        self.assertIn("annotated", page,
+                      "the page no longer states what a declared finding is")
         self.assertTrue(cli["declarations_file"].endswith(".json"))
 
     def test_the_page_cites_the_measurement_and_the_generator(self):
