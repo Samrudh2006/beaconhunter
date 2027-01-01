@@ -8,6 +8,24 @@ the most expensive direction: green on the fault it exists to catch.
 `scripts/check_guards_fail.py` is the harness. It has three modes, and each has rules about
 what it may touch.
 
+## Running the gate on a working copy
+
+    env -u SOURCE_DATE_EPOCH ./scripts/gate.sh --restart
+    env -u SOURCE_DATE_EPOCH ./scripts/gate.sh --wait 100
+
+The `env -u` is not decoration. `scripts/stamp_build.py` reads `SOURCE_DATE_EPOCH` when it
+stamps a page, and a value earlier than the first commit is an environment leak rather than a
+build date; the guard refuses the tree on it, which is correct and also the first thing a
+sandbox greets you with, because sandboxes set that variable for reproducible package builds.
+Clearing it for the gate run is the fix, not editing the guard.
+
+Two shapes, chosen by how much time the caller has. `--restart` starts a run and `--wait N`
+polls it in the same call; that is how every green reported from this repository was taken, and
+a run whose exit file was never read is not a gate. When the whole sweep does not fit, split it
+by what it proves: the test suite alone (`python3 -m unittest discover -s tests`, about three
+minutes of the seven) in one call, then the guards in the next. Both write to the same run
+directory, so a split run is two readings of one tree, not two gates.
+
 ## The three modes
 
     python3 scripts/check_guards_fail.py            cases, against a copy of the tracked tree
