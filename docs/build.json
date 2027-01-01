@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T04:13:26Z",
+ "built": "2027-01-01T04:24:51Z",
  "built_from": "the published commit",
- "commit": "0d0f49dd7c125b26e222d79255a63212e7e29d7f",
- "html_sha256": "f4cefaead4f24ca220f0864dd72bc3c1d22b38505b8f7cf87475884fd09cbb62",
+ "commit": "1c703f4f95bace880a377069a8d33d307b091fe7",
+ "html_sha256": "7d02bc402d65441eb10cd1d2f10db20dcd7dfddb0a74a02948f03e057e189984",
  "pages": {
-  "docs/demo/index.html": "16f4e65c1eea52eba71454770383dbb190953ce1b8f8d1dca26552ccaa09698c",
-  "docs/facts.html": "a64d6f0b18ef129a21b4728b0e568fac7d800cdcdaa29c4643ee581782532c19",
-  "docs/index.html": "f4cefaead4f24ca220f0864dd72bc3c1d22b38505b8f7cf87475884fd09cbb62"
+  "docs/demo/index.html": "d3a0a855f46053095c58c561872abb0a043c699e6a85a4881eb0184edd7cd003",
+  "docs/facts.html": "31687f776bf5862aa30279d4f3052f336b56c8c8e50635f98cf97e240873bb5b",
+  "docs/index.html": "7d02bc402d65441eb10cd1d2f10db20dcd7dfddb0a74a02948f03e057e189984"
  },
- "short": "0d0f49d",
- "subject": "the reader check: prove the page meets its build record, not only that the writer agrees"
+ "short": "1c703f4",
+ "subject": "the lane rule the rejected push taught: a workflow file goes through his browser"
 }
