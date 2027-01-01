@@ -165,7 +165,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "Captures evaluated",
-   "value": "24"
+   "value": "25"
   },
   {
    "@type": "PropertyValue",
@@ -281,7 +281,7 @@ section.stats{display:flex;flex-wrap:wrap}
 .hero-axis{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1}
 .hero-cut{stroke:var(--line2);stroke-dasharray:3 4}
 .hero-cut-label{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1;text-anchor:end}
-</style><meta name="beaconhunter-data" content="res-3ca2d7e56fcc">
+</style><meta name="beaconhunter-data" content="res-d9fd3039350f">
 <meta name="build" content="a12cc3039db61ee75394934435828bfc80da96a7">
 </head>
 <body>
@@ -303,7 +303,7 @@ section.stats{display:flex;flex-wrap:wrap}
     </div>
     <figure class="shot">
       <picture><source media="(max-width: 700px)" srcset="img/console-390.png"><img src="img/console.png?c=8f7d66292570" width="1280" height="900" alt="The BeaconHunter console on the sample capture: the capture list on the left, the iodine DNS tunnel open on the right with one finding scored 76.7, and the header reading 21 of 22 C2 endpoints, 16 of 17 captures hit, precision 0.66, 1 of 1 DNS tunnels."></picture>
-      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-29</figcaption>
+      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>25 captures &middot; 17 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-29</figcaption>
     </figure>
     <!-- hero-mark:start -->
     <figure class="hero-mark">
@@ -497,7 +497,7 @@ section.stats{display:flex;flex-wrap:wrap}
     <div class="mech-hud" id="mech-hud">
       <span class="stage">stage <b id="hud-stage">1</b> / 6</span>
       <span class="seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="live"><span class="wide">24 captures, 6 of them benign</span><span class="narrow">24 captures, 6 benign</span></span>
+      <span class="live"><span class="wide">25 captures, 7 of them benign</span><span class="narrow">25 captures, 7 benign</span></span>
     </div>
     <ol class="mech">
       <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.913 / 0.955 held out</div></li>
@@ -517,11 +517,11 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 24 captures: <b>176</b> findings annotated, <b>24 of 24</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.913</b> and recall <b>0.955</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.913</b> and recall <b>0.955</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
   1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>52de70379388e886</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>13ccc4635546e2a4</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 
@@ -537,7 +537,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <tr><th scope="row">Sustained sessions alone</th><td data-label="cutoff">50</td><td data-label="endpoints found">18 of 22 endpoints</td><td data-label="flags">18 true, 0 false</td><td data-label="precision">1.000</td><td data-label="recall">0.818</td></tr>
       <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">3 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
       <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 0 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
-      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">24 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 0 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
+      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">25 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 0 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
       <tr><th scope="row">RITA v5 scoring, ported</th><td data-label="cutoff">50</td><td data-label="endpoints found">4 of 22 endpoints</td><td data-label="flags">272 false</td><td data-label="precision">0.014</td><td data-label="recall">0.182</td></tr>
       </tbody>
     </table>

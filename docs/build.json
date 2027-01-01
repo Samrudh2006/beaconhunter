@@ -2,11 +2,11 @@
  "built": "2027-01-01T16:13:14Z",
  "built_from": "the published commit",
  "commit": "a12cc3039db61ee75394934435828bfc80da96a7",
- "html_sha256": "d0c7bbe7fbb4dc0b717da918e1094885b4ef6f73720877fc920cc0c771f0f106",
+ "html_sha256": "98f8d1d035cf176df4e492098d9574a97a7ceebc9fe09630316239ba043d2726",
  "pages": {
-  "docs/demo/index.html": "612356d70871148e2da84c7867f6362637f847fb4344673e738d4d82bb6588e0",
-  "docs/facts.html": "39d78ed786a560b4a3dbcec3acf4b8131a5b96d38de0b39cba3123c479f0d395",
-  "docs/index.html": "d0c7bbe7fbb4dc0b717da918e1094885b4ef6f73720877fc920cc0c771f0f106"
+  "docs/demo/index.html": "9cd258987dcdbb435d73805f8882da5bcf6fa85506b3839b57b3c9326a709aae",
+  "docs/facts.html": "038ea4a9ee0ca8819d03560d85f3857ef810e6d3df6b11e312cacb2d8d8a1f01",
+  "docs/index.html": "98f8d1d035cf176df4e492098d9574a97a7ceebc9fe09630316239ba043d2726"
  },
  "short": "a12cc30",
  "subject": "llms: regenerate after the external rows gained their engine digest"

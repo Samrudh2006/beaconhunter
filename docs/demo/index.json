@@ -446,6 +446,24 @@
    "monitored_hosts": [
     "10.12.10.232"
    ]
+  },
+  {
+   "id": "mta-2026-09-17-web-server-scans",
+   "file": "2026-09-17-seven-days-of-scans-and-probes-and-web-traffic-hitting-my-web-server.pcap",
+   "kind": "benign",
+   "family": "web server scans and probes",
+   "duration_s": 604792.6,
+   "flows": 216726,
+   "packets": 547763,
+   "flagged_beacons": 0,
+   "flagged_sessions": 0,
+   "flagged_dns": 0,
+   "top_score": 16.2,
+   "monitored_hosts": [
+    "141.98.83.48",
+    "203.161.44.208",
+    "38.99.239.208"
+   ]
   }
  ]
 }

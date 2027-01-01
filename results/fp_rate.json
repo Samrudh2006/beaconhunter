@@ -1,6 +1,6 @@
 {
- "commit": "713683d",
- "generated": "2027-01-01",
+ "commit": "5652245",
+ "generated": "2027-01-02",
  "thresholds": {
   "beacon": 55.0,
   "session": 50.0
@@ -11,16 +11,17 @@
    "cic-ids2017-tuesday-prefix",
    "cic-ids2017-wednesday-prefix",
    "mta-2026-08-06-initial-download",
+   "mta-2026-09-17-web-server-scans",
    "mta-2026-11-25-web-server",
    "mta-2026-12-04-web-server"
   ],
-  "bytes": 751156661,
+  "bytes": 804585359,
   "findings": 0,
   "false_positives": 0,
-  "gb": 0.751,
+  "gb": 0.805,
   "findings_per_gb": 0.0,
   "false_positives_per_gb": 0.0,
-  "capture_count": 6
+  "capture_count": 7
  },
  "malware": {
   "captures": [
@@ -51,8 +52,8 @@
   "capture_count": 17
  },
  "corpus": {
-  "bytes": 1477011327,
-  "captures": 23
+  "bytes": 1530440025,
+  "captures": 24
  },
  "note": "The benign side is traffic with no labelled command and control in it, not a quiet office network: three of the six captures are CIC-IDS2017 working-hours prefixes, which carry scans and attacks. A rate from 24 captures is a measurement of this corpus, not a prediction about another network. The DNS-tunnel capture is not counted here: it belongs to the other detector."
 }

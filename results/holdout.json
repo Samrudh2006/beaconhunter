@@ -23,7 +23,7 @@
   }
  ],
  "corpus": {
-  "captures": 24,
+  "captures": 25,
   "labelled_endpoints": 22
  },
  "thresholds_scanned": [
@@ -63,7 +63,7 @@
  "held_out": {
   "beacons": {
    "detector": "beacons",
-   "folds": 24,
+   "folds": 25,
    "tp": 9,
    "fp": 2,
    "fn": 13,
@@ -74,7 +74,7 @@
    "threshold_max": 55,
    "threshold_median": 55,
    "threshold_counts": {
-    "55": 24
+    "55": 25
    },
    "per_fold": [
     {
@@ -420,12 +420,21 @@
        "margin": 14.1
       }
      ]
+    },
+    {
+     "held_out": "mta-2026-09-17-web-server-scans",
+     "threshold": 55,
+     "train_f1": 0.545,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "misses": []
     }
    ]
   },
   "sessions": {
    "detector": "sessions",
-   "folds": 24,
+   "folds": 25,
    "tp": 18,
    "fp": 0,
    "fn": 4,
@@ -436,7 +445,7 @@
    "threshold_max": 50,
    "threshold_median": 50,
    "threshold_counts": {
-    "50": 24
+    "50": 25
    },
    "per_fold": [
     {
@@ -694,13 +703,22 @@
      "fp": 0,
      "fn": 0,
      "misses": []
+    },
+    {
+     "held_out": "mta-2026-09-17-web-server-scans",
+     "threshold": 50,
+     "train_f1": 0.9,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "misses": []
     }
    ]
   }
  },
  "held_out_combined": {
   "detector": "beacons or sessions",
-  "folds": 24,
+  "folds": 25,
   "tp": 21,
   "fp": 0,
   "fp_ambiguous": 2,
@@ -899,6 +917,14 @@
     "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "mta-2026-09-17-web-server-scans",
+    "beacon_threshold": 55,
+    "session_threshold": 50,
+    "tp": 0,
     "fp": 0,
     "fn": 0
    }

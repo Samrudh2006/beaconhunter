@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "6c899d90ba0e23eab72453330eafe4c23ec86096"
+  "commit": "5652245eea4da7446ff6a8ef91707680d3d7dabe"
  },
  "combined": {
   "threshold": 55.0,
@@ -3930,11 +3930,174 @@
     }
    ],
    "tunnel_domain": null
+  },
+  {
+   "id": "mta-2026-09-17-web-server-scans",
+   "status": "ok",
+   "kind": "benign",
+   "family": "web server scans and probes",
+   "duration_s": 604792.6,
+   "flows": 216726,
+   "beacons": [
+    {
+     "server": "203.161.44.208",
+     "port": 37810,
+     "score": 16.2,
+     "interval": 857.19,
+     "events": 15,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "203.161.44.208",
+     "port": 427,
+     "score": 13.0,
+     "interval": 84171.25,
+     "events": 9,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "203.161.44.208",
+     "port": 57777,
+     "score": 12.1,
+     "interval": 85392.54,
+     "events": 8,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "203.161.44.208",
+     "port": 37020,
+     "score": 11.7,
+     "interval": 43144.21,
+     "events": 9,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    }
+   ],
+   "sessions": [],
+   "dns_top": [
+    {
+     "client": "216.180.246.129",
+     "domain": "version.bind",
+     "queries": 16,
+     "unique_names": 1,
+     "mean_subdomain_len": 0.0,
+     "max_subdomain_len": 0,
+     "mean_entropy": 0.0,
+     "max_qname_len": 12,
+     "txt_share": 1.0,
+     "queries_per_minute": 18.0,
+     "response_bytes": 0,
+     "first_seen": 1789305355.235,
+     "last_seen": 1789305408.711,
+     "score": 24.0,
+     "tier": "none",
+     "reasons": [
+      "16 queries for 1 unique names in 53s",
+      "100% TXT/NULL/CNAME queries"
+     ],
+     "sample_names": [
+      "version.bind",
+      "version.bind",
+      "version.bind"
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.9,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
+    },
+    {
+     "client": "216.180.246.203",
+     "domain": "version.bind",
+     "queries": 16,
+     "unique_names": 1,
+     "mean_subdomain_len": 0.0,
+     "max_subdomain_len": 0,
+     "mean_entropy": 0.0,
+     "max_qname_len": 12,
+     "txt_share": 1.0,
+     "queries_per_minute": 13.4,
+     "response_bytes": 0,
+     "first_seen": 1789579679.361,
+     "last_seen": 1789579751.036,
+     "score": 20.8,
+     "tier": "none",
+     "reasons": [
+      "16 queries for 1 unique names in 72s",
+      "100% TXT/NULL/CNAME queries"
+     ],
+     "sample_names": [
+      "version.bind",
+      "version.bind",
+      "version.bind"
+     ],
+     "components": {
+      "unique_ratio": 0.0625,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.67,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 1.0
+    },
+    {
+     "client": "45.135.193.115",
+     "domain": "dhitc.com",
+     "queries": 10,
+     "unique_names": 1,
+     "mean_subdomain_len": 0.0,
+     "max_subdomain_len": 0,
+     "mean_entropy": 0.0,
+     "max_qname_len": 9,
+     "txt_share": 1.0,
+     "queries_per_minute": 0.0,
+     "response_bytes": 0,
+     "first_seen": 1789084969.801,
+     "last_seen": 1789662635.115,
+     "score": 7.3,
+     "tier": "none",
+     "reasons": [
+      "10 queries for 1 unique names in 160.5 h",
+      "100% TXT/NULL/CNAME queries"
+     ],
+     "sample_names": [
+      "dhitc.com",
+      "dhitc.com",
+      "dhitc.com"
+     ],
+     "components": {
+      "unique_ratio": 0.1,
+      "name_length": 0.0,
+      "entropy": 0.0,
+      "rate": 0.0,
+      "record_types": 1.0,
+      "qname_length": 0.0
+     },
+     "damping": 0.6
+    }
+   ],
+   "tunnel_domain": null
   }
  ],
  "provenance": {
   "engine_digest": "e53d3833e25f7c9d9f0f473b68516bcdabea45453d1b31b0d9990845cf033336",
-  "commit": "6c899d9",
-  "measured_at": "2027-01-01"
+  "commit": "5652245",
+  "measured_at": "2027-01-02"
  }
 }

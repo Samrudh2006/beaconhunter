@@ -1,6 +1,6 @@
 {
- "captures": 24,
- "captures_with_identical_counts": 24,
+ "captures": 25,
+ "captures_with_identical_counts": 25,
  "cli": {
   "capture": "monday-prefix.pcap",
   "declarations_file": "operator-infrastructure.json",
@@ -110,6 +110,12 @@
     "sha256": "488b92e4cfa5b9d7a7942c4e875be38a7fac4dd7343be13178ce9d4e67149735"
    },
    {
+    "bytes": 53428698,
+    "file": "2026-09-17-seven-days-of-scans-and-probes-and-web-traffic-hitting-my-web-server.pcap",
+    "id": "mta-2026-09-17-web-server-scans",
+    "sha256": "3a339616f8c10b9d31559663957f9f18cb135066e06f23327aa37c0d518cc025"
+   },
+   {
     "bytes": 30888655,
     "file": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
     "id": "mta-2026-09-30-cncmachinerms",
@@ -158,7 +164,7 @@
     "sha256": "abce979c7cbb3db71287a612957c767d2e8fb2edc75277db121278951f4d6db0"
    }
   ],
-  "digest": "36b3140af3963a0db8ac78de186ec54e2577f366bc56c68690f140fe5501b4a8",
+  "digest": "e7565f63aefd7c4ae3c5d05d86d154ad2762411e5574d4f081a9c764fef754da",
   "directory": "BH_CORPUS"
  },
  "export": {
@@ -167,7 +173,7 @@
   "stix_carries_declaration": true,
   "stix_pattern_unchanged": true
  },
- "findings_annotated": 176,
+ "findings_annotated": 180,
  "flagged_after": {
   "beacons": 12,
   "dns": 3,
@@ -179,15 +185,15 @@
   "sessions": 18
  },
  "identical_across_runs": true,
- "measured_at": "2027-01-01",
+ "measured_at": "2027-01-02",
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
  "printed": [
-  "24 captures, 176 findings annotated, 24 with identical counts, 0 with a changed ranking",
+  "25 captures, 180 findings annotated, 25 with identical counts, 0 with a changed ranking",
   "flagged before {'beacons': 12, 'sessions': 18, 'dns': 3}, after {'beacons': 12, 'sessions': 18, 'dns': 3}",
   "combined precision 0.913, recall 0.955 (results/eval.json)",
   "export: {\"sigma_rule_unchanged_apart_from_the_note\": true, \"sigma_carries_declaration\": true, \"stix_pattern_unchanged\": true, \"stix_carries_declaration\": true}"
  ],
  "ranking_changes": 0,
  "runs": 2,
- "sha256": "52de70379388e88685f653983d253441040ddfa03d982cd6fbf9cabc62fb4bbb"
+ "sha256": "13ccc4635546e2a42e7febb2d124930ec588960c810af30d25778e3f0b45cc0f"
 }

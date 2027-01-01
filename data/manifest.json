@@ -349,6 +349,14 @@
      "port": 8133
     }
    ]
+  },
+  {
+   "id": "mta-2026-09-17-web-server-scans",
+   "file": "2026-09-17-seven-days-of-scans-and-probes-and-web-traffic-hitting-my-web-server.pcap",
+   "kind": "benign",
+   "family": "web server scans and probes",
+   "source": "https://www.malware-traffic-analysis.net/2026/09/17/index.html",
+   "label_source": "post description: the publisher's own web server, no malware in the capture"
   }
  ]
 }

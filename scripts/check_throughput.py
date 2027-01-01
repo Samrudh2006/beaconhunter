@@ -218,6 +218,21 @@ def main() -> int:
                     problems.append("%s states a host calibration of %s s; the bench measured %s s"
                                     % (os.path.relpath(path, ROOT), match.group(1), want_calibration))
 
+    # The corpus grew to 25 captures while the benchmark still measures the 24 it was run on, so the
+    # rate and the precision are quoted over different sets. A surface that states the rate has to
+    # say which set it is over: a reader who sees a rate beside a 25-capture precision concludes
+    # they are the same set.
+    for path in surfaces():
+        if path.endswith(".svg"):
+            # The header image states the rate because it is drawn from the same file; the sentence
+            # that says which set the rate is over belongs in prose, and an SVG has none.
+            continue
+        with open(path, encoding="utf-8") as handle:
+            body = handle.read()
+        if "MB/s" in body and "24 of the 25" not in body:
+            problems.append("%s states a throughput but not that it is measured on 24 of the 25 "
+                            "captures" % os.path.relpath(path, ROOT))
+
     # Every peak-memory figure on every surface. This block used to sit outside the loop over
     # surfaces, reading whatever file the calibration pass had opened last: a peak memory changed
     # in the facts row passed the guard, which is how it was found.
