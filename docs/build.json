@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T07:23:45Z",
+ "built": "2027-01-01T07:54:50Z",
  "built_from": "the published commit",
- "commit": "9d628011fc9db9744dc14facec872471ad8c2a44",
- "html_sha256": "5d2c4b2fa95eb077c4f0e9b02d7aeca5273e12b5847cf5b58f5361ffc2adf0af",
+ "commit": "3f4280cdf7f1bc3ef4124bad8cc7b9f3cf979a9a",
+ "html_sha256": "3a1adfd04dd7f9f1f95bcd3edbd8cb02f00760a9302f1d51574fafa861a5c66a",
  "pages": {
-  "docs/demo/index.html": "5a1cebc61526c72f3be0e7203cddd2cf57e6ee7b17516cd07c899c742b3a7620",
-  "docs/facts.html": "cb8476ed1e324341f11b191a52778d2fb7ad759226658cc2c7c509041f1cd584",
-  "docs/index.html": "5d2c4b2fa95eb077c4f0e9b02d7aeca5273e12b5847cf5b58f5361ffc2adf0af"
+  "docs/demo/index.html": "4248fb87566ce85c2d3054d46b8ae32b1b57ec25f1abfca7dcde9ec7be9a2c64",
+  "docs/facts.html": "95d580e2ba84431b0a66f1b578efa39c16f18915d007552e33ba639d9046a8e7",
+  "docs/index.html": "3a1adfd04dd7f9f1f95bcd3edbd8cb02f00760a9302f1d51574fafa861a5c66a"
  },
- "short": "9d62801",
- "subject": "llms: regenerate from the republished evaluation"
+ "short": "3f4280c",
+ "subject": "demo: rebuild the bundle and the facts page for quic_crypto"
 }
