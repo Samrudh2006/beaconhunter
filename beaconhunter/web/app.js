@@ -718,13 +718,14 @@ function renderTls(wrap) {
       <td data-label="intel">${j.blocklisted ? '<span class="score high">blocklisted</span>' : "-"}</td></tr>`).join("")}
     </tbody></table><p class="note">JA3 hashes the order of the client's lists, so Chrome's per-connection shuffling gives one browser many values. JA4 sorts before hashing and keeps one value per client build. A blocklist match is strong evidence; a missing match means nothing.</p>`
     : `<p class="note">No TLS ClientHello parsed in this capture.</p>`;
-  const server = ja3s.length ? `<h3 class="sub">Server fingerprints</h3><table><thead><tr><th>JA3S</th><th>version</th><th>cipher</th><th>flows</th><th>servers seen</th></tr></thead><tbody>
+  const server = ja3s.length ? `<h3 class="sub">Server fingerprints</h3><table><thead><tr><th>JA3S</th><th>JA4S</th><th>version</th><th>cipher</th><th>flows</th><th>servers seen</th></tr></thead><tbody>
     ${ja3s.map((j) => `<tr><td data-label="JA3S" class="mono">${esc(j.ja3s)}</td>
+      <td data-label="JA4S" class="mono">${esc(j.ja4s || "-")}</td>
       <td data-label="version" class="mono">${esc(String(j.version))}</td>
       <td data-label="cipher" class="mono">${esc(String(j.cipher))}</td>
       <td data-label="flows" class="mono">${j.count}</td>
       <td data-label="servers seen" class="mono">${esc((j.servers || []).slice(0, 3).join(", ") || "-")}</td></tr>`).join("")}
-    </tbody></table><p class="note">JA3S is the server's answer: version, chosen cipher and extension list. A server keeps one value across every connection it accepts.</p>` : "";
+    </tbody></table><p class="note">JA3S is the server's answer: version, chosen cipher and extension list. A server keeps one value across every connection it accepts. JA4S is the same answer in FoxIO's JA4 shape: the cipher is written out rather than hashed because a server selects one, and the extension list is hashed in the order the server sent it rather than sorted, because that order separates one server build from another. Two edges, stated rather than hidden: a ServerHello whose ALPN value is not shaped as RFC 7301 says gets the 00 ALPN code, where other tooling may read those bytes differently, and JA4S over QUIC and DTLS is not computed here.</p>` : "";
   const ja4 = (state.data && state.data.ja4) || [];
   const clientJa4 = ja4.length ? `<h3 class="sub">Client fingerprints (JA4)</h3><table><thead><tr><th>JA4</th><th>flows</th><th>JA3 behind it</th><th>SNI seen</th></tr></thead><tbody>
     ${ja4.map((j) => `<tr><td data-label="JA4" class="mono">${esc(j.ja4)}</td>
