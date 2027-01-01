@@ -58,10 +58,73 @@ that IP.
 
 ## Results
 
-| tool | threshold | C2 endpoints found | captures hit | false positives | precision | recall |
+One row is measured. The other says what could not be measured here, which is not
+the same as a result and is not printed as one.
+
+| what was run | threshold | C2 endpoints found | captures hit | flows counted false | precision | recall |
 |---|---:|---:|---:|---:|---:|---:|
-| RITA v5 scoring (port) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
-| BeaconHunter (beacons + sessions) | 55 / 50 | 21 / 22 | 16 / 17 | 11 | **0.656** | **0.955** |
+| **RITA v5 binary** (`activecm/rita` at `bf1a126`) | 50 (base) | **not run in this environment** | - | - | - | - |
+| RITA v5 scoring, ported line by line into Python (`bf1a126`) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
+| **BeaconHunter (beacons + sessions)** | 55 / 50 | 21 / 22 | 16 / 17 | 2 ambiguous, 0 on label-asserted benign traffic | **0.913** | **0.955** |
+
+Why the binary is not in the table: RITA v5 is a Go program that imports captures
+into MongoDB and analyses them there. This build environment has no root, no
+MongoDB and no Zeek or Suricata, and `go install` would produce a binary that
+cannot ingest a pcap without a database to write to. The commands to run it on a
+host that has them are below, and they are **unverified here** - they are written
+from RITA's documented interface, not from a successful run on this box, and this
+document says so rather than presenting untested commands as a recipe.
+
+The port is the substitute and it is labelled as one: it reproduces RITA's own
+`TestGetTimestampScore`, `TestGetDurationScore` and `TestGetHistogramScore`
+vectors, 24 of 24, at `bf1a126`. It is RITA's beacon arithmetic, not RITA's
+product: no whitelists, no internal-IP filtering, no long collection window and
+no UI, which is why it flags 272 pairs on the week-long server captures.
+
+## Running RITA yourself
+
+On a host with Go, MongoDB and a database RITA can write to:
+
+```bash
+# 1. MongoDB, as RITA v5 expects it (root, or a user that can write the RITA db).
+sudo apt-get install -y mongodb-org
+sudo systemctl start mongod
+
+# 2. RITA at the commit this repository ported, so the comparison is the same code.
+git clone https://github.com/activecm/rita /tmp/rita
+cd /tmp/rita
+git checkout bf1a12609b1d693fd0bef95061535d72f8d0203d
+make install
+
+# 3. One dataset per capture. RITA scores a collection as one window, so importing
+#    all 24 captures into one database would compare a corpus against a corpus;
+#    the corpus here is 24 separate analyses, and this is the same shape.
+for pcap in /tmp/corpus/*.pcap; do
+  name=$(basename "$pcap" .pcap)
+  rita import --config /etc/rita/config.yaml "$pcap" "$name"
+done
+
+# 4. Beacons at the base threshold, as JSON, one file per capture.
+mkdir -p /tmp/rita-out
+for db in $(rita list 2>/dev/null | awk '{print $1}'); do
+  rita show-beacons "$db" -o json > "/tmp/rita-out/$db.json"
+done
+
+# 5. The comparison shape: flagged destination, score, and whether the capture's
+#    label names that destination. results/eval.json is our side of the same table.
+jq -r '.data[] | select(.score >= 50) | [.src, .dst, .score] | @tsv' /tmp/rita-out/*.json \
+  | while IFS=$'\t' read -r src dst score; do
+      printf '%s\t%s\t%s\n' "$dst" "$score" "$(jq -r --arg ip "$dst" \
+        '[.captures[].c2[]?.ip] | index($ip) != null' data/manifest.json)"
+    done
+```
+
+The number to compare is the one this document already publishes for the port, and
+the rule for counting it is RITA's own: a labelled C2 endpoint counts as found when
+a flagged pair's destination is that IP, at `base` (50). If the binary's list and
+the port's list disagree on a capture, that capture's row in the per-capture table
+below is the place to say so - and it is a finding about the port, which is the
+thing this repository ships.
 
 Per capture, where the two disagree. Every row names its captures in a comment the
 guard reads, every address in a cell is one that tool matched as a labelled C2, and

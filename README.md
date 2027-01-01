@@ -469,10 +469,17 @@ RITA v5 is the established open-source beacon detector. Its Go binary ingests ca
 
 On the same 24 captures, at RITA's `base` threshold of 50:
 
-| tool | C2 endpoints | captures | false positives | precision | recall |
+One row is measured here. The other two are a port of RITA's arithmetic and a
+statement of what could not be run, and the table says which is which.
+
+| what was run | C2 endpoints | captures | flows counted false | precision | recall |
 |---|---:|---:|---:|---:|---:|
+| RITA v5 binary (`bf1a126`) | **not run in this environment** | - | - | - | - |
 | RITA v5 scoring (port) | 4 / 22 | 4 / 17 | 272 | 0.014 | 0.182 |
-| BeaconHunter | 21 / 22 | 16 / 17 | 2 | 0.913 | 0.955 |
+| BeaconHunter | 21 / 22 | 16 / 17 | 2 ambiguous, 0 on label-asserted benign traffic | 0.913 | 0.955 |
+
+The binary cannot run here: it is a Go program that imports captures into MongoDB,
+and this box has no root, no MongoDB and no Zeek or Suricata. [`docs/COMPARISON.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/COMPARISON.md) gives the commands to run it on a host that has them, marked unverified here, because a reader who copies commands that were never run learns the comparison was not real.
 
 The port has no whitelists, requires four connections per host pair and assumes six hours of data. That is why it misses the single-connection beacons and flags scanners on the week-long server captures. These numbers are not a verdict on RITA in its intended deployment; the caveats are spelled out in that document.
 

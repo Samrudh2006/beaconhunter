@@ -82,12 +82,103 @@ def rows():
     return out
 
 
+SUMMARY_START = "One row is measured"
+
+
+def summary_rows():
+    """The headline table: what was run, and what could not be run here."""
+    with open(DOC) as fh:
+        lines = fh.read().splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if SUMMARY_START in line)
+    except StopIteration:
+        raise SystemExit("COMPARISON.md: the headline table is gone; this guard has nothing "
+                         "to check about the RITA binary")
+    out = []
+    for line in lines[start:]:
+        if START in line:
+            break
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if set(line.replace("|", "").strip()) <= set("-: "):
+            continue
+        if cells[0].lower().startswith("what was run"):
+            continue
+        out.append(cells)
+    return out
+
+
+def check_summary(problems):
+    """The headline table has to be one measured column plus a stated gap.
+
+    A two-column table with a number beside each reads as a head-to-head, and the
+    RITA number in that shape would be a port's arithmetic standing where the
+    binary's result belongs. So: the binary's row says it was not run here and
+    carries no figures, the port row names the commit it was ported from, the
+    BeaconHunter row is checked against results/eval.json, and the document has to
+    say the commands are unverified rather than print them as a recipe.
+    """
+    rows_ = summary_rows()
+    binary = next((r for r in rows_ if "rita v5 binary" in r[0].lower()), None)
+    port = next((r for r in rows_ if "port" in r[0].lower()), None)
+    ours = next((r for r in rows_ if r[0].replace("*", "").lower().startswith("beaconhunter")),
+                None)
+
+    if binary is None:
+        problems.append("the headline table has no row for the RITA binary, so the gap it "
+                        "leaves is invisible")
+    else:
+        if "not run in this environment" not in " ".join(binary).lower():
+            problems.append("the RITA binary row does not say it was not run in this "
+                            "environment")
+        numbers = [cell for cell in binary[2:] if re.search(r"\d", cell)]
+        if numbers:
+            problems.append("the RITA binary row carries figures (%s) for a run that did not "
+                            "happen" % ", ".join(numbers))
+
+    if port is None:
+        problems.append("the headline table has no row for the RITA port")
+    else:
+        if "port" not in port[0].lower():
+            problems.append("the RITA row does not say it is a port")
+        if "bf1a126" not in " ".join(port):
+            problems.append("the RITA port row does not name the commit it was ported from")
+
+    if ours is None:
+        problems.append("the headline table has no BeaconHunter row")
+    else:
+        combined = load("results/eval.json")["combined"]
+        expected = ["%d / %d" % (combined["tp"], combined["endpoints_total"]),
+                    "%d / %d" % (combined["captures_detected"], combined["malware_captures"]),
+                    "%.3f" % combined["precision"], "%.3f" % combined["recall"]]
+        cells = [cell.replace("*", "") for cell in ours[1:]]
+        for want in expected:
+            if want not in cells:
+                problems.append("the BeaconHunter row does not state %s, which results/eval.json "
+                                "says" % want)
+
+    with open(DOC) as fh:
+        text = fh.read()
+    if "Running RITA yourself" not in text:
+        problems.append("the document has no section saying how to run RITA, so the gap is "
+                        "stated without a way to close it")
+    elif "rita import" not in text:
+        problems.append("the 'Running RITA yourself' section does not contain the import "
+                        "command a reader needs")
+    if "unverified" not in text.lower():
+        problems.append("the document prints commands it cannot have run here without saying "
+                        "they are unverified")
+
+
 def main() -> int:
     evaluation = {c["id"]: c for c in load("results/eval.json")["captures"]}
     rita = {c["id"]: c for c in load("comparison/results.json")["captures"]}
     problems = []
     covered = set()
     checked = 0
+
+    check_summary(problems)
 
     for cells in rows():
         first, rita_cell, bh_cell = cells[0], cells[1], cells[2]
@@ -134,8 +225,9 @@ def main() -> int:
         for problem in problems:
             print("FAIL " + problem)
         return 1
-    print("comparison table: %d captures checked across %d rows, every address and verdict matches"
-          % (checked, len(rows())))
+    print("comparison table: %d captures checked across %d rows, every address and verdict "
+          "matches; the headline table is one measured column plus a stated gap (%d row(s))"
+          % (checked, len(rows()), len(summary_rows())))
     return 0
 
 

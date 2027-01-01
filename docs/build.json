@@ -2,11 +2,11 @@
  "built": "2027-01-01T10:08:28Z",
  "built_from": "the published commit",
  "commit": "8de92bfa5841a118ff9a8bfaf806dca6d4bd5416",
- "html_sha256": "474de9f81036cc137fec2c0edda813d99b8853e1d7dbd0abc23a92e4fdd34047",
+ "html_sha256": "5838b92ba0e5377e5d0777df01a69644262e9482279d8de1e58bf92ed283ae2e",
  "pages": {
   "docs/demo/index.html": "f8bec71c164e80e90c77f5b68b88dbe7bbc82a285389ea195301e53ee87537ff",
   "docs/facts.html": "d3164dc391470de6ada61e160367b1c12b0d3964689c7c8ea74da9a186041240",
-  "docs/index.html": "474de9f81036cc137fec2c0edda813d99b8853e1d7dbd0abc23a92e4fdd34047"
+  "docs/index.html": "5838b92ba0e5377e5d0777df01a69644262e9482279d8de1e58bf92ed283ae2e"
  },
  "short": "8de92bf",
  "subject": "write down the second half of the rule: a test that recomputes the value tests the formula"
