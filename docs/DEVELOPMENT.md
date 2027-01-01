@@ -1626,3 +1626,27 @@ mentions "build" was not enough, and the first version of this check passed a fo
 moved along with its label. Measured both ways in a clone: a page edited after the named commit
 refuses with "changed after it in a way that is not the stamp", and a re-stamped page passes.
 
+*QUIC Initial decryption, and the three links of its evidence.* beaconhunter/quic_crypto.py derives
+the Initial keys both directions from the client's first Initial DCID and the version salt, removes
+header protection, and decrypts the packet, in pure Python - the engine still installs nothing. The
+pinned vectors are RFC 9001 Appendix A: tests/fixtures/rfc9001-initials.json holds the standard's
+own protected packets, headers and plaintext, transcribed from the RFC, so anyone can check them
+against the document. A.2 is the client direction (PN 2, 1162 bytes); A.3 is the server direction
+with a two-byte packet number, which is the case an implementation that assumes four bytes gets
+wrong. scripts/check_quic_crypto.py runs those plus FIPS-197's AES vector, NIST's GCM tag and RFC
+9369's salts.
+
+The evidence chain is three links and they are not the same claim. The decryption is pinned to RFC
+9001 A.2 and A.3, both directions, including the two-byte packet number. The JA4S builder is pinned
+to FoxIO's published TCP vectors, which cover the same arithmetic. The composition - a real
+ServerHello from a real capture through that builder - is not pinned to an independent published
+value, because no public capture both decrypts from its own Initial keys and carries a published
+QUIC JA4S. FoxIO's chrome-cloudflare-quic-with-secrets.pcapng publishes q130200_1301_234ea6891581,
+and its server Initials do not authenticate under any combination of both key sets, all three salts
+and every packet-number offset from 26 to 39, while its client Initial decrypts - so that capture's
+server packets were not produced with keys derived from the DCID in the file, and the reference is
+not reachable from it. That was checked rather than assumed, and nothing was relaxed to make it
+pass. The corpus row reads "0 of 3 QUIC captures carry a server hello we can decrypt", and finding
+a real capture whose server Initial decrypts, with a second implementation's JA4S on it, is the open
+item. Cost, measured on this box: 6.3 ms per Initial packet, 18.9 ms for the three Initials in that
+capture - analyser speed, not sniffer speed.

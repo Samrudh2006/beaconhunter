@@ -394,6 +394,13 @@ HISTORY_CASES = [
     # the clone makes possible.
     ("scripts/check_readme_row_numbers.py", [
         ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.481** | 0.409 |")]),
+    # The v1 Initial salt made wrong by one nibble. Every QUIC packet then fails to authenticate
+    # and no fingerprint is produced, which is what a mistyped version salt looks like in
+    # production: no error, no output, and a page that says QUIC is supported.
+    ("scripts/check_quic_crypto.py", [
+        ("replace", "beaconhunter/quic_crypto.py",
+         "38762cf7f55934b34d179ae6a4c80cadccbb7f0a",
+         "38762cf7f55934b34d179ae6a4c80cadccbb7f0b")]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
