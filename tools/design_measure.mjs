@@ -149,9 +149,29 @@ async function measure(browser, base, page, size) {
         const style = getComputedStyle(el);
         return style.position === "fixed" && parseFloat(style.height) > 0 && parseFloat(style.height) <= 12;
       });
+      // A reveal counts when an element's own computed opacity or transform differs from the
+      // previous position: the standard's corrected acceptance, which counts a bar whose width
+      // carries progress and a reveal that fires and stays revealed, not only a continuous 0-1.
+      const fingerprint = new Map();
+      for (const el of document.querySelectorAll("body *")) {
+        const style = getComputedStyle(el);
+        if (style.opacity === "0" && style.transform === "none") continue;
+        fingerprint.set(el, `${style.opacity}|${style.transform}`);
+      }
+      window.__bhFingerprint = window.__bhFingerprint || new Map();
+      const moved = [];
+      for (const [el, value] of fingerprint) {
+        const before = window.__bhFingerprint.get(el);
+        if (before !== undefined && before !== value) {
+          moved.push(`${el.tagName}${el.id ? "#" + el.id : ""}${el.className ? "." + String(el.className).split(" ")[0] : ""}`);
+        }
+        window.__bhFingerprint.set(el, value);
+      }
       return {
         fraction: f,
         scrollY: Math.round(scrollY),
+        moved: moved.slice(0, 8),
+        movedCount: moved.length,
         bars: bars.map((el) => {
           const style = getComputedStyle(el);
           const scale = style.transform === "none" ? 1
@@ -185,8 +205,9 @@ const report = { root: ROOT, measured: new Date().toISOString(), pages: out };
 if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(report, null, 1) + "\n");
 for (const row of out) {
   const sweep = row.sweep.map((s) => s.bars.map((b) => b.scaleX).join("/") || "-").join(" ");
+  const reveals = row.sweep.map((s) => s.movedCount).join(",");
   console.log(`${row.page} ${row.size}: grid ${row.grid.twelve}/${row.grid.sections} sections at 12 tracks, ` +
     `${row.grid.one} at 1, ${row.grid.notGrid} not grid; canvas ${row.webgl.length}` +
     `${row.webgl.length ? ` (${row.webgl.map((c) => `${c.width}x${c.height} svg-first=${c.staticSvgBefore} ctx=${c.context}`).join("; ")})` : ""}; ` +
-    `scroll bars ${row.bars.length}, sweep ${sweep}`);
+    `scroll bars ${row.bars.length}, sweep ${sweep}, elements that changed ${reveals}`);
 }
