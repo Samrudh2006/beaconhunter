@@ -75,6 +75,24 @@ host that has them are below, and they are **unverified here** - they are writte
 from RITA's documented interface, not from a successful run on this box, and this
 document says so rather than presenting untested commands as a recipe.
 
+**The port's number is not RITA's score.** It is what our reimplementation of
+RITA's scoring rule produces on these captures, and reading 4 of 22 endpoints as
+RITA's result would be a five-fold claim about someone else's tool on the strength
+of our own code. What would turn it into RITA's number is a run of the binary on a
+host with MongoDB, which is what the commands below are for.
+
+Which of the port's lacks is most likely to move that number, and in which
+direction: **the six-hour collection window**. RITA scores a dataset as one window
+and takes `beacon_time_span` from its config; the port uses the capture's own span,
+which on these 4-to-30-minute infection captures is much shorter. A real RITA
+deployment over six hours would dilute a beacon that fires for four minutes - the
+skewness and histogram terms would see a mostly empty window - so the most likely
+direction is *fewer* pairs scored on the short captures, not more. The whitelists
+and the internal-IP filter push the other way and only on the other side of the
+table: they remove false positives, so they would raise the binary's precision on
+the week-long scan captures and leave its endpoint count alone. Neither of those
+explains the endpoint gap, which is why the window is the one named.
+
 The port is the substitute and it is labelled as one: it reproduces RITA's own
 `TestGetTimestampScore`, `TestGetDurationScore` and `TestGetHistogramScore`
 vectors, 24 of 24, at `bf1a126`. It is RITA's beacon arithmetic, not RITA's

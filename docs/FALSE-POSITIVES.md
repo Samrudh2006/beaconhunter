@@ -9,6 +9,17 @@ check-in channel, both described at the end of this page. This page is
 about those two, about the third one that used to be here and is gone, and about
 what a hard telemetry rule would buy and cost.
 
+**Where these numbers stand.** The counts on this page describe the state before
+the beacon score stopped reading a single well-formed HTTP connection as a
+check-in schedule (1 January 2027): eleven false positives, precision 0.656. That
+fix took the benign captures to zero findings, so the current row is 21
+true-positive flows, 0 false positives on traffic the labels assert is benign, and
+2 ambiguous flows on a malware capture whose label names a different endpoint -
+precision 0.913 on the strict count, 1.000 on the benign-asserted denominator
+(`results/eval.json`). The history is kept because it is why the fix exists and
+what the telemetry gate below was measured against; the tables in it are labelled
+with the state they describe.
+
 ## The plain-HTTP shape: two of the eleven are unnamed, nine are not
 
 The eleven false positives on the CIC working-hours captures are one shape -

@@ -478,6 +478,8 @@ statement of what could not be run, and the table says which is which.
 | RITA v5 scoring (port) | 4 / 22 | 4 / 17 | 272 | 0.014 | 0.182 |
 | BeaconHunter | 21 / 22 | 16 / 17 | 2 ambiguous, 0 on label-asserted benign traffic | 0.913 | 0.955 |
 
+The 4 of 22 in that table is not RITA's score: it is what our reimplementation of RITA's scoring rule produces on these captures, and reading it as the tool's result would be a five-fold claim about someone else's product on the strength of our code. The lack most likely to move it is RITA's six-hour collection window, which the port does not implement - a real deployment would dilute a four-minute beacon inside six hours and most likely score fewer pairs, while RITA's whitelists would raise its precision on the scan captures without changing its endpoint count.
+
 The binary cannot run here: it is a Go program that imports captures into MongoDB,
 and this box has no root, no MongoDB and no Zeek or Suricata. [`docs/COMPARISON.md`](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/COMPARISON.md) gives the commands to run it on a host that has them, marked unverified here, because a reader who copies commands that were never run learns the comparison was not real.
 
