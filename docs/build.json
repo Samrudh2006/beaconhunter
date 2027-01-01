@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T01:03:12Z",
+ "built": "2027-01-01T02:39:06Z",
  "built_from": "the published commit",
- "commit": "5492cc710c9c5c913396fd47880f92f848f3b36a",
- "html_sha256": "e385dcfaed6cba18c11115e74f478f7307f8915a5d1f068964029d708a572192",
+ "commit": "1497f064adbcb75872f425cb8e0046dd123d5206",
+ "html_sha256": "095877cede7d8118fcb5f02ec24aa232af3fb5b47079f4ddbacd5628ba77cc57",
  "pages": {
-  "docs/demo/index.html": "15a276e2bd159f1934db2e768a5c267ea4a8d77858a086e5fe88805c014ced2c",
-  "docs/facts.html": "f2373a3eaef65f98ea296991f152e5f86d09b9941c55f84373df6341fc5b4bcf",
-  "docs/index.html": "e385dcfaed6cba18c11115e74f478f7307f8915a5d1f068964029d708a572192"
+  "docs/demo/index.html": "1e07be6ae2690e6c408f4971cf9ea8138c221131e7d442e5e1bd3719a31d60e5",
+  "docs/facts.html": "a401d58ca72d0670d3909c4e6021c7e2b7c1ae85159689ea17a85789a8439f2f",
+  "docs/index.html": "095877cede7d8118fcb5f02ec24aa232af3fb5b47079f4ddbacd5628ba77cc57"
  },
- "short": "5492cc7",
- "subject": "console: the server table shows the JA4S the engine now computes"
+ "short": "1497f06",
+ "subject": "JA4H: the HTTP client fingerprint, against FoxIO's own vector"
 }
