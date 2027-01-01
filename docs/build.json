@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T08:06:52Z",
+ "built": "2027-01-01T08:22:48Z",
  "built_from": "the published commit",
- "commit": "cd1e8707eedaf80c66f2bdc161770821783935fa",
- "html_sha256": "337c27b23905a2f0376512fe348fce57e86034ec39ec09202c26265459d4dfd8",
+ "commit": "df0472feb37ea2806485181667b3f68232ac6fac",
+ "html_sha256": "09d3854167974af7492ed23a78518ada5d4df73c0f873a5ff8ed956f9a4fe731",
  "pages": {
-  "docs/demo/index.html": "8828fd8070d9ff750e59527b8af72d6424b86f5df3ca72251620f143d5d473c6",
-  "docs/facts.html": "73fcd26cf1984595c75868457fbc4133b0f061224c6ff4f1e75060eccf070a60",
-  "docs/index.html": "337c27b23905a2f0376512fe348fce57e86034ec39ec09202c26265459d4dfd8"
+  "docs/demo/index.html": "eeb2b9cbf662f4c38afb30ca92aafe1201b1d2fb218ba0513437a12c863a8eaf",
+  "docs/facts.html": "bcfe3bb07ed77d7cfd96987f17ccacfe24437958a8b76744dfcac9b67f7564c0",
+  "docs/index.html": "09d3854167974af7492ed23a78518ada5d4df73c0f873a5ff8ed956f9a4fe731"
  },
- "short": "cd1e870",
- "subject": "design: name the elements this tool actually saw change"
+ "short": "df0472f",
+ "subject": "precision: a single HTTP fetch is not a check-in schedule"
 }
