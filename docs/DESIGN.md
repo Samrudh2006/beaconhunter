@@ -73,5 +73,6 @@ nine sections to one track.
 The webgl item is unchanged and still absent: no canvas on any of the three pages, so
 there is nothing to measure a static-first frame against.
 
-The acceptance stays as the handoff words it. Where the two disagree - and they did, on
-the span half - the standard wins and the instrument is what changed.
+The acceptance stays as the handoff words it. **Where the instrument and the handoff
+disagree the handoff wins and the instrument is what moves.** They did disagree, on the
+span half, and the instrument is what changed.
