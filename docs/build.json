@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:39:40Z",
+ "built": "2027-01-01T09:47:50Z",
  "built_from": "the published commit",
- "commit": "8fe0200f5c6534c66aae8c38562958a9f358ecaa",
- "html_sha256": "38149229d536037e3448b047a9a7bb30700c33995dde300c98a5b91dc44d1df0",
+ "commit": "1569136ba4b1149dc95f9a52d6744bf1379435c3",
+ "html_sha256": "05b1ee0f61716e8a1369bafb60d6f5f3bdab4985ce51072eddbf90f6ed468292",
  "pages": {
-  "docs/demo/index.html": "ae8d1bf407a2f3f77cd81b261a6505e8d0a93549ff33187fde43793d5ed427c9",
-  "docs/facts.html": "eb24eff1b6e73f34dc6341c0215a83bc86c9e8b073a19a6ed0a758b955e32c7a",
-  "docs/index.html": "38149229d536037e3448b047a9a7bb30700c33995dde300c98a5b91dc44d1df0"
+  "docs/demo/index.html": "df930327affbfb2d0e1fc1ad05ba5ed9047fa83cd1e6318192b28e807a7a8c6a",
+  "docs/facts.html": "11c0d1d35913b03f0d770cebc85f1ac5277fa4933b5ef9f89b7999790282c7fe",
+  "docs/index.html": "05b1ee0f61716e8a1369bafb60d6f5f3bdab4985ce51072eddbf90f6ed468292"
  },
- "short": "8fe0200",
- "subject": "write the rule down, and guard that the flagged flows add up"
+ "short": "1569136",
+ "subject": "the ambiguous class becomes a field, and both rows read it from one computation"
 }
