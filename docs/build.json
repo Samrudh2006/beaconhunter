@@ -2,11 +2,11 @@
  "built": "2027-01-01T02:41:41Z",
  "built_from": "the published commit",
  "commit": "f6d93ce1cb0a93aa50f571f2da8b698a8a9618e9",
- "html_sha256": "65cfb030fb03b120d1cf82648a4e48db23c675402bd5fd612a01ba2941f306b3",
+ "html_sha256": "9e2e903b399f636825a12e981f24b32ecc6161337f7afeb9100dcc3d4bb38bd9",
  "pages": {
-  "docs/demo/index.html": "c7c8dd4ab841478dd0b58855157205413416dfc4bec00083b33204691f67b9a2",
+  "docs/demo/index.html": "0e7fa3a9a5997df2242a4d65ad9bfb78c668d467c236cdf0daf12cea3253a38e",
   "docs/facts.html": "b01170d422d9bf87cb9c5621a888e928b6b808a72c90e018398f6f0344c1df6b",
-  "docs/index.html": "65cfb030fb03b120d1cf82648a4e48db23c675402bd5fd612a01ba2941f306b3"
+  "docs/index.html": "9e2e903b399f636825a12e981f24b32ecc6161337f7afeb9100dcc3d4bb38bd9"
  },
  "short": "f6d93ce",
  "subject": "republish the throughput for the JA4H engine: 30.91 s median, and the three runs that bracket it"

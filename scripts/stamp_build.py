@@ -50,6 +50,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["docs/index.html", "docs/facts.html", "docs/demo/index.html"]
 BUILD_JSON = "docs/build.json"
 TAG = re.compile(r'<meta name="build" content="([^"]*)">')
+# The same stamp, where a reader can see it. A meta tag is metadata: a page whose build line
+# lives only there passes every check and shows nobody which build they are reading, which is
+# what a reader check found when it went looking for the sha in the rendered text.
+LINE = re.compile(r'<code data-build>([^<]*)</code>')
+# The landing page is the one a reader arrives on, so the one that has to show the build in text
+# rather than only in a meta tag. The other pages carry the tag and are checked for it.
+LINE_REQUIRED = ("docs/index.html",)
 # The stamp's own files. Excluded from "published", or the stamp names itself.
 STAMP_FILES = set(PAGES) | {BUILD_JSON}
 
@@ -139,15 +146,25 @@ def main(argv: list[str]) -> int:
             continue
         text = open(full, encoding="utf-8").read()
         found = TAG.search(text)
+        line = LINE.search(text)
         if args.check:
             if not found:
                 problems.append("%s carries no build stamp" % path)
+            elif not line and path in LINE_REQUIRED:
+                problems.append("%s carries no build line a reader can see, only the meta tag"
+                                % path)
+            elif line and want["commit"] and not want["commit"].startswith(line.group(1)) \
+                    and not is_shallow():
+                problems.append("%s shows build %s, the newest published commit is %s"
+                                % (path, line.group(1), want["commit"][:7]))
             elif found.group(1) != want["commit"] and not is_shallow():
                 problems.append("%s names %s, the newest published commit is %s"
                                 % (path, found.group(1)[:12], want["commit"][:12]))
             continue
         tag = '<meta name="build" content="%s">' % want["commit"]
         text = TAG.sub(tag, text, count=1) if found else text.replace("</head>", tag + "\n</head>", 1)
+        if line:
+            text = LINE.sub('<code data-build>%s</code>' % want["commit"][:7], text, count=1)
         atomic_io.write_text(full, text)
         stage.refresh(full)
         # The hash is of the bytes after the tag is written: that is what a reader is served.

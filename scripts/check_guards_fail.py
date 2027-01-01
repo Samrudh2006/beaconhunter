@@ -87,6 +87,11 @@ CASES = [
     # --check: a script that can refuse is a guard, and a guard needs a case.
     ("scripts/measure_direction_margin.py", [
         ("json_field", "results/direction_margin.json", "net_points_if_direction_earned", 16.0)]),
+    # The page's build line made to name a commit the record does not: the writer and the tree
+    # still agree, so stamp_build.py --check passes, and the reader meets a build that is not
+    # the one they are reading. That is the fault the reader check exists for.
+    ("scripts/check_build_reader.py", [
+        ("replace", "docs/index.html", "<code data-build>", "<code data-build>deadbee</code><code data-build>")]),
     ("scripts/check_generator_checks.py", [
         ("replace", "scripts/check_all.py", '("measure_direction_margin.py", ["--check"]),',
          '("measure_direction_margin.py", []),')]),

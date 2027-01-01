@@ -109,10 +109,34 @@ async function resolveApi() {
   API.index = "index.json"; API.eval = "eval.json"; API.capture = (id) => `captures/${id}.json`; API.live = false;
 }
 
+/* The build this console is, shown rather than left in a meta tag. The record is written by
+   scripts/stamp_build.py; the demo is served from docs/, so it sits one directory up. A reader
+   of the demo can then see which build they are looking at, and a console that stops agreeing
+   with the record says so where a person meets it instead of passing a key-name comparison. */
+async function showBuild() {
+  const slot = document.getElementById("foot-build");
+  if (!slot) return;
+  for (const path of ["../build.json", "build.json"]) {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) continue;
+      const record = await res.json();
+      const short = String(record.short || record.commit || "").slice(0, 7);
+      if (short) {
+        slot.textContent = "build " + short;
+        slot.setAttribute("title", "the commit this build was made from");
+        return;
+      }
+    } catch (e) { /* try the next path */ }
+  }
+  slot.textContent = "build unknown";
+}
+
 async function boot() {
   loadCases();
   restoreDeclarations();
   renderDeclarations();
+  showBuild();
   await resolveApi();
   const [index, ev] = await Promise.all([
     fetch(API.index).then((r) => r.json()).catch(() => ({ captures: [] })),
