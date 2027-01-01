@@ -154,6 +154,10 @@ def guards() -> list:
         # The declaration measurement re-runs and compares itself to results/declared.json; the
         # page quotes its numbers and its digest, and until this line nothing ran it.
         ("measure_declared.py", ["--check"]),
+        # The slow-beat sweep is the measurement behind the decision recorded in
+        # DEVELOPMENT.md. It is not a published figure, but a stale file would make the
+        # decision read against numbers the tree no longer produces.
+        ("measure_slow_beat.py", ["--check"]),
         # The direction margin backs a sentence in the README's limits section, and it had no
         # refusing form at all: a --write and nothing else, so a stale file could land and no
         # sweep would notice. check_generator_checks.py is what found it.
