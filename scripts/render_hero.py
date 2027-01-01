@@ -59,12 +59,16 @@ def svg(rows):
                % (PAD_L, y(CUTOFF), W - PAD_R, y(CUTOFF)))
     out.append('  <text x="%d" y="%.1f" class="hero-cut-label">cutoff %.0f</text>'
                % (W - PAD_R - 4, y(CUTOFF) - 5, CUTOFF))
+    # Filled, at the same size the canvas draws: the fallback has to be the same figure without
+    # motion, not a different figure. The canvas draws a five-pixel point, which is a diameter of
+    # five, so the static mark is r=2.5 and the labelled ones are the same 4.2 the canvas uses
+    # for its accent marks.
     for row in rows:
         cls = "hero-c2" if row["c2"] else "hero-dot"
         out.append('  <circle class="%s" cx="%.1f" cy="%.1f" r="%.1f"><title>%s %s, %.1f s, %.1f'
                    '</title></circle>'
                    % (cls, x(row["interval"]), y(row["score"]),
-                      4.2 if row["c2"] else 2.6, row["server"], row["capture"],
+                      4.2 if row["c2"] else 2.5, row["server"], row["capture"],
                       row["interval"], row["score"]))
     for label, seconds in (("1 s", 1), ("1 min", 60), ("1 h", 3600), ("1 day", 86400)):
         if not (min(r["interval"] for r in rows) <= seconds <= max(r["interval"] for r in rows)):
