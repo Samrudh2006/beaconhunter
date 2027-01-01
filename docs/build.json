@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T22:07:54Z",
+ "built": "2027-01-01T22:08:40Z",
  "built_from": "the published commit",
- "commit": "708a91ac122d68a8a16fe41658b19e58e86d1710",
- "html_sha256": "f52b3f96ece1ce9c03e78a7598de784456be7752a3048a6b2c41681c755e7f0c",
+ "commit": "2649474ec5ed48498c5aadd78868f7ada1c4fccc",
+ "html_sha256": "1581fbcd2d77014a7bee7adaeafab1f929bfc1e619e747e0fff9acbe4dc3665d",
  "pages": {
-  "docs/demo/index.html": "d061fe9a2ce651221fe5389c841226b82d25fbdcc1e1507fcf136346934a52da",
-  "docs/facts.html": "c320317e45d6c14b2dc8175a9310881d646a5c55777cef676dc54ea63237925d",
-  "docs/index.html": "f52b3f96ece1ce9c03e78a7598de784456be7752a3048a6b2c41681c755e7f0c"
+  "docs/demo/index.html": "b67e656b368e2f7f5491a12cc0b9fa9d1fa110881264ece8d87c26fd67ada01d",
+  "docs/facts.html": "f3eb6e56ac4b6140185ecc05f927cf6d48208903d3e105765046e8ea7923f6d8",
+  "docs/index.html": "1581fbcd2d77014a7bee7adaeafab1f929bfc1e619e747e0fff9acbe4dc3665d"
  },
- "short": "708a91a",
- "subject": "re-measure the evaluation on the engine that names its archive caps"
+ "short": "2649474",
+ "subject": "re-run the out-of-corpus check on the re-measured engine"
 }
