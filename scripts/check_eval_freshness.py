@@ -48,6 +48,26 @@ def main() -> int:
               "python -m beaconhunter eval --captures <dir> and republish the figures."
               % (named[:12], now[:12]))
         return 1
+    # The three classes have to add up. A flagged flow is a true positive, a false positive on a
+    # capture whose label asserts benign traffic, or an ambiguous one on a malware capture whose
+    # label names other endpoints - nothing else, and no flow counted twice. Without this identity
+    # a later change can quietly move a flow from one class to another and the precision stays
+    # plausible while the denominator it is quoted over has changed underneath it.
+    combined = evaluated.get("combined") or {}
+    if "fp_ambiguous" in combined:
+        total = (combined.get("tp_flows", 0) + combined.get("fp", 0)
+                 + combined.get("fp_ambiguous", 0))
+        if total != combined.get("flagged_flows"):
+            print("FAIL results/eval.json does not add up: %d true-positive flow(s) + %d false "
+                  "positive(s) + %d ambiguous = %d, and it says %d flagged flow(s). One class has "
+                  "absorbed another, or a flow is counted twice."
+                  % (combined.get("tp_flows", 0), combined.get("fp", 0),
+                     combined.get("fp_ambiguous", 0), total, combined.get("flagged_flows")))
+            return 1
+        print("ok   the flagged flows add up: %d true positive + %d false positive + %d ambiguous "
+              "= %d flagged flow(s)"
+              % (combined.get("tp_flows", 0), combined.get("fp", 0),
+                 combined.get("fp_ambiguous", 0), combined.get("flagged_flows")))
     print("ok   the published evaluation names engine %s (commit %s, measured %s), and every "
           "engine module still hashes to it"
           % (named[:12], (evaluated.get("provenance") or {}).get("commit", "?"),

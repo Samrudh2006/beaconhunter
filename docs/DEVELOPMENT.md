@@ -1650,3 +1650,26 @@ pass. The corpus row reads "0 of 3 QUIC captures carry a server hello we can dec
 a real capture whose server Initial decrypts, with a second implementation's JA4S on it, is the open
 item. Cost, measured on this box: 6.3 ms per Initial packet, 18.9 ms for the three Initials in that
 capture - analyser speed, not sniffer speed.
+
+### One derived figure, one value (1 January 2027)
+
+The held-out F1 was published as 0.933 in `README.md`, `docs/facts.html` and
+`docs/index.html` and as 0.934 in `docs/llms.txt`. Nothing was hand-edited: the
+generator behind `llms.txt` recomputed the F1 from the rounded precision and
+recall in `results/eval.json`, where 0.913 and 0.955 give 0.9335, while the
+evaluator's own counts give 2TP/(2TP+FP+FN) = 42/45 = 0.9333. Rounding a
+derived figure out of two already-rounded inputs produces a plausible number
+that differs from the true one, which is why it survived.
+
+The rule, for whoever writes the next renderer:
+
+**A derived figure is computed from the counts and stored as a field. Nothing
+recomputes a derived figure from other figures that have already been rounded.**
+
+`beaconhunter/evaluate.py` stores `combined.f1`, and every surface reads it.
+`scripts/check_summary_claims.py` compares each surface that states an F1 -
+README, the facts page, the landing page, `llms.txt`, and `DEVELOPMENT.md` and
+`COMPARISON.md` if they ever state one - against that stored value and against
+the held-out F1 in `results/holdout.json`. `scripts/check_figures.py` resolves
+the same figure to the same field, so a guard that could not previously resolve
+it now does.
