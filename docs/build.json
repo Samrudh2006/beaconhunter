@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T13:06:21Z",
+ "built": "2027-01-01T13:24:51Z",
  "built_from": "the published commit",
- "commit": "6c689d7776bb35848319a9007d0990ff91e5d05b",
- "html_sha256": "049285384283e5c9db94924c07f6e7db567b7eab2df097b795e5406d0e992956",
+ "commit": "5c3dc50074c987119b54046835f86795491dc71f",
+ "html_sha256": "4e8db6b0074229fecc50c078f072bdb42c0e21a73bfeb966b69b5edc523a009f",
  "pages": {
-  "docs/demo/index.html": "c0524c81d2b373319dd8ad29cacb3dbdb72f7962596a1820c14aa903e5b4093c",
-  "docs/facts.html": "0cf0f65ea4119ab2f36b0f33edded5e7fa5135e8a9df3d49fcb2c267ad26265d",
-  "docs/index.html": "049285384283e5c9db94924c07f6e7db567b7eab2df097b795e5406d0e992956"
+  "docs/demo/index.html": "a7d048d6a1d818f39376895179c47ce6d5ca85642f2545832bc3160dad066669",
+  "docs/facts.html": "120929662274683ccdda993fd372effcd460352b07ff6b7309918372036f2c09",
+  "docs/index.html": "4e8db6b0074229fecc50c078f072bdb42c0e21a73bfeb966b69b5edc523a009f"
  },
- "short": "6c689d7",
- "subject": "design: the WebGL hero, drawn from the results and measured with the context refused"
+ "short": "5c3dc50",
+ "subject": "the reading bar carries the progress as scaleX, and you can see it"
 }
