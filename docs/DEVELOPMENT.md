@@ -1566,12 +1566,11 @@ own spread, so it is not evidence that JA4S made the engine slower or faster - i
 and the page states the new figure because that is the figure the current code produced, not
 because it is an improvement.
 
-**JA4H, and a figure that moved because the box was quiet.** The HTTP client fingerprint landed on
-2027-01-01 and http.py is on the timed path, so the bench and the eval were re-measured in the same
-pass. The new bench: invocations 29.43, 29.83 and 30.31 s, median 29.83 s, 49.5 MB/s, spread 3.0%,
-calibration 0.325 s, peak memory 345.6 MB. The previous figure on this host was 33.06 s, which is
-9.8% slower, and the temptation is to read that as the change; it is not. The load before each
-invocation this time was 0.46-0.78, against 0.76-0.92 for the 33.06 s run, and JA4H adds work
-rather than removing it. The figure the page carries is the one the current code produced on this
-box at the load recorded beside it, and the difference between the two runs is the box.
-
+**JA4H, and a figure that moved because the box was quiet.** The HTTP client fingerprint landed
+on 2027-01-01 and http.py is on the timed path, so the bench and the eval were re-measured in the
+same pass. Three measurements of this one host came in that afternoon: 33.06 s at load 0.76-0.92,
+29.83 s at 0.46-0.78 and 30.91 s at 0.53-0.83, the last being the one the page carries because it
+is the one taken against the committed tree. The 9.8% spread across them is the box: JA4H adds
+work rather than removing it, and the load is recorded beside each. results/bench.json keeps all
+three under the host's same_host_remeasurements, because a reader deciding whether to trust the
+number needs to see how far it moves when nothing but the load changed.
