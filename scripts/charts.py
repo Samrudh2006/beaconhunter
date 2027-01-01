@@ -302,7 +302,14 @@ def pipeline_m():
     return svg(w, h, "\n".join(b))
 
 
-def main():
+def main(argv=None):
+    import argparse
+
+    parser = argparse.ArgumentParser(description="draw the site's charts from results/")
+    parser.add_argument("--check", action="store_true",
+                        help="draw every chart in memory and compare it with the committed file, "
+                             "writing nothing")
+    args = parser.parse_args(argv)
     os.makedirs(OUT, exist_ok=True)
     ev = json.load(open(os.path.join(ROOT, "results", "eval.json")))
     caps = json.load(open(os.path.join(ROOT, "results", "index.json")))["captures"]
@@ -320,10 +327,6 @@ def main():
         "per-capture.svg": per_capture(view, caps),
         "pipeline.svg": pipeline(),
     }
-    for name, content in files.items():
-        with open(os.path.join(OUT, name), "w") as fh:
-            fh.write(content)
-        print("charts/%s %d KB" % (name, len(content) // 1024))
     mob = os.path.join(OUT, "mobile")
     os.makedirs(mob, exist_ok=True)
     mobile_files = {
@@ -332,10 +335,39 @@ def main():
         "per-capture.svg": per_capture_m(view, caps),
         "pipeline.svg": pipeline_m(),
     }
-    for name, content in mobile_files.items():
-        with open(os.path.join(mob, name), "w") as fh:
+    # One list, so the same bytes are either written or compared. A chart states numbers nothing
+    # else on the page reads: the caption names the result file, but the picture is the claim, and
+    # a committed chart that no longer equals what this script draws is a picture stating a
+    # measurement that has moved. Compared byte for byte, because a changed number is usually the
+    # same length as the old one and a size or mtime test would miss it.
+    written = [(os.path.join(OUT, name), "charts/" + name, content)
+               for name, content in files.items()]
+    written += [(os.path.join(mob, name), "charts/mobile/" + name, content)
+                for name, content in mobile_files.items()]
+    stale = []
+    for path, label, content in written:
+        if args.check:
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    on_disk = fh.read()
+            except OSError:
+                stale.append((label, "is missing"))
+                continue
+            if on_disk != content:
+                stale.append((label, "does not match what this script draws"))
+                continue
+            print("ok    %s matches what this script draws" % label)
+            continue
+        with open(path, "w") as fh:
             fh.write(content)
-        print("charts/mobile/%s %d KB" % (name, len(content) // 1024))
+        print("%s %d KB" % (label, len(content) // 1024))
+    if args.check:
+        for label, why in stale:
+            print("CHART: %s %s; run python3 scripts/charts.py" % (label, why), file=sys.stderr)
+        if stale:
+            return 1
+        print("charts: %d drawn figure(s) match the committed files byte for byte" % len(written))
+    return 0
 
 
 if __name__ == "__main__":

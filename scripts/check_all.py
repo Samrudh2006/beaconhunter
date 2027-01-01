@@ -144,6 +144,11 @@ def guards() -> list:
     # --check failed in CI on a commit this run called green. check_ci_parity.py
     # reads the workflows and fails if that happens again.
     explicit = [
+        # The charts state measured numbers and nothing else read them: the caption names the result
+        # file, the picture is the claim. charts.py is named here rather than picked up by the
+        # render_* glob because it draws two families (desktop and mobile) into one tree and had no
+        # --check at all until it was given one.
+        ("charts.py", ["--check"]),
         ("stamp_facts.py", ["--check"]),
         ("measure_telemetry_gate.py", ["--check"]),
         # The declaration measurement re-runs and compares itself to results/declared.json; the
