@@ -60,6 +60,13 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _corpus_captures() -> int:
+    """The corpus size the pages are measured on, read from the result file that owns it."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "eval.json"), encoding="utf-8") as handle:
+        return len(json.load(handle)["captures"])
+
+
 CASES = [
     # The console's route parser, made to ignore the link. This guard used to be exempt with the
     # reason that a planted route fault made the probe wait out its own per-case timeout: one
@@ -215,9 +222,13 @@ CASES = [
          "run over all 23 captures")]),
     # The page's own description, against the captures the results actually hold: a hand-edited
     # summary sentence is how a page starts claiming a corpus it did not measure.
+    # The corpus count is measured, so the literal is built from results/eval.json rather than
+    # typed: a typed count rots on the next corpus change and the harness reports the rot as a
+    # failure of the guard it was meant to prove.
     ("scripts/check_page_claims.py", [
-        ("replace", "docs/index.html", "measured on 24 public captures",
-         "measured on 23 public captures")]),
+        ("replace", "docs/index.html",
+         "measured on %d public captures" % _corpus_captures(),
+         "measured on %d public captures" % (_corpus_captures() - 1))]),
     # Every workflow's check invocation renamed at once: no CI check is left to compare, and a
     # guard that printed "0 checked" as parity would call that a pass.
     ("scripts/check_ci_parity.py", [
