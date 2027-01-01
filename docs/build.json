@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:09:52Z",
+ "built": "2027-01-01T09:31:33Z",
  "built_from": "the published commit",
- "commit": "4f0455603eb3f849ed6adff3b3d7150fee4c6d5e",
- "html_sha256": "3bae684be08fe2885381f6d96b93b5bb7d71b5daf9a41e05a561c0ca6cb00769",
+ "commit": "00760d11cb8d41a00d54ef49b1a6586e80290e26",
+ "html_sha256": "5e0472c1e21d88f8afaf4c90f052730213871c2ffd9e4f388a02e23df92b13e1",
  "pages": {
-  "docs/demo/index.html": "92d61095f15555bd679bbe57a1b0bea7fb4774cd5a1747318c59b18f890f80d8",
-  "docs/facts.html": "537d486c0d3924962747d52be1e37f213154bd58aae27660ad5f8a54c574503b",
-  "docs/index.html": "3bae684be08fe2885381f6d96b93b5bb7d71b5daf9a41e05a561c0ca6cb00769"
+  "docs/demo/index.html": "b873403e4374f076d1676b6d354ae87ca3c734666622cb50de42e828dcb3c998",
+  "docs/facts.html": "8b41e56d77d1cf614f0a4560175ee5486e6c4b7641646f0e084e7b0250f56b90",
+  "docs/index.html": "5e0472c1e21d88f8afaf4c90f052730213871c2ffd9e4f388a02e23df92b13e1"
  },
- "short": "4f04556",
- "subject": "declared: the record keeps the line that supports its number, and pins the corpus by content"
+ "short": "00760d1",
+ "subject": "one F1, one value: compute it from the counts and compare every surface that states it"
 }
