@@ -72,3 +72,21 @@ The ceiling counts guards that have no case and could have one. Moving a guard o
 "cannot be proved here" list and into a case does **not** lower it: that moves a guard out of a
 list that was never counted, and a ceiling that drops when nothing got safer is a number that
 flatters the work.
+
+## A page script runs in the stub, so it can remove the build line
+
+`scripts/check_build_reader.py` loads a page's own `<script src>` tags in document order into a
+stub DOM and requires three things of what comes out: nothing renders `undefined`, `NaN` or
+`[object Object]`; the record's commit appears in the page; and no script threw.
+
+The last one is not a formality about scripts. On 1 January 2027 the hero's WebGL script read
+`svg.viewBox.baseVal` and `canvas.getContext` without a guard. Both exist in a browser and
+neither exists in the stub, so the script threw, everything after it in that page stopped, and
+the build line - the one element that tells a reader which commit they are looking at - never
+rendered. The guard caught it as "the page and build.json disagree, so a reader meets a broken
+build line", which is what the reader would have met.
+
+Every page in the fleet now carries a build line and only some of them are exercised against a
+stub, so the rule is: **a script that cannot survive a stub can silently delete the build line.**
+Guard the browser API calls, or wrap the script; the page must degrade to its static content
+rather than to a missing claim about itself.

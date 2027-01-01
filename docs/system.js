@@ -407,15 +407,28 @@
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
     document.body.appendChild(top);
-    function sync() {
+    // The bar is the reading position itself, not a decoration that happens to be at the top:
+    // scaleX goes 0 to 1 over the scroll, computed in a rAF from a passive listener. It used to
+    // set width in percent, which reads the same to a person and is a different thing to measure
+    // - the standard's acceptance is scaleX at 0.2, 0.4, 0.6, 0.8 and 1.0 across the sweep, and
+    // a width rule answers 1 at every step because scaleX never moves.
+    var queued = false;
+    function paint() {
+      queued = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var y = window.scrollY || document.documentElement.scrollTop;
-      bar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+      var progress = max > 0 ? Math.min(1, y / max) : 0;
+      bar.style.transform = 'scaleX(' + progress + ')';
       top.setAttribute('data-show', y > 900 ? '1' : '0');
+    }
+    function sync() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(paint);
     }
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
-    sync();
+    paint();
   })();
 
 
