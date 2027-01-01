@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T22:08:40Z",
+ "built": "2027-01-01T22:12:23Z",
  "built_from": "the published commit",
- "commit": "2649474ec5ed48498c5aadd78868f7ada1c4fccc",
- "html_sha256": "1581fbcd2d77014a7bee7adaeafab1f929bfc1e619e747e0fff9acbe4dc3665d",
+ "commit": "bd946df66586bd31beab83c552139196696f0198",
+ "html_sha256": "ae5ae296b8bc57c05bb76716f9e3aec2239091a6d3500563148a88e0130db1fd",
  "pages": {
-  "docs/demo/index.html": "b67e656b368e2f7f5491a12cc0b9fa9d1fa110881264ece8d87c26fd67ada01d",
-  "docs/facts.html": "f3eb6e56ac4b6140185ecc05f927cf6d48208903d3e105765046e8ea7923f6d8",
-  "docs/index.html": "1581fbcd2d77014a7bee7adaeafab1f929bfc1e619e747e0fff9acbe4dc3665d"
+  "docs/demo/index.html": "4b727f9f90aa548f34593291e0abfd14700ed67a6f51a26c9358eca31c63ad89",
+  "docs/facts.html": "fe0f20ae52657d245e1fd73f1f7c6658dcf433e959f4af77baa33b078d8727ec",
+  "docs/index.html": "ae5ae296b8bc57c05bb76716f9e3aec2239091a6d3500563148a88e0130db1fd"
  },
- "short": "2649474",
- "subject": "re-run the out-of-corpus check on the re-measured engine"
+ "short": "bd946df",
+ "subject": "llms: re-render the machine summary on the re-measured external rows"
 }
