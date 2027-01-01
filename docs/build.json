@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T20:09:07Z",
+ "built": "2027-01-01T20:09:08Z",
  "built_from": "the published commit",
- "commit": "7222c463676d76f38cb0173f0dc4543159a51c1f",
- "html_sha256": "68ff72fc8c6394306585ad0a2267d1fd58b741154fe74a7248fe3a3ebc10e25b",
+ "commit": "2656a5e3f306980d8e1e071d1bc5cd0f362fff7d",
+ "html_sha256": "db6acee2579bfede66b516a30edf156057815bb2357834c75186cb123af58d70",
  "pages": {
-  "docs/demo/index.html": "50825a722af7a3ec7b5833298863d010896ff3b383b610226bff6e39defdeb7a",
-  "docs/facts.html": "496649ded9dc2fe16e3e3879b26e509e12fb6e8e4253b0bc356911fb901fb053",
-  "docs/index.html": "68ff72fc8c6394306585ad0a2267d1fd58b741154fe74a7248fe3a3ebc10e25b"
+  "docs/demo/index.html": "518dc8fd85459652f3c2e946e6987e0f674c893e73d86e20755649662fa7e2a1",
+  "docs/facts.html": "361fa3c66abcadd305026963cb8d6c65fba4083ea6fe0384c4a8f6a915c4b1cb",
+  "docs/index.html": "db6acee2579bfede66b516a30edf156057815bb2357834c75186cb123af58d70"
  },
- "short": "7222c46",
+ "short": "2656a5e",
  "subject": "attack matrix: regenerated on the 25-capture evaluation"
 }
