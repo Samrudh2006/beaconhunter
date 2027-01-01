@@ -11,6 +11,156 @@
  },
  "combined_precision": 0.913,
  "combined_recall": 0.955,
+ "corpus": {
+  "captures": [
+   {
+    "bytes": 209715200,
+    "file": "monday-prefix.pcap",
+    "id": "cic-ids2017-monday-prefix",
+    "sha256": "1fb612c220758059c736cc3549f5d545d553cf2a620326b2b4fbadda3d66ad4a"
+   },
+   {
+    "bytes": 209715200,
+    "file": "tuesday-prefix.pcap",
+    "id": "cic-ids2017-tuesday-prefix",
+    "sha256": "5afeea86996cdd63572cc29f9076bb648e765bd91f02c0466cd610200c78dd34"
+   },
+   {
+    "bytes": 209715200,
+    "file": "wednesday-prefix.pcap",
+    "id": "cic-ids2017-wednesday-prefix",
+    "sha256": "35769e2bf545c4a6df6ee5f2ee2f6843821d10d9e070ec1fc55639eb0de6d23e"
+   },
+   {
+    "bytes": 77524,
+    "file": "dns-tunnel-iodine.pcap",
+    "id": "elastic-dns-tunnel-iodine",
+    "sha256": "91fd221e07107507c8327a9d9487cd7f7531a1fd87cf543b1a76160ff0609b7b"
+   },
+   {
+    "bytes": 38311052,
+    "file": "2024-06-17-Matanbuchus-infection-with-Danbot-traffic.pcap",
+    "id": "mta-2024-06-17-matanbuchus",
+    "sha256": "b4295b09cda99713ef7192321339e1d238701f42c397e6d731b97dc3a1fbbded"
+   },
+   {
+    "bytes": 44942644,
+    "file": "2026-01-22-SmartApeSG-ClickFix-pushes-Remcos-RAT.pcap",
+    "id": "mta-2026-01-22-remcos",
+    "sha256": "2bf9b92fc6399249943cd4669d5a187fceecb27c3fc9371443d286c32c2d1441"
+   },
+   {
+    "bytes": 1764315,
+    "file": "2026-01-29-njRAT-infection-with-MassLogger.pcap",
+    "id": "mta-2026-01-29-njrat",
+    "sha256": "947fc36ea24d0e753e31d871494db37ebacae7c6a61401cbc235b21df13d5f3b"
+   },
+   {
+    "bytes": 19955333,
+    "file": "2026-02-02-KongTuke-activity-for-MintsLoader-and-GhostWeaver-RAT.pcap",
+    "id": "mta-2026-02-02-ghostweaver",
+    "sha256": "b7b770b626c7e0ed46284b11c066594f6f77a77a562b0514cf5921d339745a8b"
+   },
+   {
+    "bytes": 99008261,
+    "file": "2026-03-12-SmartApeSG-ClickFix-activity-for-Remcos-RAT.pcap",
+    "id": "mta-2026-03-12-remcos",
+    "sha256": "fb71a205be193739d31271b71c034cb6825f4519356e6deacb1b3e574b3484c0"
+   },
+   {
+    "bytes": 63855660,
+    "file": "2026-05-22-SmartApeSG-activity.pcap",
+    "id": "mta-2026-05-22-netsupport",
+    "sha256": "ecfd1c75d3e1688052f4260b89af5ac627aa3aacd8d72008a788eee1c286d75d"
+   },
+   {
+    "bytes": 38649169,
+    "file": "2026-05-27-part-02-post-infection-traffic-for-unidentified-RAT-and-NetSupport-RAT.pcap",
+    "id": "mta-2026-05-27-netsupport",
+    "sha256": "ff656ea531e14b11b3f845891a85072f0871c347cc81baa87834ed3024155a45"
+   },
+   {
+    "bytes": 1216167,
+    "file": "2026-08-06-example-of-initial-file-download.pcap",
+    "id": "mta-2026-08-06-initial-download",
+    "sha256": "c64c82c5de7dcfed2e57abc7530544efa3951036485f0b3be5dda965ae3deecc"
+   },
+   {
+    "bytes": 534586,
+    "file": "2026-08-06-example-of-Remcos-RAT-post-infection-traffic.pcap",
+    "id": "mta-2026-08-06-remcos",
+    "sha256": "a48aac50133d9e2094d92b64b15880a64b2b07aeaedbe1f80afdcbc122fa4b1b"
+   },
+   {
+    "bytes": 37679936,
+    "file": "2026-08-12-SmartApeSG-and-traffic-from-two-different-RATs.pcap",
+    "id": "mta-2026-08-12-two-rats",
+    "sha256": "627134878f88a3942d15caedb28c89d017f6c6177018c756c442265cf6dda9ba"
+   },
+   {
+    "bytes": 13279,
+    "file": "2026-09-08-XWorm-post-infection-traffic.pcap",
+    "id": "mta-2026-09-08-xworm",
+    "sha256": "b3980aba704350696af90410ca597189a959d2772570721c39866e970cbb45fb"
+   },
+   {
+    "bytes": 20403444,
+    "file": "2026-09-15-SmartApeSG-ClickFix-to-unidentified-RAT-to-MeshAgent.pcap",
+    "id": "mta-2026-09-15-meshagent",
+    "sha256": "488b92e4cfa5b9d7a7942c4e875be38a7fac4dd7343be13178ce9d4e67149735"
+   },
+   {
+    "bytes": 30888655,
+    "file": "2026-09-30-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+    "id": "mta-2026-09-30-cncmachinerms",
+    "sha256": "fe3a79d8b280b5f8d1e6a3b32b18dafb6e0adf8aa7799ca9809418a18c7d2fa7"
+   },
+   {
+    "bytes": 111248511,
+    "file": "2026-11-12-SmartApeSG-ClickFix-pushes-CNCmachineRMS-RAT.pcap",
+    "id": "mta-2026-11-12-cncmachinerms",
+    "sha256": "30573c595bba33f309f5027f94cac7ae7e5ca15b49a6d94fedc72ad72b827ea0"
+   },
+   {
+    "bytes": 30017024,
+    "file": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+    "id": "mta-2026-11-16-netsupport",
+    "sha256": "30ab1b26b358314ad7e37f084765dd14aabcea85ef65dc716c41cb635ad90498"
+   },
+   {
+    "bytes": 61205102,
+    "file": "2026-11-25-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+    "id": "mta-2026-11-25-web-server",
+    "sha256": "0fbe789ab8e7ffdca63e654720827a26fe5c8a0eb90eb0354722c32566a859a6"
+   },
+   {
+    "bytes": 47616358,
+    "file": "2026-12-01-DowntheDRAIN-infostealer-from-Macfinger-ClickFix-campaign.pcap",
+    "id": "mta-2026-12-01-downthedrain",
+    "sha256": "d6d892b8901d1148a023256bc86ad52be02deb5ad59296dadada3b5a80ab55fe"
+   },
+   {
+    "bytes": 59589792,
+    "file": "2026-12-04-seven-days-of-scans-and-probes-and-traffic-hitting-my-web-server.pcap",
+    "id": "mta-2026-12-04-web-server",
+    "sha256": "4c35ef6294118683ff0a08d8ae199a777a72c662dd76546d00e6ce52ea7a40f7"
+   },
+   {
+    "bytes": 90470901,
+    "file": "2026-12-09-SmartApeSG-ClickFix-and-post-infection-activity.pcap",
+    "id": "mta-2026-12-09-smartapesg",
+    "sha256": "f4d2532659bdfda04fae831b43cc6f2c41a57fdd8ddf4708c648425a092cb300"
+   },
+   {
+    "bytes": 50495538,
+    "file": "2026-12-10-Macfinger-ClickFix-sends-DowntheDRAIN-infostealer.pcap",
+    "id": "mta-2026-12-10-downthedrain",
+    "sha256": "abce979c7cbb3db71287a612957c767d2e8fb2edc75277db121278951f4d6db0"
+   }
+  ],
+  "digest": "36b3140af3963a0db8ac78de186ec54e2577f366bc56c68690f140fe5501b4a8",
+  "directory": "BH_CORPUS"
+ },
  "export": {
   "sigma_carries_declaration": true,
   "sigma_rule_unchanged_apart_from_the_note": true,
@@ -31,7 +181,13 @@
  "identical_across_runs": true,
  "measured_at": "2027-01-01",
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
+ "printed": [
+  "24 captures, 176 findings annotated, 24 with identical counts, 0 with a changed ranking",
+  "flagged before {'beacons': 12, 'sessions': 18, 'dns': 3}, after {'beacons': 12, 'sessions': 18, 'dns': 3}",
+  "combined precision 0.913, recall 0.955 (results/eval.json)",
+  "export: {\"sigma_rule_unchanged_apart_from_the_note\": true, \"sigma_carries_declaration\": true, \"stix_pattern_unchanged\": true, \"stix_carries_declaration\": true}"
+ ],
  "ranking_changes": 0,
  "runs": 2,
- "sha256": "50c8804a56d0251b0507a2425efc484cd8bddf061bf61d236ac10950ef34b570"
+ "sha256": "52de70379388e88685f653983d253441040ddfa03d982cd6fbf9cabc62fb4bbb"
 }

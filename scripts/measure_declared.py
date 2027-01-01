@@ -45,6 +45,48 @@ def capture_paths():
     return index["captures"]
 
 
+def corpus_manifest():
+    """Pin the corpus the numbers were measured on, by content.
+
+    The captures are fetched, not committed, and they live in scratch space. A number whose
+    inputs cannot be named is not reproducible, so the record carries the sha256 of every
+    capture it read: anyone with the corpus can prove they measured the same bytes, and anyone
+    without it can see exactly what to fetch.
+    """
+    rows = []
+    for entry in capture_paths():
+        path = os.path.join(CORPUS, entry["file"])
+        digest = hashlib.sha256()
+        size = 0
+        with open(path, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                digest.update(block)
+                size += len(block)
+        rows.append({"id": entry["id"], "file": entry["file"], "bytes": size,
+                     "sha256": digest.hexdigest()})
+    rows.sort(key=lambda row: row["id"])
+    digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode("utf-8")).hexdigest()
+    return {"directory": "BH_CORPUS", "captures": rows, "digest": digest}
+
+
+def summary_lines(measured):
+    """The lines that carry the numbers, printed and stored from the same call.
+
+    The page cites figures this file has to support. A stored count whose own record does not
+    contain the line it came from is a number a reader cannot check, so the record keeps the
+    summary it printed, generated here and nowhere else.
+    """
+    return [
+        "%d captures, %d findings annotated, %d with identical counts, %d with a changed ranking"
+        % (measured["captures"], measured["findings_annotated"],
+           measured["captures_with_identical_counts"], measured["ranking_changes"]),
+        "flagged before %s, after %s" % (measured["flagged_before"], measured["flagged_after"]),
+        "combined precision %.3f, recall %.3f (results/eval.json)"
+        % (measured["combined_precision"], measured["combined_recall"]),
+        "export: %s" % json.dumps(measured["export"]),
+    ]
+
+
 def declarations_for(capture):
     """One declaration per finding, naming the host it came from.
 
@@ -217,7 +259,7 @@ def measure_once():
 
     with open(os.path.join(ROOT, "results", "eval.json"), encoding="utf-8") as fh:
         evaluation = json.load(fh)
-    return {
+    record = {
         "measured_at": datetime.date.today().isoformat(),
         "captures": len(captures),
         "findings_annotated": annotated_rows,
@@ -233,6 +275,9 @@ def measure_once():
                  "the order, the Sigma detection block and the STIX pattern are the same with and "
                  "without a declarations file."),
     }
+    record["corpus"] = corpus_manifest()
+    record["printed"] = summary_lines(record)
+    return record
 
 
 def main():
@@ -245,13 +290,10 @@ def main():
     print("two runs, %s; sha256 %s"
           % ("identical" if measured["identical_across_runs"] else "DIFFERENT",
              measured["sha256"][:16]))
-    print("%d captures, %d findings annotated, %d with identical counts, %d with a changed ranking"
-          % (measured["captures"], measured["findings_annotated"],
-             measured["captures_with_identical_counts"], measured["ranking_changes"]))
-    print("flagged before %s, after %s" % (measured["flagged_before"], measured["flagged_after"]))
-    print("combined precision %.3f, recall %.3f (results/eval.json)"
-          % (measured["combined_precision"], measured["combined_recall"]))
-    print("export: %s" % json.dumps(measured["export"]))
+    for line in measured["printed"]:
+        print(line)
+    print("corpus digest %s over %d captures" % (measured["corpus"]["digest"][:16],
+                                                 len(measured["corpus"]["captures"])))
     print("terminal block from %s:" % measured["cli"]["capture"])
     for line in measured["cli"]["lines"]:
         print("  " + line)
