@@ -13,9 +13,10 @@ This checks the two entry points that matter and measures that the mechanism wor
 * scripts/check_all.py hands quiet_git.env() to every guard and to the test suite, so a guard's
   own git commands and anything they start are covered;
 * scripts/land.py runs the gate and its own git commands in that environment;
-* and the mechanism is measured rather than assumed: in a throwaway clone with no configuration,
-  `git config --get gc.auto` answers nothing without the environment and 0 with it. A guard that
-  only read source text would pass on a quiet_git.env() that returned os.environ unchanged.
+* and the mechanism is measured rather than assumed: in a throwaway repository with no
+  configuration, `git config --get gc.auto` answers nothing without the environment and 0 with
+  it. A guard that only read source text would pass on a quiet_git.env() that returned
+  os.environ unchanged.
 
 The clone's own config is the backstop for commands run by hand, which no environment here
 reaches; land.py sets gc.auto=0 and maintenance.auto=false and reads them back.
@@ -66,13 +67,14 @@ def main() -> int:
             if needle != 'env = quiet_git.env()' and "quiet_git.env()" not in chunk:
                 problems.append("land.py: %s" % why)
 
-    # The measurement: a clone with no configuration answers differently with and without it.
+    # The measurement: a repository with no configuration answers differently with and without
+    # it. A fresh `git init`, not a clone of this tree: check_guards_fail.py runs each guard on a
+    # clean copy of the tracked files, which has no .git in it, and a clone of a directory that is
+    # not a repository fails there - the probe then answered nothing either way and the guard
+    # refused a clean tree. `git init` writes no gc.auto, so what it measures is unchanged.
     with tempfile.TemporaryDirectory() as work:
         clone = os.path.join(work, "probe")
-        subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + ROOT, clone],
-                       capture_output=True, text=True)
-        subprocess.run(["git", "-C", clone, "config", "--unset-all", "gc.auto"],
-                       capture_output=True, text=True)
+        subprocess.run(["git", "init", "-q", clone], capture_output=True, text=True)
         # The sweep runs this guard inside quiet_git.env(), so the bare probe has to strip those
         # keys or it would inherit the very overrides it is measuring and "prove" nothing.
         bare_env = {key: value for key, value in os.environ.items()
@@ -83,8 +85,8 @@ def main() -> int:
         quiet = subprocess.run(["git", "-C", clone, "config", "--get", "gc.auto"],
                                capture_output=True, text=True, env=quiet_git.env())
         if bare.stdout.strip() == "0":
-            problems.append("the probe clone already answers gc.auto=0 without the environment, so "
-                            "this guard measured nothing")
+            problems.append("the probe repository already answers gc.auto=0 without the "
+                            "environment, so this guard measured nothing")
         if quiet.stdout.strip() != "0":
             problems.append("quiet_git.env() does not reach git: gc.auto answered %r with the "
                             "environment set" % quiet.stdout.strip())
@@ -95,8 +97,8 @@ def main() -> int:
             print("  - " + problem)
         return 1
     print("the landing path starts git in quiet_git.env() (%d child process(es) in check_all.py, "
-          "the gate and its own commands in land.py), and a clone with no config answers gc.auto=0 "
-          "only with it" % len(runs))
+          "the gate and its own commands in land.py), and a repository with no config answers "
+          "gc.auto=0 only with it" % len(runs))
     return 0
 
 
