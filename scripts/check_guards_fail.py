@@ -138,8 +138,11 @@ CASES = [
         ("append", "docs/llms.txt", "an extra line the renderer did not write\n")]),
     ("scripts/render_eval_table.py", [
         ("replace", "results/eval.json", '"endpoints_matched": 21', '"endpoints_matched": 20')]),
+    # json_field, not replace: the corpus count is a measured value that moves when the corpus
+    # does, and a literal here rots the moment it moves - the harness then reports the rotted
+    # literal as a failure of the guard it was meant to prove.
     ("scripts/render_declared_section.py", [
-        ("replace", "results/declared.json", '"captures": 24', '"captures": 23')]),
+        ("json_field", "results/declared.json", "captures", 23)]),
     # The hero mark is drawn from results/eval.json into the page; a result that moves and a
     # page that does not is the fault this proves the renderer refuses.
     # An external row measured by an engine this tree no longer is: the pages quote it.
@@ -253,8 +256,7 @@ CASES = [
     # The declaration measurement's own check, which the sweep now runs: a results file whose
     # numbers no longer match a fresh measurement is stale, and the page quotes them.
     ("scripts/measure_declared.py", [
-        ("replace", "results/declared.json", '"findings_annotated": 176',
-         '"findings_annotated": 175')]),
+        ("json_field", "results/declared.json", "findings_annotated", 175)]),
     ("scripts/check_net_contract.py", [
         ("replace", "docs/system.js", "  setTimeout(net, NET_MS);", "  setTimeout(net, 450);")]),
     ("scripts/check_net_contract.py", [
