@@ -146,7 +146,7 @@ CASES = [
         ("replace", "docs/index.html", "beacons 9 TP", "beacons 8 TP")]),
     # A rate that is a sentence on the page, recomputed from the per-capture results.
     ("scripts/check_fp_rate.py", [
-        ("replace", "results/fp_rate.json", '"findings": 9', '"findings": 8')]),
+        ("replace", "results/fp_rate.json", '"findings": 0', '"findings": 1')]),
     # A measurement of what a telemetry gate would cost, against its own arithmetic.
     ("scripts/measure_telemetry_gate.py", [
         ("replace", "results/telemetry_gate.json", '"fp": 6', '"fp": 5')]),
