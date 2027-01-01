@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:32:11Z",
+ "built": "2027-01-01T09:39:40Z",
  "built_from": "the published commit",
- "commit": "9f5ce4169cf0fcf1560d1d33d3585e06f67afd72",
- "html_sha256": "5530a040be9038a526138d0c510ecd735661c0fff0f71a391439e833c14c08fd",
+ "commit": "8fe0200f5c6534c66aae8c38562958a9f358ecaa",
+ "html_sha256": "38785d3da6537568ba27b30589111e3bc00791168bec7ff7609012df9b6239b8",
  "pages": {
-  "docs/demo/index.html": "362b8a59ab525de3caad5fa4eb0d332cf27643e71ab0fe17cdfd06e396c27a88",
-  "docs/facts.html": "a1732b6f76b1bfc97b8ef94a252b7fe6556b261a0c7db3827ced078d26e8b6d0",
-  "docs/index.html": "5530a040be9038a526138d0c510ecd735661c0fff0f71a391439e833c14c08fd"
+  "docs/demo/index.html": "abcd6c18d66aa377359557720cf25e46449dcd1a2b4db5ca42eed2f3753a0fcd",
+  "docs/facts.html": "b678483793dbaaf001133a252999e875ca28a09a78998c6e965514a5a7358fdb",
+  "docs/index.html": "38785d3da6537568ba27b30589111e3bc00791168bec7ff7609012df9b6239b8"
  },
- "short": "9f5ce41",
- "subject": "figures: the held-out F1 resolves to the field, not to arithmetic on the rounded pair"
+ "short": "8fe0200",
+ "subject": "write the rule down, and guard that the flagged flows add up"
 }
