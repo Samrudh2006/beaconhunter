@@ -1588,3 +1588,29 @@ The rule from here: if a workflow file genuinely needs to change, it goes throug
 signed-in browser, one file, when he is around - not through this token, and not by widening the
 token's scope to make a landing easier.
 
+**Two things a landing path owes that no page shows.** Both from soc-suite, both about a landing
+being true rather than looking true.
+
+*Quiet git.* scripts/quiet_git.py puts gc.auto=0 and maintenance.auto=false into GIT_CONFIG_COUNT/
+KEY_n/VALUE_n, which git reads as if they were -c flags and every child inherits - so the override
+reaches the commands nobody remembered, which is the whole point: a landing that switches auto-gc
+off for the three commands it was thinking about has switched it off for three commands, and a pack
+read during a repack leaves a store that looks fine until it does not. check_all.py hands that
+environment to every guard and to the test suite, land.py runs the gate and its own git commands in
+it, and the clone's own config is the backstop for commands run by hand. scripts/check_git_quiet.py
+checks the two entry points and measures the mechanism: in a clone with no configuration,
+`git config --get gc.auto` answers nothing without the environment and 0 with it - and the guard
+strips the overrides before that probe, because the sweep now runs it inside them.
+
+*The label has to be true.* Every hash comparison in stamp_build.py --check compared the record
+with the working tree, and a stamp that runs before the commit carrying the change names one commit
+while hashing another's bytes: every comparison passes and the page renders a commit it is not.
+ioctrace shipped exactly that. These pages cannot be compared blob-for-blob with the commit they
+name, because the label is inside their own bytes - a page that bakes its label in cannot contain
+the label of the commit that contains it - so the comparison is the difference instead: between the
+named commit and HEAD, a changed line in a listed page must be a stamp line, and "is a stamp line"
+means what is left after the stamp is removed is the same on both sides. Asking whether the line
+mentions "build" was not enough, and the first version of this check passed a footer whose date had
+moved along with its label. Measured both ways in a clone: a page edited after the named commit
+refuses with "changed after it in a way that is not the stamp", and a re-stamped page passes.
+

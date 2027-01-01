@@ -188,6 +188,49 @@ def main(argv: list[str]) -> int:
                 if have.get(key) != want[key]:
                     problems.append("%s %s is %r, the tree says %r"
                                     % (BUILD_JSON, key, have.get(key), want[key]))
+            # The label has to be true, not only the hashes. Every comparison above compares the
+            # record with the working tree, so a stamp that runs before the commit that carries
+            # the change names one commit while hashing another's bytes: each comparison passes
+            # and the page renders a commit it is not. ioctrace shipped exactly that.
+            #
+            # These pages cannot be compared blob-for-blob with the commit they name, because the
+            # label is inside their own bytes: a page that bakes its label in cannot contain the
+            # label of the commit that contains it. So the comparison is the difference instead.
+            # Between the named commit and HEAD, every changed line in a listed page has to be a
+            # stamp line. Anything else means a page changed after the record was written, and the
+            # label is describing bytes it never saw.
+            named = str(have.get("commit") or "")
+            if not shallow and named:
+                ancestor = subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor",
+                                           named, "HEAD"], capture_output=True)
+                if ancestor.returncode != 0:
+                    problems.append("%s names %s, which is not an ancestor of HEAD: the record is "
+                                    "from another history" % (BUILD_JSON, named[:7]))
+                else:
+                    for path in sorted((have.get("pages") or {})):
+                        if os.path.basename(path) == os.path.basename(BUILD_JSON):
+                            continue
+                        diff = subprocess.run(["git", "-C", ROOT, "diff", "-U0", named, "HEAD",
+                                               "--", path], capture_output=True, text=True)
+                        changed = [line for line in diff.stdout.splitlines()
+                                   if line[:1] in ("+", "-") and not line.startswith(("+++", "---"))]
+                        # A changed line is a stamp line only if what is left after the stamp is
+                        # removed is the same on both sides. Asking whether the line mentions
+                        # "build" is not enough: the footer line carries the label and a date, and
+                        # a date that moved would pass as a stamp change.
+                        def stripped(line: str) -> str:
+                            line = re.sub(r'<meta name="build" content="[^"]*">', "", line)
+                            line = re.sub(r'<code data-build>[^<]*</code>', "", line)
+                            line = re.sub(r'content="res-[0-9a-f]*"', 'content="res-"', line)
+                            return line[1:].strip() if line[:1] in ("+", "-") else line.strip()
+                        removed = [stripped(l) for l in changed if l.startswith("-")]
+                        added = [stripped(l) for l in changed if l.startswith("+")]
+                        not_stamp = [line for line in added if line not in removed]
+                        if not_stamp:
+                            problems.append("%s names %s, and %s changed after it in a way that is "
+                                            "not the stamp (%r): the record describes bytes from "
+                                            "another commit" % (BUILD_JSON, named[:7], path,
+                                                                not_stamp[0][:70]))
         for problem in problems:
             print("STALE: " + problem)
         if shallow:

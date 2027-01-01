@@ -93,6 +93,12 @@ CASES = [
     # The console rendering a field as undefined. The writer and the tree still agree, so
     # stamp_build.py --check passes and only a reader sees it - which is the fault, and the one
     # ganana shipped. The mutation names no sha, so it does not rot when the build moves.
+    # A guard runner that stopped handing the quiet-git environment to its children. The fault is
+    # invisible until a repack races a read, so the check is the source plus a measured probe.
+    ("scripts/check_git_quiet.py", [
+        ("replace", "scripts/check_all.py",
+         "capture_output=True, text=True, env=quiet_git.env())",
+         "capture_output=True, text=True)")]),
     ("scripts/check_build_reader.py", [
         ("replace", "docs/demo/app.js", 'slot.textContent = "build " + short;',
          'slot.textContent = "build " + undefined;')]),

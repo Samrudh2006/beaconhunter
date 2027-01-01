@@ -50,9 +50,16 @@ def _name_to(path: str, name: str) -> None:
         handle.write(name + "\n")
 
 
+import quiet_git
+
+
 def _run(path: str, *extra: str) -> subprocess.CompletedProcess:
+    # quiet_git.env() carries gc.auto=0 and maintenance.auto=false as GIT_CONFIG_* overrides, so
+    # every git command a guard starts - and every git command those start - runs without a
+    # background repack. A guard that switches it off at its own call sites switches it off for
+    # the call sites somebody remembered; the environment covers the ones nobody did.
     return subprocess.run([sys.executable, path] + list(extra), cwd=ROOT,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, env=quiet_git.env())
 
 
 def _supports(path: str, flag: str) -> bool:
@@ -357,7 +364,7 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
               "nothing about the suite")
         return 0 if failures == 0 else 1
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
-                           cwd=ROOT, capture_output=True, text=True)
+                           cwd=ROOT, capture_output=True, text=True, env=quiet_git.env())
     unittest_ran = re.search(r"Ran (\d+) test", tests.stderr or "")
     unittest_count = int(unittest_ran.group(1)) if unittest_ran else 0
     if tests.returncode != 0:
@@ -444,7 +451,7 @@ def _pytest_count() -> int | None:
     """
     try:
         got = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "tests"],
-                             cwd=ROOT, capture_output=True, text=True)
+                             cwd=ROOT, capture_output=True, text=True, env=quiet_git.env())
     except OSError:
         return None
     if got.returncode not in (0, 5):
