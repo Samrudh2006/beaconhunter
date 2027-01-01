@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T19:10:56Z",
+ "built": "2027-01-01T19:23:13Z",
  "built_from": "the published commit",
- "commit": "52f9716857d23715f03b268ddb098e94874b547c",
- "html_sha256": "adf62fc61565ead43fb6e18c3d883f6e6198b22d10b45a38f1616a3f19187c4e",
+ "commit": "4b7d83986ee6fd1a2ed18560e6335f77c5a8ba99",
+ "html_sha256": "d8e86441fec8ddfc0fa208c49eeac3385ce4260c25f054845035d8538464e452",
  "pages": {
-  "docs/demo/index.html": "be7aade72bfc928fedfe080b537526c9a69dcfc43320c27d7379ac3420e601d0",
-  "docs/facts.html": "97d90c1113e4b420e8c16d429f3c984896f25e58fd470a78bbb462700edde14a",
-  "docs/index.html": "adf62fc61565ead43fb6e18c3d883f6e6198b22d10b45a38f1616a3f19187c4e"
+  "docs/demo/index.html": "ae0fe66759157d793354659471fd7141af5c3f1b4386b0b5cf9b982eebcfe38f",
+  "docs/facts.html": "c40e6881b6ac3bdc2839d2afe3cc2236e2aa4e848487f512aeafa8837180eec6",
+  "docs/index.html": "d8e86441fec8ddfc0fa208c49eeac3385ce4260c25f054845035d8538464e452"
  },
- "short": "52f9716",
- "subject": "corpus: add the 2026-09-17 benign capture, re-measure every dependent surface"
+ "short": "4b7d839",
+ "subject": "corpus: re-draw the hero mark and the telemetry gate on the 25-capture evaluation"
 }
