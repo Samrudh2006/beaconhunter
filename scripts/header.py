@@ -49,10 +49,14 @@ def figures() -> dict:
     with open(os.path.join(ROOT, "results", "bench.json"), encoding="utf-8") as fh:
         totals = json.load(fh)["totals"]
 
+    # Read the stored figures. This used to recompute precision as tp/(tp+fp), which was the same
+    # number until the ambiguous class arrived: with ambiguous flows held separately, tp/(tp+fp)
+    # is 1.000 on the benign-asserted denominator while the published strict precision is 0.913,
+    # so the image and the page disagreed. A derived figure comes from its field.
     tp, fp, fn = combined["tp"], combined["fp"], combined["fn"]
     return {
-        "precision": "%.3f" % (tp / (tp + fp)),
-        "recall": "%.3f" % (tp / (tp + fn)),
+        "precision": "%.3f" % combined["precision"],
+        "recall": "%.3f" % combined["recall"],
         "megabytes": "{:,.1f}".format(totals["megabytes"]),
         "seconds": "%g" % totals["seconds"],
         "rate": "%.1f" % totals["megabytes_per_second"],
