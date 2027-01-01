@@ -1673,3 +1673,15 @@ README, the facts page, the landing page, `llms.txt`, and `DEVELOPMENT.md` and
 the held-out F1 in `results/holdout.json`. `scripts/check_figures.py` resolves
 the same figure to the same field, so a guard that could not previously resolve
 it now does.
+
+The same rule has a second half, learned the same day:
+
+**A test that recomputes the expected value from the same formula as the code
+tests the formula, not the result. Assert against the stored field.**
+
+`tests/test_header.py` asserted the header image's precision against
+`tp / (tp + fp)`, which is what `scripts/header.py` drew. When the ambiguous
+class made that arithmetic 1.000 while the published precision stayed 0.913, the
+header was fixed and the test failed - a test that demanded the wrong
+computation does not merely miss the defect, it makes the defect permanent,
+because the fix no longer passes. It now asserts against `combined.precision`.
