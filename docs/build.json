@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T02:41:41Z",
+ "built": "2027-01-01T04:13:26Z",
  "built_from": "the published commit",
- "commit": "f6d93ce1cb0a93aa50f571f2da8b698a8a9618e9",
- "html_sha256": "9e2e903b399f636825a12e981f24b32ecc6161337f7afeb9100dcc3d4bb38bd9",
+ "commit": "0d0f49dd7c125b26e222d79255a63212e7e29d7f",
+ "html_sha256": "f4cefaead4f24ca220f0864dd72bc3c1d22b38505b8f7cf87475884fd09cbb62",
  "pages": {
-  "docs/demo/index.html": "0e7fa3a9a5997df2242a4d65ad9bfb78c668d467c236cdf0daf12cea3253a38e",
-  "docs/facts.html": "b01170d422d9bf87cb9c5621a888e928b6b808a72c90e018398f6f0344c1df6b",
-  "docs/index.html": "9e2e903b399f636825a12e981f24b32ecc6161337f7afeb9100dcc3d4bb38bd9"
+  "docs/demo/index.html": "16f4e65c1eea52eba71454770383dbb190953ce1b8f8d1dca26552ccaa09698c",
+  "docs/facts.html": "a64d6f0b18ef129a21b4728b0e568fac7d800cdcdaa29c4643ee581782532c19",
+  "docs/index.html": "f4cefaead4f24ca220f0864dd72bc3c1d22b38505b8f7cf87475884fd09cbb62"
  },
- "short": "f6d93ce",
- "subject": "republish the throughput for the JA4H engine: 30.91 s median, and the three runs that bracket it"
+ "short": "0d0f49d",
+ "subject": "the reader check: prove the page meets its build record, not only that the writer agrees"
 }
