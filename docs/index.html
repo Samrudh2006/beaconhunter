@@ -185,7 +185,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "Combined precision",
-   "value": "0.656"
+   "value": "0.913"
   },
   {
    "@type": "PropertyValue",
@@ -238,7 +238,7 @@ section.stats{display:flex;flex-wrap:wrap}
 /* the hero's two cells end on the same line; the figure fills its cell and the
    screenshot crops from the top rather than leaving 88 px of nothing beside the copy */
 .hero{align-items:start}
-</style><meta name="beaconhunter-data" content="res-8d32871e0d9f">
+</style><meta name="beaconhunter-data" content="res-f6c9a704d425">
 <meta name="build" content="cd1e8707eedaf80c66f2bdc161770821783935fa">
 </head>
 <body>
@@ -331,10 +331,10 @@ section.stats{display:flex;flex-wrap:wrap}
       <caption>results/eval.json, results/holdout.json and comparison/results.json</caption>
       <thead><tr><th scope="col">scored alone</th><th scope="col">cutoff</th><th scope="col">endpoints found</th><th scope="col">flags</th><th scope="col">precision</th><th scope="col">recall</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Beacon detector alone</th><td data-label="cutoff">55</td><td data-label="endpoints found">9 of 22 endpoints</td><td data-label="flags">10 true, 11 false</td><td data-label="precision">0.476</td><td data-label="recall">0.409</td></tr>
+      <tr><th scope="row">Beacon detector alone</th><td data-label="cutoff">55</td><td data-label="endpoints found">9 of 22 endpoints</td><td data-label="flags">10 true, 2 false</td><td data-label="precision">0.833</td><td data-label="recall">0.409</td></tr>
       <tr><th scope="row">Sustained sessions alone</th><td data-label="cutoff">50</td><td data-label="endpoints found">18 of 22 endpoints</td><td data-label="flags">18 true, 0 false</td><td data-label="precision">1.000</td><td data-label="recall">0.818</td></tr>
       <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">3 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
-      <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 11 false, 1 missed</td><td data-label="precision">0.656</td><td data-label="recall">0.955</td></tr>
+      <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 2 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
       <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">24 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 11 false, 1 missed</td><td data-label="precision">0.656</td><td data-label="recall">0.955</td></tr>
       <tr><th scope="row">RITA v5 scoring, ported</th><td data-label="cutoff">50</td><td data-label="endpoints found">4 of 22 endpoints</td><td data-label="flags">272 false</td><td data-label="precision">0.014</td><td data-label="recall">0.182</td></tr>
       </tbody>

@@ -1,6 +1,6 @@
 {
- "commit": "edc08da",
- "generated": "2026-12-29",
+ "commit": "713683d",
+ "generated": "2027-01-01",
  "thresholds": {
   "beacon": 55.0,
   "session": 50.0
@@ -15,11 +15,11 @@
    "mta-2026-12-04-web-server"
   ],
   "bytes": 751156661,
-  "findings": 9,
-  "false_positives": 9,
+  "findings": 0,
+  "false_positives": 0,
   "gb": 0.751,
-  "findings_per_gb": 12.0,
-  "false_positives_per_gb": 12.0,
+  "findings_per_gb": 0.0,
+  "false_positives_per_gb": 0.0,
   "capture_count": 6
  },
  "malware": {

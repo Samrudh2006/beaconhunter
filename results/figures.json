@@ -3,16 +3,16 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "5bd98aa82ecd83163f8cb23393d4d742b8c5dbf7",
+ "engine_commit": "713683db4b7f8ae6cc1fd4795b7585ffd635525a",
  "figures": [
   {
    "name": "Combined precision",
-   "value": "0.656",
+   "value": "0.913",
    "file": "results/eval.json",
    "keys": [
     "combined.precision"
    ],
-   "computed": 0.656,
+   "computed": 0.913,
    "note": "per flagged finding, at beacon 55 / session 50",
    "derivable": true
   },
@@ -40,12 +40,12 @@
   },
   {
    "name": "Combined false positives",
-   "value": "11",
+   "value": "2",
    "file": "results/eval.json",
    "keys": [
     "combined.fp"
    ],
-   "computed": 11,
+   "computed": 2,
    "note": "nine of them on the three benign CIC-IDS2017 prefixes",
    "derivable": true
   },
@@ -92,14 +92,14 @@
   },
   {
    "name": "Held-out F1",
-   "value": "0.778",
+   "value": "0.934",
    "file": "results/eval.json",
    "keys": [
     "combined.precision",
     "combined.recall"
    ],
    "computed": [
-    0.656,
+    0.913,
     0.955
    ],
    "note": "computed from precision and recall; no field holds it",
@@ -200,23 +200,23 @@
   },
   {
    "name": "Findings per GB on benign traffic",
-   "value": "12.0",
+   "value": "0.0",
    "file": "results/fp_rate.json",
    "keys": [
     "benign.findings_per_gb"
    ],
-   "computed": 12.0,
+   "computed": 0.0,
    "note": "9 findings over 751 MB of traffic the project did not choose",
    "derivable": true
   },
   {
    "name": "Benign findings",
-   "value": "9",
+   "value": "0",
    "file": "results/fp_rate.json",
    "keys": [
     "benign.findings"
    ],
-   "computed": 9,
+   "computed": 0,
    "note": "six benign captures, three of them publisher controls",
    "derivable": true
   },

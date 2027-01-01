@@ -38,6 +38,25 @@ class DiscountReasonTests(unittest.TestCase):
         self.assertEqual(beacon["benign_evidence"], 0.0)
         self.assertEqual(beacon["benign_reasons"], [])
 
+    def test_a_single_http_fetch_is_discounted_and_says_why(self):
+        # The shape of every false positive this tool made on real benign traffic: one TCP
+        # connection that carried a well-formed HTTP request to an ordinary site served from a
+        # CDN edge. The regularity a beacon score reads out of it is the page's own refresh
+        # cadence, not a check-in schedule.
+        value, reasons = analyze.benign_evidence_for(
+            "www.iloveoldschoolmusic.com", "52.84.26.228", {}, None, None, http_fetch=True)
+        self.assertEqual(value, 1.0)
+        self.assertTrue(any("HTTP request" in r for r in reasons), reasons)
+
+    def test_the_same_destination_without_an_http_request_earns_nothing(self):
+        # The discount is the exchange, not the address: an unlisted name on a CDN edge with no
+        # HTTP request parsed is still scored, which is what keeps the discount from becoming
+        # the destination-class suppression the false-positive document refuses.
+        value, reasons = analyze.benign_evidence_for(
+            "www.iloveoldschoolmusic.com", "52.84.26.228", {}, None, None, http_fetch=False)
+        self.assertEqual(value, 0.0)
+        self.assertEqual(reasons, [])
+
     def test_the_discount_reason_travels_with_the_result(self):
         # The console renders it and the CLI's --json carries it, so it has to be
         # in the finding itself rather than reconstructed by a consumer.

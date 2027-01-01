@@ -12,9 +12,9 @@
  "duration_s": 741.1,
  "elapsed_s": 0.4,
  "timing": {
-  "ingest_s": 0.327,
-  "scoring_s": 0.062,
-  "total_s": 0.389
+  "ingest_s": 0.336,
+  "scoring_s": 0.069,
+  "total_s": 0.405
  },
  "monitored_hosts": [
   "10.12.1.234"
@@ -56,8 +56,8 @@
     8.23,
     8.23
    ],
-   "score": 45.7,
-   "tier": "low",
+   "score": 20.6,
+   "tier": "none",
    "interval_median": 1.03,
    "jitter_pct": 0.0,
    "events": 13,
@@ -75,7 +75,8 @@
    "reasons": [
     "13 events over 8s, median gap 1.0s",
     "jitter 0.0% of the interval",
-    "non-standard destination port 8133"
+    "non-standard destination port 8133",
+    "one TCP connection carrying a well-formed HTTP request: a web fetch, and the cadence inside it is the page's own, not a check-in schedule"
    ],
    "histogram": [
     {
@@ -507,7 +508,7 @@
    "host": "10.12.1.234",
    "flows": 120,
    "beacons": 2,
-   "max_score": 45.7,
+   "max_score": 20.6,
    "dns_tunnels": 0
   }
  ],
@@ -526,7 +527,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
+  "commit": "713683db4b7f8ae6cc1fd4795b7585ffd635525a"
  },
  "linktypes": [
   1

@@ -12,9 +12,9 @@
  "duration_s": 3002.4,
  "elapsed_s": 1.1,
  "timing": {
-  "ingest_s": 0.945,
-  "scoring_s": 0.126,
-  "total_s": 1.071
+  "ingest_s": 0.953,
+  "scoring_s": 0.139,
+  "total_s": 1.092
  },
  "monitored_hosts": [
   "10.11.12.57"
@@ -1414,7 +1414,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "7b3c404af231de5e1bfcce5f22429170aca2babf"
+  "commit": "713683db4b7f8ae6cc1fd4795b7585ffd635525a"
  },
  "linktypes": [
   1

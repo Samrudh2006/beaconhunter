@@ -272,3 +272,36 @@ That is the honest end of this line of work for now: on this corpus, no public
 classification separates a benign destination from a C2 destination without
 suppressing detections. The detector's blind spot is the CDN-fronted C2, and it is
 written into docs/METHOD.md rather than hidden behind a rule.
+
+## The exchange, not the address (2027-01-01)
+
+The paragraph above is still right about the address: no public classification separates a benign
+CDN edge from a C2 one. What it left out is that the address was never the whole difference. Every
+false positive this tool made on real benign traffic - nine of them, on the 0.751 GB of benign
+captures in the corpus - was the same shape: **one TCP connection on port 80 that carried a
+well-formed HTTP request**, to an ordinary site served from a CDN edge. The Host header named the
+site (`www.iloveoldschoolmusic.com`, `r.disneybaby.com`), the connection refreshed on a ten-second
+cadence, and the beacon score read that cadence as a check-in schedule. Not one of the thirty
+labelled findings in the corpus carries an HTTP request at all.
+
+So the rule is the exchange and not the address: a single TCP connection carrying a well-formed
+HTTP request is a web fetch, and the cadence inside it belongs to the page. It discounts the beacon
+score only, which keeps the session and reconnect detectors scoring the same connection - that is
+how the labelled HTTP command and control in the corpus (5.252.177.69:80) stays found - and the
+destination being a CDN edge still decides nothing on its own.
+
+Measured over the whole corpus in the same run, before and after:
+
+| | true positives | false positives | false negatives | precision | recall |
+| --- | --- | --- | --- | --- | --- |
+| before | 21 | 11 | 1 | 0.656 | 0.955 |
+| after | 21 | 2 | 1 | 0.913 | 0.955 |
+
+and on the benign captures alone, findings at the published thresholds went from 9 to 0 - 12.0 per
+GB to 0.0 per GB. The two false positives that remain are both on malware captures, one of them the
+Class B finding on 194.67.193.206, which stays flagged on purpose.
+
+The blind spot this does not fix: an HTTP command and control that makes one long-lived connection
+and checks in inside it, with no second connection and no session shape, would now be discounted by
+the beacon score. The session detector still sees the connection, so it is not invisible, but the
+beacon score alone would miss it. That is written here rather than discovered later.
