@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T16:13:14Z",
+ "built": "2027-01-01T19:10:56Z",
  "built_from": "the published commit",
- "commit": "a12cc3039db61ee75394934435828bfc80da96a7",
- "html_sha256": "98f8d1d035cf176df4e492098d9574a97a7ceebc9fe09630316239ba043d2726",
+ "commit": "52f9716857d23715f03b268ddb098e94874b547c",
+ "html_sha256": "adf62fc61565ead43fb6e18c3d883f6e6198b22d10b45a38f1616a3f19187c4e",
  "pages": {
-  "docs/demo/index.html": "9cd258987dcdbb435d73805f8882da5bcf6fa85506b3839b57b3c9326a709aae",
-  "docs/facts.html": "038ea4a9ee0ca8819d03560d85f3857ef810e6d3df6b11e312cacb2d8d8a1f01",
-  "docs/index.html": "98f8d1d035cf176df4e492098d9574a97a7ceebc9fe09630316239ba043d2726"
+  "docs/demo/index.html": "be7aade72bfc928fedfe080b537526c9a69dcfc43320c27d7379ac3420e601d0",
+  "docs/facts.html": "97d90c1113e4b420e8c16d429f3c984896f25e58fd470a78bbb462700edde14a",
+  "docs/index.html": "adf62fc61565ead43fb6e18c3d883f6e6198b22d10b45a38f1616a3f19187c4e"
  },
- "short": "a12cc30",
- "subject": "llms: regenerate after the external rows gained their engine digest"
+ "short": "52f9716",
+ "subject": "corpus: add the 2026-09-17 benign capture, re-measure every dependent surface"
 }
