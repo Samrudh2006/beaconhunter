@@ -78,6 +78,13 @@ CASES = [
     # refused. This guard used to be exempt as "needs the fetched capture corpus", which was
     # only ever true of one of its three canaries - the iodine tunnel and the beacon fixture
     # both ship in the repository, and they run everywhere. Measured: 2.7 s.
+    # A chart states numbers nothing else on the page reads: the caption names the result file, the
+    # picture is the claim. One value edited to a number the result files do not produce is the
+    # fault charts.py --check exists to refuse, and it arrived here the day it gained a --check -
+    # a script that can refuse is a guard, and a guard needs a case.
+    ("scripts/charts.py", [
+        ("replace", "docs/charts/precision-recall.svg",
+         'font-weight="400">0.409</text>', 'font-weight="400">0.410</text>')]),
     ("scripts/check_detection_canary.py", [
         ("replace", "bench/positive-detection.json", '"score": 70.1', '"score": 70.2')]),
     # The extension list hashed in the order the server sent it, not sorted. With one extension

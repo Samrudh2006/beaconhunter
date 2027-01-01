@@ -7,6 +7,7 @@ Output: docs/charts/*.svg (stdlib only, no plotting dependency).
 
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "charts")
@@ -371,4 +372,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    # SystemExit, not a bare call: a bare main() prints its refusal and exits 0, so a guard
+    # runner reads a stale chart as a pass. That is the fault this whole pass exists for.
+    raise SystemExit(main())
