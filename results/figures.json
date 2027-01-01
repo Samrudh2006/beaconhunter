@@ -3,7 +3,7 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "7b3c404af231de5e1bfcce5f22429170aca2babf",
+ "engine_commit": "5bd98aa82ecd83163f8cb23393d4d742b8c5dbf7",
  "figures": [
   {
    "name": "Combined precision",
