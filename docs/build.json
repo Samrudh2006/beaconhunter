@@ -1,13 +1,13 @@
 {
- "built": "2026-12-31T23:46:13Z",
+ "built": "2027-01-01T01:03:12Z",
  "built_from": "the published commit",
- "commit": "e4b99d0ddb89ffe56b4ac1a56a50f94d0b6ce6c2",
- "html_sha256": "94179581b23d140b6b41b04ef5da98e575ed70dfde1601a1b86abad2eada84dc",
+ "commit": "5492cc710c9c5c913396fd47880f92f848f3b36a",
+ "html_sha256": "e385dcfaed6cba18c11115e74f478f7307f8915a5d1f068964029d708a572192",
  "pages": {
-  "docs/demo/index.html": "d42a91353b9c2757e6fe9a5f6de6df5e2aa8cd73a89740b88a8f8b72d81b175a",
-  "docs/facts.html": "2909d42bf3e01edf4225124e1ec93f5e11f6f7c0383b31982e44a6f83c1443fc",
-  "docs/index.html": "94179581b23d140b6b41b04ef5da98e575ed70dfde1601a1b86abad2eada84dc"
+  "docs/demo/index.html": "15a276e2bd159f1934db2e768a5c267ea4a8d77858a086e5fe88805c014ced2c",
+  "docs/facts.html": "f2373a3eaef65f98ea296991f152e5f86d09b9941c55f84373df6341fc5b4bcf",
+  "docs/index.html": "e385dcfaed6cba18c11115e74f478f7307f8915a5d1f068964029d708a572192"
  },
- "short": "e4b99d0",
- "subject": "republish the evaluation for the JA4S engine, and the demo captures with it"
+ "short": "5492cc7",
+ "subject": "console: the server table shows the JA4S the engine now computes"
 }
