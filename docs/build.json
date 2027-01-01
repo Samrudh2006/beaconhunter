@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:24:27Z",
+ "built": "2027-01-01T10:33:11Z",
  "built_from": "the published commit",
- "commit": "5b67d260e0c2318113f87cf71ebf92185b19d038",
- "html_sha256": "d8af10cb30131dfa7c90fd63afc3767332d9adaadf0bbbfff79ca6c0269100d5",
+ "commit": "d151575bfcd6a235da0f157c903193f70c2ea4d1",
+ "html_sha256": "d961e01c93451cf089f18761ff500ffcfb80788c50f16b8101acff4b064da0ac",
  "pages": {
-  "docs/demo/index.html": "4ec4ae1abb2faf7a07d3faafd91100e0c0fc832788b8e178e9fd302b5adedd61",
-  "docs/facts.html": "fc81be65577c76bfa10f86f66e0bcbfc815902b1f31abe580f2efdf77a01ad45",
-  "docs/index.html": "d8af10cb30131dfa7c90fd63afc3767332d9adaadf0bbbfff79ca6c0269100d5"
+  "docs/demo/index.html": "69bc87415949d4d00b234be2c72379095dc737f03640a013075fdfa7ec71dab8",
+  "docs/facts.html": "24e7b55a17c3695b946251b71b728248f205d2a746d285a43f1f16cdd97584c2",
+  "docs/index.html": "d961e01c93451cf089f18761ff500ffcfb80788c50f16b8101acff4b064da0ac"
  },
- "short": "5b67d26",
- "subject": "the port's number is not RITA's score, and say which lack would move it"
+ "short": "d151575",
+ "subject": "design: read the grid item's span half, which the instrument was not measuring"
 }
