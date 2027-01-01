@@ -74,12 +74,29 @@ function readGrid() {
     const style = getComputedStyle(section);
     const body = section.querySelector(":scope > *:not(h2):not(.label)");
     const bodyStyle = body ? getComputedStyle(body) : null;
+    // The handoff's grid item is not only twelve tracks: each block names its span, so a table
+    // runs full width while prose stops at eight columns. Twelve tracks with every block on
+    // "auto" satisfies a track count and satisfies nothing a reader sees, so the span is read
+    // from the computed grid-column of each block, not from the stylesheet.
+    const blocks = [...section.children].map((el) => {
+      const computed = getComputedStyle(el);
+      const start = computed.gridColumnStart;
+      const end = computed.gridColumnEnd;
+      const named = !(start === "auto" && end === "auto");
+      const span = named && end !== "auto" && start !== "auto"
+        ? Number(end) - Number(start) : null;
+      return { tag: el.tagName.toLowerCase(), named, start, end, span };
+    });
     return {
       id: section.id || section.className || "(unnamed)",
       display: style.display,
       tracks: style.display.includes("grid") ? tracks(style.gridTemplateColumns) : 0,
       columns: style.gridTemplateColumns,
       bodyTracks: bodyStyle && bodyStyle.display.includes("grid") ? tracks(bodyStyle.gridTemplateColumns) : null,
+      blocks: blocks.length,
+      namedSpans: blocks.filter((b) => b.named).length,
+      fullWidth: blocks.filter((b) => b.named && (b.span === 12 || b.end === "-1")).length,
+      proseBounded: blocks.filter((b) => b.named && b.span !== null && b.span <= 8).length,
     };
   });
   return {
@@ -87,6 +104,7 @@ function readGrid() {
     twelve: rows.filter((r) => r.tracks === 12).length,
     one: rows.filter((r) => r.tracks === 1).length,
     notGrid: rows.filter((r) => r.display !== "grid").length,
+    everyBlockSpanned: rows.filter((r) => r.blocks > 0 && r.namedSpans === r.blocks).length,
     rows,
   };
 }
@@ -207,7 +225,7 @@ for (const row of out) {
   const sweep = row.sweep.map((s) => s.bars.map((b) => b.scaleX).join("/") || "-").join(" ");
   const reveals = row.sweep.map((s) => s.movedCount).join(",");
   console.log(`${row.page} ${row.size}: grid ${row.grid.twelve}/${row.grid.sections} sections at 12 tracks, ` +
-    `${row.grid.one} at 1, ${row.grid.notGrid} not grid; canvas ${row.webgl.length}` +
+    `${row.grid.one} at 1, ${row.grid.notGrid} not grid, ${row.grid.everyBlockSpanned} with every block spanned; canvas ${row.webgl.length}` +
     `${row.webgl.length ? ` (${row.webgl.map((c) => `${c.width}x${c.height} svg-first=${c.staticSvgBefore} ctx=${c.context}`).join("; ")})` : ""}; ` +
     `scroll bars ${row.bars.length}, sweep ${sweep}, elements that changed ${reveals}`);
 }

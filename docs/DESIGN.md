@@ -49,3 +49,29 @@ Three readings follow from that and none of them is a claim about intent:
   The bar measurement stays in the table because it is the reading that was wrong.
 
 The before row stays in this file after the work lands, so the change is a diff and not a claim.
+
+### The handoff's grid item is a span rule, not a track count (1 January 2027)
+
+`soc-suite` `docs/land-gate-handoff.md` at `e94967e` states the item as: *every section
+is twelve tracks at 1440 and one at 390, and each block names its span, so tables run
+full width while prose stops at eight columns.*
+
+`tools/design_measure.mjs` was reading the first half of that sentence - resolved track
+counts - and nothing else, so a page could put twelve tracks in every section and leave
+every block on `auto` and still be recorded as a grid. That is the same shape as the
+defects this project keeps finding: an instrument narrower than the standard it cites.
+The tool now reads, per section, how many of its blocks have a computed `grid-column`
+that is not `auto`, how many resolve to the full twelve tracks, and how many stop at
+eight or fewer, and reports `everyBlockSpanned` beside `twelve`.
+
+Measured on the served pages today, with that reading in place: `index.html` has 0 of 9
+sections at twelve tracks at 1440 and 0 sections with every block spanned, so both halves
+of the item are absent, not just the tracks. The two-track layout (a 132 px label column
+plus a body column) is unchanged, and the mobile breakpoint already collapses seven of
+nine sections to one track.
+
+The webgl item is unchanged and still absent: no canvas on any of the three pages, so
+there is nothing to measure a static-first frame against.
+
+The acceptance stays as the handoff words it. Where the two disagree - and they did, on
+the span half - the standard wins and the instrument is what changed.
