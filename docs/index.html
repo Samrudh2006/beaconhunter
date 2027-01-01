@@ -273,9 +273,9 @@ section.stats{display:flex;flex-wrap:wrap}
   <p style="font-size:var(--fs-11);line-height:1.6;font-family:var(--mono);font-style:normal;color:var(--muted);max-width:80ch;margin:0 0 8px">The chain is one real finding from the corpus (2026-08-06 Remcos), drawn as a chain. A finding needs a repeated schedule and the flow facts behind it; a schedule alone is printed with its components and can be read as ordinary traffic.</p>
 
   <section class="stats">
-    <div class="stat"><b>0.656</b><span>precision on 32 flagged<br>findings, 21 TP / 11 FP</span></div>
+    <div class="stat"><b>0.913</b><span>precision on 23 flagged<br>findings, 21 TP / 2 FP</span></div>
     <div class="stat"><b>0.955</b><span>recall, 21 of 22<br>labelled C2 endpoints</span></div>
-    <div class="stat"><b>0.656</b><span>precision held out<br>across 24 folds</span></div>
+    <div class="stat"><b>0.913</b><span>precision held out<br>across 24 folds</span></div>
     <div class="stat"><b>13</b><span>false positives, all<br>named on this page</span></div>
   </section>
 
@@ -294,8 +294,8 @@ section.stats{display:flex;flex-wrap:wrap}
       <span class="live"><span class="wide">24 captures, 6 of them benign</span><span class="narrow">24 captures, 6 benign</span></span>
     </div>
     <ol class="mech">
-      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.656 / 0.955 held out</div></li>
-      <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 9 TP / 11 FP / 13 FN held out</div></li>
+      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.913 / 0.955 held out</div></li>
+      <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 9 TP / 2 FP / 13 FN held out</div></li>
       <li class="beat"><p>But the beacon detector is the small one.</p></li>
       <li><div><h3>Live path</h3><p>a finding lands as each connection closes, not at the end of the file.</p></div><div class="proof">45 s to 4,228 s on malware</div></li>
       <li><div><h3>Port, not a verdict</h3><p>the RITA scoring rule is ported and measured, with its own limits named.</p></div><div class="proof">272 flags &middot; precision 0.014</div></li>
@@ -311,21 +311,17 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 24 captures: <b>177</b> findings annotated, <b>24 of 24</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.656</b> and recall <b>0.955</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 24 captures: <b>176</b> findings annotated, <b>24 of 24</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.913</b> and recall <b>0.955</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
-  8 finding(s) flagged, 6 of them on infrastructure you declared (operator-infrastructure.json)
-  declared, annotated and not suppressed (beacon):
-    192.168.10.16 -&gt; 64.34.226.94  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
-    192.168.10.16 -&gt; 23.194.108.45  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
-    192.168.10.16 -&gt; 65.39.202.99  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed
+  1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>42783fbe602b1f97</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>50c8804a56d0251b</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 
   <section id="measured"><div class="rtype">MEASURED</div><div>
     <h2>The measurement, and the benign traffic that set it</h2>
-    <p>At the shipped cutoffs the combined row is 21 true positives, 11 false positives, 1 false negative, precision <b>0.656</b> and recall <b>0.955</b>; chosen on the other twenty-three captures and repeated over 24 folds it is the same, F1 <b>0.778</b>. Every detector is scored alone first, then together. The table below is written from the result files by <span class="mono">scripts/render_eval_table.py</span>, so it cannot drift from them.</p>
+    <p>At the shipped cutoffs the combined row is 21 true positives, 2 false positives, 1 false negative, precision <b>0.913</b> and recall <b>0.955</b>; chosen on the other twenty-three captures and repeated over 24 folds it is the same, F1 <b>0.933</b>. Every detector is scored alone first, then together. The table below is written from the result files by <span class="mono">scripts/render_eval_table.py</span>, so it cannot drift from them.</p>
     <!-- eval-table:start -->
     <table class="cut">
       <caption>results/eval.json, results/holdout.json and comparison/results.json</caption>
@@ -335,7 +331,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <tr><th scope="row">Sustained sessions alone</th><td data-label="cutoff">50</td><td data-label="endpoints found">18 of 22 endpoints</td><td data-label="flags">18 true, 0 false</td><td data-label="precision">1.000</td><td data-label="recall">0.818</td></tr>
       <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">3 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
       <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 2 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
-      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">24 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 11 false, 1 missed</td><td data-label="precision">0.656</td><td data-label="recall">0.955</td></tr>
+      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">24 folds</td><td data-label="endpoints found">21 of 22 endpoints</td><td data-label="flags">21 true, 2 false, 1 missed</td><td data-label="precision">0.913</td><td data-label="recall">0.955</td></tr>
       <tr><th scope="row">RITA v5 scoring, ported</th><td data-label="cutoff">50</td><td data-label="endpoints found">4 of 22 endpoints</td><td data-label="flags">272 false</td><td data-label="precision">0.014</td><td data-label="recall">0.182</td></tr>
       </tbody>
     </table>
@@ -351,7 +347,7 @@ section.stats{display:flex;flex-wrap:wrap}
       sensor that says nothing for two and a half hours and then flags a web server has spent an analyst's
       attention on nothing. A per-host-pair score computed over a finished dataset has no equivalent number:
       it is a property of the stream, not of the file.</p>
-    <p>Six of the 24 captures are benign. Three are the publisher's own controls: two captures of a week of scans and probes against a web server, and one plain file download. Three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day. They are 2017 corporate traffic, which limits what the rate means, and they are the reason precision is 0.656 rather than the 0.9 the malware captures alone suggested.</p>
+    <p>Six of the 24 captures are benign. Three are the publisher's own controls: two captures of a week of scans and probes against a web server, and one plain file download. Three are CSE-CIC-IDS2017 working-hours traffic, the first 200 MB of each day. They are 2017 corporate traffic, which limits what the rate means, and they were the reason precision was 0.656 rather than the 0.9 the malware captures alone suggested, and the nine findings they produced were a single HTTP connection refreshing on a fixed interval rather than a check-in - which the beacon score now reads correctly, so the benign captures contribute none of the two false positives that remain.</p>
   
     <figure class="chart"><picture><source media="(max-width: 700px)" srcset="demo/charts/mobile/per-capture.svg"><img src="demo/charts/per-capture.svg?c=4006a2d4f031" alt="Bar chart of labelled C2 endpoints per capture with the endpoints found, one row per capture, drawn from results/eval.json."></picture><figcaption>labelled C2 endpoints found per capture, from results/eval.json by scripts/charts.py</figcaption></figure>
   </div></section>

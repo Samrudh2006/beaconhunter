@@ -6,14 +6,10 @@
   "declarations_file": "operator-infrastructure.json",
   "declared_host": "192.168.10.16",
   "lines": [
-   "  8 finding(s) flagged, 6 of them on infrastructure you declared (operator-infrastructure.json)",
-   "  declared, annotated and not suppressed (beacon):",
-   "    192.168.10.16 -> 64.34.226.94  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed",
-   "    192.168.10.16 -> 23.194.108.45  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed",
-   "    192.168.10.16 -> 65.39.202.99  declared by the operator on 2026-12-29, from operator-infrastructure.json - annotated, not suppressed"
+   "  1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)"
   ]
  },
- "combined_precision": 0.656,
+ "combined_precision": 0.913,
  "combined_recall": 0.955,
  "export": {
   "sigma_carries_declaration": true,
@@ -21,21 +17,21 @@
   "stix_carries_declaration": true,
   "stix_pattern_unchanged": true
  },
- "findings_annotated": 177,
+ "findings_annotated": 176,
  "flagged_after": {
-  "beacons": 21,
+  "beacons": 12,
   "dns": 3,
   "sessions": 18
  },
  "flagged_before": {
-  "beacons": 21,
+  "beacons": 12,
   "dns": 3,
   "sessions": 18
  },
  "identical_across_runs": true,
- "measured_at": "2026-12-31",
+ "measured_at": "2027-01-01",
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
  "ranking_changes": 0,
  "runs": 2,
- "sha256": "42783fbe602b1f9749f70a0a8181ba76194e6e97c10dab13aa598ad3967dc063"
+ "sha256": "50c8804a56d0251b0507a2425efc484cd8bddf061bf61d236ac10950ef34b570"
 }

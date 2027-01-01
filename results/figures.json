@@ -222,12 +222,12 @@
   },
   {
    "name": "Held-out beacon precision",
-   "value": "0.450",
+   "value": "0.818",
    "file": "results/holdout.json",
    "keys": [
     "held_out.beacons.precision"
    ],
-   "computed": 0.45,
+   "computed": 0.818,
    "note": "24 folds, cutoff 55 chosen in every fold",
    "derivable": true
   },
