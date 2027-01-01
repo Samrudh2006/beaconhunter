@@ -149,7 +149,7 @@ CASES = [
         ("replace", "results/fp_rate.json", '"findings": 0', '"findings": 1')]),
     # A measurement of what a telemetry gate would cost, against its own arithmetic.
     ("scripts/measure_telemetry_gate.py", [
-        ("replace", "results/telemetry_gate.json", '"fp": 6', '"fp": 5')]),
+        ("bump_number", "results/telemetry_gate.json", "gated.fp")]),
     # The Python floor the project promises, against the floor its files hold.
 
     # Two more colours, both measured as refusals before the cases were written: the muted text
@@ -668,6 +668,29 @@ def digest(path: str) -> str:
 
 def apply(root: str, mutation) -> str:
     kind, path = mutation[0], os.path.join(root, mutation[1])
+    if kind == "bump_number":
+        # A result file with one number moved. The case names the field, never the value: a case
+        # that plants '"fp": 6' stops planting anything the moment the measurement says 2, and
+        # the harness then reports a rotted case rather than a guard that works. This is the
+        # same rot as a guard carrying a copy of a number, one level down.
+        source, field = mutation[1], mutation[2]
+        path = os.path.join(root, source)
+        with open(path, encoding="utf-8") as handle:
+            body = json.load(handle)
+        before = digest(path)
+        node = body
+        parts = field.split(".")
+        for part in parts[:-1]:
+            node = node[int(part)] if isinstance(node, list) else node[part]
+        last = parts[-1]
+        key = int(last) if isinstance(node, list) else last
+        if not isinstance(node[key], (int, float)) or isinstance(node[key], bool):
+            raise SystemExit("%s.%s is not a number, so this case cannot bump it" % (source, field))
+        node[key] = node[key] + 1
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(body, handle, indent=1)
+            handle.write("\n")
+        return before
     if kind == "bump_json":
         # The fault is a document stating a number the results no longer hold. Naming that number
         # in the case rots the moment the measurement moves - it happened twice in one session,
