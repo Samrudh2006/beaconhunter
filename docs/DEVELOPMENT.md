@@ -1574,3 +1574,17 @@ is the one taken against the committed tree. The 9.8% spread across them is the 
 work rather than removing it, and the load is recorded beside each. results/bench.json keeps all
 three under the host's same_host_remeasurements, because a reader deciding whether to trust the
 number needs to see how far it moves when nothing but the load changed.
+
+**A workflow file is not this lane's to change.** The reader check was meant to land with its own
+step in .github/workflows/tests.yml. The push was rejected: "refusing to allow a Personal Access
+Token to create or update workflow .github/workflows/tests.yml without workflow scope". The deploy
+token this lane pushes with has no workflow scope, and asking for one means the user's involvement
+for a change no reader can see, so the step was reverted and the guard kept - scripts/check_build_reader.py
+is a check_*.py and the guards job runs the whole sweep, so the reader check does run in CI and does
+fail the build; the only difference is that the failure arrives inside a guards summary rather than
+as a step with its own name. A failure that still blocks is worth more than a name.
+
+The rule from here: if a workflow file genuinely needs to change, it goes through the user's
+signed-in browser, one file, when he is around - not through this token, and not by widening the
+token's scope to make a landing easier.
+
