@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T20:16:38Z",
+ "built": "2027-01-01T22:05:10Z",
  "built_from": "the published commit",
- "commit": "881aa51903d4ea0c6ff0c44e5383a57131488f32",
- "html_sha256": "84f6747fc1f32b1c13c3db86234aade6c3ec33e3bbfee30430953c587fa92fd6",
+ "commit": "ecb606e49c6da90dde0d2e2f71e84b6172cf8f60",
+ "html_sha256": "2858cd1bff91c7400fb029dcd2bbea497bbaa9f7d00a5c100a36b3bbaffbe42d",
  "pages": {
-  "docs/demo/index.html": "f8f70c8df1bc291719a6c32fb8741cf2a74a58980ab6b50b7e90836874176b52",
-  "docs/facts.html": "607062ed4656fcbb1c2ed6ea4f89b392029f668875116ba04c53d06917f81f59",
-  "docs/index.html": "84f6747fc1f32b1c13c3db86234aade6c3ec33e3bbfee30430953c587fa92fd6"
+  "docs/demo/index.html": "ee7c531fc7471d3abb69810e60eacbf2be165284d5fc0edbe38d004ea61a9599",
+  "docs/facts.html": "3738d7c7df73cd1d5e8d41c47a91cd6b4a13c9ef7ea50c4837da2b70ebee7087",
+  "docs/index.html": "2858cd1bff91c7400fb029dcd2bbea497bbaa9f7d00a5c100a36b3bbaffbe42d"
  },
- "short": "881aa51",
- "subject": "guards: write down how to run the gate, including the env line it needs"
+ "short": "ecb606e",
+ "subject": "demo: rebuild the shipped bundle with the named archive caps"
 }
