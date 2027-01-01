@@ -688,7 +688,7 @@ def apply(root: str, mutation) -> str:
             raise SystemExit("%s does not state %s, so this case cannot plant its fault"
                              % (target, stated))
         with open(target_path, "w", encoding="utf-8") as handle:
-            handle.write(text.replace(stated, bumped, 1))
+            handle.write(text.replace(stated, bumped))
         return before
     if kind == "json_field":
         # A field set to a value the case chooses, rather than a literal that rots: a case that
