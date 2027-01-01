@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T07:15:11Z",
+ "built": "2027-01-01T07:21:00Z",
  "built_from": "the published commit",
- "commit": "5bd4984145d8f3aec4d6c39297877b1c91ff0fc9",
- "html_sha256": "3a5b303f6638a520017e1708ac04a23b0de6fa80495beb58cd3eeefabb044a6e",
+ "commit": "7a7f2dcdf0bdaea1142710af9bcb1689c51f08c9",
+ "html_sha256": "f5fa4c95fca13990b797fd31b5b890b87b594bf3d46ab1f1aada12603b27203e",
  "pages": {
-  "docs/demo/index.html": "79236899f2cfa93720f5ef40682f867d8424831ea700280131adcefc15a24461",
-  "docs/facts.html": "96f429931c438a0ee06cb255a34b8ead050dd2f3fd2a5c6bacf3e283f918389f",
-  "docs/index.html": "3a5b303f6638a520017e1708ac04a23b0de6fa80495beb58cd3eeefabb044a6e"
+  "docs/demo/index.html": "8e61edf718afd4dce8d5c0a8b558fc4441bcf6855d8d545404a063183d210f67",
+  "docs/facts.html": "fa599f32bd699a852753226d1b64c7a651b72191b2129caab458c473d96176db",
+  "docs/index.html": "f5fa4c95fca13990b797fd31b5b890b87b594bf3d46ab1f1aada12603b27203e"
  },
- "short": "5bd4984",
- "subject": "quic: decrypt Initial packets, pinned to RFC 9001's own vectors"
+ "short": "7a7f2dc",
+ "subject": "eval: republish against the tree that has quic_crypto in it"
 }
