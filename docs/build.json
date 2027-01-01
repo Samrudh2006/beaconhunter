@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T10:33:11Z",
+ "built": "2027-01-01T10:39:56Z",
  "built_from": "the published commit",
- "commit": "d151575bfcd6a235da0f157c903193f70c2ea4d1",
- "html_sha256": "d961e01c93451cf089f18761ff500ffcfb80788c50f16b8101acff4b064da0ac",
+ "commit": "3cefa9196b7fd20483903fde575622cc80e9460f",
+ "html_sha256": "301c832972d82f447b08f1d6169c1b1ef930cb138241a62f94553c588b922e4e",
  "pages": {
-  "docs/demo/index.html": "69bc87415949d4d00b234be2c72379095dc737f03640a013075fdfa7ec71dab8",
-  "docs/facts.html": "24e7b55a17c3695b946251b71b728248f205d2a746d285a43f1f16cdd97584c2",
-  "docs/index.html": "d961e01c93451cf089f18761ff500ffcfb80788c50f16b8101acff4b064da0ac"
+  "docs/demo/index.html": "fad07a0393c40b0494def4e688f8ddd6bee4670fa0b3953b34f574c7ff72aa63",
+  "docs/facts.html": "43e19d00feaff7e276441a206261e654b9d40e803f56b5923e091554d56b66d7",
+  "docs/index.html": "301c832972d82f447b08f1d6169c1b1ef930cb138241a62f94553c588b922e4e"
  },
- "short": "d151575",
- "subject": "design: read the grid item's span half, which the instrument was not measuring"
+ "short": "3cefa91",
+ "subject": "design: keep the rule in the words it was given in"
 }
