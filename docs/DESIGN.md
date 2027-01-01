@@ -101,3 +101,30 @@ stops at eight of the twelve tracks of the body, and tables and figures run the 
 width. The prose measure is about 12 per cent narrower than before, which is the cost
 of the span rule, and it is why the page is 992 px taller. The 390 layout is byte-identical
 to what it was before the change.
+
+### The WebGL hero, built and measured (1 January 2027)
+
+The item: one mark per data instance, painted first as a static SVG so the first frame is
+content rather than a blank canvas; the canvas laid over it and faded in only after a frame
+has drawn; a refused context or a reduced-motion preference leaves the static frame.
+
+Built as `scripts/render_hero.py`, which draws the static frame from `results/eval.json` -
+every scored destination in the corpus, plotted by its median check-in interval against its
+score, the ones the corpus labels as command and control filled in the accent colour - into a
+marked block in `docs/index.html`. It has a `--check` form, so the gate fails when the block is
+not what the results draw, and the marks are the results rather than decoration: 149 of them,
+15 labelled.
+
+Measured with `tools/design_measure.mjs` on the served page: one canvas, 1064x205 at 1440 and
+358x163 at 390, `svg-first=true`, a live context in both. The static frame is what a reader
+without WebGL sees, and it was rendered that way - Chrome started with `--disable-webgl
+--disable-webgl2` - and read: the band carries all 149 marks, the cutoff line and the axis
+labels, so the hero is not empty on a machine that refuses the context.
+
+Two defects the screenshots caught and the measurement did not:
+
+- the first version put the canvas over the whole figure, caption included, so its marks sat a
+  few pixels below the static ones and the band read as doubled. The canvas now sits in a frame
+  that wraps only the SVG.
+- the caption printed `%d marks` literally, because the format string was never applied. It now
+  reads "149 marks from results/eval.json, 15 of them labelled command and control".

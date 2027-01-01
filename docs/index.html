@@ -267,7 +267,20 @@ section.stats{display:flex;flex-wrap:wrap}
   /* the same two sections, one track, so the item's "one at 390" holds for every section */
   section.hero,section.stats{display:grid;grid-template-columns:minmax(0,1fr);column-gap:0}
 }
-}
+
+/* The WebGL item: the static SVG is the first frame and carries the data on its own; the
+   canvas is laid over it and only becomes visible after a frame has actually drawn, so a
+   refused context, a reduced-motion preference or a slow machine keeps the static frame. */
+.hero-mark{grid-column:1 / -1;margin:10px 0 0;position:relative}
+.hero-mark-svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line)}
+.hero-mark-frame{position:relative}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.hero-canvas.drew{opacity:1}
+.hero-dot{fill:none;stroke:var(--muted);stroke-width:1.2}
+.hero-c2{fill:var(--accent);stroke:none}
+.hero-axis{fill:var(--muted);font:10px/1 var(--mono)}
+.hero-cut{stroke:var(--line2);stroke-dasharray:3 4}
+.hero-cut-label{fill:var(--muted);font:10px/1 var(--mono);text-anchor:end}
 </style><meta name="beaconhunter-data" content="res-b8c7e528457f">
 <meta name="build" content="b61544d81cedcef8559cb46cb13c0cec12f6e931">
 </head>
@@ -292,6 +305,169 @@ section.stats{display:flex;flex-wrap:wrap}
       <picture><source media="(max-width: 700px)" srcset="img/console-390.png"><img src="img/console.png?c=8f7d66292570" width="1280" height="900" alt="The BeaconHunter console on the sample capture: the capture list on the left, the iodine DNS tunnel open on the right with one finding scored 76.7, and the header reading 21 of 22 C2 endpoints, 16 of 17 captures hit, precision 0.66, 1 of 1 DNS tunnels."></picture>
       <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>24 captures &middot; 17 malware &middot; 6 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-29</figcaption>
     </figure>
+    <!-- hero-mark:start -->
+    <figure class="hero-mark">
+      <div class="hero-mark-frame">
+<svg class="hero-mark-svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="149 scored destinations from results/eval.json, plotted by median check-in interval against score; the 15 the corpus labels as command and control are filled in the accent colour and the rest are hollow">
+  <line x1="8" y1="77.1" x2="1192" y2="77.1" class="hero-cut"/>
+  <text x="1188" y="72.1" class="hero-cut-label">cutoff 55</text>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>142.250.113.157 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>142.251.186.139 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>142.250.26.91 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>142.251.186.156 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>142.250.113.105 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="150.9" r="2.6"><title>192.178.220.95 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="151.4" r="2.6"><title>142.250.113.149 mta-2026-01-22-remcos, 45.0 s, 14.5</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="152.1" r="2.6"><title>18.160.156.89 mta-2026-01-22-remcos, 45.0 s, 14.1</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="152.7" r="2.6"><title>173.194.208.95 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="152.7" r="2.6"><title>142.250.113.113 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="153.2" r="2.6"><title>142.251.186.97 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
+  <circle class="hero-dot" cx="404.6" cy="153.2" r="2.6"><title>142.250.114.94 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
+  <circle class="hero-c2" cx="152.3" cy="53.3" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 4.0 s, 68.0</title></circle>
+  <circle class="hero-c2" cx="36.7" cy="64.8" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 1.3 s, 61.7</title></circle>
+  <circle class="hero-dot" cx="110.7" cy="147.4" r="2.6"><title>132.226.8.169 mta-2026-02-02-ghostweaver, 2.7 s, 16.7</title></circle>
+  <circle class="hero-c2" cx="226.9" cy="147.6" r="4.2"><title>173.232.146.62 mta-2026-02-02-ghostweaver, 8.2 s, 16.6</title></circle>
+  <circle class="hero-dot" cx="296.9" cy="157.1" r="2.6"><title>142.250.114.154 mta-2026-02-02-ghostweaver, 16.1 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="295.8" cy="157.1" r="2.6"><title>142.250.113.95 mta-2026-02-02-ghostweaver, 15.9 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="293.5" cy="157.1" r="2.6"><title>142.250.138.132 mta-2026-02-02-ghostweaver, 15.5 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="296.9" cy="158.9" r="2.6"><title>142.251.116.97 mta-2026-02-02-ghostweaver, 16.1 s, 10.4</title></circle>
+  <circle class="hero-dot" cx="289.2" cy="158.9" r="2.6"><title>192.178.220.139 mta-2026-02-02-ghostweaver, 14.9 s, 10.4</title></circle>
+  <circle class="hero-dot" cx="377.8" cy="159.3" r="2.6"><title>142.250.115.101 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
+  <circle class="hero-dot" cx="377.7" cy="159.3" r="2.6"><title>142.250.114.102 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
+  <circle class="hero-dot" cx="371.0" cy="159.3" r="2.6"><title>142.250.26.138 mta-2026-02-02-ghostweaver, 32.6 s, 10.2</title></circle>
+  <circle class="hero-c2" cx="18.8" cy="70.5" r="4.2"><title>193.178.170.155 mta-2026-03-12-remcos, 1.1 s, 58.6</title></circle>
+  <circle class="hero-dot" cx="79.4" cy="145.4" r="2.6"><title>107.180.27.68 mta-2026-03-12-remcos, 2.0 s, 17.8</title></circle>
+  <circle class="hero-c2" cx="319.6" cy="41.9" r="4.2"><title>89.110.110.119 mta-2026-05-22-netsupport, 20.0 s, 74.2</title></circle>
+  <circle class="hero-c2" cx="472.0" cy="70.9" r="4.2"><title>194.180.191.223 mta-2026-05-22-netsupport, 85.9 s, 58.4</title></circle>
+  <circle class="hero-dot" cx="505.9" cy="109.2" r="2.6"><title>104.208.203.90 mta-2026-05-22-netsupport, 118.8 s, 37.5</title></circle>
+  <circle class="hero-c2" cx="182.1" cy="45.2" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 5.3 s, 72.4</title></circle>
+  <circle class="hero-dot" cx="581.5" cy="100.6" r="2.6"><title>104.208.203.89 mta-2026-05-27-netsupport, 245.0 s, 42.2</title></circle>
+  <circle class="hero-c2" cx="702.5" cy="141.9" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 780.2 s, 19.7</title></circle>
+  <circle class="hero-c2" cx="362.2" cy="21.9" r="4.2"><title>185.14.92.102 mta-2026-08-06-remcos, 30.0 s, 85.1</title></circle>
+  <circle class="hero-c2" cx="127.5" cy="53.3" r="4.2"><title>43.228.157.141 mta-2026-09-08-xworm, 3.2 s, 68.0</title></circle>
+  <circle class="hero-dot" cx="581.6" cy="96.6" r="2.6"><title>104.208.203.88 mta-2026-11-12-cncmachinerms, 245.1 s, 44.4</title></circle>
+  <circle class="hero-dot" cx="236.6" cy="114.2" r="2.6"><title>150.171.27.11 mta-2026-11-12-cncmachinerms, 9.0 s, 34.8</title></circle>
+  <circle class="hero-dot" cx="8.0" cy="125.5" r="2.6"><title>54.171.217.6 mta-2026-11-12-cncmachinerms, 1.0 s, 28.6</title></circle>
+  <circle class="hero-dot" cx="207.3" cy="156.2" r="2.6"><title>172.253.156.102 mta-2026-11-12-cncmachinerms, 6.8 s, 11.9</title></circle>
+  <circle class="hero-c2" cx="434.8" cy="10.0" r="4.2"><title>93.152.209.36 mta-2026-11-16-netsupport, 60.1 s, 91.6</title></circle>
+  <circle class="hero-dot" cx="581.5" cy="124.3" r="2.6"><title>104.208.203.89 mta-2026-11-16-netsupport, 244.9 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="602.8" cy="126.5" r="2.6"><title>52.123.128.14 mta-2026-11-16-netsupport, 300.3 s, 28.1</title></circle>
+  <circle class="hero-c2" cx="10.0" cy="140.2" r="4.2"><title>83.141.88.113 mta-2026-12-01-downthedrain, 1.0 s, 20.6</title></circle>
+  <circle class="hero-dot" cx="289.8" cy="141.5" r="2.6"><title>208.95.112.1 mta-2026-12-01-downthedrain, 15.0 s, 19.9</title></circle>
+  <circle class="hero-dot" cx="731.3" cy="142.8" r="2.6"><title>203.161.44.208 mta-2026-11-25-web-server, 1027.5 s, 19.2</title></circle>
+  <circle class="hero-dot" cx="613.1" cy="143.2" r="2.6"><title>203.161.44.208 mta-2026-11-25-web-server, 331.4 s, 19.0</title></circle>
+  <circle class="hero-dot" cx="1192.0" cy="153.6" r="2.6"><title>203.161.44.208 mta-2026-11-25-web-server, 84603.9 s, 13.3</title></circle>
+  <circle class="hero-dot" cx="1122.5" cy="156.4" r="2.6"><title>203.161.44.208 mta-2026-11-25-web-server, 43472.8 s, 11.8</title></circle>
+  <circle class="hero-dot" cx="515.9" cy="34.8" r="2.6"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 130.7 s, 78.1</title></circle>
+  <circle class="hero-dot" cx="549.4" cy="49.4" r="2.6"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 180.0 s, 70.1</title></circle>
+  <circle class="hero-c2" cx="551.6" cy="111.6" r="4.2"><title>34.130.217.52 mta-2024-06-17-matanbuchus, 184.0 s, 36.2</title></circle>
+  <circle class="hero-dot" cx="394.8" cy="131.2" r="2.6"><title>192.229.211.108 mta-2024-06-17-matanbuchus, 41.0 s, 25.5</title></circle>
+  <circle class="hero-dot" cx="589.1" cy="136.2" r="2.6"><title>52.113.194.132 mta-2024-06-17-matanbuchus, 263.4 s, 22.8</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="83.0" r="2.6"><title>152.163.56.2 cic-ids2017-monday-prefix, 10.2 s, 51.8</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="91.2" r="2.6"><title>52.85.100.25 cic-ids2017-monday-prefix, 10.2 s, 47.3</title></circle>
+  <circle class="hero-dot" cx="249.0" cy="92.0" r="2.6"><title>52.3.180.56 cic-ids2017-monday-prefix, 10.2 s, 46.9</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="92.5" r="2.6"><title>23.208.150.118 cic-ids2017-monday-prefix, 10.0 s, 46.6</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="93.4" r="2.6"><title>204.93.43.11 cic-ids2017-monday-prefix, 10.0 s, 46.1</title></circle>
+  <circle class="hero-dot" cx="248.5" cy="94.4" r="2.6"><title>165.254.34.249 cic-ids2017-monday-prefix, 10.1 s, 45.6</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="103.9" r="2.6"><title>23.208.92.71 cic-ids2017-monday-prefix, 10.0 s, 40.4</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="106.7" r="2.6"><title>192.35.249.127 cic-ids2017-monday-prefix, 10.2 s, 38.9</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="115.3" r="2.6"><title>23.61.187.27 cic-ids2017-monday-prefix, 10.0 s, 34.2</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="116.2" r="2.6"><title>204.237.173.17 cic-ids2017-monday-prefix, 10.0 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="248.1" cy="116.9" r="2.6"><title>54.192.37.28 cic-ids2017-monday-prefix, 10.1 s, 33.3</title></circle>
+  <circle class="hero-dot" cx="249.4" cy="117.3" r="2.6"><title>23.210.202.27 cic-ids2017-monday-prefix, 10.2 s, 33.1</title></circle>
+  <circle class="hero-dot" cx="248.1" cy="117.3" r="2.6"><title>139.104.188.6 cic-ids2017-monday-prefix, 10.1 s, 33.1</title></circle>
+  <circle class="hero-dot" cx="248.3" cy="118.0" r="2.6"><title>172.217.9.225 cic-ids2017-monday-prefix, 10.1 s, 32.7</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="118.0" r="2.6"><title>23.194.108.218 cic-ids2017-monday-prefix, 10.0 s, 32.7</title></circle>
+  <circle class="hero-dot" cx="249.3" cy="118.4" r="2.6"><title>52.44.176.49 cic-ids2017-monday-prefix, 10.2 s, 32.5</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="119.1" r="2.6"><title>172.217.6.226 cic-ids2017-monday-prefix, 10.0 s, 32.1</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="120.0" r="2.6"><title>34.195.103.229 cic-ids2017-monday-prefix, 10.1 s, 31.6</title></circle>
+  <circle class="hero-dot" cx="246.5" cy="120.2" r="2.6"><title>63.144.176.33 cic-ids2017-monday-prefix, 9.9 s, 31.5</title></circle>
+  <circle class="hero-dot" cx="248.5" cy="120.6" r="2.6"><title>38.93.140.72 cic-ids2017-monday-prefix, 10.1 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="120.6" r="2.6"><title>23.203.96.169 cic-ids2017-monday-prefix, 10.0 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="248.1" cy="121.3" r="2.6"><title>208.185.118.98 cic-ids2017-monday-prefix, 10.1 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="121.7" r="2.6"><title>172.217.10.46 cic-ids2017-monday-prefix, 10.0 s, 30.7</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="122.4" r="2.6"><title>52.84.26.228 cic-ids2017-monday-prefix, 10.0 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="122.6" r="2.6"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="122.6" r="2.6"><title>104.16.24.216 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="248.2" cy="122.6" r="2.6"><title>38.69.238.8 cic-ids2017-monday-prefix, 10.1 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="122.8" r="2.6"><title>216.58.217.100 cic-ids2017-monday-prefix, 10.0 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.0" r="2.6"><title>172.217.11.14 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="248.3" cy="123.0" r="2.6"><title>23.203.78.65 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="123.0" r="2.6"><title>172.217.10.138 cic-ids2017-monday-prefix, 10.0 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.2" r="2.6"><title>130.211.198.204 cic-ids2017-monday-prefix, 10.1 s, 29.9</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.3" r="2.6"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.1 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="123.3" r="2.6"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="123.3" r="2.6"><title>216.58.219.238 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="248.5" cy="123.5" r="2.6"><title>172.217.11.2 cic-ids2017-monday-prefix, 10.1 s, 29.7</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="123.5" r="2.6"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.2 s, 29.7</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="123.9" r="2.6"><title>23.210.202.42 cic-ids2017-monday-prefix, 10.2 s, 29.5</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="124.1" r="2.6"><title>23.50.75.27 cic-ids2017-monday-prefix, 10.0 s, 29.4</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="124.3" r="2.6"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="87.4" r="2.6"><title>23.194.180.207 cic-ids2017-tuesday-prefix, 10.1 s, 49.4</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="92.5" r="2.6"><title>204.93.43.35 cic-ids2017-tuesday-prefix, 10.0 s, 46.6</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="94.2" r="2.6"><title>209.48.71.168 cic-ids2017-tuesday-prefix, 10.1 s, 45.7</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="101.9" r="2.6"><title>129.146.14.98 cic-ids2017-tuesday-prefix, 10.0 s, 41.5</title></circle>
+  <circle class="hero-dot" cx="297.3" cy="107.9" r="2.6"><title>104.17.162.9 cic-ids2017-tuesday-prefix, 16.1 s, 38.2</title></circle>
+  <circle class="hero-dot" cx="365.5" cy="110.7" r="2.6"><title>208.84.244.40 cic-ids2017-tuesday-prefix, 31.0 s, 36.7</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="111.6" r="2.6"><title>23.194.141.170 cic-ids2017-tuesday-prefix, 10.1 s, 36.2</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="113.6" r="2.6"><title>184.84.243.218 cic-ids2017-tuesday-prefix, 10.1 s, 35.1</title></circle>
+  <circle class="hero-dot" cx="249.5" cy="116.2" r="2.6"><title>23.210.202.42 cic-ids2017-tuesday-prefix, 10.2 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="116.4" r="2.6"><title>52.94.234.174 cic-ids2017-tuesday-prefix, 10.1 s, 33.6</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="117.8" r="2.6"><title>66.61.168.121 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="96.6" cy="117.8" r="2.6"><title>208.84.244.103 cic-ids2017-tuesday-prefix, 2.4 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="117.8" r="2.6"><title>172.217.12.202 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="249.3" cy="120.6" r="2.6"><title>23.210.202.27 cic-ids2017-tuesday-prefix, 10.2 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="120.6" r="2.6"><title>172.217.10.130 cic-ids2017-tuesday-prefix, 10.0 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.0" r="2.6"><title>172.217.7.228 cic-ids2017-tuesday-prefix, 10.1 s, 31.1</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="121.1" r="2.6"><title>172.217.12.170 cic-ids2017-tuesday-prefix, 10.0 s, 31.0</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.3" r="2.6"><title>54.192.37.5 cic-ids2017-tuesday-prefix, 10.1 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="121.3" r="2.6"><title>172.217.10.3 cic-ids2017-tuesday-prefix, 10.0 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.5" r="2.6"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.1 s, 30.8</title></circle>
+  <circle class="hero-dot" cx="247.4" cy="121.5" r="2.6"><title>35.157.188.223 cic-ids2017-tuesday-prefix, 10.0 s, 30.8</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.9" r="2.6"><title>172.217.9.234 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.9" r="2.6"><title>104.88.89.135 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.9" r="2.6"><title>216.58.219.226 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="121.9" r="2.6"><title>23.194.142.60 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
+  <circle class="hero-dot" cx="248.5" cy="121.9" r="2.6"><title>52.11.164.190 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
+  <circle class="hero-dot" cx="181.3" cy="122.1" r="2.6"><title>172.217.6.230 cic-ids2017-tuesday-prefix, 5.3 s, 30.5</title></circle>
+  <circle class="hero-dot" cx="248.9" cy="122.2" r="2.6"><title>87.240.165.80 cic-ids2017-tuesday-prefix, 10.1 s, 30.4</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="122.2" r="2.6"><title>172.217.11.10 cic-ids2017-tuesday-prefix, 10.0 s, 30.4</title></circle>
+  <circle class="hero-dot" cx="247.9" cy="122.2" r="2.6"><title>151.101.208.68 cic-ids2017-tuesday-prefix, 10.0 s, 30.4</title></circle>
+  <circle class="hero-dot" cx="249.5" cy="122.4" r="2.6"><title>54.192.233.88 cic-ids2017-tuesday-prefix, 10.2 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="122.6" r="2.6"><title>23.203.93.172 cic-ids2017-tuesday-prefix, 10.0 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="122.8" r="2.6"><title>192.229.163.25 cic-ids2017-tuesday-prefix, 10.0 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="248.4" cy="123.0" r="2.6"><title>91.236.51.134 cic-ids2017-tuesday-prefix, 10.1 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="123.0" r="2.6"><title>172.217.7.196 cic-ids2017-tuesday-prefix, 10.0 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.2" r="2.6"><title>172.217.11.14 cic-ids2017-tuesday-prefix, 10.1 s, 29.9</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="123.3" r="2.6"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="123.3" r="2.6"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="123.7" r="2.6"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.6</title></circle>
+  <circle class="hero-dot" cx="247.7" cy="124.3" r="2.6"><title>173.222.141.21 cic-ids2017-tuesday-prefix, 10.0 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="248.6" cy="115.3" r="2.6"><title>2.16.4.144 cic-ids2017-wednesday-prefix, 10.1 s, 34.2</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="116.2" r="2.6"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.1 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="247.8" cy="122.2" r="2.6"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 30.4</title></circle>
+  <circle class="hero-dot" cx="335.4" cy="122.8" r="2.6"><title>198.41.215.182 cic-ids2017-wednesday-prefix, 23.2 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="125.2" r="2.6"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.2 s, 28.8</title></circle>
+  <circle class="hero-dot" cx="247.4" cy="126.6" r="2.6"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.0 s, 28.0</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="128.3" r="2.6"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.2 s, 27.1</title></circle>
+  <circle class="hero-dot" cx="249.9" cy="129.8" r="2.6"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.2 s, 26.3</title></circle>
+  <circle class="hero-dot" cx="247.4" cy="133.2" r="2.6"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 24.4</title></circle>
+  <circle class="hero-dot" cx="217.0" cy="135.3" r="2.6"><title>134.170.51.247 cic-ids2017-wednesday-prefix, 7.5 s, 23.3</title></circle>
+  <circle class="hero-dot" cx="177.9" cy="138.4" r="2.6"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 5.1 s, 21.6</title></circle>
+  <circle class="hero-dot" cx="105.1" cy="139.1" r="2.6"><title>23.15.4.24 cic-ids2017-wednesday-prefix, 2.6 s, 21.2</title></circle>
+  <circle class="hero-c2" cx="35.2" cy="71.6" r="4.2"><title>45.84.222.15 mta-2026-12-09-smartapesg, 1.3 s, 58.0</title></circle>
+  <circle class="hero-dot" cx="415.5" cy="151.0" r="2.6"><title>104.197.108.2 mta-2026-12-09-smartapesg, 50.0 s, 14.7</title></circle>
+  <circle class="hero-dot" cx="357.3" cy="81.9" r="2.6"><title>17.57.144.93 mta-2026-12-10-downthedrain, 28.6 s, 52.4</title></circle>
+  <circle class="hero-c2" cx="31.9" cy="103.0" r="4.2"><title>83.141.88.113 mta-2026-12-10-downthedrain, 1.3 s, 40.9</title></circle>
+  <circle class="hero-dot" cx="289.7" cy="141.5" r="2.6"><title>208.95.112.1 mta-2026-12-10-downthedrain, 15.0 s, 19.9</title></circle>
+  <text x="434.6" y="194" class="hero-axis">1 min</text>
+  <text x="862.3" y="194" class="hero-axis">1 h</text>
+</svg>
+        <canvas class="hero-canvas" width="1200" height="200" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>every scored destination in the corpus, by check-in interval and score &middot; 149 marks from <code>results/eval.json</code>, 15 of them labelled command and control</figcaption>
+    </figure>
+    <!-- hero-mark:end -->
   </section>
 
   <div class="chain" aria-label="the four facts a beacon finding is built from, drawn as a chain">
@@ -477,4 +653,50 @@ sample-beacon.pcap  (23m, 0.0 MB, 144 packets, 24 flows, 10.0.0.5)
 <script>/* An in-page jump has to clear the sticky header. Measure it rather than assume a
    number: several of these pages wrap the header to two rows on a narrow screen. */
 (function(){function f(){var b=0;document.querySelectorAll("body *").forEach(function(el){var c=getComputedStyle(el);if((c.position==="sticky"||c.position==="fixed")&&el.getBoundingClientRect().top<=2){var r=el.getBoundingClientRect();if(r.height>10&&r.bottom>b)b=r.bottom;}});document.documentElement.style.scrollPaddingTop=Math.round(b+12)+"px";}f();addEventListener("load",f);addEventListener("resize",f);})();</script>
+
+<script>/* hero mark: draw the same marks with WebGL over the static frame, and only show the
+canvas once a frame has actually drawn. No context, no reduced-motion consent, no circles:
+the static SVG is what the reader sees and it already has every mark on it. */
+(function () {
+  var canvas = document.querySelector('.hero-canvas');
+  if (!canvas) return;
+  var svg = canvas.previousElementSibling;
+  if (!svg || svg.tagName.toLowerCase() !== 'svg') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var gl = null;
+  try { gl = canvas.getContext('webgl', { antialias: true, alpha: true }); } catch (e) { gl = null; }
+  if (!gl) return;
+  var marks = svg.querySelectorAll('circle');
+  if (!marks.length) return;
+  var box = svg.viewBox.baseVal;
+  var pos = [], col = [];
+  for (var i = 0; i < marks.length; i++) {
+    var cx = parseFloat(marks[i].getAttribute('cx')) / box.width * 2 - 1;
+    var cy = 1 - parseFloat(marks[i].getAttribute('cy')) / box.height * 2;
+    pos.push(cx, cy);
+    if (marks[i].classList.contains('hero-c2')) col.push(0.13, 0.31, 0.85, 1); else col.push(0.42, 0.47, 0.55, 1);
+  }
+  function shader(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+  var vs = shader(gl.VERTEX_SHADER, 'attribute vec2 p; attribute vec4 c; varying vec4 v; void main(){ v=c; gl_Position=vec4(p,0.0,1.0); gl_PointSize=5.0; }');
+  var fs = shader(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec4 v; void main(){ vec2 d=gl_PointCoord-vec2(0.5); if(dot(d,d)>0.25) discard; gl_FragColor=v; }');
+  if (!vs || !fs) return;
+  var prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  function buffer(target, data, name, size) {
+    var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, new Float32Array(data), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  }
+  buffer(gl.ARRAY_BUFFER, pos, 'p', 2);
+  buffer(gl.ARRAY_BUFFER, col, 'c', 4);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.POINTS, 0, pos.length / 2);
+  requestAnimationFrame(function () {
+    if (gl.getError() === gl.NO_ERROR) canvas.classList.add('drew');
+  });
+})();</script>
 </body></html>
