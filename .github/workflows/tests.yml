@@ -99,14 +99,6 @@ jobs:
         # profile runs needs a module this step does not install, so the next such dependency
         # is a red run here rather than a red run on a push.
         run: python -m pip install --upgrade pip && python -m pip install pytest
-      - name: the pages meet their build record
-        # scripts/check_build_reader.py runs this in the sweep; the step is here as well because
-        # this is the assertion a reader's experience rests on, and a step that names it fails
-        # loudly rather than inside a sweep's summary. tools/build_reader_check.js renders the
-        # page in a stub DOM with a fetch serving this repository's own files.
-        run: |
-          node tools/build_reader_check.js --page docs/index.html --record docs/build.json
-          node tools/build_reader_check.js --page docs/demo/app.js --record docs/build.json
       - name: identity and citation guards
         run: |
           python scripts/check_commit_identity.py
