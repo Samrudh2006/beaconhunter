@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:04:14Z",
+ "built": "2027-01-01T09:09:52Z",
  "built_from": "the published commit",
- "commit": "ff8b29ef074d3a0c1c44bd3d557a821e1be8ff9d",
- "html_sha256": "898cf37ad28880b3b34c875f08da050e80b159b89c79fc5229961c4dcd3bcb0e",
+ "commit": "4f0455603eb3f849ed6adff3b3d7150fee4c6d5e",
+ "html_sha256": "1f2aad5d9335ecfbeeb2114108e46bec886c05eadf3e6bf5b5b56acde2d061b4",
  "pages": {
-  "docs/demo/index.html": "8b65f88bbeb46d79b490312397aff6ef72d56f39b1599eb820053c79ebe52c97",
-  "docs/facts.html": "1d98f915b66af7fbb6f2562379a7945d6658a9416079734bf45f4a8ea123c036",
-  "docs/index.html": "898cf37ad28880b3b34c875f08da050e80b159b89c79fc5229961c4dcd3bcb0e"
+  "docs/demo/index.html": "0277d37e06e30524d916a8b3835853668e8f8739a7f8773068850403b9de4f9c",
+  "docs/facts.html": "432af8dc024484d197799477b1924ac2262c45db0bd681d5d9449a5bfa7836ea",
+  "docs/index.html": "1f2aad5d9335ecfbeeb2114108e46bec886c05eadf3e6bf5b5b56acde2d061b4"
  },
- "short": "ff8b29e",
- "subject": "pages: the destination-class rows after the class separated"
+ "short": "4f04556",
+ "subject": "declared: the record keeps the line that supports its number, and pins the corpus by content"
 }
