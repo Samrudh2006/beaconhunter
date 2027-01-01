@@ -268,6 +268,12 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
     combined["fn"] = combined.get("endpoints_total", 0) - combined.get("endpoints_matched", 0)
     denom = combined.get("endpoints_total", 0)
     combined["recall"] = round(combined["endpoints_matched"] / denom, 3) if denom else 0.0
+    # F1 from the counts, not from the rounded precision and recall: 2*0.913*0.955/(0.913+0.955)
+    # is 0.9335 and rounds to 0.934, while the same row's own counts give 42/45 = 0.9333, which
+    # rounds to 0.933. One surface recomputed it from the rounded pair and published 0.934 for a
+    # month; the fix is to compute it once, here, where the counts are.
+    f1_denom = 2 * combined["tp"] + combined["fp"] + combined["fn"]
+    combined["f1"] = round(2 * combined["tp"] / f1_denom, 3) if f1_denom else 0.0
 
     # The count alone said "3 benign false positives" and left a reader to guess
     # which captures they were on; the pages then said "no DNS flags on the three

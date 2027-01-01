@@ -2,11 +2,11 @@
  "built": "2027-01-01T09:09:52Z",
  "built_from": "the published commit",
  "commit": "4f0455603eb3f849ed6adff3b3d7150fee4c6d5e",
- "html_sha256": "1f2aad5d9335ecfbeeb2114108e46bec886c05eadf3e6bf5b5b56acde2d061b4",
+ "html_sha256": "3bae684be08fe2885381f6d96b93b5bb7d71b5daf9a41e05a561c0ca6cb00769",
  "pages": {
-  "docs/demo/index.html": "0277d37e06e30524d916a8b3835853668e8f8739a7f8773068850403b9de4f9c",
-  "docs/facts.html": "432af8dc024484d197799477b1924ac2262c45db0bd681d5d9449a5bfa7836ea",
-  "docs/index.html": "1f2aad5d9335ecfbeeb2114108e46bec886c05eadf3e6bf5b5b56acde2d061b4"
+  "docs/demo/index.html": "92d61095f15555bd679bbe57a1b0bea7fb4774cd5a1747318c59b18f890f80d8",
+  "docs/facts.html": "537d486c0d3924962747d52be1e37f213154bd58aae27660ad5f8a54c574503b",
+  "docs/index.html": "3bae684be08fe2885381f6d96b93b5bb7d71b5daf9a41e05a561c0ca6cb00769"
  },
  "short": "4f04556",
  "subject": "declared: the record keeps the line that supports its number, and pins the corpus by content"

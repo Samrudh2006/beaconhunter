@@ -62,7 +62,13 @@ def render() -> str:
     endpoints = combined["endpoints_total"]
     pub_b, pub_s = hold["published"]["beacons"], hold["published"]["sessions"]
     held_b, held_s = hold["held_out"]["beacons"], hold["held_out"]["sessions"]
-    f1 = 2 * combined["precision"] * combined["recall"] / (combined["precision"] + combined["recall"])
+    # Read the F1 the evaluator stored from the counts. Recomputing it here from the rounded
+    # precision and recall produced 0.934 where every other surface said 0.933 - a figure with
+    # two values in three files, and the odd one out was the generator, not a hand edit.
+    f1 = combined.get("f1")
+    if f1 is None:
+        denom = 2 * combined["tp"] + combined["fp"] + combined["fn"]
+        f1 = round(2 * combined["tp"] / denom, 3) if denom else 0.0
     beacon_folds = held_b.get("threshold_counts", {})
     session_folds = held_s.get("threshold_counts", {})
     python = bench["machine"].get("python", "")

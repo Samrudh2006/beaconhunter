@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "713683db4b7f8ae6cc1fd4795b7585ffd635525a"
+  "commit": "5cf0f785bab25f42e2e4c9538b1442056f35d514"
  },
  "combined": {
   "threshold": 55.0,
@@ -231,7 +231,8 @@
   "endpoints_matched": 21,
   "endpoints_total": 22,
   "precision": 0.913,
-  "recall": 0.955
+  "recall": 0.955,
+  "f1": 0.933
  },
  "dns": {
   "cutoff": 50.0,
@@ -3928,8 +3929,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "ff938d4c4ccd2f36038ff39e7a81f3c71db8a8e089c6c584c02b8d3dd845bf3e",
-  "commit": "713683d",
+  "engine_digest": "14e8f710bf2c98b68838611ac4ced4e78fd5c7057a5459b1c04f594747cee1d8",
+  "commit": "5cf0f78",
   "measured_at": "2027-01-01"
  }
 }

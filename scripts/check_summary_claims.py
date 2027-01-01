@@ -159,6 +159,33 @@ def main() -> int:
             problems.append("%s still says %r, which leaves out the %d flags the eval counts"
                             % (name, REFUSED, dns["benign_false_positives"]))
 
+    # One figure, one value, on every surface that states it. The held-out F1 was published as
+    # 0.933 in README.md, docs/facts.html and docs/index.html and as 0.934 in docs/llms.txt: the
+    # generator behind llms.txt recomputed it from the rounded precision and recall (0.913 and
+    # 0.955 give 0.9335) while the others read the value the evaluator stored from the counts
+    # (42/45 = 0.9333). A check that compares one surface at a time cannot see that; a check that
+    # compares the whole set of surfaces against one stored value fails on the next hand edit too.
+    ev = load("results/eval.json")
+    want_f1 = "%.3f" % ev["combined"]["f1"]
+    holdout = load("results/holdout.json").get("held_out_combined") or {}
+    holdout_f1 = "%.3f" % holdout["f1"] if "f1" in holdout else None
+    stated = {}
+    for name in ("README.md", "docs/facts.html", "docs/index.html", "docs/llms.txt",
+                 "docs/DEVELOPMENT.md", "docs/COMPARISON.md"):
+        body = text(os.path.join(ROOT, name))
+        found = set(re.findall(r"F1[\s=:]*(?:<b>)?([0-9]\.[0-9]{3})", body))
+        if found:
+            stated[name] = found
+    if not stated:
+        problems.append("no surface states the F1, so no two surfaces can be compared")
+    for name, found in sorted(stated.items()):
+        if found != {want_f1}:
+            problems.append("%s states F1 %s; results/eval.json combined.f1 is %s"
+                            % (name, ", ".join(sorted(found)), want_f1))
+    if holdout_f1 is not None and holdout_f1 != want_f1:
+        problems.append("results/holdout.json best f1 is %s; results/eval.json combined.f1 is %s"
+                        % (holdout_f1, want_f1))
+
     if problems:
         for line in problems:
             print("PROBLEM " + line, file=sys.stderr)
