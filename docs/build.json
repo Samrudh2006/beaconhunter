@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T07:21:00Z",
+ "built": "2027-01-01T07:23:45Z",
  "built_from": "the published commit",
- "commit": "7a7f2dcdf0bdaea1142710af9bcb1689c51f08c9",
- "html_sha256": "f5fa4c95fca13990b797fd31b5b890b87b594bf3d46ab1f1aada12603b27203e",
+ "commit": "9d628011fc9db9744dc14facec872471ad8c2a44",
+ "html_sha256": "5d2c4b2fa95eb077c4f0e9b02d7aeca5273e12b5847cf5b58f5361ffc2adf0af",
  "pages": {
-  "docs/demo/index.html": "8e61edf718afd4dce8d5c0a8b558fc4441bcf6855d8d545404a063183d210f67",
-  "docs/facts.html": "fa599f32bd699a852753226d1b64c7a651b72191b2129caab458c473d96176db",
-  "docs/index.html": "f5fa4c95fca13990b797fd31b5b890b87b594bf3d46ab1f1aada12603b27203e"
+  "docs/demo/index.html": "5a1cebc61526c72f3be0e7203cddd2cf57e6ee7b17516cd07c899c742b3a7620",
+  "docs/facts.html": "cb8476ed1e324341f11b191a52778d2fb7ad759226658cc2c7c509041f1cd584",
+  "docs/index.html": "5d2c4b2fa95eb077c4f0e9b02d7aeca5273e12b5847cf5b58f5361ffc2adf0af"
  },
- "short": "7a7f2dc",
- "subject": "eval: republish against the tree that has quic_crypto in it"
+ "short": "9d62801",
+ "subject": "llms: regenerate from the republished evaluation"
 }
