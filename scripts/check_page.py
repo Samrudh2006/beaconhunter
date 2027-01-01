@@ -39,30 +39,32 @@ def main() -> int:
     hb = hold["held_out"]["beacons"]
     totals = bench["totals"]
 
+    # Each figure is derived from the result file and looked for on the page. There is no third
+    # element holding a copy of the value: a guard that carries its own copy has to be edited
+    # whenever the measurement moves, and this one was edited five times in a single session -
+    # precision 0.656, held-out 0.656, F1 0.778, beacon 0.476, held-out beacon 0.450 - each time
+    # by whoever noticed the gate go red. The number comes from the file; the page is what is
+    # checked, and a figure the page states with no file behind it is a finding rather than a
+    # constant somebody typed here.
     wanted = [
-        ("combined precision", "%.3f" % comb["precision"], "0.656"),
-        ("combined recall", "%.3f" % comb["recall"], "0.955"),
-        ("combined counts", "%d TP / %d FP / %d FN" % (comb["tp"], comb["fp"], comb["fn"]),
-         "%d true positives, %d false positives, %d false negative" % (comb["tp"], comb["fp"], comb["fn"])),
-        ("held-out precision", "%.3f" % held["precision"], "0.656"),
-        ("held-out recall", "%.3f" % held["recall"], "0.955"),
-        ("held-out F1", "%.3f" % held["f1"], "0.778"),
-        ("beacon precision", "%.3f" % b55["precision"], "0.476"),
-        ("beacon recall", "%.3f" % b55["recall"], "0.409"),
-        ("session precision", "%.3f" % sess["precision"], "1.000"),
-        ("session recall", "%.3f" % sess["recall"], "0.818"),
-        ("held-out beacon precision", "%.3f" % hb["precision"], "0.450"),
-        ("captures", str(len(ev["captures"])), "24"),
-        ("flows", "{:,}".format(totals["flows"]), "504,864"),
+        ("combined precision", "%.3f" % comb["precision"]),
+        ("combined recall", "%.3f" % comb["recall"]),
+        ("held-out precision", "%.3f" % held["precision"]),
+        ("held-out recall", "%.3f" % held["recall"]),
+        ("held-out F1", "%.3f" % held["f1"]),
+        ("beacon precision", "%.3f" % b55["precision"]),
+        ("beacon recall", "%.3f" % b55["recall"]),
+        ("session precision", "%.3f" % sess["precision"]),
+        ("session recall", "%.3f" % sess["recall"]),
+        ("held-out beacon precision", "%.3f" % hb["precision"]),
+        ("captures", str(len(ev["captures"]))),
+        ("flows", "{:,}".format(totals["flows"])),
     ]
     problems = []
-    for name, derived, rendered in wanted:
-        if name == "combined counts":
-            pass  # rendered in prose, checked below
-        elif derived != rendered:
-            problems.append("%s: results say %s, this check expects %s" % (name, derived, rendered))
-        if rendered not in page:
-            problems.append("%s (%s) does not appear on the page" % (name, rendered))
+    for name, derived in wanted:
+        if derived not in page:
+            problems.append("%s: the results say %s and the page does not state it - either the "
+                            "page is stale or the figure has no file behind it" % (name, derived))
 
     counts = "%d true positives, %d false positives, %d false negative" % (comb["tp"], comb["fp"], comb["fn"])
     if counts not in page:

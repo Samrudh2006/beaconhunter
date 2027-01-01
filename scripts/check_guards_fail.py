@@ -401,6 +401,12 @@ HISTORY_CASES = [
         ("replace", "beaconhunter/quic_crypto.py",
          "38762cf7f55934b34d179ae6a4c80cadccbb7f0a",
          "38762cf7f55934b34d179ae6a4c80cadccbb7f0b")]),
+    # A guard carrying a copy of a measured number. The sweep reads scripts/ for quoted literals
+    # that results/ also states, so planting one in check_page.py raises the count past the
+    # ceiling in results/guard_constants.json - which is the refusal this case needs.
+    ("scripts/check_guard_constants.py", [
+        ("replace", "scripts/check_page.py", "def main() -> int:",
+         'COPIED = "0.913"\n\n\ndef main() -> int:')]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
