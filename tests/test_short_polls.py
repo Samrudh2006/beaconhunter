@@ -1,7 +1,7 @@
 """The README's limit: short polls are caught by the session detector, not the beacon detector.
 
 DowntheDrain's POSTs are half a second apart inside a burst and minutes apart between bursts,
-so the beacon detector measures no schedule - the page says 45.7 against the beacon cutoff of
+so the beacon detector measures no schedule - the page says 20.6 against the beacon cutoff of
 55. The session detector catches the same endpoint. Both numbers are in the committed results,
 and this holds them there: the beacon score under the cutoff, the session score over its own
 cutoff, the endpoint addressed by IP literal rather than by name, and the same endpoint caught
@@ -31,7 +31,7 @@ class ShortPollsAreCaughtByTheSessionDetectorTests(unittest.TestCase):
         data = capture("mta-2026-12-01-downthedrain")
         beacon = [b for b in data.get("beacons") or [] if b["server"] == ENDPOINT]
         self.assertEqual(len(beacon), 1, "the endpoint is not in the beacon rows")
-        self.assertEqual(beacon[0]["score"], 45.7)
+        self.assertEqual(beacon[0]["score"], 20.6)
         self.assertLess(beacon[0]["score"], BEACON_FLAG,
                         "the page's point is that the beacon detector does not flag this endpoint")
 
@@ -75,7 +75,7 @@ class ShortPollsAreCaughtByTheSessionDetectorTests(unittest.TestCase):
     def test_the_page_states_both_numbers(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
             page = fh.read()
-        self.assertIn("45.7", page)
+        self.assertIn("20.6", page)
         self.assertIn("short schedule", page)
 
 

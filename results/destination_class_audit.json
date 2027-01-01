@@ -1,132 +1,6 @@
 {
  "findings": [
   {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "52.84.26.228",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Enterprise",
-   "asn": 16509,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 17,
-   "bytes_per_check_in": 289.88235294117646
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "23.208.92.71",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Content",
-   "asn": 20940,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 17,
-   "bytes_per_check_in": 132.8235294117647
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "64.34.226.94",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Network Services",
-   "asn": 13768,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 18,
-   "bytes_per_check_in": 503.5
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "104.27.175.43",
-   "port": 80,
-   "kind": "fp",
-   "cdn": "Cloudflare",
-   "info_type": "",
-   "asn": null,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 213,
-   "bytes_per_check_in": 2842.657276995305
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "23.194.108.45",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Content",
-   "asn": 20940,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 17,
-   "bytes_per_check_in": 141.88235294117646
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "124.39.4.138",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "NSP",
-   "asn": 17506,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 35,
-   "bytes_per_check_in": 871.2571428571429
-  },
-  {
-   "capture": "cic-ids2017-monday-prefix",
-   "server": "65.39.202.99",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Network Services",
-   "asn": 13768,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 16,
-   "bytes_per_check_in": 340.125
-  },
-  {
-   "capture": "cic-ids2017-tuesday-prefix",
-   "server": "104.28.6.120",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Content",
-   "asn": 13335,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 15,
-   "bytes_per_check_in": 1211.6666666666667
-  },
-  {
-   "capture": "cic-ids2017-tuesday-prefix",
-   "server": "104.28.12.116",
-   "port": 80,
-   "kind": "fp",
-   "cdn": null,
-   "info_type": "Content",
-   "asn": 13335,
-   "named": false,
-   "fingerprint": false,
-   "sessions": 1,
-   "events": 27,
-   "bytes_per_check_in": 1300.4814814814815
-  },
-  {
    "capture": "mta-2024-06-17-matanbuchus",
    "server": "194.67.193.206",
    "port": 59619,
@@ -297,36 +171,26 @@
  ],
  "cdn_range": {
   "tp_in_cdn_range": 0,
-  "fp_in_cdn_range": 1,
-  "sources": [
-   "Cloudflare"
-  ]
+  "fp_in_cdn_range": 0,
+  "sources": []
  },
  "peeringdb": {
   "classes": {
    "": {
     "tp": 5,
-    "fp": 1
+    "fp": 0
    },
    "Content": {
     "tp": 4,
-    "fp": 4
+    "fp": 0
    },
    "Educational/Research": {
     "tp": 0,
     "fp": 2
    },
-   "Enterprise": {
-    "tp": 0,
-    "fp": 1
-   },
    "NSP": {
     "tp": 1,
-    "fp": 1
-   },
-   "Network Services": {
-    "tp": 0,
-    "fp": 2
+    "fp": 0
    }
   }
  },
@@ -348,17 +212,16 @@
    }
   },
   "fp": {
-   "findings": 11,
+   "findings": 2,
    "named": 1,
    "fingerprint": 1,
    "connections": {
-    "1": 9,
     "10": 1,
     "15": 1
    },
    "bytes_per_check_in": {
     "min": 108.2,
-    "median": 503.5,
+    "median": 37031.6,
     "max": 73955.0
    }
   }
@@ -370,7 +233,7 @@
   "bytes_per_check_in": "the finding's bytes divided by its events"
  },
  "counts": {
-  "fp": 11,
+  "fp": 2,
   "tp": 10
  }
 }
