@@ -197,7 +197,7 @@ CASES = [
     # A figure in the README's results table that no longer matches the result file: the
     # table is the page a reader checks first, and a hand-edited cell is how it drifts.
     ("scripts/check_readme.py", [
-        ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.477** | 0.409 |")]),
+        ("bump_json", "results/eval.json", "combined.precision", "README.md")]),
     # A document that quotes a result file: the number moves, the document does not. The guard
     # exists so a doc cannot keep claiming a figure the results no longer state.
     ("scripts/check_doc_results.py", [
@@ -393,7 +393,7 @@ HISTORY_CASES = [
     # nowhere in results/, so the guard has to call the row stale. It reads the row at HEAD, which
     # the clone makes possible.
     ("scripts/check_readme_row_numbers.py", [
-        ("replace", "README.md", "| **0.476** | 0.409 |", "| **0.481** | 0.409 |")]),
+        ("bump_json", "results/eval.json", "combined.precision", "README.md")]),
     # The v1 Initial salt made wrong by one nibble. Every QUIC packet then fails to authenticate
     # and no fingerprint is produced, which is what a mistyped version salt looks like in
     # production: no error, no output, and a page that says QUIC is supported.
@@ -668,6 +668,28 @@ def digest(path: str) -> str:
 
 def apply(root: str, mutation) -> str:
     kind, path = mutation[0], os.path.join(root, mutation[1])
+    if kind == "bump_json":
+        # The fault is a document stating a number the results no longer hold. Naming that number
+        # in the case rots the moment the measurement moves - it happened twice in one session,
+        # once to the beacon precision and once to the benign finding count - so the case names
+        # the field instead and the value is read from the file at run time.
+        source, field, target = mutation[1], mutation[2], mutation[3]
+        with open(os.path.join(root, source), encoding="utf-8") as handle:
+            node = json.load(handle)
+        for part in field.split("."):
+            node = node[int(part)] if isinstance(node, list) else node[part]
+        stated = "%.3f" % node
+        bumped = "%.3f" % (node + 0.001)
+        target_path = os.path.join(root, target)
+        with open(target_path, encoding="utf-8") as handle:
+            text = handle.read()
+        before = digest(target_path)
+        if stated not in text:
+            raise SystemExit("%s does not state %s, so this case cannot plant its fault"
+                             % (target, stated))
+        with open(target_path, "w", encoding="utf-8") as handle:
+            handle.write(text.replace(stated, bumped, 1))
+        return before
     if kind == "json_field":
         # A field set to a value the case chooses, rather than a literal that rots: a case that
         # replaces "commit": "<this week's sha>" stops matching the moment the file is re-measured,
