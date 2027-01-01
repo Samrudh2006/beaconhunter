@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T09:31:33Z",
+ "built": "2027-01-01T09:32:11Z",
  "built_from": "the published commit",
- "commit": "00760d11cb8d41a00d54ef49b1a6586e80290e26",
- "html_sha256": "5e0472c1e21d88f8afaf4c90f052730213871c2ffd9e4f388a02e23df92b13e1",
+ "commit": "9f5ce4169cf0fcf1560d1d33d3585e06f67afd72",
+ "html_sha256": "5530a040be9038a526138d0c510ecd735661c0fff0f71a391439e833c14c08fd",
  "pages": {
-  "docs/demo/index.html": "b873403e4374f076d1676b6d354ae87ca3c734666622cb50de42e828dcb3c998",
-  "docs/facts.html": "5c23b2d93a67139729b3c972d271335673b781c944db01d354ffa6639486c7b3",
-  "docs/index.html": "5e0472c1e21d88f8afaf4c90f052730213871c2ffd9e4f388a02e23df92b13e1"
+  "docs/demo/index.html": "362b8a59ab525de3caad5fa4eb0d332cf27643e71ab0fe17cdfd06e396c27a88",
+  "docs/facts.html": "a1732b6f76b1bfc97b8ef94a252b7fe6556b261a0c7db3827ced078d26e8b6d0",
+  "docs/index.html": "5530a040be9038a526138d0c510ecd735661c0fff0f71a391439e833c14c08fd"
  },
- "short": "00760d1",
- "subject": "one F1, one value: compute it from the counts and compare every surface that states it"
+ "short": "9f5ce41",
+ "subject": "figures: the held-out F1 resolves to the field, not to arithmetic on the rounded pair"
 }
