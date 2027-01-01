@@ -82,6 +82,11 @@ CASES = [
     # A generator whose refusing form the gate stopped running. This is the shape of the four
     # reds across three lanes in one night: the file is generated, the generator is a hand-run
     # step, and nothing in the sweep refuses a stale one.
+    # The direction margin is regenerated from the committed results, so the fault is a number
+    # in the file that the generator would not write. It arrived here the day it gained a
+    # --check: a script that can refuse is a guard, and a guard needs a case.
+    ("scripts/measure_direction_margin.py", [
+        ("json_field", "results/direction_margin.json", "net_points_if_direction_earned", 16.0)]),
     ("scripts/check_generator_checks.py", [
         ("replace", "scripts/check_all.py", '("measure_direction_margin.py", ["--check"]),',
          '("measure_direction_margin.py", []),')]),
