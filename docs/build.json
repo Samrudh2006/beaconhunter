@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T05:26:21Z",
+ "built": "2027-01-01T05:38:43Z",
  "built_from": "the published commit",
- "commit": "4a165523f728329b1a27ab65941e43860eb63acd",
- "html_sha256": "5047a79bffe97d1893cc8bb009cdf0df9d469634a4431526a113d35a2c592f19",
+ "commit": "2fabc143432419c3e86bd22bd4054e4328e3a400",
+ "html_sha256": "be6d9c0db3a3663abf82fa8ff10afd7cc6a6cfe079e82a1b6f2d550b1f4365d0",
  "pages": {
-  "docs/demo/index.html": "a6cb84434639fc7ffba33b0dfe7c46414857c6fccfdcd2ce2d24e509e94f74c5",
-  "docs/facts.html": "14569e35c51c0dc7542c740f2feb46954ad6445ded5c15473918eb4d82556604",
-  "docs/index.html": "5047a79bffe97d1893cc8bb009cdf0df9d469634a4431526a113d35a2c592f19"
+  "docs/demo/index.html": "6219360b9e0d820a71f897c054bb9b649b62a021cb638e9e45d6fdfb17391188",
+  "docs/facts.html": "3b1cf0015163760cf9520334ba0886ad415e0a7bba3ced05d66ad86ab8cdd76e",
+  "docs/index.html": "be6d9c0db3a3663abf82fa8ff10afd7cc6a6cfe079e82a1b6f2d550b1f4365d0"
  },
- "short": "4a16552",
- "subject": "adopt quiet git and make the build record's label true"
+ "short": "2fabc14",
+ "subject": "stamp_build: resolve every recorded digest to a blob in the history"
 }
