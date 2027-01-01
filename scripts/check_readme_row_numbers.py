@@ -88,8 +88,13 @@ def scaled(stated: str, known: set[str]) -> tuple[float, str] | None:
         value = float(stated.replace(",", ""))
     except ValueError:
         return None
-    # Only a byte count against a megabyte count, and only when the byte count is large enough
-    # that the conversion is unambiguous. A "1 against 1004" match is arithmetic, not a unit.
+    # Only a byte count against a megabyte count, and only when the conversion is unambiguous.
+    # The tolerance used to be max(0.1%, 0.05), and 0.05 is ten percent of a number below one: a
+    # planted precision of 0.481 matched a byte count of 444,131 in the same file, so the row was
+    # reported as a unit note instead of a stale number and the fault passed. A unit mismatch is
+    # a conversion, and converting a number under one is not a byte count in megabytes.
+    if value < 1:
+        return None
     for factor, name in ((1e6, "bytes against MB"), (1e-6, "MB against bytes")):
         for other in known:
             try:
@@ -98,7 +103,7 @@ def scaled(stated: str, known: set[str]) -> tuple[float, str] | None:
                 continue
             if abs(theirs) < 1e5 and factor < 1:
                 continue
-            if theirs and abs(theirs * factor - value) <= max(abs(value) * 0.001, 0.05):
+            if theirs and abs(theirs * factor - value) <= abs(value) * 0.001:
                 return (theirs, name)
     return None
 
@@ -224,19 +229,37 @@ def rows_of(text: str):
         yield ("row", header, cells)
 
 
+def tree_or_ref(repo: str, ref: str, path: str) -> str:
+    """The file as it is about to be committed, or as *ref* has it.
+
+    This read the ref and only the ref, which meant a fault planted in the working tree was
+    invisible to it: the harness mutates README.md in a copy, the guard read HEAD, saw the
+    unmutated file and passed - so its case proved nothing and said so only when the harness
+    started reporting cases that pass with their fault in place. A row check that cannot see
+    the row you are about to commit is checking the wrong file. The working tree wins when the
+    file is there; the ref is the fallback for a path that exists only in history, and the
+    cross-repository pins below are still read at their commit, where the pin is the point.
+    """
+    full = os.path.join(repo, path)
+    if os.path.exists(full):
+        with open(full, encoding="utf-8") as handle:
+            return handle.read()
+    return git(repo, "show", "%s:%s" % (ref, path))
+
+
 def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
     # HEAD, not origin/main: when this runs on a push to the base branch the two are the same,
     # but when it runs on the commit that FIXES a stale row, origin/main is the commit before
     # the fix and the guard can never pass. A sibling repository is still read at the pin
     # below, because a number checked against a newer commit than the one drawn is stale in
     # the way the pin exists to prevent.
-    text = git(repo, "show", "%s:README.md" % ref)
+    text = tree_or_ref(repo, ref, "README.md")
     problems: list[str] = []
     cache: dict = {}
     notes: list[str] = []
     claims = {}
     try:
-        claims = json.loads(git(repo, "show", "%s:docs/readme-claims.json" % ref))
+        claims = json.loads(tree_or_ref(repo, ref, os.path.join("docs", "readme-claims.json")))
     except (SystemExit, ValueError):
         claims = {}
     sections = {k.lower(): v for k, v in (claims.get("sections") or {}).items()}
