@@ -269,8 +269,8 @@ rather than argued (`scripts/destination_class_audit.py`, committed output in
 | public source | true positives it covers | false positives it covers |
 |---|---:|---:|
 | CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 12 | 1 of 5 |
-| PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 5 of 12 | 0 of 2 |
-| PeeringDB, every other class | 7 of 12 | 2 of 2 |
+| PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 5 of 12 | 1 of 5 |
+| PeeringDB, every other class | 7 of 12 | 4 of 5 |
 
 Neither is applied to the score. The CDN ranges remove one finding and would hide
 any C2 a customer fronts with that same CDN - a common case and a bad trade for one
@@ -284,14 +284,25 @@ classification separated a benign destination from a C2 destination without supp
 detections. The detector's blind spot was the CDN-fronted C2, and it is written into
 docs/METHOD.md rather than hidden behind a rule.
 
-**How it resolved.** The refusal above was right about the address and wrong about the only
-thing left to weigh. The precision fix of 1 January removed the nine false positives this
-section was arguing about, and with them the split it was measuring: the audit now finds the
-PeeringDB Content class holding true positives and no false positive at all, and no false
-positive inside a published CDN range, because the two that remain are both inside malware
-captures. So the class separated cleanly in the end - not because a classification improved,
-but because the false positives were not about the destination in the first place. They were
-one HTTP exchange each, and the beacon score was reading the page's own refresh cadence.
+**How it resolved, and then partly unresolved.** The refusal above was right about the address
+and wrong about the only thing left to weigh. The precision fix of 1 January removed the nine
+false positives this section was arguing about, and with them the split it was measuring: on a
+25-capture corpus the PeeringDB Content class then held true positives and no false positive at
+all. The wider corpus does not support that reading, and this page records the correction rather
+than the older claim. On 27 captures, with five CIC-IDS2017 benign prefixes instead of three, the
+Content class holds 5 of the 12 true positives and 1 of the 5 false positives, and one false
+positive sits inside a published Fastly range. Both are on the Thursday prefix: `23.15.4.8:80`
+(Akamai, Content class, 17 check-ins at 159 bytes) and `151.101.1.181:80` (Fastly's anycast
+address, 32 check-ins at 1.4 KB). A browser or an updater polling a CDN-fronted site on a fixed
+clock looks like a beacon on plain HTTP, where the browser-stack exclusion cannot fire because
+there is no ALPN to read.
+
+So the class separates, but not cleanly: 5 true to 1 false, where this page used to say 5 to 0.
+The CDN-range list would remove exactly that one false positive, and it stays unapplied. The
+price of refusing it is now measured rather than argued: precision 0.706 as shipped, against
+0.750 if the list suppressed that finding - 12 true and 4 false instead of 12 and 5 - for a rule
+that would hide any C2 a customer fronts with Cloudflare or Fastly. One false positive is a
+better trade than a blind spot, and this is what the trade costs.
 
 The decision the refusal recorded still stands for what it was protecting: nothing here
 suppresses a finding by destination class, and the CDN-fronted C2 is still a blind spot that

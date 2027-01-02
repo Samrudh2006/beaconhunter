@@ -1,9 +1,9 @@
 """The destination-class audit's published numbers must be re-derivable.
 
 The README and docs/FALSE-POSITIVES.md say a public classification covers 1 of
-13 false positives and 0 of 9 true positives. That claim is only worth something
-if the committed audit output is what the committed results produce, so this
-test re-runs it and compares.
+5 false positives and 0 of 12 true positives on the 27-capture corpus. That claim
+is only worth something if the committed audit output is what the committed
+results produce, so this test re-runs it and compares.
 """
 
 import importlib.util
@@ -45,21 +45,27 @@ class DestinationClassAuditTests(unittest.TestCase):
         published = next(t for t in thresholds if t["threshold"] == 55)
         self.assertEqual(self.report["counts"].get("tp"), published["tp"])
         self.assertEqual(self.report["counts"].get("fp"), published["fp"])
-        # No false positive sits in a published CDN range any more, which is the result the
-        # argument in docs/FALSE-POSITIVES.md now records rather than a breakage.
-        self.assertEqual(self.report["cdn_range"]["fp_in_cdn_range"], 0)
+        # One false positive sits inside a published CDN range on the wider corpus, and this
+        # asserts the measured fact rather than the older claim of zero: 151.101.1.181:80 on the
+        # Thursday CIC prefix is Fastly's anycast address, flagged on 32 plain-HTTP check-ins at
+        # 1.4 KB each, where the browser-stack exclusion cannot fire because there is no ALPN.
+        # The range list stays unapplied anyway, and docs/FALSE-POSITIVES.md states the price:
+        # precision 0.706 as shipped against 0.750 if the list suppressed that finding.
+        self.assertEqual(self.report["cdn_range"]["fp_in_cdn_range"], 1)
         self.assertEqual(self.report["cdn_range"]["tp_in_cdn_range"], 0)
+        self.assertEqual(self.report["cdn_range"]["sources"], ["Fastly"])
 
-    def test_peeringdb_content_class_now_separates_cleanly(self):
-        # This test used to assert that the Content class held both sides, and its comment said
-        # that if it ever separated cleanly the exclusion decision would change and the page would
-        # have to be re-read. It has separated: after the precision fix the class holds true
-        # positives and no false positive at all, and docs/FALSE-POSITIVES.md now says so. The
-        # assertion is kept in the direction that still means something - the class is populated,
-        # and it holds no false positive - so a change back is still a signal.
+    def test_peeringdb_content_class_separates_but_not_cleanly(self):
+        # This test used to assert that the Content class held both sides; on the 25-capture
+        # corpus it separated and the assertion became "no false positive". The wider corpus does
+        # not support that: the class holds 5 of the 12 true positives and 1 of the 5 false
+        # positives, the false one being 23.15.4.8:80 on the Thursday CIC prefix (Akamai, 17
+        # check-ins at 159 bytes). So the class is asserted to separate in ratio, not perfectly,
+        # and docs/FALSE-POSITIVES.md records the ratio instead of the clean claim.
         content = self.report["peeringdb"]["classes"]["Content"]
         self.assertGreater(content["tp"], 0)
-        self.assertEqual(content["fp"], 0)
+        self.assertEqual(content["fp"], 1)
+        self.assertGreater(content["tp"], content["fp"])
 
     def test_every_range_file_names_its_source_and_date(self):
         with open(os.path.join(ROOT, "data", "cdn-ranges.json")) as fh:
