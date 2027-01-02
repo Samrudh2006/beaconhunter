@@ -182,6 +182,11 @@ def guards() -> list:
         # DEVELOPMENT.md. It is not a published figure, but a stale file would make the
         # decision read against numbers the tree no longer produces.
         ("measure_slow_beat.py", ["--check"]),
+        # The beacon-miss census is what stops a rule being written for a shape the corpus does not
+        # contain: it counts the labelled endpoints the beacon path misses, says whether the session
+        # detector covers each one, and counts how many endpoints the capture reached in a single
+        # session. A stale file would make that answer read against a corpus it no longer describes.
+        ("measure_beacon_misses.py", ["--check"]),
         # The direction margin backs a sentence in the README's limits section, and it had no
         # refusing form at all: a --write and nothing else, so a stale file could land and no
         # sweep would notice. check_generator_checks.py is what found it.
