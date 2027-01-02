@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T00:33:03Z",
+ "built": "2027-01-02T00:42:30Z",
  "built_from": "the published commit",
- "commit": "93e8618b568ab605d4ce4a441bd5f14cde42382e",
- "html_sha256": "1b86be456553ae3f9f25bd5174fc1f5d3206a8d516bf36d66daee309ce1c4097",
+ "commit": "b4d1205c44b06c69f8a52858a2c7a18e9833e2ee",
+ "html_sha256": "dad575730856a0441f889c8b9ab730af6cfeb82a1e11c96ca62be14bcac99100",
  "pages": {
-  "docs/demo/index.html": "149b6341fab2764bbbab9fe550842ad4d532fea59cfb2dbb65b908a4a041b16c",
-  "docs/facts.html": "0f0e64de514ef8953fe5dfd95caa62e893e8174b27cfb8b4a0c4d2fa8b63cce5",
-  "docs/index.html": "1b86be456553ae3f9f25bd5174fc1f5d3206a8d516bf36d66daee309ce1c4097"
+  "docs/demo/index.html": "0fbeb37f8580f83ea7a464973b3c9fef1fb36807147fe14a001ab98d7607f57e",
+  "docs/facts.html": "f267325bff9b308eadf0317d0befec7807240d9d8554ea9a1034cbb013c954e3",
+  "docs/index.html": "dad575730856a0441f889c8b9ab730af6cfeb82a1e11c96ca62be14bcac99100"
  },
- "short": "93e8618",
- "subject": "telemetry gate: re-measured on the engine that carries the slow-beat rule"
+ "short": "b4d1205",
+ "subject": "declared: the annotation record re-measured on the slow-beat engine"
 }
