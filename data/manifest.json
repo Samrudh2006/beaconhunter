@@ -357,6 +357,34 @@
    "family": "web server scans and probes",
    "source": "https://www.malware-traffic-analysis.net/2026/09/17/index.html",
    "label_source": "post description: the publisher's own web server, no malware in the capture"
+  },
+  {
+   "id": "cic-ids2017-thursday-prefix",
+   "file": "thursday-prefix.pcap",
+   "kind": "benign",
+   "family": "",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Thursday-WorkingHours.pcap",
+   "label_source": "publisher",
+   "note": "the first 200 MB of Thursday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes the morning of this day as benign working-hours traffic and the attacks later in the day, so this prefix is the morning. 2017 traffic: a real limit on what a false-positive rate means here.",
+   "c2": [],
+   "tunnel_domain": null,
+   "download": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Thursday-WorkingHours.pcap",
+   "prefix_bytes": 209715200,
+   "sha256": "ea3309043f52a39f74f0e795c585efaa064d6d7d9bdf15ac238447ec39b8dc99"
+  },
+  {
+   "id": "cic-ids2017-friday-prefix",
+   "file": "friday-prefix.pcap",
+   "kind": "benign",
+   "family": "",
+   "source": "https://huggingface.co/datasets/bvsam/cic-ids-2017 (mirror of CSE-CIC-IDS2017, University of New Brunswick), first 200 MB of pcap/Friday-WorkingHours.pcap",
+   "label_source": "publisher",
+   "note": "the first 200 MB of Friday-WorkingHours.pcap, fetched with an HTTP range request; CIC publishes the morning of this day as benign working-hours traffic and the attacks later in the day, so this prefix is the morning. 2017 traffic: a real limit on what a false-positive rate means here.",
+   "c2": [],
+   "tunnel_domain": null,
+   "download": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Friday-WorkingHours.pcap",
+   "prefix_bytes": 209715200,
+   "sha256": "ca8ecaa045be02c268e20b952e1130afc02c56c0667ecf105826be3746c322ee"
   }
  ]
 }

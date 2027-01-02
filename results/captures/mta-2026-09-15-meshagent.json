@@ -12,9 +12,9 @@
  "duration_s": 503.3,
  "elapsed_s": 0.2,
  "timing": {
-  "ingest_s": 0.19,
-  "scoring_s": 0.024,
-  "total_s": 0.214
+  "ingest_s": 0.188,
+  "scoring_s": 0.023,
+  "total_s": 0.211
  },
  "monitored_hosts": [
   "10.9.15.207"
@@ -23,6 +23,10 @@
  "exclusions": {
   "browser_stack": {
    "rule": "client offered h2 in ALPN",
+   "dropped": 0
+  },
+  "session_rhythm": {
+   "rule": "one connection, named destination, rhythm at or under 30 s: a refresh inside a session, not a check-in",
    "dropped": 0
   }
  },
@@ -295,7 +299,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "24216092513b618f7c88e688bb900db2910ae8ad"
+  "commit": "345d6fdf55d0e983ea3e3a446d70e7a21810a361"
  },
  "linktypes": [
   1

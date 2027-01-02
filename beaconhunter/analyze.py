@@ -841,7 +841,19 @@ def analyze_capture(
     # false positives on real traffic (12 of the 25 on the benign corpus, 0 of
     # the 9 true positives). What it costs: a C2 that itself negotiates HTTP/2
     # is missed. Counted here so the cost is visible in the output.
-    excluded = {"browser_stack": {"rule": "client offered h2 in ALPN", "dropped": 0}}
+    # A second named exclusion, from the same class and with its own reason. A check-in implies
+    # reconnection: the client opens, sends, closes, and comes back on the beat. A rhythm inside ONE
+    # connection to a destination the client NAMED is not reconnecting to anything - it is a stream,
+    # or a page refreshing its ads. Measured on 400 MB of CSE-CIC-IDS2017 morning traffic the corpus
+    # did not previously carry: 18 flags, all named, all at or under a 30 s interval, all a single
+    # session, the names being ad-tech (conversionlogic.net, mdotm.com, adbrn.com, virool.com).
+    # Against the corpus's own 14 flagged beacons this costs nothing: none of them is named with a
+    # sub-30 s rhythm in a single session, and the five that do have the fast single-session shape
+    # are IP-literal C2 with no name at all.
+    excluded = {"browser_stack": {"rule": "client offered h2 in ALPN", "dropped": 0},
+                "session_rhythm": {"rule": "one connection, named destination, rhythm at or under "
+                                           "30 s: a refresh inside a session, not a check-in",
+                                   "dropped": 0}}
     for row in flow_rows:
         f = row["flow"]
         key = (f.client, f.server, f.sport_srv, row["method"])
@@ -855,6 +867,11 @@ def analyze_capture(
         if "h2" in (row.get("alpn") or []):
             if row["score"].score >= min_score:
                 excluded["browser_stack"]["dropped"] += 1
+            continue
+        if (row["method"] == "single-flow" and row.get("sni")
+                and (row["score"].interval_median or 0) <= 30.0):
+            if row["score"].score >= min_score:
+                excluded["session_rhythm"]["dropped"] += 1
             continue
         beacons.append({
             "client": f.client,
