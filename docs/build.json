@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T11:09:04Z",
+ "built": "2027-01-02T11:13:01Z",
  "built_from": "the published commit",
- "commit": "8709f0ee36edd617bddcefeacee052ffbc5ff8eb",
- "html_sha256": "6765521d1716cddf88a312193fbd43182f70459ef68b3b6aecdfd60bb5e90642",
+ "commit": "fb020daec1bc1ebb14d56e1b4ec4e4dc02f91a25",
+ "html_sha256": "8489dcdfc242b19f8b3cced6a22ba89901e27f2f17564d2939ed6ff8f7540bf8",
  "pages": {
-  "docs/demo/index.html": "6938b1b19fe5de5c290d475cd72ba3e93cf424d54b75e070f6280cb2e753c7ca",
-  "docs/facts.html": "3dc65804923a622e2d1edc3f2db224b3f0b099edc3cacda102fac5653ce6fea5",
-  "docs/index.html": "6765521d1716cddf88a312193fbd43182f70459ef68b3b6aecdfd60bb5e90642"
+  "docs/demo/index.html": "49c41e7920b6a2ab9aadc74350986bcaf64851d301958839b107139c2f04f68d",
+  "docs/facts.html": "cbac0410b3afd1f68d580bf9dc9a95807e351efcbe3780337dfc4e46a872675f",
+  "docs/index.html": "8489dcdfc242b19f8b3cced6a22ba89901e27f2f17564d2939ed6ff8f7540bf8"
  },
- "short": "8709f0e",
- "subject": "Two more real benign captures, and a rule for the shape they exposed"
+ "short": "fb020da",
+ "subject": "Publish the worse false-positive numbers the wider corpus measures"
 }
