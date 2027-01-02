@@ -3,16 +3,16 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f",
+ "engine_commit": "31cc4f1959da72601d0406593b0a98a4310151c8",
  "figures": [
   {
    "name": "Combined precision",
-   "value": "0.846",
+   "value": "0.917",
    "file": "results/eval.json",
    "keys": [
     "combined.precision"
    ],
-   "computed": 0.846,
+   "computed": 0.917,
    "note": "per flagged finding, at beacon 55 / session 50",
    "derivable": true
   },
@@ -92,12 +92,12 @@
   },
   {
    "name": "Held-out F1",
-   "value": "0.917",
+   "value": "0.957",
    "file": "results/eval.json",
    "keys": [
     "combined.f1"
    ],
-   "computed": 0.917,
+   "computed": 0.957,
    "note": "computed by the evaluator from the counts: 2TP/(2TP+FP+FN)",
    "derivable": true,
    "hub_name": "Leave-one-capture-out F1"
@@ -218,12 +218,12 @@
   },
   {
    "name": "Held-out beacon precision",
-   "value": "0.714",
+   "value": "0.833",
    "file": "results/holdout.json",
    "keys": [
     "held_out.beacons.precision"
    ],
-   "computed": 0.714,
+   "computed": 0.833,
    "note": "24 folds, cutoff 55 chosen in every fold",
    "derivable": true
   },

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="240" viewBox="0 0 940 240" role="img" aria-label="BeaconHunter: precision 0.846 and recall 1.000 on held-out captures, 1,477.1 MB through the engine in 31.33 s, 17 of 17 malware captures detected">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="240" viewBox="0 0 940 240" role="img" aria-label="BeaconHunter: precision 0.917 and recall 1.000 on held-out captures, 1,477.1 MB through the engine in 31.33 s, 17 of 17 malware captures detected">
   <rect width="940" height="240" fill="#eef3fb"/>
   <rect x="0" y="0" width="940" height="3" fill="#1d4ed8"/>
   <text x="40" y="58" fill="#0b1a2b" font-size="34" font-weight="700" letter-spacing="-1" font-family="'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif">BeaconHunter</text>
   <text x="40" y="82" fill="#55677e" font-size="13.5" font-family="'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif">C2 beacon, session, DNS-tunnel and JA3 detection over a capture you already have.</text>
   <g font-family="'JetBrains Mono',ui-monospace,Menlo,monospace">
         <rect x="40" y="100" width="276" height="104" fill="#ffffff" stroke="#cfdcee"/>
-    <text x="60" y="152" fill="#0b1a2b" font-size="30" font-weight="700">0.846 / 1.000</text>
+    <text x="60" y="152" fill="#0b1a2b" font-size="30" font-weight="700">0.917 / 1.000</text>
     <text x="60" y="176" fill="#55677e" font-size="11.5" letter-spacing="0.8">PRECISION / RECALL</text>
     <text x="60" y="192" fill="#55677e" font-size="11.5" letter-spacing="0.8">HELD-OUT CAPTURES</text>
     <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.15s" fill="freeze"/>

@@ -30,9 +30,18 @@ class TelemetryGateTests(unittest.TestCase):
         for dropped in self.measured["dropped"]:
             self.assertIn(dropped["asn"], self.measured["telemetry_asns"])
 
-    def test_no_dropped_finding_was_a_labelled_endpoint(self):
-        # This is the whole claim: the gate costs nothing on this corpus.
-        self.assertEqual([d for d in self.measured["dropped"] if d["was_a_labelled_endpoint"]], [])
+    def test_the_dropped_labelled_endpoints_are_the_ones_the_risk_sentence_names(self):
+        # This used to assert the gate cost nothing on this corpus, because no labelled endpoint
+        # sat on a telemetry ASN. The slow-beat rule made one reachable, so the claim is now the
+        # narrower one that still means something: every labelled endpoint the gate would drop is
+        # named in the risk sentence, and the sentence says so rather than calling the cost a
+        # hypothetical.
+        named = sorted(d["server"] for d in self.measured["dropped"] if d["was_a_labelled_endpoint"])
+        for server in named:
+            self.assertIn(server, self.measured["the_risk"],
+                          "the risk sentence has to name every labelled endpoint the rule drops")
+        if not named:
+            self.assertIn("cannot price that risk", self.measured["the_risk"])
 
     def test_the_one_labelled_endpoint_on_a_telemetry_asn_is_known(self):
         # Until 24 December 2026 no labelled endpoint in the corpus was on a

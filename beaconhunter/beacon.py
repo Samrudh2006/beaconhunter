@@ -61,6 +61,15 @@ SLOW_BEAT_MAX_EVENTS = 20
 SLOW_BEAT_MIN_INTERVAL = 60.0
 SLOW_BEAT_MAX_JITTER = 0.05
 SLOW_BEAT_MIN_BYTES_PER_EVENT = 20.0
+# The beat has to actually be on the beat. Jitter is computed over the gaps that land near the
+# median, so two near-median gaps in a series that is otherwise scattered give a jitter of 0.0:
+# the live engine's own irregular fixture - gaps of 3, 400, 12, 900, 60, 7, 1500, 30, 61, 5, 240,
+# 90 seconds - scored 58 under the rule without this clause. A check-in series lands most of its
+# gaps on a multiple of the median; a scan or a retry loop does not. The cost of the clause is
+# stated where the rule is: two unnamed Azure check-ins in the corpus land only half their gaps on
+# the median and are refused, which is a limitation this tool states rather than a flag it cannot
+# justify.
+SLOW_BEAT_MIN_BEAT_COVERAGE = 0.7
 SLOW_BEAT_SCORE = 58.0
 
 BURST_MIN_EVENTS = 4
@@ -221,6 +230,7 @@ def score_events(
         and median >= SLOW_BEAT_MIN_INTERVAL
         and jitter <= SLOW_BEAT_MAX_JITTER
         and benign_evidence < 1.0
+        and beat_fraction >= SLOW_BEAT_MIN_BEAT_COVERAGE
         and sum(sizes or []) >= SLOW_BEAT_MIN_BYTES_PER_EVENT * len(ts)
     )
     if coverage < 0.3:

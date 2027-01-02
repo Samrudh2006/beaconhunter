@@ -27,7 +27,7 @@ technique that leaves no network trace is not a gap in it.
 
 | Technique | Name | Detector | What it measures | Fired on the labelled corpus | Held out |
 | --- | --- | --- | --- | --- | --- |
-| T1071.001 | Application Layer Protocol: Web Protocols | `beacon` | Periodic check-ins on 80/443 scored on interval regularity, gap multiples, jitter and payload consistency. | 10 of 22 labelled endpoint(s) | recall 0.409, precision 0.818 over 25 leave-one-capture-out fold(s) |
+| T1071.001 | Application Layer Protocol: Web Protocols | `beacon` | Periodic check-ins on 80/443 scored on interval regularity, gap multiples, jitter and payload consistency. | 11 of 22 labelled endpoint(s) | recall 0.455, precision 0.833 over 25 leave-one-capture-out fold(s) |
 | T1071.001 | Application Layer Protocol: Web Protocols | `session` | Sustained sessions scored on non-TLS payload on 443, TLS without SNI, IP-literal addressing, byte direction and destination rarity. | 18 of 22 labelled endpoint(s) | recall 0.818, precision 1.000 over 25 leave-one-capture-out fold(s) |
 | T1071.004 | Application Layer Protocol: DNS | `dnstunnel` | Per-domain query bursts scored on unique-name count, subdomain length, entropy, TXT share, response bytes and query rate. | 1 of 1 DNS-tunnel capture(s) | - |
 | T1571 | Non-Standard Port | `session` | A destination port outside the common set adds 15 points; it is one component of the session score, not a finding of its own. | component of `session`; not reported separately | recall 0.818, precision 1.000 over 25 leave-one-capture-out fold(s) |
@@ -58,8 +58,8 @@ technique that leaves no network trace is not a gap in it.
 | Fact | Value |
 | --- | --- |
 | Labelled endpoints scored | 22 |
-| Malware captures detected | 16 of 17 |
-| Endpoints a beacon fired on | 10 |
+| Malware captures detected | 17 of 17 |
+| Endpoints a beacon fired on | 11 |
 | Endpoints a session fired on | 18 |
 | DNS-tunnel captures | 1 of 1 |
 

@@ -10,22 +10,6 @@
   },
   "dropped": [
     {
-      "capture": "mta-2026-05-22-netsupport",
-      "server": "104.208.203.90",
-      "score": 58.0,
-      "asn": 8075,
-      "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation",
-      "was_a_labelled_endpoint": false
-    },
-    {
-      "capture": "mta-2026-11-12-cncmachinerms",
-      "server": "104.208.203.88",
-      "score": 58.0,
-      "asn": 8075,
-      "org": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation",
-      "was_a_labelled_endpoint": false
-    },
-    {
       "capture": "mta-2024-06-17-matanbuchus",
       "server": "34.130.217.52",
       "score": 58.0,
@@ -125,7 +109,7 @@
     396982
   ],
   "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts telemetry destinations rather than dropping them",
-  "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk.",
+  "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule, and this corpus now prices that: 34.130.217.52 is a labelled endpoint on a telemetry ASN and the rule drops it",
   "discount_analysis": {
     "benign_discount_shipped": 0.55,
     "rows": [
@@ -148,14 +132,14 @@
         "server": "104.208.203.88",
         "sni": null,
         "cutoff": 50,
-        "raw_evidence": 49.7,
+        "raw_evidence": 83.4,
         "benign_evidence": 0.85,
         "applied_factor": 0.532,
-        "score": 58.0,
-        "crosses_cutoff": true,
-        "factor_needed_to_clear": 1.005,
-        "discount_needed": -0.006,
-        "note": "the discount applied and was not strong enough"
+        "score": 44.4,
+        "crosses_cutoff": false,
+        "factor_needed_to_clear": 0.599,
+        "discount_needed": 0.471,
+        "note": "the discount puts it under the cutoff it used to cross (44.4 against 50), so this finding is no longer a false positive"
       },
       {
         "capture": "mta-2026-11-16-netsupport",
@@ -172,10 +156,10 @@
         "note": "the discount puts it under the cutoff it used to cross (28.1 against 50), so this finding is no longer a false positive"
       }
     ],
-    "findings_that_still_cross": 1,
-    "discount_that_would_clear_the_periodic_ones": -0.006,
-    "finding": "1 of the 3 findings still cross their cutoff with the discount applied, so for a genuinely periodic telemetry beacon the discount is too weak; the weakest of them would need -0.006 instead of the shipped 0.55",
+    "findings_that_still_cross": 0,
+    "discount_that_would_clear_the_periodic_ones": null,
+    "finding": "none of the 3 findings crosses its cutoff with the discount applied",
     "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts telemetry destinations rather than dropping them",
-    "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is why the rule looks free here and is still not shipped"
+    "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk."
   }
 }

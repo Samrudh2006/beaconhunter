@@ -10,9 +10,9 @@
   "cutoff": 55.0
  },
  "candidates_matching_the_shape": 7,
- "would_be_flagged": 1,
+ "would_be_flagged": 3,
  "labelled_c2_lifted": 0,
- "unlabelled_in_malware_captures": 1,
+ "unlabelled_in_malware_captures": 3,
  "in_benign_captures": 0,
  "fires": [
   {
@@ -76,28 +76,28 @@
    "kind": "malware",
    "server": "104.208.203.90",
    "port": 443,
-   "score_now": 58.0,
+   "score_now": 37.5,
    "events": 11,
    "interval_median": 118.76,
    "jitter_pct": 0.0,
    "bytes_per_event": 132.9,
    "benign_evidence": 0.85,
    "labelled_c2": false,
-   "would_be_flagged": false
+   "would_be_flagged": true
   },
   {
    "capture": "mta-2026-11-12-cncmachinerms",
    "kind": "malware",
    "server": "104.208.203.88",
    "port": 443,
-   "score_now": 58.0,
-   "events": 10,
-   "interval_median": 106.1,
+   "score_now": 44.4,
+   "events": 14,
+   "interval_median": 245.07,
    "jitter_pct": 0.0,
-   "bytes_per_event": 125.9,
+   "bytes_per_event": 107.4,
    "benign_evidence": 0.85,
    "labelled_c2": false,
-   "would_be_flagged": false
+   "would_be_flagged": true
   },
   {
    "capture": "mta-2026-11-16-netsupport",

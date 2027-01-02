@@ -191,11 +191,19 @@
     "dns_detected": 1
    },
    "published": "docs/facts.html, README.md, docs/index.html, docs/FALSE-POSITIVES.md"
+  },
+  {
+   "after": {
+    "beacon_precision": 0.846,
+    "beacon_recall": 0.455
+   },
+   "published": "README's per-detector row and docs/facts.html, re-measured after the slow-beat rule closed the corpus's last miss",
+   "why": "the beacon detector now finds one more labelled endpoint and scores two fewer false positives on the 25-capture corpus"
   }
  ],
  "minimum": {
-  "beacon_precision": 0.833,
-  "beacon_recall": 0.409,
+  "beacon_precision": 0.846,
+  "beacon_recall": 0.455,
   "session_precision": 1.0,
   "session_recall": 0.818,
   "dns_detected": 1

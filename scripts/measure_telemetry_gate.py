@@ -114,9 +114,28 @@ def measure() -> dict:
         "telemetry_asns": sorted(asnmod.TELEMETRY_ASNS),
         "not_shipped": "this is a measurement of a rule, not a detector change; the engine discounts "
                        "telemetry destinations rather than dropping them",
-        "the_risk": "a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint "
-                    "in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price that risk.",
+        # The sentence used to say no labelled endpoint was on a telemetry ASN. The slow-beat rule
+        # made one reachable - the Matanbuchus C2 on Google Cloud - so the corpus can now price the
+        # risk, and the price is stated rather than left as a hypothetical.
+        "the_risk": _risk_sentence(dropped),
     }
+
+
+def _risk_sentence(dropped) -> str:
+    """The price of the rule, read off the measurement rather than asserted.
+
+    A hypothetical risk and a measured one read differently, and the sentence has to say which
+    it is: after the slow-beat rule the corpus holds a labelled C2 on a telemetry ASN, so the
+    rule's cost is one labelled endpoint rather than something the corpus cannot price.
+    """
+    named = [d["server"] for d in (dropped or []) if d.get("was_a_labelled_endpoint")]
+    if named:
+        return ("a real C2 hosted on a hyperscaler would be dropped by this rule, and this corpus "
+                "now prices that: %s is a labelled endpoint on a telemetry ASN and the rule drops it"
+                % ", ".join(sorted(named)))
+    return ("a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled endpoint "
+            "in this corpus is on a telemetry ASN, which is exactly why the corpus cannot price "
+            "that risk.")
 
 
 def discount_analysis() -> dict:
@@ -194,9 +213,7 @@ def discount_analysis() -> dict:
         "finding": finding_text,
         "not_shipped": "this is a measurement of a rule, not a detector change; the engine "
                        "discounts telemetry destinations rather than dropping them",
-        "the_risk": ("a real C2 hosted on a hyperscaler would be dropped by this rule. No labelled "
-                     "endpoint in this corpus is on a telemetry ASN, which is why the rule looks "
-                     "free here and is still not shipped"),
+        "the_risk": _risk_sentence(None),
     }
 
 

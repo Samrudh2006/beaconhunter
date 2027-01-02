@@ -29,6 +29,20 @@
    "bytes_per_check_in": 73955.0
   },
   {
+   "capture": "mta-2024-06-17-matanbuchus",
+   "server": "34.130.217.52",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 396982,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 9,
+   "events": 9,
+   "bytes_per_check_in": 1200840.4444444445
+  },
+  {
    "capture": "mta-2026-01-29-njrat",
    "server": "104.248.130.195",
    "port": 10042,
@@ -177,7 +191,7 @@
  "peeringdb": {
   "classes": {
    "": {
-    "tp": 5,
+    "tp": 6,
     "fp": 0
    },
    "Content": {
@@ -196,19 +210,20 @@
  },
  "signals": {
   "tp": {
-   "findings": 10,
+   "findings": 11,
    "named": 1,
    "fingerprint": 2,
    "connections": {
     "1": 7,
     "6": 1,
+    "9": 1,
     "12": 1,
     "97": 1
    },
    "bytes_per_check_in": {
     "min": 4.742268041237113,
-    "median": 266.125,
-    "max": 9539.934640522875
+    "median": 286.5,
+    "max": 1200840.4444444445
    }
   },
   "fp": {
@@ -234,6 +249,6 @@
  },
  "counts": {
   "fp": 2,
-  "tp": 10
+  "tp": 11
  }
 }

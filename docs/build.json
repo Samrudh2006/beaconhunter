@@ -2,11 +2,11 @@
  "built": "2027-01-02T00:42:30Z",
  "built_from": "the published commit",
  "commit": "b4d1205c44b06c69f8a52858a2c7a18e9833e2ee",
- "html_sha256": "dad575730856a0441f889c8b9ab730af6cfeb82a1e11c96ca62be14bcac99100",
+ "html_sha256": "839257a4f758d31b47fbf7a2a75ec561f220d5e303d36304ba3849839df92053",
  "pages": {
-  "docs/demo/index.html": "0fbeb37f8580f83ea7a464973b3c9fef1fb36807147fe14a001ab98d7607f57e",
-  "docs/facts.html": "f267325bff9b308eadf0317d0befec7807240d9d8554ea9a1034cbb013c954e3",
-  "docs/index.html": "dad575730856a0441f889c8b9ab730af6cfeb82a1e11c96ca62be14bcac99100"
+  "docs/demo/index.html": "98945b2f79021d40a6bf2a2966034362a0ae2b4fe100ec2cf821e63292837254",
+  "docs/facts.html": "1f0e3b184eaa1a1530d771709dc8db636a1b7169cf609872e2f290e36a63e336",
+  "docs/index.html": "839257a4f758d31b47fbf7a2a75ec561f220d5e303d36304ba3849839df92053"
  },
  "short": "b4d1205",
  "subject": "declared: the annotation record re-measured on the slow-beat engine"
