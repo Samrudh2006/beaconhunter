@@ -583,10 +583,16 @@ def _history_cases_in(tree: str, guards: dict, problems: list, head_before: str,
             for mutation in mutations:
                 if mutation[0] == "trailer":
                     message += "\n\n" + mutation[1]
-            subprocess.run(["git", "-C", tree, "-c", "user.name=%s" % (who[0] if who else "mutation"),
-                            "-c", "user.email=%s" % (who[1] if len(who) > 1 else "mutation@example.invalid"),
-                            "commit", "-q", "-a", "--allow-empty", "-m", message],
-                           capture_output=True, text=True)
+            # A fault that lives in the index cannot survive this commit: `git commit -a` restages
+            # every modified path from the worktree, which is exactly the bytes the fault withholds.
+            # Measured on 2027-01-02 - the index_stale case passed with the fault planted, because
+            # the scaffolding commit had already erased it.
+            if not any(m[0] == "index_stale" for m in mutations):
+                subprocess.run(["git", "-C", tree,
+                                "-c", "user.name=%s" % (who[0] if who else "mutation"),
+                                "-c", "user.email=%s" % (who[1] if len(who) > 1 else "mutation@example.invalid"),
+                                "commit", "-q", "-a", "--allow-empty", "-m", message],
+                               capture_output=True, text=True)
             broken = run(guard, guards[guard], tree)
         finally:
             for mutation in mutations:
