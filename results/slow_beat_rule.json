@@ -1,18 +1,23 @@
 {
  "measured_on": "25 committed captures",
  "rule": {
+  "derived_from": [
+   "beaconhunter.beacon",
+   "beaconhunter.analyze.FLAG_THRESHOLD"
+  ],
   "min_events": 8,
   "max_events": 20,
   "min_interval_s": 60.0,
-  "max_jitter_pct": 1.0,
+  "max_jitter_pct": 5.0,
+  "min_beat_coverage": 0.7,
   "min_bytes_per_event": 20.0,
   "floor": 58.0,
   "cutoff": 55.0
  },
- "candidates_matching_the_shape": 7,
- "would_be_flagged": 3,
+ "candidates_matching_the_shape": 5,
+ "would_be_flagged": 1,
  "labelled_c2_lifted": 0,
- "unlabelled_in_malware_captures": 3,
+ "unlabelled_in_malware_captures": 1,
  "in_benign_captures": 0,
  "fires": [
   {
@@ -24,6 +29,7 @@
    "events": 15,
    "interval_median": 130.67,
    "jitter_pct": 0.0,
+   "beat_coverage": 0.857,
    "bytes_per_event": 108.2,
    "benign_evidence": 0.0,
    "labelled_c2": false,
@@ -38,6 +44,7 @@
    "events": 10,
    "interval_median": 180.02,
    "jitter_pct": 0.0,
+   "beat_coverage": 1.0,
    "bytes_per_event": 73955.0,
    "benign_evidence": 0.0,
    "labelled_c2": false,
@@ -52,6 +59,7 @@
    "events": 9,
    "interval_median": 183.98,
    "jitter_pct": 0.1,
+   "beat_coverage": 1.0,
    "bytes_per_event": 1200840.4,
    "benign_evidence": 0.85,
    "labelled_c2": true,
@@ -66,24 +74,11 @@
    "events": 12,
    "interval_median": 85.86,
    "jitter_pct": 0.7,
+   "beat_coverage": 1.0,
    "bytes_per_event": 25.0,
    "benign_evidence": 0.0,
    "labelled_c2": true,
    "would_be_flagged": false
-  },
-  {
-   "capture": "mta-2026-05-22-netsupport",
-   "kind": "malware",
-   "server": "104.208.203.90",
-   "port": 443,
-   "score_now": 37.5,
-   "events": 11,
-   "interval_median": 118.76,
-   "jitter_pct": 0.0,
-   "bytes_per_event": 132.9,
-   "benign_evidence": 0.85,
-   "labelled_c2": false,
-   "would_be_flagged": true
   },
   {
    "capture": "mta-2026-11-12-cncmachinerms",
@@ -94,22 +89,9 @@
    "events": 14,
    "interval_median": 245.07,
    "jitter_pct": 0.0,
+   "beat_coverage": 0.846,
    "bytes_per_event": 107.4,
    "benign_evidence": 0.85,
-   "labelled_c2": false,
-   "would_be_flagged": true
-  },
-  {
-   "capture": "mta-2026-11-16-netsupport",
-   "kind": "malware",
-   "server": "52.123.128.14",
-   "port": 443,
-   "score_now": 28.1,
-   "events": 15,
-   "interval_median": 300.32,
-   "jitter_pct": 0.0,
-   "bytes_per_event": 349.5,
-   "benign_evidence": 1.0,
    "labelled_c2": false,
    "would_be_flagged": true
   }

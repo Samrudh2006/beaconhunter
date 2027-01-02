@@ -17,6 +17,14 @@ describes is the owner's to accept, because it moves the headline precision.
     python3 scripts/measure_slow_beat.py --write
     python3 scripts/measure_slow_beat.py --check
 
+The shape is not stated here. It is imported from beaconhunter.beacon and the cutoff
+from beaconhunter.analyze, because this script used to carry its own copy - jitter at or
+under 1% and no beat-coverage clause - and that copy described a rule the engine never ran:
+the shipped floor is 5% jitter and a coverage floor of 0.7. The record it wrote therefore
+reported a trade for a rule that did not exist, and nothing compared the two. Deriving the
+shape means the record cannot describe a different rule than the one the engine applies, and
+`--check` compares the stored record against this same derivation.
+
 The candidates are read from the committed per-capture results, so this reads the
 same archive the held-out replay reads, and it needs no capture files.
 """
@@ -30,15 +38,23 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
-# The shape, stated once. A rule that shipped would read these same numbers.
-MIN_EVENTS = 8
-MAX_EVENTS = 20
-MIN_INTERVAL = 60.0
-MAX_JITTER_PCT = 1.0
-MIN_BYTES_PER_EVENT = 20.0
-FLOOR = 58.0
-CUTOFF = 55.0
+from beaconhunter.analyze import FLAG_THRESHOLD as CUTOFF  # noqa: E402
+from beaconhunter.beacon import (  # noqa: E402
+    SLOW_BEAT_MAX_EVENTS as MAX_EVENTS,
+    SLOW_BEAT_MAX_JITTER,
+    SLOW_BEAT_MIN_BEAT_COVERAGE as MIN_BEAT_COVERAGE,
+    SLOW_BEAT_MIN_BYTES_PER_EVENT as MIN_BYTES_PER_EVENT,
+    SLOW_BEAT_MIN_EVENTS as MIN_EVENTS,
+    SLOW_BEAT_MIN_INTERVAL as MIN_INTERVAL,
+    SLOW_BEAT_SCORE as FLOOR,
+)
+
+# The engine states jitter as a fraction of the interval; a per-capture record states it as a
+# percentage, which is the form an analyst reads. One conversion, here, so the comparison is
+# between the same two numbers.
+MAX_JITTER_PCT = 100.0 * SLOW_BEAT_MAX_JITTER
 
 OUT = os.path.join(ROOT, "results", "slow_beat_rule.json")
 
@@ -61,10 +77,18 @@ def sweep() -> dict:
         for row in capture.get("beacons") or []:
             events = row.get("events") or 0
             jitter = row.get("jitter_pct")
+            coverage = row.get("beat_coverage")
             median = row.get("interval_median") or 0.0
             if not (MIN_EVENTS <= events <= MAX_EVENTS):
                 continue
             if median < MIN_INTERVAL or jitter is None or jitter > MAX_JITTER_PCT:
+                continue
+            # The coverage clause is the one the old copy did not have: a series that lands most
+            # of its gaps on a multiple of the median is on the beat, and one that lands half of
+            # them is a scan or a retry loop whatever its jitter says.
+            if coverage is None or coverage < MIN_BEAT_COVERAGE:
+                continue
+            if (row.get("benign_evidence") or 0.0) >= 1.0:
                 continue
             per_event = (row.get("bytes") or 0) / max(1, events)
             if per_event < MIN_BYTES_PER_EVENT:
@@ -80,6 +104,7 @@ def sweep() -> dict:
                 "events": events,
                 "interval_median": median,
                 "jitter_pct": jitter,
+                "beat_coverage": coverage,
                 "bytes_per_event": round(per_event, 1),
                 "benign_evidence": row.get("benign_evidence"),
                 "labelled_c2": is_c2,
@@ -90,8 +115,12 @@ def sweep() -> dict:
         "measured_on": "%d committed captures" % len(
             glob.glob(os.path.join(ROOT, "results", "captures", "*.json"))),
         "rule": {
+            # Imported from the engine, so a reader comparing this block with
+            # beaconhunter/beacon.py is comparing the record with the code that scored the corpus.
+            "derived_from": ["beaconhunter.beacon", "beaconhunter.analyze.FLAG_THRESHOLD"],
             "min_events": MIN_EVENTS, "max_events": MAX_EVENTS,
             "min_interval_s": MIN_INTERVAL, "max_jitter_pct": MAX_JITTER_PCT,
+            "min_beat_coverage": MIN_BEAT_COVERAGE,
             "min_bytes_per_event": MIN_BYTES_PER_EVENT, "floor": FLOOR,
             "cutoff": CUTOFF,
         },

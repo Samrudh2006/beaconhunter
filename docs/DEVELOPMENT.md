@@ -1686,27 +1686,37 @@ header was fixed and the test failed - a test that demanded the wrong
 computation does not merely miss the defect, it makes the defect permanent,
 because the fix no longer passes. It now asserts against `combined.precision`.
 
-## The slow beat: measured, and not shipped
+## The slow beat
 
-The corpus's only false negative is a shape the beacon detector has no floor for. The
+The corpus's last false negative was a shape the beacon detector had no floor for. The
 Matanbuchus endpoint 34.130.217.52 checks in nine times at a median gap of 184 s with a
-0.1% jitter, carries about 1.2 MB per check-in, and scores 36.2 against a cutoff of 55.
+0.1% jitter, carries about 1.2 MB per check-in, and scored 36.2 against a cutoff of 55.
 The volume term cannot reward nine beats, and the burst shape cannot see them because its
 intervals are minutes rather than seconds.
 
-`scripts/measure_slow_beat.py` sweeps every committed capture for that shape - eight to
-twenty check-ins, at least 60 s apart, jitter at or under 1%, at least 20 bytes per event -
-and records what a floor of 58 would do. On the 25 captures: seven candidates match the
-shape, four would be flagged, and those four are the labelled Matanbuchus endpoint plus
-three unlabelled addresses in malware captures. None is in a benign capture, because every
-benign candidate with this timing is a single-packet UDP probe carrying a dozen bytes.
+The floor ships, and its shape is stated once, in `beaconhunter/beacon.py`: eight to twenty
+check-ins, a median gap of at least 60 s, jitter at or under 5% of the interval, at least
+70% of gaps landing on a multiple of the median, at least 20 bytes of client payload per
+event, and a destination the telemetry discount has not named in full. A series that fits
+all of that scores the 58-point floor rather than the weighted sum.
 
-It is not shipped, and the reason is the price rather than the mechanism. Lifting those
-four takes the corpus from 21 true positives and 1 miss to 22 and none, which is recall
-1.000; it also takes the ambiguous count from 2 to 4, and the published precision from
-0.913 to 0.846, because a flag on an unlabelled address counts as false however plausible
-the address is. That is a product decision about what this tool is for - every labelled
-endpoint found, or the higher precision - and it belongs to the owner, not to a passing
-commit. `results/slow_beat_rule.json` holds the sweep so the decision can be made against
-measured numbers rather than an argument.
+`scripts/measure_slow_beat.py` sweeps every committed capture for that shape and records
+what the floor does. It derives the shape from the engine rather than restating it, and that
+is a fix rather than a style: the copy it used to carry said jitter at or under 1% and had
+no coverage clause, so the record it wrote described a rule the engine never ran - a
+measurement of one rule, published beside the other. On the 25 captures the sweep now reads
+five candidates, and exactly one of them sits below the cutoff today: 104.208.203.88 in the
+2026-11-12 CNCmachineRMS capture, an unlabelled Azure address checking in fourteen times at
+a 245 s median. So the whole cost of the floor on this corpus is one unlabelled flag, and it
+is already counted among the ambiguous ones. None of the five is in a benign capture,
+because every benign candidate with this timing is a single-packet UDP probe carrying a
+dozen bytes.
+
+What the floor bought is the labelled endpoint: 34.130.217.52 now scores 58.0 where it
+scored 36.2, so the beacon path flags it on its own rather than leaving it to the session
+detector. The limitation is stated where the rule is, not here: two unnamed Azure check-ins
+in other malware captures land only half their gaps on the median and are refused by the
+coverage clause, because a series that is not on the beat is a scan or a retry loop whatever
+its jitter says. `results/slow_beat_rule.json` holds the sweep, with its rule block marked
+as derived from the engine so a reader can compare it with the code that scored the corpus.
 
