@@ -2,11 +2,11 @@
  "built": "2027-01-02T00:33:03Z",
  "built_from": "the published commit",
  "commit": "93e8618b568ab605d4ce4a441bd5f14cde42382e",
- "html_sha256": "7459ececb972b46e492ea6c0e35e6be30f464969af770a98d80c3e420725ab69",
+ "html_sha256": "1b86be456553ae3f9f25bd5174fc1f5d3206a8d516bf36d66daee309ce1c4097",
  "pages": {
-  "docs/demo/index.html": "7295afc6d6c211c1b4835e826334f18d3985b74b2df7c77ff501601265a12815",
-  "docs/facts.html": "99e89605021b70c9ab9092973a0f6f68758d6e8a42bf73c28e6e443c02e1e459",
-  "docs/index.html": "7459ececb972b46e492ea6c0e35e6be30f464969af770a98d80c3e420725ab69"
+  "docs/demo/index.html": "149b6341fab2764bbbab9fe550842ad4d532fea59cfb2dbb65b908a4a041b16c",
+  "docs/facts.html": "0f0e64de514ef8953fe5dfd95caa62e893e8174b27cfb8b4a0c4d2fa8b63cce5",
+  "docs/index.html": "1b86be456553ae3f9f25bd5174fc1f5d3206a8d516bf36d66daee309ce1c4097"
  },
  "short": "93e8618",
  "subject": "telemetry gate: re-measured on the engine that carries the slow-beat rule"

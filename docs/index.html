@@ -281,7 +281,7 @@ section.stats{display:flex;flex-wrap:wrap}
 .hero-axis{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1}
 .hero-cut{stroke:var(--line2);stroke-dasharray:3 4}
 .hero-cut-label{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1;text-anchor:end}
-</style><meta name="beaconhunter-data" content="res-d93006f7da39">
+</style><meta name="beaconhunter-data" content="res-d05781fe14fa">
 <meta name="build" content="93e8618b568ab605d4ce4a441bd5f14cde42382e">
 </head>
 <body>
@@ -521,11 +521,11 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.913</b> and recall <b>0.955</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.846</b> and recall <b>1.000</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
   1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>13ccc4635546e2a4</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>f737f3595a7edf12</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 

@@ -9,8 +9,8 @@
    "  1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)"
   ]
  },
- "combined_precision": 0.913,
- "combined_recall": 0.955,
+ "combined_precision": 0.846,
+ "combined_recall": 1.0,
  "corpus": {
   "captures": [
    {
@@ -175,12 +175,12 @@
  },
  "findings_annotated": 180,
  "flagged_after": {
-  "beacons": 12,
+  "beacons": 15,
   "dns": 3,
   "sessions": 18
  },
  "flagged_before": {
-  "beacons": 12,
+  "beacons": 15,
   "dns": 3,
   "sessions": 18
  },
@@ -189,11 +189,11 @@
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
  "printed": [
   "25 captures, 180 findings annotated, 25 with identical counts, 0 with a changed ranking",
-  "flagged before {'beacons': 12, 'sessions': 18, 'dns': 3}, after {'beacons': 12, 'sessions': 18, 'dns': 3}",
-  "combined precision 0.913, recall 0.955 (results/eval.json)",
+  "flagged before {'beacons': 15, 'sessions': 18, 'dns': 3}, after {'beacons': 15, 'sessions': 18, 'dns': 3}",
+  "combined precision 0.846, recall 1.000 (results/eval.json)",
   "export: {\"sigma_rule_unchanged_apart_from_the_note\": true, \"sigma_carries_declaration\": true, \"stix_pattern_unchanged\": true, \"stix_carries_declaration\": true}"
  ],
  "ranking_changes": 0,
  "runs": 2,
- "sha256": "13ccc4635546e2a42e7febb2d124930ec588960c810af30d25778e3f0b45cc0f"
+ "sha256": "f737f3595a7edf1267b6b56a9030a0f32c7666dec42a8f1abbb4255395970f78"
 }
