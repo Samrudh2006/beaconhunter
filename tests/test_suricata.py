@@ -2,10 +2,12 @@
 
 import json
 import os
-import tempfile
 import unittest
 
 from beaconhunter import suricata
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 EVE = "\n".join(json.dumps(event) for event in [
     # an alert on SMB: the packet path has no SMB parser, so it could never
@@ -47,7 +49,7 @@ class SuricataAlertTests(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp, ignore_errors=True))
 
     def test_alerts_skips_non_alert_events(self):

@@ -11,7 +11,6 @@ import hashlib
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +18,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import build_static  # noqa: E402
 import check_declared_console  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 PAGES = ("docs/index.html", "docs/facts.html", "docs/demo/index.html")
 
@@ -36,7 +37,7 @@ def digests():
 class BuildInPlaceTest(unittest.TestCase):
     def test_a_build_for_a_guard_leaves_the_published_pages_alone(self):
         before = digests()
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             check_declared_console.build_demo(folder)
         finally:
@@ -44,7 +45,7 @@ class BuildInPlaceTest(unittest.TestCase):
         self.assertEqual(digests(), before)
 
     def test_the_flag_goes_back_to_publishing_after_the_build(self):
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             check_declared_console.build_demo(folder)
         finally:

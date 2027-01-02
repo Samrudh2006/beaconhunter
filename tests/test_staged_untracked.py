@@ -14,7 +14,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -23,11 +22,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_staged  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class UntrackedTest(unittest.TestCase):
     def setUp(self):
-        self.repo = tempfile.mkdtemp()
+        self.repo = mkcase()
         self.git("init", "-q")
         self.write("README.md", "hello\n")
         self.git("add", "README.md")
@@ -86,7 +87,7 @@ class CrlfCheckoutTest(unittest.TestCase):
     """
 
     def setUp(self):
-        self.repo = tempfile.mkdtemp()
+        self.repo = mkcase()
         self.git("init", "-q")
         self.git("config", "core.autocrlf", "true")
         self.write("notes.txt", "alpha\nbeta\n")

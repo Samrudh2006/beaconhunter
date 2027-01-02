@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import os
-import tempfile
 import unittest
 
 from beaconhunter import ticket
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 FINDING = {"sensor": "cap1", "client": "10.1.22.101", "server": "109.172.91.23",
            "server_port": 443, "score": 55.0, "threshold": 55.0, "method": "beacon",
@@ -55,7 +57,7 @@ class TicketTests(unittest.TestCase):
 
     def test_writing_both_formats_produces_readable_files(self):
         row = ticket.ticket_from_finding(FINDING)
-        stem = os.path.join(tempfile.mkdtemp(prefix="bh-ticket-"), "ticket")
+        stem = os.path.join(mkcase(prefix="bh-ticket-"), "ticket")
         written = ticket.write_ticket(row, stem, fmt="both")
         self.assertEqual(len(written), 2)
         with open(stem + ".json") as fh:

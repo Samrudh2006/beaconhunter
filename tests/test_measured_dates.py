@@ -9,13 +9,14 @@ import json
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_measured_dates  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class MeasuredDatesTest(unittest.TestCase):
@@ -40,7 +41,7 @@ class MeasuredDatesTest(unittest.TestCase):
         self.assertEqual(check_measured_dates.problems(folder), [])
 
     def make(self, files, caption_date):
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         self.addCleanup(shutil.rmtree, folder, True)
         os.makedirs(os.path.join(folder, "results"))
         os.makedirs(os.path.join(folder, "docs"))

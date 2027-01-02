@@ -108,3 +108,13 @@ Every page in the fleet now carries a build line and only some of them are exerc
 stub, so the rule is: **a script that cannot survive a stub can silently delete the build line.**
 Guard the browser API calls, or wrap the script; the page must degrade to its static content
 rather than to a missing claim about itself.
+
+## A long test night that dies with "Too many links"
+
+A test run that fails with `cannot create directory '/tmp/...': Too many links`, or any `mkdtemp`
+error in that shape, is /tmp exhaustion and not the change under test: enough directories were
+created and never removed that the next command cannot start at all. The suite avoids it by making
+one temporary root per run (`tests/temp_root.py`, `_RUN_ROOT`) and one numbered directory per case
+under it, removed once when the process exits - so a case that calls `tempfile.mkdtemp()` directly
+is the thing to fix, not the machine. Measured on 2 Jan: 776 tests in four batches leave one
+`tmp*.json` behind and nothing from the cases.

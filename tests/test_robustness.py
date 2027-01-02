@@ -15,6 +15,9 @@ import tempfile
 import unittest
 
 from beaconhunter import analyze, pcap
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 LINKTYPE_ETHERNET = 1
 
@@ -63,7 +66,7 @@ def write_pcapng(packets, linktype=LINKTYPE_ETHERNET, extra_blocks=()) -> bytes:
 
 class RobustnessTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="bh-robust-")
+        self.tmp = mkcase(prefix="bh-robust-")
 
     def write(self, name: str, data: bytes) -> str:
         path = os.path.join(self.tmp, name)

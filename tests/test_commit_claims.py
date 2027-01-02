@@ -9,13 +9,14 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_commit_claims  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 def full_repo(folder):
@@ -40,7 +41,7 @@ class CommitClaimsTest(unittest.TestCase):
         # test asserting it is "missing" was asserting a property of the refs, not of the
         # guard. This one is not an object at all, which is the fault the verdict is about.
         # Decided in a full repository, because a shallow clone can only say "unseen".
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             repo = full_repo(folder)
             candidate = None
@@ -60,7 +61,7 @@ class CommitClaimsTest(unittest.TestCase):
         # A citation 52 commits back in a clone fetched 50 deep is a true citation, not a
         # missing object. Proved against a real shallow clone rather than a mock: two commits,
         # cloned one deep, and the parent commit is outside what the clone carries.
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             origin = os.path.join(folder, "origin")
             os.makedirs(origin)
@@ -89,7 +90,7 @@ class CommitClaimsTest(unittest.TestCase):
         self.assertEqual(verdict, "ok")
 
     def test_a_page_naming_a_dead_commit_is_refused(self):
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             os.makedirs(os.path.join(folder, "docs"))
             with open(os.path.join(folder, "docs", "facts.html"), "w", encoding="utf-8") as fh:
@@ -103,7 +104,7 @@ class CommitClaimsTest(unittest.TestCase):
     def test_a_foreign_commit_is_not_a_claim_about_this_repository(self):
         for sha, reason in check_commit_claims.FOREIGN.items():
             self.assertTrue(reason)
-            folder = tempfile.mkdtemp()
+            folder = mkcase()
             try:
                 repo = full_repo(folder)
                 self.assertEqual(check_commit_claims.resolve(sha, repo)[0], "missing")

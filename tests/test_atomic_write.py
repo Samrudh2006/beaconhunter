@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import atomic_io  # noqa: E402
 import check_page_complete  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 # A child that writes `text` the plain way, pausing between the truncate and the fill so a
 # parent can kill it in the window. That window is the whole point: open(path, "w") empties
@@ -139,7 +141,7 @@ class AtomicWriteTest(unittest.TestCase):
 
 class PageCompleteTest(unittest.TestCase):
     def root_with(self, page_bytes, writer_source="import atomic_io\natomic_io.write_text(p, t)\n"):
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         os.makedirs(os.path.join(folder, "docs"))
         with open(os.path.join(folder, "docs", "index.html"), "wb") as handle:
             handle.write(page_bytes)

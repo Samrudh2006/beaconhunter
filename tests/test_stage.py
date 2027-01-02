@@ -11,13 +11,14 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import stage  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 def git(*args, cwd):
@@ -26,7 +27,7 @@ def git(*args, cwd):
 
 class StageRefreshTest(unittest.TestCase):
     def setUp(self):
-        self.folder = tempfile.mkdtemp()
+        self.folder = mkcase()
         git("init", "-q", cwd=self.folder)
         git("config", "user.email", "a@b.c", cwd=self.folder)
         git("config", "user.name", "T", cwd=self.folder)

@@ -13,9 +13,10 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 GUARD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                      "scripts", "check_worktree_matches_index.py")
@@ -36,7 +37,7 @@ class CrlfBlob(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.repo = os.path.join(self.tmp, "repo")
         os.makedirs(os.path.join(self.repo, "scripts"))
         shutil.copy(GUARD, os.path.join(self.repo, "scripts", "guard.py"))
@@ -84,7 +85,7 @@ class AssumeUnchanged(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.repo = os.path.join(self.tmp, "repo")
         os.makedirs(os.path.join(self.repo, "scripts"))
         shutil.copy(GUARD, os.path.join(self.repo, "scripts", "guard.py"))
@@ -118,7 +119,7 @@ class AssumeUnchanged(unittest.TestCase):
 
 class CrlfCheckout(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.repo = os.path.join(self.tmp, "repo")
         os.makedirs(os.path.join(self.repo, "scripts"))
         shutil.copy(GUARD, os.path.join(self.repo, "scripts", "guard.py"))
@@ -166,7 +167,7 @@ class CrlfCheckout(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("guard_under_test", GUARD)
         guard = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(guard)
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             os.makedirs(os.path.join(folder, "data"))
             binary = os.path.join(folder, "data", "capture.bin")
@@ -192,7 +193,7 @@ class CrlfCheckout(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("guard_under_test_text", GUARD)
         guard = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(guard)
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             os.makedirs(os.path.join(folder, "data"))
             with open(os.path.join(folder, "data", "sample.csv"), "wb") as fh:

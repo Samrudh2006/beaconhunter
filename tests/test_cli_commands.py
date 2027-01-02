@@ -17,7 +17,6 @@ import json
 import os
 import shutil
 import sys
-import tempfile
 import time
 import unittest
 
@@ -25,6 +24,8 @@ from beaconhunter import cli
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import make_sample  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 def run(argv: list) -> tuple:
@@ -60,7 +61,7 @@ def analysis_payload() -> dict:
 
 class CaseCommandTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="bh-cli-")
+        self.dir = mkcase(prefix="bh-cli-")
         self.store = os.path.join(self.dir, "cases.json")
         self.analysis = os.path.join(self.dir, "analysis.json")
         with open(self.analysis, "w") as fh:
@@ -126,7 +127,7 @@ class CaseCommandTests(unittest.TestCase):
 
 class ExportCommandTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="bh-cli-export-")
+        self.dir = mkcase(prefix="bh-cli-export-")
         self.analysis = os.path.join(self.dir, "analysis.json")
         with open(self.analysis, "w") as fh:
             json.dump(analysis_payload(), fh)
@@ -152,7 +153,7 @@ class ExportCommandTests(unittest.TestCase):
 
 class WatchCommandTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="bh-cli-watch-")
+        self.dir = mkcase(prefix="bh-cli-watch-")
         self.capture = os.path.join(self.dir, "capture-1.pcap")
         with open(self.capture, "wb") as fh:
             fh.write(make_sample.build())

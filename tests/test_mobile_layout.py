@@ -8,13 +8,14 @@ lives in `.hero-copy`, and the navigation collapsed to its single boxed link.
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_mobile_layout  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class MobileLayoutTest(unittest.TestCase):
@@ -35,7 +36,7 @@ class MobileLayoutTest(unittest.TestCase):
         self.assertEqual([line for line in found if "inside the hero" in line], [])
 
     def _copy(self):
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(folder, "docs"),
                         ignore=shutil.ignore_patterns("demo", "fonts", "charts", "captures"))
         return folder

@@ -9,18 +9,19 @@ careful with the tree as the guards it is testing.
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_guards_fail as harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class GuardsFailHarnessTest(unittest.TestCase):
     def setUp(self):
-        self.folder = tempfile.mkdtemp()
+        self.folder = mkcase()
         self.page = os.path.join(self.folder, "page.html")
         with open(self.page, "w", encoding="utf-8") as handle:
             handle.write("<html><body>a number: 1</body></html>")

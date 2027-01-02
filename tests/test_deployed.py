@@ -10,7 +10,6 @@ against the live site.
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,11 +19,13 @@ from unittest import mock  # noqa: E402
 
 import verify_deployed  # noqa: E402
 import stamp_data_commit  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class DeployedTest(unittest.TestCase):
     def setUp(self):
-        self.folder = tempfile.mkdtemp()
+        self.folder = mkcase()
         self.site = os.path.join(self.folder, "site")
         shutil.copytree(os.path.join(ROOT, "docs"), self.site)
         self.base = "file://" + os.path.join(self.site, "index.html")

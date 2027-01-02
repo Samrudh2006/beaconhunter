@@ -18,7 +18,6 @@ import json
 import os
 import socket
 import sys
-import tempfile
 import threading
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -28,6 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from beaconhunter import cli, ticket as ticketmod  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class Receiver:
@@ -90,7 +91,7 @@ def run(args):
 
 class TheQueueGetsWhatTheFileHolds(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="ticket-")
+        self.tmp = mkcase(prefix="ticket-")
         self.addCleanup(lambda: [os.remove(os.path.join(self.tmp, n)) for n in os.listdir(self.tmp)])
         self.json_path = analysis_file(os.path.join(self.tmp, "analysis.json"), [finding()])
         self.out = os.path.join(self.tmp, "ticket")
@@ -149,7 +150,7 @@ class TheBodyCanBeDeduped(unittest.TestCase):
     """A failed post is re-run by hand, so the body has to carry something stable."""
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="ticket-id-")
+        self.tmp = mkcase(prefix="ticket-id-")
         self.addCleanup(lambda: [os.remove(os.path.join(self.tmp, n)) for n in os.listdir(self.tmp)])
         self.json_path = analysis_file(os.path.join(self.tmp, "analysis.json"), [finding()])
 

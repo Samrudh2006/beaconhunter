@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import tempfile
 import threading
 import unittest
 import urllib.error
@@ -13,11 +12,14 @@ from http.server import ThreadingHTTPServer
 
 from beaconhunter import triage
 from beaconhunter.web import server
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class CaseApiTests(unittest.TestCase):
     def setUp(self):
-        self.directory = tempfile.mkdtemp(prefix="bh-api-")
+        self.directory = mkcase(prefix="bh-api-")
         self.path = os.path.join(self.directory, "cases.json")
         self.store = triage.Store(self.path)
         handler = server.make_handler("results", ({}, {}, None), cases_path=self.path)

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
-import tempfile
 import unittest
 
 from beaconhunter import triage
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 FINDING = {"id": "cap1|10.0.0.5|1.2.3.4|443", "sensor": "cap1", "client": "10.0.0.5",
            "server": "1.2.3.4", "server_port": 443, "score": 88.0}
@@ -14,7 +16,7 @@ FINDING = {"id": "cap1|10.0.0.5|1.2.3.4|443", "sensor": "cap1", "client": "10.0.
 
 class StoreTests(unittest.TestCase):
     def setUp(self):
-        self.path = os.path.join(tempfile.mkdtemp(prefix="bh-triage-"), "cases.json")
+        self.path = os.path.join(mkcase(prefix="bh-triage-"), "cases.json")
         self.store = triage.Store(self.path)
 
     def test_a_case_is_opened_and_persisted(self):

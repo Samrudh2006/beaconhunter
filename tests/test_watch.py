@@ -12,7 +12,6 @@ import json
 import os
 import shutil
 import sys
-import tempfile
 import time
 import unittest
 
@@ -20,11 +19,13 @@ from beaconhunter import analyze, triage, watch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import make_sample  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class WatchTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="bh-watch-")
+        self.dir = mkcase(prefix="bh-watch-")
         self.store = os.path.join(self.dir, "cases.json")
         self.pcap = os.path.join(self.dir, "capture-1.pcap")
         with open(self.pcap, "wb") as fh:

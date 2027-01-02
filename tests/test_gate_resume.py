@@ -17,13 +17,14 @@ import os
 import stat
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_all  # noqa: E402  (the guard runner, imported from scripts/)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 def write_guard(path, exit_code):
@@ -34,7 +35,7 @@ def write_guard(path, exit_code):
 
 class Resume(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(prefix="gate-test-")
+        self.dir = mkcase(prefix="gate-test-")
         self.state = os.path.join(self.dir, "state")
         self.original = check_all.guards
         # run_all ends by running the test suite through subprocess. Left alone, a test

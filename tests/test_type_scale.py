@@ -13,6 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_type_scale  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class TypeScaleTest(unittest.TestCase):
@@ -47,9 +49,8 @@ class TypeScaleTest(unittest.TestCase):
         self.assertTrue(any("out of order" in line for line in found), found)
 
     def _with_page(self, old, new):
-        import tempfile
         import shutil
-        folder = tempfile.mkdtemp()
+        folder = mkcase()
         try:
             shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(folder, "docs"),
                             ignore=shutil.ignore_patterns("demo", "fonts"))

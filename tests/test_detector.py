@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import os
-import tempfile
 import unittest
 
 from beaconhunter import detector
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 ROW = {"server_port": 445, "events": 6, "score": 61.0, "method": "reconnect",
        "jitter_pct": 22.5, "client_bytes": 250000, "server_bytes": 1000,
@@ -106,7 +108,7 @@ class RunTests(unittest.TestCase):
 
 class InstallTests(unittest.TestCase):
     def test_install_writes_the_spec_and_returns_a_commit_command(self):
-        directory = tempfile.mkdtemp(prefix="bh-detectors-")
+        directory = mkcase(prefix="bh-detectors-")
         written = detector.install(detector.EXAMPLE, directory=directory)
         self.assertTrue(os.path.exists(written["path"]))
         with open(written["path"]) as fh:
@@ -118,10 +120,10 @@ class InstallTests(unittest.TestCase):
     def test_install_refuses_an_invalid_spec(self):
         with self.assertRaises(ValueError):
             detector.install({**detector.EXAMPLE, "severity": "nope"},
-                             directory=tempfile.mkdtemp())
+                             directory=mkcase())
 
     def test_load_validates_what_it_reads(self):
-        directory = tempfile.mkdtemp(prefix="bh-detectors-")
+        directory = mkcase(prefix="bh-detectors-")
         path = os.path.join(directory, "bad.json")
         with open(path, "w") as fh:
             json.dump({**detector.EXAMPLE, "severity": "nope"}, fh)

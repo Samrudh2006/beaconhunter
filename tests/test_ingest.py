@@ -10,12 +10,14 @@ import contextlib
 import io
 import json
 import os
-import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from beaconhunter.cli import main
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 TOKEN = "soc_ing_test-token-not-a-real-one"
 REVISION = "b" * 40
@@ -61,7 +63,7 @@ class Recorder:
 
 class PostTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.out = os.path.join(self.tmp, "capture.json")
         self.saved = dict(os.environ)
 

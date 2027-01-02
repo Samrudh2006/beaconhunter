@@ -17,13 +17,14 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from beaconhunter import evaluate  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 FIXTURE = "beacon-with-handshake.pcap"
@@ -44,7 +45,7 @@ def run_eval(tmp, require_intel=False):
 
 class TheWriterRecordsTheConditions(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="prov-")
+        self.tmp = mkcase(prefix="prov-")
         self.addCleanup(lambda: [os.remove(os.path.join(dp, f)) for dp, _d, fs in os.walk(self.tmp) for f in fs])
         self.result = run_eval(self.tmp)
 
