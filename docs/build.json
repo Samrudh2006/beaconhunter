@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T00:10:52Z",
+ "built": "2027-01-02T00:12:16Z",
  "built_from": "the published commit",
- "commit": "e3d72cd85f419e07f643fcca4f7afb49969a14b5",
- "html_sha256": "5eea2c7d8e6d998e484f745c2a2ebff169ab854ce7f31979a9bbe33da19d2cc7",
+ "commit": "0bf9a78675a37f7f3adf78cec678f51b5006a98b",
+ "html_sha256": "9facfc398a00293330cb2c0f077d4da0323149228c4288aa3cf8531007cd9df2",
  "pages": {
-  "docs/demo/index.html": "aa3c1e8552b323479e08301f93af2eaeed34b9ec05a28600f96f4f5ac2d3a4a2",
-  "docs/facts.html": "50e0458504c1478c6db6d9fdb604c0c18a3383fedec4aae866ce8caf444ae254",
-  "docs/index.html": "5eea2c7d8e6d998e484f745c2a2ebff169ab854ce7f31979a9bbe33da19d2cc7"
+  "docs/demo/index.html": "c96fd7ceb8517b4384b107a4d14235acfb6de85d4e3a27e074a169727af25403",
+  "docs/facts.html": "365e106fa3442b860538e44e356a0be33e4ba2a69173543dca3a7cc610346bb8",
+  "docs/index.html": "9facfc398a00293330cb2c0f077d4da0323149228c4288aa3cf8531007cd9df2"
  },
- "short": "e3d72cd",
- "subject": "charts: redrawn on the re-measured evaluation"
+ "short": "0bf9a78",
+ "subject": "header: the capture note follows the count, and the picture is redrawn"
 }
