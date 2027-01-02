@@ -157,6 +157,7 @@ footer { margin-top: 44px; padding-top: 14px; border-top:1px solid #e6e6e6; colo
         <tr><th scope="row">A capture with no TCP handshakes</th><td>Three constructed fixtures, not corpus traffic: the same 65 check-ins to one address 60 s apart, 240-byte payloads</td><td>no handshake, fresh port each time: 130 packets, 65 one-packet flows, <b>0 findings</b>; one reused source port: 89.5, method single-flow, 65 events; handshake and teardown per check-in: 69.0, method reconnect, 65 events, 60.0 s</td></tr>
 </tbody>
 </table>
+<p class="note">Which row to compare against another tool's headline: the <b>combined</b> row - 22 of 22 labelled endpoints, precision 0.917, recall 1.000 - because that is this tool's answer to "did you find the command and control", and it is the number a competing tool's overall recall is about. The per-detector rows are components of that answer, not competitors to it: the beacon detector alone recalls 0.455 because a rhythm is only visible when a capture carries more than one session, and the twelve endpoints it misses are the session detector's. <code>results/beacon_misses.json</code> is the census that shows it, and <code>scripts/measure_beacon_misses.py --check</code> re-derives it on every run.</p>
 
 <p class="note">Three buckets, not two. <b>Labelled detections</b> are the flags that match an
 endpoint a publisher named: 22 of 22. <b>Unlabelled flags</b> are the four that sit on an address
