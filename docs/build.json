@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T02:53:44Z",
+ "built": "2027-01-02T03:04:27Z",
  "built_from": "the published commit",
- "commit": "fe6a856d114e073445fc52f25eff80c003781951",
- "html_sha256": "a9f6cbb465f95c4d3a979872cedbf4ddd6c2112a5a01c89a515f1b3b9d7a0760",
+ "commit": "2364f48fa9880a0d609145205cfe369f3a9639bc",
+ "html_sha256": "2de9f37f739daf00e822bed93d580fe35197dd19372351e38a2a89a37b79226c",
  "pages": {
-  "docs/demo/index.html": "ba2f4a3b8c7441b28a9720f2eccea720b7c76c1b037617948571ab686f8e4b65",
-  "docs/facts.html": "4d8fe05c398f6ab42b3a0d8f3f5a2f577cc0157492774811b939fc4272267a9d",
-  "docs/index.html": "a9f6cbb465f95c4d3a979872cedbf4ddd6c2112a5a01c89a515f1b3b9d7a0760"
+  "docs/demo/index.html": "9927c8b92b49a3c61bad1ca0c066431d31334e5fb4ee6346209c48934c029a6e",
+  "docs/facts.html": "822cc9e1d7a89e4ac35bde560505d8dc37928b41ae4731c906cdb330e323ea6d",
+  "docs/index.html": "2de9f37f739daf00e822bed93d580fe35197dd19372351e38a2a89a37b79226c"
  },
- "short": "fe6a856",
- "subject": "rebase: regenerate the three generated pages, and write the rule down"
+ "short": "2364f48",
+ "subject": "guards: a rebase invalidates every record that names a commit"
 }
