@@ -16,29 +16,36 @@ import json
 import os
 import subprocess
 import sys
+import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETTINGS = os.path.join(ROOT, "scripts", "land.json")
 BREAK = os.path.join(ROOT, "tests", "test_land_selftest_break.py")
 
 
-def test_the_push_command_names_an_interpreter_that_can_run_push_sh():
-    with open(SETTINGS, encoding="utf-8") as handle:
-        push = json.load(handle)["push"]
-    assert os.path.basename(push[0]) in ("bash", "sh") or push[0].endswith("bash"), push
-    assert os.path.basename(push[0]) == "bash", (
-        "the push command runs %r; scripts/push.sh uses `set -o pipefail`, which dash does not "
-        "have, so the landing gate cannot push on a box whose sh is dash" % (push[0],))
-    assert any(part.endswith("push.sh") for part in push), push
+class LandingGateSettings(unittest.TestCase):
+    def test_the_push_command_names_an_interpreter_that_can_run_push_sh(self):
+        with open(SETTINGS, encoding="utf-8") as handle:
+            push = json.load(handle)["push"]
+        self.assertEqual(
+            os.path.basename(push[0]), "bash",
+            "the push command runs %r; scripts/push.sh uses `set -o pipefail`, which dash does "
+            "not have, so the landing gate cannot push on a box whose sh is dash" % (push[0],))
+        self.assertTrue(any(part.endswith("push.sh") for part in push), push)
+
+    def test_a_leftover_planted_fault_makes_the_selftest_refuse(self):
+        with open(BREAK, "w", encoding="utf-8") as handle:
+            handle.write('"""leftover planted fault; this test removes it"""\n')
+        try:
+            done = subprocess.run(
+                [sys.executable, os.path.join(ROOT, "scripts", "land_selftest.py")],
+                cwd=ROOT, capture_output=True, text=True, timeout=60)
+        finally:
+            os.unlink(BREAK)
+        self.assertEqual(done.returncode, 3, (done.returncode, done.stdout[-800:],
+                                              done.stderr[-800:]))
+        self.assertIn("cannot decide", done.stdout + done.stderr)
 
 
-def test_a_leftover_planted_fault_makes_the_selftest_refuse():
-    with open(BREAK, "w", encoding="utf-8") as handle:
-        handle.write('"""leftover planted fault; this test removes it"""\n')
-    try:
-        done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "land_selftest.py")],
-                              cwd=ROOT, capture_output=True, text=True, timeout=60)
-    finally:
-        os.unlink(BREAK)
-    assert done.returncode == 3, (done.returncode, done.stdout[-800:], done.stderr[-800:])
-    assert "cannot decide" in (done.stdout + done.stderr)
+if __name__ == "__main__":
+    unittest.main()
