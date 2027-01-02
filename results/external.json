@@ -1,8 +1,8 @@
 [
  {
   "measured": "2027-01-02",
-  "commit": "94d1c85",
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
+  "commit": "3da750a",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
   "id": "clearfake-windows-2026-11-13",
   "packets": 51294,
   "flows": 95,
@@ -47,8 +47,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "94d1c85",
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
+  "commit": "3da750a",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
   "id": "clearfake-macos-2026-11-12",
   "packets": 17831,
   "flows": 155,
@@ -69,8 +69,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "94d1c85",
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
+  "commit": "3da750a",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
   "id": "amos-macos-2026-10-02",
   "packets": 27893,
   "flows": 759,
@@ -121,8 +121,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "94d1c85",
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
+  "commit": "3da750a",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
   "id": "smartapesg-2026-12-09",
   "packets": 95775,
   "flows": 73,
@@ -149,8 +149,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "94d1c85",
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
+  "commit": "3da750a",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
   "id": "smartapesg-2026-12-02",
   "packets": 4724,
   "flows": 1,

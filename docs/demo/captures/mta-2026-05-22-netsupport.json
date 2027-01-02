@@ -12,9 +12,9 @@
  "duration_s": 1473.7,
  "elapsed_s": 0.5,
  "timing": {
-  "ingest_s": 0.444,
-  "scoring_s": 0.082,
-  "total_s": 0.526
+  "ingest_s": 0.445,
+  "scoring_s": 0.086,
+  "total_s": 0.531
  },
  "monitored_hosts": [
   "10.5.22.101"
@@ -184,8 +184,8 @@
     974.6,
     1219.6
    ],
-   "score": 37.5,
-   "tier": "none",
+   "score": 58.0,
+   "tier": "low",
    "interval_median": 118.76,
    "jitter_pct": 0.0,
    "events": 11,
@@ -1367,7 +1367,7 @@
   }
  ],
  "dns_queries": 156,
- "flagged_beacons": 2,
+ "flagged_beacons": 3,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -1381,7 +1381,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c0630fff49eb878ffb531c84063275d9f077b294"
+  "commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f"
  },
  "linktypes": [
   1

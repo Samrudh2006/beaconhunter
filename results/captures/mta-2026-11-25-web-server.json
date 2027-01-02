@@ -10,11 +10,11 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 8.6,
+ "elapsed_s": 8.7,
  "timing": {
-  "ingest_s": 7.983,
-  "scoring_s": 0.62,
-  "total_s": 8.603
+  "ingest_s": 8.026,
+  "scoring_s": 0.625,
+  "total_s": 8.651
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -22,6 +22,67 @@
   "212.103.118.144"
  ],
  "beacons": [
+  {
+   "client": "141.98.83.48",
+   "server": "203.161.44.208",
+   "server_port": 37020,
+   "proto": "UDP",
+   "method": "reconnect",
+   "sessions": 12,
+   "first_seen": 1795046828.545,
+   "last_seen": 1795046828.545,
+   "packets": 1,
+   "bytes": 48,
+   "ja3": null,
+   "ja3s": null,
+   "ja4s": null,
+   "ja4h": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "benign_reasons": [],
+   "asn": {
+    "asn": 22612,
+    "org": "NAMECHEAP-NET - Namecheap, Inc."
+   },
+   "timeline": [
+    0.0
+   ],
+   "score": 20.3,
+   "tier": "none",
+   "interval_median": 331.38,
+   "jitter_pct": 4.1,
+   "events": 12,
+   "span_seconds": 433636.8,
+   "beat_coverage": 0.636,
+   "payload_consistency": 1.0,
+   "components": {
+    "regularity": 0.798,
+    "volume": 1.0,
+    "payload": 1.0,
+    "rarity": 0.161,
+    "anomaly": 0.55,
+    "burst": 0.0
+   },
+   "reasons": [
+    "12 events over 120.5 h, median gap 331.4s",
+    "jitter 4.1% of the interval",
+    "client payload sizes are near-constant",
+    "non-standard destination port 37020",
+    "destination contacted on 15 ports (scanner-like)"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 6
+    },
+    {
+     "beats": 6,
+     "count": 5
+    }
+   ]
+  },
   {
    "client": "141.98.83.48",
    "server": "203.161.44.208",
@@ -80,67 +141,6 @@
     {
      "beats": 6,
      "count": 4
-    }
-   ]
-  },
-  {
-   "client": "141.98.83.48",
-   "server": "203.161.44.208",
-   "server_port": 37020,
-   "proto": "UDP",
-   "method": "reconnect",
-   "sessions": 12,
-   "first_seen": 1795046828.545,
-   "last_seen": 1795046828.545,
-   "packets": 1,
-   "bytes": 48,
-   "ja3": null,
-   "ja3s": null,
-   "ja4s": null,
-   "ja4h": null,
-   "quic": false,
-   "sni": null,
-   "alpn": [],
-   "benign_evidence": 0.0,
-   "benign_reasons": [],
-   "asn": {
-    "asn": 22612,
-    "org": "NAMECHEAP-NET - Namecheap, Inc."
-   },
-   "timeline": [
-    0.0
-   ],
-   "score": 19.0,
-   "tier": "none",
-   "interval_median": 331.38,
-   "jitter_pct": 4.1,
-   "events": 12,
-   "span_seconds": 433636.8,
-   "beat_coverage": 0.636,
-   "payload_consistency": 1.0,
-   "components": {
-    "regularity": 0.798,
-    "volume": 1.0,
-    "payload": 1.0,
-    "rarity": 0.161,
-    "anomaly": 0.55,
-    "burst": 0.0
-   },
-   "reasons": [
-    "12 events over 120.5 h, median gap 331.4s",
-    "jitter 4.1% of the interval",
-    "client payload sizes are near-constant",
-    "non-standard destination port 37020",
-    "destination contacted on 15 ports (scanner-like)"
-   ],
-   "histogram": [
-    {
-     "beats": 1,
-     "count": 6
-    },
-    {
-     "beats": 6,
-     "count": 5
     }
    ]
   },
@@ -419,7 +419,7 @@
    "host": "141.98.83.48",
    "flows": 184,
    "beacons": 4,
-   "max_score": 19.2,
+   "max_score": 20.3,
    "dns_tunnels": 0
   },
   {
@@ -711,7 +711,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c0630fff49eb878ffb531c84063275d9f077b294"
+  "commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f"
  },
  "linktypes": [
   1

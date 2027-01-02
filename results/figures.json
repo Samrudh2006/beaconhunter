@@ -3,38 +3,38 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "c0630fff49eb878ffb531c84063275d9f077b294",
+ "engine_commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f",
  "figures": [
   {
    "name": "Combined precision",
-   "value": "0.913",
+   "value": "0.846",
    "file": "results/eval.json",
    "keys": [
     "combined.precision"
    ],
-   "computed": 0.913,
+   "computed": 0.846,
    "note": "per flagged finding, at beacon 55 / session 50",
    "derivable": true
   },
   {
    "name": "Combined recall",
-   "value": "0.955",
+   "value": "1.000",
    "file": "results/eval.json",
    "keys": [
     "combined.recall"
    ],
-   "computed": 0.955,
+   "computed": 1.0,
    "note": "per labelled C2 endpoint",
    "derivable": true
   },
   {
    "name": "Combined true positives",
-   "value": "21",
+   "value": "22",
    "file": "results/eval.json",
    "keys": [
     "combined.tp"
    ],
-   "computed": 21,
+   "computed": 22,
    "note": "24 captures, 22 labelled endpoints",
    "derivable": true
   },
@@ -51,25 +51,25 @@
   },
   {
    "name": "Combined false negatives",
-   "value": "1",
+   "value": "0",
    "file": "results/eval.json",
    "keys": [
     "combined.fn"
    ],
-   "computed": 1,
+   "computed": 0,
    "note": "one labelled endpoint missed",
    "derivable": true
   },
   {
    "name": "Labelled C2 endpoints found",
-   "value": "21 of 22",
+   "value": "22 of 22",
    "file": "results/eval.json",
    "keys": [
     "combined.endpoints_matched",
     "combined.endpoints_total"
    ],
    "computed": [
-    21,
+    22,
     22
    ],
    "note": "the recall denominator",
@@ -77,14 +77,14 @@
   },
   {
    "name": "Malware captures detected",
-   "value": "16 of 17",
+   "value": "17 of 17",
    "file": "results/eval.json",
    "keys": [
     "combined.captures_detected",
     "combined.malware_captures"
    ],
    "computed": [
-    16,
+    17,
     17
    ],
    "note": "17 malware captures in the corpus",
@@ -92,12 +92,12 @@
   },
   {
    "name": "Held-out F1",
-   "value": "0.933",
+   "value": "0.917",
    "file": "results/eval.json",
    "keys": [
     "combined.f1"
    ],
-   "computed": 0.933,
+   "computed": 0.917,
    "note": "computed by the evaluator from the counts: 2TP/(2TP+FP+FN)",
    "derivable": true,
    "hub_name": "Leave-one-capture-out F1"
@@ -218,23 +218,23 @@
   },
   {
    "name": "Held-out beacon precision",
-   "value": "0.818",
+   "value": "0.714",
    "file": "results/holdout.json",
    "keys": [
     "held_out.beacons.precision"
    ],
-   "computed": 0.818,
+   "computed": 0.714,
    "note": "24 folds, cutoff 55 chosen in every fold",
    "derivable": true
   },
   {
    "name": "Held-out beacon recall",
-   "value": "0.409",
+   "value": "0.455",
    "file": "results/holdout.json",
    "keys": [
     "held_out.beacons.recall"
    ],
-   "computed": 0.409,
+   "computed": 0.455,
    "note": "same folds",
    "derivable": true
   },

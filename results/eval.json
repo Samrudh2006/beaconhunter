@@ -6,17 +6,17 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c0630fff49eb878ffb531c84063275d9f077b294"
+  "commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f"
  },
  "combined": {
   "threshold": 55.0,
-  "tp": 21,
+  "tp": 22,
   "fp": 0,
-  "fp_ambiguous": 2,
-  "fn": 1,
-  "tp_flows": 28,
-  "flagged_flows": 30,
-  "captures_detected": 16,
+  "fp_ambiguous": 4,
+  "fn": 0,
+  "tp_flows": 29,
+  "flagged_flows": 33,
+  "captures_detected": 17,
   "malware_captures": 17,
   "endpoints": [
    {
@@ -200,8 +200,10 @@
     "capture": "mta-2024-06-17-matanbuchus",
     "ip": "34.130.217.52",
     "port": null,
-    "detected": false,
-    "detectors": []
+    "detected": true,
+    "detectors": [
+     "beacon"
+    ]
    },
    {
     "capture": "mta-2026-12-09-smartapesg",
@@ -231,12 +233,12 @@
     ]
    }
   ],
-  "endpoints_matched": 21,
+  "endpoints_matched": 22,
   "endpoints_total": 22,
-  "precision": 0.913,
+  "precision": 0.846,
   "precision_benign_denominator": 1.0,
-  "recall": 0.955,
-  "f1": 0.933
+  "recall": 1.0,
+  "f1": 0.917
  },
  "dns": {
   "cutoff": 50.0,
@@ -292,50 +294,50 @@
  "thresholds": [
   {
    "threshold": 40,
+   "tp": 12,
+   "fp": 17,
+   "fn": 11,
+   "endpoints_matched": 11,
+   "endpoints_total": 22,
+   "precision": 0.414,
+   "recall": 0.5,
+   "captures_detected": 10,
+   "malware_captures": 17
+  },
+  {
+   "threshold": 45,
    "tp": 11,
-   "fp": 16,
+   "fp": 14,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.407,
+   "precision": 0.44,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
   },
   {
-   "threshold": 45,
-   "tp": 10,
-   "fp": 12,
-   "fn": 13,
-   "endpoints_matched": 9,
-   "endpoints_total": 22,
-   "precision": 0.455,
-   "recall": 0.409,
-   "captures_detected": 8,
-   "malware_captures": 17
-  },
-  {
    "threshold": 50,
-   "tp": 10,
-   "fp": 4,
-   "fn": 13,
-   "endpoints_matched": 9,
+   "tp": 11,
+   "fp": 6,
+   "fn": 12,
+   "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.714,
-   "recall": 0.409,
-   "captures_detected": 8,
+   "precision": 0.647,
+   "recall": 0.455,
+   "captures_detected": 9,
    "malware_captures": 17
   },
   {
    "threshold": 55,
-   "tp": 10,
-   "fp": 2,
-   "fn": 13,
-   "endpoints_matched": 9,
+   "tp": 11,
+   "fp": 4,
+   "fn": 12,
+   "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.833,
-   "recall": 0.409,
-   "captures_detected": 8,
+   "precision": 0.733,
+   "recall": 0.455,
+   "captures_detected": 9,
    "malware_captures": 17
   },
   {
@@ -977,12 +979,12 @@
     {
      "server": "104.208.203.90",
      "port": 443,
-     "score": 37.5,
+     "score": 58.0,
      "interval": 118.76,
      "events": 11,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
+     "tier": "low",
      "is_c2": false
     }
    ],
@@ -1474,12 +1476,12 @@
     {
      "server": "104.208.203.88",
      "port": 443,
-     "score": 44.4,
-     "interval": 245.07,
-     "events": 14,
+     "score": 58.0,
+     "interval": 106.1,
+     "events": 10,
      "method": "single-flow",
      "sni": null,
-     "tier": "none",
+     "tier": "low",
      "is_c2": false
     },
     {
@@ -1872,10 +1874,10 @@
    "beacons": [
     {
      "server": "203.161.44.208",
-     "port": 19,
-     "score": 19.2,
-     "interval": 1027.53,
-     "events": 10,
+     "port": 37020,
+     "score": 20.3,
+     "interval": 331.38,
+     "events": 12,
      "method": "reconnect",
      "sni": null,
      "tier": "none",
@@ -1883,10 +1885,10 @@
     },
     {
      "server": "203.161.44.208",
-     "port": 37020,
-     "score": 19.0,
-     "interval": 331.38,
-     "events": 12,
+     "port": 19,
+     "score": 19.2,
+     "interval": 1027.53,
+     "events": 10,
      "method": "reconnect",
      "sni": null,
      "tier": "none",
@@ -2226,12 +2228,12 @@
     {
      "server": "34.130.217.52",
      "port": 443,
-     "score": 36.2,
+     "score": 58.0,
      "interval": 183.98,
      "events": 9,
      "method": "reconnect",
      "sni": null,
-     "tier": "none",
+     "tier": "low",
      "is_c2": true
     },
     {
@@ -4096,8 +4098,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "fc0724915c9f6859fd8106121d7c859a922cf2f2c744c7de2fbfd1648671807f",
-  "commit": "c0630ff",
+  "engine_digest": "2db67cf2b34868a02d48f79a4c2a3f5ad7b40954f3eb257e9ba1d4d2253bde53",
+  "commit": "3da750a",
   "measured_at": "2027-01-02"
  }
 }

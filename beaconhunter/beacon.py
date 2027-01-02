@@ -43,6 +43,26 @@ BENIGN_DISCOUNT = 0.55
 # Cloudflare, Akamai and Amazon edges, are scored by the session detector rather
 # than this path, and stay below their cutoff.  The ordinary-infrastructure
 # clause is what would refuse them here if they ever arrived on this path.
+# The slow beat. A beacon that checks in every few minutes for a quarter of an hour carries
+# 8 to 20 events: too few for the volume term to reach, and out of the burst rule's reach
+# because its intervals are minutes rather than seconds. On the 25-capture corpus this is the
+# shape of the one endpoint the combined row published as its only miss - nine check-ins at a
+# median gap of 184 s, 0.1% jitter, 1.2 MB per check-in - and of two unnamed Azure check-ins
+# in other malware captures.
+#
+# What separates them from ordinary traffic with the same timing is substance and anonymity.
+# Every benign candidate with this timing is a single-packet UDP probe carrying a dozen bytes,
+# and a check-in that carries a session moves at least twenty bytes per event. A destination
+# the telemetry discount called ordinary by name - an SNI on a popular service - is refused
+# here; a partial discount, which is the address alone, is not enough to explain a perfectly
+# regular beat to a destination nobody named.
+SLOW_BEAT_MIN_EVENTS = 8
+SLOW_BEAT_MAX_EVENTS = 20
+SLOW_BEAT_MIN_INTERVAL = 60.0
+SLOW_BEAT_MAX_JITTER = 0.05
+SLOW_BEAT_MIN_BYTES_PER_EVENT = 20.0
+SLOW_BEAT_SCORE = 58.0
+
 BURST_MIN_EVENTS = 4
 BURST_MAX_INTERVAL = 5.0
 BURST_MIN_SPAN = 20.0
@@ -194,6 +214,15 @@ def score_events(
     )
     if not burst and len(ts) < 8:
         score *= 0.35
+    # The third shape, scored on a floor rather than the weights: the volume term is built
+    # for a long run of beats and will never reward eight to twenty of them.
+    slow_beat = (
+        SLOW_BEAT_MIN_EVENTS <= len(ts) <= SLOW_BEAT_MAX_EVENTS
+        and median >= SLOW_BEAT_MIN_INTERVAL
+        and jitter <= SLOW_BEAT_MAX_JITTER
+        and benign_evidence < 1.0
+        and sum(sizes or []) >= SLOW_BEAT_MIN_BYTES_PER_EVENT * len(ts)
+    )
     if coverage < 0.3:
         score *= 0.75
 
@@ -202,6 +231,8 @@ def score_events(
     # cannot be the thing that decides it.
     if burst:
         score = max(score, BURST_SCORE)
+    if slow_beat:
+        score = max(score, SLOW_BEAT_SCORE)
     result.score = round(min(100.0, score), 1)
     result.interval_median = round(median, 2)
     result.jitter_pct = round(100.0 * jitter, 1)

@@ -2,11 +2,11 @@
  "built": "2027-01-01T23:51:03Z",
  "built_from": "the published commit",
  "commit": "401eb429bc8f8e46229833c8235700a7ab9ffd66",
- "html_sha256": "5c584f477b68d51c53c55c499a752c4afa900922b66fd2a0e8223e609afc77b7",
+ "html_sha256": "cf381a1ca8e2f67fe756880717f851ca8133025eb2e7f71c08e23d79e747f14b",
  "pages": {
-  "docs/demo/index.html": "0df38e1b9839365d2316c0ebefef6c31ac255b3468b48d51fbaca507be360c0b",
-  "docs/facts.html": "4685ad35b9f4b3dac32bdc868ac8871bc375a69f03e36d4629a6575175f6203c",
-  "docs/index.html": "5c584f477b68d51c53c55c499a752c4afa900922b66fd2a0e8223e609afc77b7"
+  "docs/demo/index.html": "0d5c3e8cdcc492057964c344e32fc81e0158cdbee7ea72a9704d0e06116cce81",
+  "docs/facts.html": "a568b9a10b9525d010f591676ba4ff648dc1033dcd6f58e09d95dc7d348172c4",
+  "docs/index.html": "cf381a1ca8e2f67fe756880717f851ca8133025eb2e7f71c08e23d79e747f14b"
  },
  "short": "401eb42",
  "subject": "measure the slow-beat shape, and leave the decision open"

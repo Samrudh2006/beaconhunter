@@ -12,9 +12,9 @@
  "duration_s": 3002.4,
  "elapsed_s": 1.1,
  "timing": {
-  "ingest_s": 0.968,
-  "scoring_s": 0.129,
-  "total_s": 1.097
+  "ingest_s": 0.972,
+  "scoring_s": 0.128,
+  "total_s": 1.099
  },
  "monitored_hosts": [
   "10.11.12.57"
@@ -27,10 +27,10 @@
    "proto": "TCP",
    "method": "single-flow",
    "sessions": 1,
-   "first_seen": 1794515359.026,
-   "last_seen": 1794518147.011,
-   "packets": 27,
-   "bytes": 1504,
+   "first_seen": 1794515374.875,
+   "last_seen": 1794515832.237,
+   "packets": 17,
+   "bytes": 1259,
    "ja3": null,
    "ja3s": null,
    "ja4s": null,
@@ -46,48 +46,46 @@
    },
    "timeline": [
     0.0,
-    245.06,
-    490.15,
-    735.24,
-    980.3,
-    1225.37,
-    1317.42,
-    1317.55,
-    1562.51,
-    1807.6,
-    2052.68,
-    2297.76,
-    2542.82,
-    2787.91
+    245.09,
+    457.21,
+    457.29,
+    457.29,
+    457.29,
+    457.29,
+    457.36,
+    457.36,
+    457.36
    ],
-   "score": 44.4,
-   "tier": "none",
-   "interval_median": 245.07,
+   "score": 58.0,
+   "tier": "low",
+   "interval_median": 106.1,
    "jitter_pct": 0.0,
-   "events": 14,
-   "span_seconds": 2787.9,
-   "beat_coverage": 0.846,
-   "payload_consistency": 0.923,
+   "events": 10,
+   "span_seconds": 457.4,
+   "beat_coverage": 0.5,
+   "payload_consistency": 0.0,
    "components": {
-    "regularity": 0.938,
-    "volume": 1.0,
-    "payload": 0.923,
+    "regularity": 0.55,
+    "volume": 0.539,
+    "payload": 0.0,
     "rarity": 0.591,
     "anomaly": 0.6,
     "burst": 0.0
    },
    "reasons": [
-    "14 events over 46 min, median gap 245.1s",
-    "85% of gaps land on a multiple of the median",
+    "10 events over 8 min, median gap 106.1s",
     "jitter 0.0% of the interval",
-    "client payload sizes are near-constant",
     "payload on port 443 is not TLS",
     "destination is Microsoft (AS8075) and no name for it was captured, so the address alone is the evidence"
    ],
    "histogram": [
     {
      "beats": 1,
-     "count": 13
+     "count": 2
+    },
+    {
+     "beats": 2,
+     "count": 2
     }
    ]
   },
@@ -1395,12 +1393,12 @@
    "host": "10.11.12.57",
    "flows": 165,
    "beacons": 4,
-   "max_score": 44.4,
+   "max_score": 58.0,
    "dns_tunnels": 4
   }
  ],
  "dns_queries": 99,
- "flagged_beacons": 0,
+ "flagged_beacons": 1,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -1414,7 +1412,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c0630fff49eb878ffb531c84063275d9f077b294"
+  "commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f"
  },
  "linktypes": [
   1

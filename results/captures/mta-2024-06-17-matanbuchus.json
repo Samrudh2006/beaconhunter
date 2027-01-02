@@ -10,11 +10,11 @@
  "start_ts": 1718663912.525,
  "end_ts": 1718665795.4,
  "duration_s": 1882.9,
- "elapsed_s": 0.4,
+ "elapsed_s": 0.3,
  "timing": {
-  "ingest_s": 0.286,
+  "ingest_s": 0.277,
   "scoring_s": 0.065,
-  "total_s": 0.351
+  "total_s": 0.342
  },
  "monitored_hosts": [
   "10.6.17.101"
@@ -633,8 +633,8 @@
     10.87,
     10.99
    ],
-   "score": 36.2,
-   "tier": "none",
+   "score": 58.0,
+   "tier": "low",
    "interval_median": 183.98,
    "jitter_pct": 0.1,
    "events": 9,
@@ -1718,7 +1718,7 @@
   }
  ],
  "dns_queries": 147,
- "flagged_beacons": 2,
+ "flagged_beacons": 3,
  "baseline": null,
  "flagged_baseline": 0,
  "anomaly": null,
@@ -1732,7 +1732,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "c0630fff49eb878ffb531c84063275d9f077b294"
+  "commit": "3da750a68e56ea849fb2a7c8bb28aab2fc3bbc0f"
  },
  "linktypes": [
   1
