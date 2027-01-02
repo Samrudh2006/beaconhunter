@@ -60,6 +60,15 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _beacon_recall() -> str:
+    """The beacon detector's published recall as the chart draws it: three decimals."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "eval.json"), encoding="utf-8") as handle:
+        data = json.load(handle)
+    row = next(t for t in data["thresholds"] if t["threshold"] == 55)
+    return "%.3f" % row["recall"]
+
+
 def _combined_recall() -> str:
     """The combined recall as results/eval.json spells it, for the picture's text node."""
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -101,7 +110,7 @@ CASES = [
     # a script that can refuse is a guard, and a guard needs a case.
     ("scripts/charts.py", [
         ("replace", "docs/charts/precision-recall.svg",
-         'font-weight="400">0.409</text>', 'font-weight="400">0.410</text>')]),
+         'font-weight="400">%s</text>' % _beacon_recall(), 'font-weight="400">0.410</text>')]),
     ("scripts/check_detection_canary.py", [
         ("replace", "bench/positive-detection.json", '"score": 70.1', '"score": 70.2')]),
     # The extension list hashed in the order the server sent it, not sorted. With one extension
