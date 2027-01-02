@@ -167,6 +167,25 @@ def warm_cache(manifest: dict, captures: str) -> int:
     return total
 
 
+def lost_fields(path: str, report: dict) -> list:
+    """Fields the record at ``path`` carries and this run does not produce.
+
+    A regeneration that overwrites more than it regenerates is the fault this exists for: on
+    2027-01-02 a bench run wrote a report with no "hosts" array over one that carried two hosts,
+    and the throughput range the page publishes became a single host wearing a range's name.
+    """
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            previous = json.load(fh)
+    except (OSError, ValueError):
+        return []
+    if not isinstance(previous, dict):
+        return []
+    return sorted(set(previous) - set(report))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="data/manifest.json")
@@ -282,6 +301,19 @@ def main() -> int:
     }
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    # A regeneration that overwrites more than it regenerates. On 2027-01-02 this script wrote a
+    # report with no "hosts" array over one that carried two hosts, and the throughput range the
+    # page publishes silently became a single host wearing a range's name. The previous record's
+    # fields are the floor: a field it had and this run cannot produce is a refusal, not a
+    # deletion.
+    missing = lost_fields(args.out, report)
+    if missing:
+        sys.stderr.write(
+            "refusing to write %s: the record there carries %s and this run does not produce "
+            "%s. A field this run cannot measure is carried forward by hand with the note that "
+            "says so, never dropped by an overwrite.\n"
+            % (args.out, ", ".join(missing), "it" if len(missing) == 1 else "them"))
+        return 1
     with open(args.out, "w") as fh:
         json.dump(report, fh, indent=1)
         fh.write("\n")
