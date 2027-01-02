@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T01:04:08Z",
+ "built": "2027-01-02T01:38:29Z",
  "built_from": "the published commit",
- "commit": "572d0805c394d36058c3a4d05ee13d29ed63e244",
- "html_sha256": "b805c32a2736680d07b66c9623e775eeb8590c9e5cc5a173e7b19057067c8201",
+ "commit": "e80409b22598355a1fef001635973c9af704b669",
+ "html_sha256": "1cb582aadb9492a0a8ac4e8ab626f01c3b39b24c431a05ca46bb09a3e2193e48",
  "pages": {
-  "docs/demo/index.html": "307cceb328ce8fb2099e04f3c327155d735d9fe21ae65ef5b58432520ef294ca",
-  "docs/facts.html": "6335ddac82b0cb5f7c0dd3e74210e70474d09ff576ff7ec208556d9bf0a09201",
-  "docs/index.html": "b805c32a2736680d07b66c9623e775eeb8590c9e5cc5a173e7b19057067c8201"
+  "docs/demo/index.html": "42f7ff0a118cff441d42f10f91fc79b6977c78148cb19a07dd8115cefa5dc24b",
+  "docs/facts.html": "3cbd103b8a7f40d6ad97fc6f04daabc270ff3cb45f70cf4e4641de17d7f7beef",
+  "docs/index.html": "1cb582aadb9492a0a8ac4e8ab626f01c3b39b24c431a05ca46bb09a3e2193e48"
  },
- "short": "572d080",
- "subject": "throughput: re-benched on the engine with the coverage floor"
+ "short": "e80409b",
+ "subject": "tests: one temporary root per run and one directory per case under it (37 mkdtemp sites across 23 files), and the Too-many-links symptom in docs/GUARDS.md"
 }
