@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T02:40:37Z",
+ "built": "2027-01-02T02:43:20Z",
  "built_from": "the published commit",
- "commit": "414436ce304878d401423d7661affedcf2665770",
- "html_sha256": "47ce932d2fd1e20592c75bf1ebf2d06e3bb1b9a918250bbf5f85b17075a4aa6f",
+ "commit": "3232258030e2b441a44fd5f5ea3cb87cb6b7669a",
+ "html_sha256": "2e34714f7f5ef28f43211b56a51e63e4cdcb31769835fd7205567b1a265571b1",
  "pages": {
-  "docs/demo/index.html": "95f3e68356662039f4dd1e62a3a74d40da36d1871dd12b9579f21dfa8d45da46",
-  "docs/facts.html": "632f5936c1b66464ffff142d0aa194f2dc837c7e918ddb55903397a3c7143f85",
-  "docs/index.html": "47ce932d2fd1e20592c75bf1ebf2d06e3bb1b9a918250bbf5f85b17075a4aa6f"
+  "docs/demo/index.html": "c72333d1bc03d6315bbc9da2798342695cdc46ae3a986629eb08bd4b71114db1",
+  "docs/facts.html": "06fc3c2b789a8cd88dc215476483ad9c335ea3cc094aaa68e994eb9d5c02941b",
+  "docs/index.html": "2e34714f7f5ef28f43211b56a51e63e4cdcb31769835fd7205567b1a265571b1"
  },
- "short": "414436c",
- "subject": "beacon: a finding says when its score is the slow-beat floor"
+ "short": "3232258",
+ "subject": "throughput: benched on the committed engine"
 }
