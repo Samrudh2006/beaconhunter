@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T00:17:08Z",
+ "built": "2027-01-02T00:33:03Z",
  "built_from": "the published commit",
- "commit": "f830b8a16566916b08abb9bc24c7936fe01453ca",
- "html_sha256": "19e88cdd111e7ae63574474afa993a0eb02ee50a3b501a26eee2dc1d529de11f",
+ "commit": "93e8618b568ab605d4ce4a441bd5f14cde42382e",
+ "html_sha256": "7459ececb972b46e492ea6c0e35e6be30f464969af770a98d80c3e420725ab69",
  "pages": {
-  "docs/demo/index.html": "4cc113bba44ed07b1d2c3bb51862e746eebb92746295bf2bab9f24d85b442b4d",
-  "docs/facts.html": "2f01fdab86c9bccc384808607a4d35b11d682d6725f78050865736e5d578343b",
-  "docs/index.html": "19e88cdd111e7ae63574474afa993a0eb02ee50a3b501a26eee2dc1d529de11f"
+  "docs/demo/index.html": "7295afc6d6c211c1b4835e826334f18d3985b74b2df7c77ff501601265a12815",
+  "docs/facts.html": "99e89605021b70c9ab9092973a0f6f68758d6e8a42bf73c28e6e443c02e1e459",
+  "docs/index.html": "7459ececb972b46e492ea6c0e35e6be30f464969af770a98d80c3e420725ab69"
  },
- "short": "f830b8a",
- "subject": "throughput: re-benched on the engine that carries the slow-beat rule"
+ "short": "93e8618",
+ "subject": "telemetry gate: re-measured on the engine that carries the slow-beat rule"
 }
