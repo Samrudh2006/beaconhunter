@@ -2,11 +2,11 @@
  "built": "2027-01-02T09:26:12Z",
  "built_from": "the published commit",
  "commit": "34c8a5718d13b4150b469fb5949937da8352e100",
- "html_sha256": "20c0031caf3133f9d3cd0cafe86b2290efe31814a1caf37e14d7bcb775c55a2b",
+ "html_sha256": "a69db61a6bd5e31e9d4406ee346c90952d6dda47311feb138868bcf77ae3a038",
  "pages": {
   "docs/demo/index.html": "eac97c73e50c91293fbd85a879fea109e4d90846b3a9c04fbf819292451f463b",
   "docs/facts.html": "1870f78f0a158c993fbc84173f39e2ccc8dee17ea83ee4eedd40f460ec22993c",
-  "docs/index.html": "20c0031caf3133f9d3cd0cafe86b2290efe31814a1caf37e14d7bcb775c55a2b"
+  "docs/index.html": "a69db61a6bd5e31e9d4406ee346c90952d6dda47311feb138868bcf77ae3a038"
  },
  "short": "34c8a57",
  "subject": "Re-run the destination-class audit on the engine that ships six check-ins"
