@@ -2,11 +2,11 @@
  "built": "2027-01-02T13:00:04Z",
  "built_from": "the published commit",
  "commit": "1947333ce46f26f6e86db6b53731b6aeb65d7f77",
- "html_sha256": "01e6ed69e7cdd3d14f82eb6ee1fd62662dae492ac03902ba6d8858b97a09e0c7",
+ "html_sha256": "876323cdc372d4f9c604357042af025fe835202dc186312a382620483ed17382",
  "pages": {
-  "docs/demo/index.html": "7252f11dc99c13935edf9165d5ebc06a21418c15d53ae5518cd6727453f2f27f",
-  "docs/facts.html": "4701acb657f713cd1108027051dda3fef91cc44653d911ed88db229adcb5a2bf",
-  "docs/index.html": "01e6ed69e7cdd3d14f82eb6ee1fd62662dae492ac03902ba6d8858b97a09e0c7"
+  "docs/demo/index.html": "248707be4a792f6e8056b552becb1f9741c6c8e4af62eeb97aba1c7daf0f4f69",
+  "docs/facts.html": "c4905d96f59ff705c1c2013a179e60ef12666b0e88e07d756e1fd1d2ea4ad028",
+  "docs/index.html": "876323cdc372d4f9c604357042af025fe835202dc186312a382620483ed17382"
  },
  "short": "1947333",
  "subject": "Point at the canonical fleet notes"
