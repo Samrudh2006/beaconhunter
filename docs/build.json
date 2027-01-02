@@ -2,11 +2,11 @@
  "built": "2027-01-02T01:01:22Z",
  "built_from": "the published commit",
  "commit": "97115dd293d367a81c009c4d87c15dce2e2621a6",
- "html_sha256": "d8c7b3ab0bf03365741143ecb4627706eb795b88ca1e5d7267564f578530e5a8",
+ "html_sha256": "dbbc9255eef199dd2310a15261efbe25b15a6e5f8c44b0619d91898235f47e09",
  "pages": {
-  "docs/demo/index.html": "46368deed5f9f6ffa5f96748cee1bd095b5953cdeb7cdb8bb2eacb0ec571f319",
-  "docs/facts.html": "0599d0c7840df5d788d9de10876e9b8aaf4e476a6368011d9409c1fb52f6b6f8",
-  "docs/index.html": "d8c7b3ab0bf03365741143ecb4627706eb795b88ca1e5d7267564f578530e5a8"
+  "docs/demo/index.html": "ae4229788e1ac055ebaa15f174eeebd24ec740adfe11d9d1ec92b4ed1c87e3f2",
+  "docs/facts.html": "17750cf95fcc5cf67437515bc5ad30b0ca2e73cae570e67ec730fe2d9e39c6f7",
+  "docs/index.html": "dbbc9255eef199dd2310a15261efbe25b15a6e5f8c44b0619d91898235f47e09"
  },
  "short": "97115dd",
  "subject": "beacon: the slow beat must land on the beat, and the page says what it misses"
