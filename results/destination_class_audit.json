@@ -127,6 +127,20 @@
    "bytes_per_check_in": 245.75
   },
   {
+   "capture": "mta-2026-05-27-netsupport",
+   "server": "89.110.110.119",
+   "port": 443,
+   "kind": "tp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 216071,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 6,
+   "events": 6,
+   "bytes_per_check_in": 3199144.5
+  },
+  {
    "capture": "mta-2026-08-06-remcos",
    "server": "185.14.92.102",
    "port": 443,
@@ -195,7 +209,7 @@
     "fp": 0
    },
    "Content": {
-    "tp": 4,
+    "tp": 5,
     "fp": 0
    },
    "Educational/Research": {
@@ -210,20 +224,20 @@
  },
  "signals": {
   "tp": {
-   "findings": 11,
+   "findings": 12,
    "named": 1,
    "fingerprint": 2,
    "connections": {
     "1": 7,
-    "6": 1,
+    "6": 2,
     "9": 1,
     "12": 1,
     "97": 1
    },
    "bytes_per_check_in": {
     "min": 4.742268041237113,
-    "median": 286.5,
-    "max": 1200840.4444444445
+    "median": 299.45743034055727,
+    "max": 3199144.5
    }
   },
   "fp": {
@@ -249,6 +263,6 @@
  },
  "counts": {
   "fp": 2,
-  "tp": 11
+  "tp": 12
  }
 }
