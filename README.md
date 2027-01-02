@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/beaconhunter-header.svg" alt="BeaconHunter: precision 0.846 and recall 1.000 on held-out captures, 1,477.1 MB through the engine in 31.73 s, 16 of 17 malware captures detected" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/img/beaconhunter-header.svg" alt="BeaconHunter: precision 0.846 and recall 1.000 on held-out captures, 1,477.1 MB through the engine in 31.73 s, 17 of 17 malware captures detected" width="940"></p>
 
 <p align="center">
   <a href="https://samrudh2006.github.io/beaconhunter/"><img alt="Live page" src="https://img.shields.io/badge/live-page-0f5c4a?style=flat-square"></a>

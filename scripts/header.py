@@ -60,6 +60,15 @@ def figures() -> dict:
         "megabytes": "{:,.1f}".format(totals["megabytes"]),
         "seconds": "%g" % totals["seconds"],
         "rate": "%.1f" % totals["megabytes_per_second"],
+        # The note under the capture count is derived: it said ONE IS MISSED for as long as a
+        # capture was missed, and would have kept saying it after the slow-beat rule closed the
+        # last one. A picture that states a count and contradicts it in the next line is the
+        # failure this file exists to prevent.
+        "missed_note": (
+            "NONE IS MISSED" if not (combined["malware_captures"] - combined["captures_detected"])
+            else "%d %s MISSED" % (
+                combined["malware_captures"] - combined["captures_detected"],
+                "IS" if combined["malware_captures"] - combined["captures_detected"] == 1 else "ARE")),
         "detected": combined["captures_detected"],
         "malware": combined["malware_captures"],
     }
@@ -86,7 +95,7 @@ def render(values: dict | None = None) -> str:
     <rect x="624" y="100" width="276" height="104" fill="{CARD}" stroke="{RULE}"/>
     <text x="644" y="152" fill="{ACCENT}" font-size="38" font-weight="700">{v["detected"]} of {v["malware"]}</text>
     <text x="644" y="176" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">MALWARE CAPTURES DETECTED</text>
-    <text x="644" y="192" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">ONE IS MISSED</text>
+    <text x="644" y="192" fill="{MUTED}" font-size="11.5" letter-spacing="0.8">{v["missed_note"]}</text>
     <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.85s" fill="freeze"/>
   </g>
   <text x="40" y="228" fill="{MUTED}" font-size="11.5" font-family="{MONO}">every figure comes from a committed result file in this repository · samrudh2006.github.io/beaconhunter/</text>
