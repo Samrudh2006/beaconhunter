@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T08:51:11Z",
+ "built": "2027-01-02T08:54:00Z",
  "built_from": "the published commit",
- "commit": "7c0793a098b886709ae85b91e4f4d1299b08407b",
- "html_sha256": "c5dba1ca5181a4ed825c43f94ac4572f8ed4f64a574a2ca1c15900951d579941",
+ "commit": "4ac36318e53d6c3e65d831ef13dbc915b524488b",
+ "html_sha256": "d73d5f8be6d46a8443344a6646adfc198136b1f889c881ca5ed15cca23a6895d",
  "pages": {
-  "docs/demo/index.html": "a309841fc169f41ba6bee0cc1fe98a6d0e30598557345e8c1cc98a3e472d9e9a",
-  "docs/facts.html": "d7a55154e64d61d844b511933fee075beaeb568a04b7aff8681f59b6417dcf87",
-  "docs/index.html": "c5dba1ca5181a4ed825c43f94ac4572f8ed4f64a574a2ca1c15900951d579941"
+  "docs/demo/index.html": "46f3024623c4631b03e15424d6af18c077e9e3ac43249883f70ee84b92323091",
+  "docs/facts.html": "6847eb739b879d1ab9d4a080f4d6279b8cb6d3d5bf074a0da7f9abd5f06ce750",
+  "docs/index.html": "d73d5f8be6d46a8443344a6646adfc198136b1f889c881ca5ed15cca23a6895d"
  },
- "short": "7c0793a",
- "subject": "Re-derive the figures from the re-benched record"
+ "short": "4ac3631",
+ "subject": "Redraw the header from the re-benched record, proved by moving the record"
 }
