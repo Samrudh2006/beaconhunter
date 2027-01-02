@@ -1,0 +1,50 @@
+"""The landing script's argument shape, so a swap for a different script fails here.
+
+scripts/push.sh takes (repository, message, paths) and is bash. Two things have gone wrong with landing
+scripts in this fleet in one night: a bespoke script was replaced by the canonical because the filename
+matched, and the canonical's arguments were appended to a script that reads them as a branch. Neither
+failed a test - the canonical's own bytes are guarded by check_push_copy, but nothing tested the shape
+its caller uses.
+
+These cases are about the shape and they stop before anything leaves the machine: no arguments at all,
+and a first argument that is not a repository.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUSH = os.path.join(ROOT, "scripts", "push.sh")
+
+
+def run(*args):
+    # bash, because this script is bash: `sh` fails on its `set -o pipefail` before it reads an
+    # argument, which would make every case below pass for the wrong reason.
+    return subprocess.run(["bash", PUSH] + list(args), cwd=ROOT, capture_output=True, text=True,
+                          timeout=60)
+
+
+class TheLandingScriptTakesRepoMessagePaths(unittest.TestCase):
+    def test_it_refuses_to_run_with_no_arguments(self):
+        done = run()
+        self.assertNotEqual(done.returncode, 0,
+                            "push.sh ran with no repository argument and exited 0")
+        said = (done.stdout + done.stderr).lower()
+        self.assertIn("$1", said,
+                      "the refusal does not name the missing first argument, so this is not the "
+                      "canonical's shape: %s" % said.strip()[:300])
+
+    def test_the_first_argument_is_a_repository_and_is_named_when_it_is_wrong(self):
+        missing = os.path.join(ROOT, "no-such-directory-for-the-contract-test")
+        done = run(missing, "a message")
+        self.assertNotEqual(done.returncode, 0, "push.sh accepted a repository that does not exist")
+        said = done.stdout + done.stderr
+        self.assertIn("cannot change to", said,
+                      "the first argument was not read as a directory: %s" % said.strip()[:300])
+        self.assertIn(missing, said)
+
+
+if __name__ == "__main__":
+    unittest.main()
