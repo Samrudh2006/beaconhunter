@@ -19,11 +19,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUSH = os.path.join(ROOT, "scripts", "push.sh")
 
 
+def decode(raw: bytes) -> str:
+    """Text from a subprocess, whichever encoding the platform's shell used.
+
+    Windows bash hands its output back as UTF-16LE, so a case that reads `text=True` sees
+    "w\x00i\x00n\x00d\x00o\x00w\x00s" and cannot find a word it is looking for. Measured
+    2027-01-02: both cases below passed on five matrix jobs and failed on windows-latest, which reads
+    as a broken contract on the one platform where nothing was wrong with the script.
+    """
+    if b"\x00" in raw:
+        try:
+            return raw.decode("utf-16-le", errors="replace")
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("utf-8", errors="replace")
+
+
 def run(*args):
     # bash, because this script is bash: `sh` fails on its `set -o pipefail` before it reads an
     # argument, which would make every case below pass for the wrong reason.
-    return subprocess.run(["bash", PUSH] + list(args), cwd=ROOT, capture_output=True, text=True,
-                          timeout=60)
+    done = subprocess.run(["bash", PUSH] + list(args), cwd=ROOT, capture_output=True, timeout=60)
+    return subprocess.CompletedProcess(done.args, done.returncode, decode(done.stdout),
+                                       decode(done.stderr))
 
 
 class TheLandingScriptTakesRepoMessagePaths(unittest.TestCase):
