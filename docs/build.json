@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T09:40:43Z",
+ "built": "2027-01-02T09:48:59Z",
  "built_from": "the published commit",
- "commit": "816f2fd6d11447beb937b4ad5c2398b399cad6c6",
- "html_sha256": "0015c7087a6b55a7b762d931cb5fe7e573222be5f075d0040c857b0e933380f3",
+ "commit": "3079f70df795f4bdf7b2371eb34987ee647a8eb4",
+ "html_sha256": "63959528c5b642b5582578feb94c9ee36b8b71c3464dd5f347c0dae94c8e13e0",
  "pages": {
-  "docs/demo/index.html": "a6c121af0cce8fd0375587553851d3741e232d45aa939d9973d20950e6642782",
-  "docs/facts.html": "92a8eb304d794bf9586ce7c95435612766e246ec80fb418bfd00bee97da12766",
-  "docs/index.html": "0015c7087a6b55a7b762d931cb5fe7e573222be5f075d0040c857b0e933380f3"
+  "docs/demo/index.html": "526cb2267277298e32d382b7afc022090cfbb870f812cbebc676e752a2d0cad1",
+  "docs/facts.html": "53b34b09829865586963790dab1c8fcfefcb8db51b0e8c6d3f7256f4582c1e17",
+  "docs/index.html": "63959528c5b642b5582578feb94c9ee36b8b71c3464dd5f347c0dae94c8e13e0"
  },
- "short": "816f2fd",
+ "short": "3079f70",
  "subject": "Write the floor rule down as a principle, with the case that produced it"
 }
