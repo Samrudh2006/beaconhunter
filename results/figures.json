@@ -3,7 +3,7 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "0087617f76d08252caa47d820081bcbb6a0d207b",
+ "engine_commit": "d07d14e9088949159efea5f6bdf5177c62b8ff70",
  "figures": [
   {
    "name": "Combined precision",
@@ -150,46 +150,46 @@
   },
   {
    "name": "Engine run time",
-   "value": "30.39 s",
+   "value": "30.76 s",
    "file": "results/bench.json",
    "keys": [
     "totals.seconds"
    ],
-   "computed": 30.39,
+   "computed": 30.76,
    "note": "whole corpus, one core, Python 3.10",
    "derivable": true
   },
   {
    "name": "Throughput",
-   "value": "48.6 MB/s",
+   "value": "48.0 MB/s",
    "file": "results/bench.json",
    "keys": [
     "totals.megabytes_per_second"
    ],
-   "computed": 48.6,
+   "computed": 48.0,
    "note": "same run",
    "derivable": true,
    "hub_name": "Throughput megabytes per second"
   },
   {
    "name": "Median capture time",
-   "value": "0.399",
+   "value": "0.404",
    "file": "results/bench.json",
    "keys": [
     "totals.median_capture_seconds"
    ],
-   "computed": 0.399,
+   "computed": 0.404,
    "note": "half the captures finish faster than this",
    "derivable": true
   },
   {
    "name": "Peak memory",
-   "value": "345.6 MB",
+   "value": "345.9 MB",
    "file": "results/bench.json",
    "keys": [
     "totals.peak_memory_mb"
    ],
-   "computed": 345.6,
+   "computed": 345.9,
    "note": "resident, whole corpus",
    "derivable": true
   },
