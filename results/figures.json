@@ -150,23 +150,23 @@
   },
   {
    "name": "Engine run time",
-   "value": "30.76 s",
+   "value": "31.11 s",
    "file": "results/bench.json",
    "keys": [
     "totals.seconds"
    ],
-   "computed": 30.76,
+   "computed": 31.11,
    "note": "whole corpus, one core, Python 3.10",
    "derivable": true
   },
   {
    "name": "Throughput",
-   "value": "48.0 MB/s",
+   "value": "47.5 MB/s",
    "file": "results/bench.json",
    "keys": [
     "totals.megabytes_per_second"
    ],
-   "computed": 48.0,
+   "computed": 47.5,
    "note": "same run",
    "derivable": true,
    "hub_name": "Throughput megabytes per second"
@@ -184,12 +184,12 @@
   },
   {
    "name": "Peak memory",
-   "value": "345.9 MB",
+   "value": "345.6 MB",
    "file": "results/bench.json",
    "keys": [
     "totals.peak_memory_mb"
    ],
-   "computed": 345.9,
+   "computed": 345.6,
    "note": "resident, whole corpus",
    "derivable": true
   },

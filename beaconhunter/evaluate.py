@@ -233,6 +233,41 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
             "malware_captures": malware_captures,
         })
 
+    # Beacon detector, measured separately, the way the sessions are. The README states a
+    # beacon-alone row whose source cell names this file, and until this block existed the file
+    # carried no beacon aggregate: the row's precision was a count nobody could reproduce from the
+    # record it pointed at. Same shape as the session block, cutoff 55, same ambiguity rule.
+    beacon_metrics = {"threshold": 55.0,
+                      "tp": 0, "fp": 0, "fn": 0, "endpoints_matched": 0, "endpoints_total": 0,
+                      "captures_detected": 0, "malware_captures": 0}
+    for cap in per_capture:
+        if cap["status"] != "ok":
+            continue
+        beacons = [x for x in cap["result"].get("beacons", []) if x["score"] >= 55]
+        if cap["kind"] == "malware":
+            beacon_metrics["malware_captures"] += 1
+            matched = set()
+            for x in beacons:
+                hit = next((c["ip"] for c in cap["c2"]
+                            if x["server"] == c["ip"] and c.get("port") in (None, x["server_port"])),
+                           None)
+                if hit:
+                    beacon_metrics["tp"] += 1
+                    matched.add(hit)
+                else:
+                    beacon_metrics["fp"] += 1
+            beacon_metrics["endpoints_matched"] += len(matched)
+            beacon_metrics["endpoints_total"] += len({c["ip"] for c in cap["c2"]})
+            if matched:
+                beacon_metrics["captures_detected"] += 1
+        elif cap["kind"] == "benign":
+            beacon_metrics["fp"] += len(beacons)
+    denom = beacon_metrics["tp"] + beacon_metrics["fp"]
+    beacon_metrics["precision"] = round(beacon_metrics["tp"] / denom, 3) if denom else 0.0
+    beacon_metrics["fn"] = beacon_metrics["endpoints_total"] - beacon_metrics["endpoints_matched"]
+    denom = beacon_metrics["endpoints_total"]
+    beacon_metrics["recall"] = round(beacon_metrics["endpoints_matched"] / denom, 3) if denom else 0.0
+
     # Session detector, measured separately from the beacon ranking.
     # The cutoff is part of what a row means: the README states it beside the row's
     # numbers, so the file the row names carries it rather than leaving it to prose.
@@ -370,6 +405,7 @@ def run(manifest_path: str, captures_dir: str, out_dir: str, popular_path: str |
         "engine": analyze.engine_identity(),
         "combined": combined,
         "dns": dns,
+        "beacons": beacon_metrics,
         "sessions": session_metrics,
         "intel": intel,
         "manifest": manifest_path,
