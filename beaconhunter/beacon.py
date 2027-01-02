@@ -257,6 +257,11 @@ def score_events(
         "rarity": round(rarity, 3),
         "anomaly": round(min(1.0, anomaly), 3),
         "burst": 1.0 if burst else 0.0,
+        # Which shape rule set the score, so a reader of the JSON can see that the number is a
+        # floor rather than the weighted sum the other components add up to. Without this the
+        # Matanbuchus finding read 58.0 against components that summed to something else, and
+        # nothing in the record said why.
+        "slow_beat": 1.0 if slow_beat else 0.0,
     }
     result.histogram = _histogram(deltas, median)
     result.tier = "high" if result.score >= 75 else "medium" if result.score >= 60 else "low" if result.score >= 45 else "none"
@@ -273,6 +278,12 @@ def score_events(
         reasons.append(rarity_reason or "destination is rarely contacted by this host")
     elif rarity_reason:
         reasons.append(rarity_reason)
+    if slow_beat and score <= SLOW_BEAT_SCORE + 0.05:
+        reasons.append(
+            "slow beat: %d check-ins at a %.0fs median, %.1f%% jitter, %s bytes of client payload "
+            "each, so the score is the %.0f-point floor for this shape"
+            % (len(ts), median, 100 * jitter,
+               "{:,.0f}".format(sum(sizes or []) / max(1, len(ts))), SLOW_BEAT_SCORE))
     reasons.extend(anomaly_reasons)
     reasons.extend(benign_reasons)
     result.reasons = reasons

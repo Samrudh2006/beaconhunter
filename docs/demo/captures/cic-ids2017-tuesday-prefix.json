@@ -10,11 +10,11 @@
  "start_ts": 1499169212.364,
  "end_ts": 1499170160.981,
  "duration_s": 948.6,
- "elapsed_s": 3.1,
+ "elapsed_s": 3.0,
  "timing": {
-  "ingest_s": 2.517,
-  "scoring_s": 0.554,
-  "total_s": 3.071
+  "ingest_s": 2.508,
+  "scoring_s": 0.501,
+  "total_s": 3.008
  },
  "monitored_hosts": [
   "192.168.10.12",
@@ -110,7 +110,8 @@
     "payload": 0.5,
     "rarity": 0.383,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "27 events over 2 min, median gap 10.0s",
@@ -278,7 +279,8 @@
     "payload": 0.917,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "113 events over 2 min, median gap 10.0s",
@@ -351,7 +353,8 @@
     "payload": 0.917,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -420,7 +423,8 @@
     "payload": 0.75,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "13 events over 65s, median gap 10.0s",
@@ -498,7 +502,8 @@
     "payload": 0.0,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "23 events over 32s, median gap 16.1s",
@@ -571,7 +576,8 @@
     "payload": 0.636,
     "rarity": 0.294,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "11 events over 4 min, median gap 31.0s",
@@ -648,7 +654,8 @@
     "payload": 0.5,
     "rarity": 0.244,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "23 events over 2 min, median gap 10.0s",
@@ -722,7 +729,8 @@
     "payload": 0.0,
     "rarity": 0.477,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "19 events over 2 min, median gap 10.0s",
@@ -801,7 +809,8 @@
     "payload": 0.889,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "24 events over 3 min, median gap 10.2s",
@@ -875,7 +884,8 @@
     "payload": 0.917,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.1s",
@@ -951,7 +961,8 @@
     "payload": 0.846,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "19 events over 2 min, median gap 10.0s",
@@ -1025,7 +1036,8 @@
     "payload": 0.2,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "21 events over 76s, median gap 2.4s",
@@ -1117,7 +1129,8 @@
     "payload": 0.923,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "29 events over 2 min, median gap 10.0s",
@@ -1191,7 +1204,8 @@
     "payload": 0.917,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.2s",
@@ -1264,7 +1278,8 @@
     "payload": 0.917,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -1358,7 +1373,8 @@
     "payload": 0.571,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "38 events over 4 min, median gap 10.0s",
@@ -1431,7 +1447,8 @@
     "payload": 0.917,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -1512,7 +1529,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "25 events over 2 min, median gap 10.0s",
@@ -1590,7 +1608,8 @@
     "payload": 0.917,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "22 events over 2 min, median gap 10.0s",
@@ -1690,7 +1709,8 @@
     "payload": 1.0,
     "rarity": 0.419,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "44 events over 5 min, median gap 10.0s",
@@ -1757,7 +1777,8 @@
     "payload": 0.833,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "11 events over 61s, median gap 10.0s",
@@ -1838,7 +1859,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "24 events over 2 min, median gap 10.0s",
@@ -1918,7 +1940,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "24 events over 2 min, median gap 10.0s",
@@ -2002,7 +2025,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "28 events over 2 min, median gap 10.0s",
@@ -2092,7 +2116,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "34 events over 2 min, median gap 10.0s",
@@ -2176,7 +2201,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "28 events over 2 min, median gap 10.1s",
@@ -2283,7 +2309,8 @@
     "payload": 0.875,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "51 events over 4 min, median gap 5.3s",
@@ -2380,7 +2407,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "36 events over 2 min, median gap 10.1s",
@@ -2482,7 +2510,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "47 events over 2 min, median gap 10.0s",
@@ -2564,7 +2593,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "26 events over 2 min, median gap 10.0s",
@@ -2633,7 +2663,8 @@
     "payload": 0.875,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "13 events over 75s, median gap 10.2s",
@@ -2723,7 +2754,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "34 events over 2 min, median gap 10.0s",
@@ -2811,7 +2843,8 @@
     "payload": 0.857,
     "rarity": 0.591,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "35 events over 2 min, median gap 10.0s",
@@ -2894,7 +2927,8 @@
     "payload": 0.5,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "28 events over 2 min, median gap 10.1s",
@@ -2977,7 +3011,8 @@
     "payload": 0.4,
     "rarity": 1.0,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "28 events over 3 min, median gap 10.0s",
@@ -3050,7 +3085,8 @@
     "payload": 0.917,
     "rarity": 0.358,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -3123,7 +3159,8 @@
     "payload": 0.917,
     "rarity": 0.339,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -3193,7 +3230,8 @@
     "payload": 0.917,
     "rarity": 0.383,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -3262,7 +3300,8 @@
     "payload": 0.917,
     "rarity": 0.294,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "17 events over 2 min, median gap 10.0s",
@@ -3337,7 +3376,8 @@
     "payload": 0.857,
     "rarity": 0.419,
     "anomaly": 0.0,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "20 events over 2 min, median gap 10.0s",
@@ -6591,7 +6631,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "31cc4f1959da72601d0406593b0a98a4310151c8"
+  "commit": "0087617f76d08252caa47d820081bcbb6a0d207b"
  },
  "linktypes": [
   1

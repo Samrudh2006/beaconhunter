@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "31cc4f1959da72601d0406593b0a98a4310151c8"
+  "commit": "0087617f76d08252caa47d820081bcbb6a0d207b"
  },
  "combined": {
   "threshold": 55.0,
@@ -4098,8 +4098,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "bb7a203f33ab3678c250d948f579c21a17b6dc79ef0e124f083b1e3447c1750e",
-  "commit": "31cc4f1",
+  "engine_digest": "725edeac94b4887aa8cf76e7a1b7c8b61cd3cde01f3d41b29481edbdaffd3a15",
+  "commit": "0087617",
   "measured_at": "2027-01-02"
  }
 }

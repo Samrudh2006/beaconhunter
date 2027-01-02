@@ -12,9 +12,9 @@
  "duration_s": 604792.6,
  "elapsed_s": 7.4,
  "timing": {
-  "ingest_s": 6.787,
-  "scoring_s": 0.587,
-  "total_s": 7.374
+  "ingest_s": 6.824,
+  "scoring_s": 0.591,
+  "total_s": 7.415
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -63,7 +63,8 @@
     "payload": 1.0,
     "rarity": 0.138,
     "anomaly": 0.55,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "15 events over 144.0 h, median gap 857.2s",
@@ -128,7 +129,8 @@
     "payload": 1.0,
     "rarity": 0.138,
     "anomaly": 0.55,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "9 events over 144.1 h, median gap 84171.2s",
@@ -190,7 +192,8 @@
     "payload": 1.0,
     "rarity": 0.138,
     "anomaly": 0.55,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "8 events over 96.1 h, median gap 85392.5s",
@@ -248,7 +251,8 @@
     "payload": 1.0,
     "rarity": 0.138,
     "anomaly": 0.55,
-    "burst": 0.0
+    "burst": 0.0,
+    "slow_beat": 0.0
    },
    "reasons": [
     "9 events over 143.9 h, median gap 43144.2s",
@@ -755,7 +759,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "31cc4f1959da72601d0406593b0a98a4310151c8"
+  "commit": "0087617f76d08252caa47d820081bcbb6a0d207b"
  },
  "linktypes": [
   1

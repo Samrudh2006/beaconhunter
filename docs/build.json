@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T02:07:47Z",
+ "built": "2027-01-02T01:04:08Z",
  "built_from": "the published commit",
- "commit": "bd94eeac821337821bf4f5fa94e795e251ebe6a1",
- "html_sha256": "e23e3dbe80c600d2edc4f3b30a375a33180f168c51cee4f8df61d53db4d4ea1a",
+ "commit": "572d0805c394d36058c3a4d05ee13d29ed63e244",
+ "html_sha256": "7d953f41546205613de23de17f8d2d6ce91a441c585761a9a2daf7b23d7a8e3d",
  "pages": {
-  "docs/demo/index.html": "b6982b6ef9ed74b48a04ecde8acea066b526022a3ce56a57642e345f33e3f34c",
-  "docs/facts.html": "fac0d61a9cdcd0d863783826c5d79d923032839ba574fb49a8f89f1ceaca9017",
-  "docs/index.html": "e23e3dbe80c600d2edc4f3b30a375a33180f168c51cee4f8df61d53db4d4ea1a"
+  "docs/demo/index.html": "59d97c464ec90d4ee433b4743b78daa62dbf55cf0d2c271baabf68866d413219",
+  "docs/facts.html": "91894494d7c62e947e03c37bdf292d8884c2d30529a462fc9b033300549f6516",
+  "docs/index.html": "7d953f41546205613de23de17f8d2d6ce91a441c585761a9a2daf7b23d7a8e3d"
  },
- "short": "bd94eea",
- "subject": "landing: GUARDS.md says the push step is the in-tree copy, not a file outside the tree"
+ "short": "572d080",
+ "subject": "throughput: re-benched on the engine with the coverage floor"
 }
