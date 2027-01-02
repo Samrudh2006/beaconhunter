@@ -240,8 +240,9 @@ CASES = [
         ("replace", "results/bench.json", '"totals"', '"totals_unused"')]),
     # The header image's alt text against the results it claims.
     ("scripts/check_header.py", [
-        ("replace", "README.md", "precision 0.913 and recall 0.955",
-         "precision 0.913 and recall 0.954")]),
+        ("replace", "README.md",
+         "precision %s and recall %s" % (_combined_precision().strip('"'), _combined_recall()),
+         "precision %s and recall 0.954" % _combined_precision().strip('"'))]),
     # The zeek interop fixture against the manifest that records what it contains.
     ("scripts/check_zeek_fixture.py", [
         ("replace", "interop/zeek/manifest.json", '"connections": 5', '"connections": 6')]),
@@ -489,7 +490,7 @@ HISTORY_CASES = [
     # ceiling in results/guard_constants.json - which is the refusal this case needs.
     ("scripts/check_guard_constants.py", [
         ("replace", "scripts/check_page.py", "def main() -> int:",
-         'COPIED = "0.913"\n\n\ndef main() -> int:')]),
+         'COPIED = "%s"\n\n\ndef main() -> int:' % _combined_precision().strip('"'))]),
     ("scripts/stamp_build.py", [
         ("replace", "docs/index.html", '<meta name="build" content="',
          '<meta name="build" content="0000000')]),
