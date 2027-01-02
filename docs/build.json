@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T03:04:27Z",
+ "built": "2027-01-02T04:23:31Z",
  "built_from": "the published commit",
- "commit": "2364f48fa9880a0d609145205cfe369f3a9639bc",
- "html_sha256": "2de9f37f739daf00e822bed93d580fe35197dd19372351e38a2a89a37b79226c",
+ "commit": "5ad15ce4e4c3a7bbb3b646920a69c6baa5c2ec1a",
+ "html_sha256": "4e5488063bb185ff468614b8aa4f7b95cda8956c2e4fc355f96206b24fa6ae0e",
  "pages": {
-  "docs/demo/index.html": "9927c8b92b49a3c61bad1ca0c066431d31334e5fb4ee6346209c48934c029a6e",
-  "docs/facts.html": "822cc9e1d7a89e4ac35bde560505d8dc37928b41ae4731c906cdb330e323ea6d",
-  "docs/index.html": "2de9f37f739daf00e822bed93d580fe35197dd19372351e38a2a89a37b79226c"
+  "docs/demo/index.html": "0bdbb7976b6789a97abb68a228c7dc9c50e351e98907d42d6160e4cd0b1dab93",
+  "docs/facts.html": "c3fe6357be4cd720d74c4057b9b74deaf4ff8c1170f0446e8a05df9b69155ead",
+  "docs/index.html": "4e5488063bb185ff468614b8aa4f7b95cda8956c2e4fc355f96206b24fa6ae0e"
  },
- "short": "2364f48",
- "subject": "guards: a rebase invalidates every record that names a commit"
+ "short": "5ad15ce",
+ "subject": "guards: point at the fleet reference for what a gate costs"
 }
