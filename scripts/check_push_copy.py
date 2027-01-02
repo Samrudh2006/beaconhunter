@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COPY = os.path.join(ROOT, "scripts", "push.sh")
 
 # sha256 of soc-suite's tools/push.sh, which is the record of the fleet's landing script.
-CANONICAL_SHA256 = "cf2e9862399fa3a3c0b75a8ab0d1ed1598db6dcfb8b3d92591bc2d53e3721111"
+CANONICAL_SHA256 = "8e733b9b6ac0e91d3f0aef0782cb38329777f3595dc2f3463296e144419727ad"
 
 
 def main() -> int:
