@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T09:30:26Z",
+ "built": "2027-01-02T09:40:43Z",
  "built_from": "the published commit",
- "commit": "3f4ad13da7fea4fae1415dc28c0de175924ba17e",
- "html_sha256": "1d926ee99fc0c758650810e425def0bf83cf45c11e878d0eb5a8ca79f0a986ae",
+ "commit": "816f2fd6d11447beb937b4ad5c2398b399cad6c6",
+ "html_sha256": "0015c7087a6b55a7b762d931cb5fe7e573222be5f075d0040c857b0e933380f3",
  "pages": {
-  "docs/demo/index.html": "e9e547ba121fc8551e3c7e960574bf97b0f4e8f0618a4ccd9deea7794a41ea1d",
-  "docs/facts.html": "a46561210ecf293c0c9ee11bb7bcbb5747ade9595d5436750f0b75b4f1a395af",
-  "docs/index.html": "1d926ee99fc0c758650810e425def0bf83cf45c11e878d0eb5a8ca79f0a986ae"
+  "docs/demo/index.html": "a6c121af0cce8fd0375587553851d3741e232d45aa939d9973d20950e6642782",
+  "docs/facts.html": "92a8eb304d794bf9586ce7c95435612766e246ec80fb418bfd00bee97da12766",
+  "docs/index.html": "0015c7087a6b55a7b762d931cb5fe7e573222be5f075d0040c857b0e933380f3"
  },
- "short": "3f4ad13",
- "subject": "Move the false-positive tables to the audit the six floor produced"
+ "short": "816f2fd",
+ "subject": "Write the floor rule down as a principle, with the case that produced it"
 }
