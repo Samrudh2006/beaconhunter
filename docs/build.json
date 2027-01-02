@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T08:48:16Z",
+ "built": "2027-01-02T08:50:41Z",
  "built_from": "the published commit",
- "commit": "d16c4a3f91caa11b2e4e07c975a4c46b6ef45167",
- "html_sha256": "9bfad3ce988881dfeb855305067b1a6e92c11a1e524c0f8455c54d2e48cccac7",
+ "commit": "f5dc392f2357729ff5da2d7d35ca3e6933d4da7c",
+ "html_sha256": "7ddaf2718ffbe785853487240b481b91f0c1cc2d24370d46f89462251a742ad0",
  "pages": {
-  "docs/demo/index.html": "e436d71d765bcf1fcb205f47347e5944d7e9a20e765961b20d5039da48c7686a",
-  "docs/facts.html": "30bd6c3fec266740d57f9a1fe49721cd8c94f3ac76f48cb82f364b845e6c4af0",
-  "docs/index.html": "9bfad3ce988881dfeb855305067b1a6e92c11a1e524c0f8455c54d2e48cccac7"
+  "docs/demo/index.html": "6ce28f6005cf2ea09f8b7c6d9dc533f39997dda008906d948fdc8f5e82113653",
+  "docs/facts.html": "97677db8e1f419b3dd101840e1200fe7d1297defb77ee2300ff9b7352cd03e6b",
+  "docs/index.html": "7ddaf2718ffbe785853487240b481b91f0c1cc2d24370d46f89462251a742ad0"
  },
- "short": "d16c4a3",
- "subject": "Re-measure the five external captures on the engine that ships six check-ins"
+ "short": "f5dc392",
+ "subject": "Re-bench the engine that ships six check-ins: 30.76 s, 48.0 MB/s, spread 2.9%"
 }
