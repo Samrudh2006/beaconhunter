@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "0087617f76d08252caa47d820081bcbb6a0d207b"
+  "commit": "d07d14e9088949159efea5f6bdf5177c62b8ff70"
  },
  "combined": {
   "threshold": 55.0,
@@ -14,8 +14,8 @@
   "fp": 0,
   "fp_ambiguous": 2,
   "fn": 0,
-  "tp_flows": 29,
-  "flagged_flows": 31,
+  "tp_flows": 30,
+  "flagged_flows": 32,
   "captures_detected": 17,
   "malware_captures": 17,
   "endpoints": [
@@ -294,48 +294,48 @@
  "thresholds": [
   {
    "threshold": 40,
-   "tp": 12,
+   "tp": 13,
    "fp": 16,
    "fn": 11,
    "endpoints_matched": 11,
    "endpoints_total": 22,
-   "precision": 0.429,
+   "precision": 0.448,
    "recall": 0.5,
    "captures_detected": 10,
    "malware_captures": 17
   },
   {
    "threshold": 45,
-   "tp": 11,
+   "tp": 12,
    "fp": 12,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.478,
+   "precision": 0.5,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
   },
   {
    "threshold": 50,
-   "tp": 11,
+   "tp": 12,
    "fp": 4,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.733,
+   "precision": 0.75,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
   },
   {
    "threshold": 55,
-   "tp": 11,
+   "tp": 12,
    "fp": 2,
    "fn": 12,
    "endpoints_matched": 10,
    "endpoints_total": 22,
-   "precision": 0.846,
+   "precision": 0.857,
    "recall": 0.455,
    "captures_detected": 9,
    "malware_captures": 17
@@ -1140,6 +1140,17 @@
      "is_c2": true
     },
     {
+     "server": "89.110.110.119",
+     "port": 443,
+     "score": 58.0,
+     "interval": 780.16,
+     "events": 6,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "low",
+     "is_c2": true
+    },
+    {
      "server": "104.208.203.89",
      "port": 443,
      "score": 42.2,
@@ -1149,17 +1160,6 @@
      "sni": null,
      "tier": "none",
      "is_c2": false
-    },
-    {
-     "server": "89.110.110.119",
-     "port": 443,
-     "score": 19.7,
-     "interval": 780.16,
-     "events": 6,
-     "method": "reconnect",
-     "sni": null,
-     "tier": "none",
-     "is_c2": true
     }
    ],
    "sessions": [
@@ -1911,6 +1911,17 @@
      "score": 11.8,
      "interval": 43472.78,
      "events": 9,
+     "method": "reconnect",
+     "sni": null,
+     "tier": "none",
+     "is_c2": false
+    },
+    {
+     "server": "203.161.44.208",
+     "port": 56666,
+     "score": 11.2,
+     "interval": 85859.79,
+     "events": 6,
      "method": "reconnect",
      "sni": null,
      "tier": "none",
@@ -4098,8 +4109,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "725edeac94b4887aa8cf76e7a1b7c8b61cd3cde01f3d41b29481edbdaffd3a15",
-  "commit": "0087617",
+  "engine_digest": "da858b32f74eb3eb5b36ff6d70c8978c20f01360d5ec127a65c5c3528c20d765",
+  "commit": "d07d14e",
   "measured_at": "2027-01-02"
  }
 }

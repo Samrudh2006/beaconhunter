@@ -2,11 +2,11 @@
  "built": "2027-01-02T08:35:05Z",
  "built_from": "the published commit",
  "commit": "d4348bc93ab0c6fafed834218bf847ee8e31b333",
- "html_sha256": "7b8e84cd4d8154a94d60cb8f4439b9f9a3b7880e3dbd527654a82749ed606670",
+ "html_sha256": "3159a73117a0448c73dd90e282aaae1302425e9883ad8c4c79ef1820f9de19b2",
  "pages": {
-  "docs/demo/index.html": "72881d784d0276f5db90c382ee8776b8f9adfdf2c7788592d87c7cd6e352db43",
-  "docs/facts.html": "d68fc7ba189cba2e9b2bccf4bb80242ca791f0cf48e2f944984aed8c7ec87046",
-  "docs/index.html": "7b8e84cd4d8154a94d60cb8f4439b9f9a3b7880e3dbd527654a82749ed606670"
+  "docs/demo/index.html": "d766d0b59746de72be99093d8c208d140159c69637fd98b49c4c6b49d1f90ae7",
+  "docs/facts.html": "4ff9b3d6990f5bcb665f0878f8fbe9b5cb383f59e021b91f5bc981936c9a5d03",
+  "docs/index.html": "3159a73117a0448c73dd90e282aaae1302425e9883ad8c4c79ef1820f9de19b2"
  },
  "short": "d4348bc",
  "subject": "Sweep the slow-beat event floor, so moving it is a measured trade and not an argument"

@@ -44,7 +44,7 @@ BENIGN_DISCOUNT = 0.55
 # than this path, and stay below their cutoff.  The ordinary-infrastructure
 # clause is what would refuse them here if they ever arrived on this path.
 # The slow beat. A beacon that checks in every few minutes for a quarter of an hour carries
-# 8 to 20 events: too few for the volume term to reach, and out of the burst rule's reach
+# 6 to 20 events: too few for the volume term to reach, and out of the burst rule's reach
 # because its intervals are minutes rather than seconds. On the 25-capture corpus this is the
 # shape of the one endpoint the combined row published as its only miss - nine check-ins at a
 # median gap of 184 s, 0.1% jitter, 1.2 MB per check-in - and of two unnamed Azure check-ins
@@ -56,7 +56,12 @@ BENIGN_DISCOUNT = 0.55
 # the telemetry discount called ordinary by name - an SNI on a popular service - is refused
 # here; a partial discount, which is the address alone, is not enough to explain a perfectly
 # regular beat to a destination nobody named.
-SLOW_BEAT_MIN_EVENTS = 8
+# Six, not eight: scripts/measure_slow_beat.py sweeps this floor against the committed corpus and
+# records the result in results/slow_beat_rule.json. Floors of four and five add no candidate over
+# six; seven and above lose the 2026-05-27 NetSupport check-in, which is six check-ins at a 780 s
+# median. The evidence is 25 labelled captures, so this is a corpus result and not a real-traffic
+# false-positive rate at that bar, and the page says so.
+SLOW_BEAT_MIN_EVENTS = 6
 SLOW_BEAT_MAX_EVENTS = 20
 SLOW_BEAT_MIN_INTERVAL = 60.0
 SLOW_BEAT_MAX_JITTER = 0.05
@@ -224,7 +229,7 @@ def score_events(
     if not burst and len(ts) < 8:
         score *= 0.35
     # The third shape, scored on a floor rather than the weights: the volume term is built
-    # for a long run of beats and will never reward eight to twenty of them.
+    # for a long run of beats and will never reward six to twenty of them.
     slow_beat = (
         SLOW_BEAT_MIN_EVENTS <= len(ts) <= SLOW_BEAT_MAX_EVENTS
         and median >= SLOW_BEAT_MIN_INTERVAL

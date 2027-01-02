@@ -5,7 +5,7 @@
    "beaconhunter.beacon",
    "beaconhunter.analyze.FLAG_THRESHOLD"
   ],
-  "min_events": 8,
+  "min_events": 6,
   "max_events": 20,
   "min_interval_s": 60.0,
   "max_jitter_pct": 5.0,
@@ -14,7 +14,7 @@
   "floor": 58.0,
   "cutoff": 55.0
  },
- "candidates_matching_the_shape": 5,
+ "candidates_matching_the_shape": 6,
  "would_be_flagged": 1,
  "labelled_c2_lifted": 0,
  "unlabelled_in_malware_captures": 1,
@@ -81,6 +81,21 @@
    "would_be_flagged": false
   },
   {
+   "capture": "mta-2026-05-27-netsupport",
+   "kind": "malware",
+   "server": "89.110.110.119",
+   "port": 443,
+   "score_now": 58.0,
+   "events": 6,
+   "interval_median": 780.16,
+   "jitter_pct": 0.0,
+   "beat_coverage": 0.8,
+   "bytes_per_event": 3199144.5,
+   "benign_evidence": 0.0,
+   "labelled_c2": true,
+   "would_be_flagged": false
+  },
+  {
    "capture": "mta-2026-11-12-cncmachinerms",
    "kind": "malware",
    "server": "104.208.203.88",
@@ -100,8 +115,8 @@
   {
    "min_events": 4,
    "candidates_matching_the_shape": 6,
-   "would_be_flagged": 2,
-   "labelled_c2_lifted": 1,
+   "would_be_flagged": 1,
+   "labelled_c2_lifted": 0,
    "unlabelled_in_malware_captures": 1,
    "in_benign_captures": 0,
    "labelled_c2_in_shape": 3
@@ -109,8 +124,8 @@
   {
    "min_events": 5,
    "candidates_matching_the_shape": 6,
-   "would_be_flagged": 2,
-   "labelled_c2_lifted": 1,
+   "would_be_flagged": 1,
+   "labelled_c2_lifted": 0,
    "unlabelled_in_malware_captures": 1,
    "in_benign_captures": 0,
    "labelled_c2_in_shape": 3
@@ -118,8 +133,8 @@
   {
    "min_events": 6,
    "candidates_matching_the_shape": 6,
-   "would_be_flagged": 2,
-   "labelled_c2_lifted": 1,
+   "would_be_flagged": 1,
+   "labelled_c2_lifted": 0,
    "unlabelled_in_malware_captures": 1,
    "in_benign_captures": 0,
    "labelled_c2_in_shape": 3

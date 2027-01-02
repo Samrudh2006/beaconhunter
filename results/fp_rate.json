@@ -1,5 +1,5 @@
 {
- "commit": "0087617",
+ "commit": "d07d14e",
  "generated": "2027-01-02",
  "thresholds": {
   "beacon": 55.0,
@@ -44,10 +44,10 @@
    "mta-2026-12-10-downthedrain"
   ],
   "bytes": 725854666,
-  "findings": 31,
+  "findings": 32,
   "false_positives": 2,
   "gb": 0.726,
-  "findings_per_gb": 42.7,
+  "findings_per_gb": 44.1,
   "false_positives_per_gb": 2.8,
   "capture_count": 17
  },
