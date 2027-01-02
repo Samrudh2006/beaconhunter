@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T04:31:09Z",
+ "built": "2027-01-02T04:38:57Z",
  "built_from": "the published commit",
- "commit": "6b9b4c9438c6def06699578582f218865360d793",
- "html_sha256": "7c2ffabe4fd914741fe4f9aa34a3154023ebb700acdc715ae5986d4da2b9fd2f",
+ "commit": "dc7f9cb8df93cc921fa5d4fb35da4dbb71fb9346",
+ "html_sha256": "28012791e308ac0bc933200080e9f5585c26802c1508917cdafbbe477b40e004",
  "pages": {
-  "docs/demo/index.html": "010852698150231824497cd6dacc335a9cdda89fd26d732dd3fbf050f2ebe70b",
-  "docs/facts.html": "29c4ed7b816454e110789d1a7b1ea50eac263adb0e233d5650d696a384f9c105",
-  "docs/index.html": "7c2ffabe4fd914741fe4f9aa34a3154023ebb700acdc715ae5986d4da2b9fd2f"
+  "docs/demo/index.html": "2d48f2bc090e06b54635b72233323e8fc6e0b96716939a9795ab10862cb0a193",
+  "docs/facts.html": "928f85842d0855df26e27a155974a6529f6cb5f7ae7bc5d50d75b257cd1250a7",
+  "docs/index.html": "28012791e308ac0bc933200080e9f5585c26802c1508917cdafbbe477b40e004"
  },
- "short": "6b9b4c9",
- "subject": "guards: point at the fleet reference for what a gate costs"
+ "short": "dc7f9cb",
+ "subject": "pages: an empty .nojekyll, because the deploy is the legacy branch builder"
 }
