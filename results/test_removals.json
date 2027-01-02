@@ -8,12 +8,12 @@
   {
    "test": "tests/test_land_gate_settings.py::test_a_leftover_planted_fault_makes_the_selftest_refuse",
    "commit": "468633eb8a39347847caaa5f28d698017e384e0d",
-   "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_a_leftover_planted_fault_makes_the_selftest_refuse"
+   "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_a_leftover_planted_fault_is_refused"
   },
   {
    "test": "tests/test_land_gate_settings.py::test_the_push_command_names_an_interpreter_that_can_run_push_sh",
    "commit": "468633eb8a39347847caaa5f28d698017e384e0d",
-   "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_the_push_command_names_an_interpreter_that_can_run_push_sh"
+   "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_push_command_runs_under_bash"
   }
  ],
  "note": "every test that stops being collected must be named here with the commit that removed it and a reason; scripts/check_suite_delta.py holds each entry against the history, and an entry that no longer describes a removal fails the same way an undeclared removal does"

@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T06:52:11Z",
+ "built": "2027-01-02T07:01:38Z",
  "built_from": "the published commit",
- "commit": "34ebb689e3083dc064646a7e394a25c144c8fccd",
- "html_sha256": "2f5fad8fd45bb99ccb425c6addc6dd4496eab72036680e86336e79150218538a",
+ "commit": "2fa2e99abb7c66538a7a4e035bb65274abd0e2df",
+ "html_sha256": "171b9c32f911a7867b0fef72c8ddbc015b3212530cc5368fc4ffb8e800e26c6f",
  "pages": {
-  "docs/demo/index.html": "38274ff7b35a798dcb8a809c22f7f4f7ba45f42e7d8173362a85e3d2855c37d5",
-  "docs/facts.html": "aaf0e3c4e4b6caed8a1af0da7d78bf340cc22884bb4ac42225fdaeaa352bef79",
-  "docs/index.html": "2f5fad8fd45bb99ccb425c6addc6dd4496eab72036680e86336e79150218538a"
+  "docs/demo/index.html": "68d6a92adc38bc465b0202a74de65224d035cb5966b83920b8d801774e68a6b7",
+  "docs/facts.html": "c0d669e83e902496a875d84c1abbe316c46e59e6463279791e2aff1cbf725280",
+  "docs/index.html": "171b9c32f911a7867b0fef72c8ddbc015b3212530cc5368fc4ffb8e800e26c6f"
  },
- "short": "34ebb68",
- "subject": "The record's 24 is the benchmark's captures, not the corpus's, and the page's 25 is right"
+ "short": "2fa2e99",
+ "subject": "Declare the two test names the unittest move retired, and stamp the pages to 468633e"
 }

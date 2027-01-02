@@ -24,7 +24,7 @@ BREAK = os.path.join(ROOT, "tests", "test_land_selftest_break.py")
 
 
 class LandingGateSettings(unittest.TestCase):
-    def test_the_push_command_names_an_interpreter_that_can_run_push_sh(self):
+    def test_push_command_runs_under_bash(self):
         with open(SETTINGS, encoding="utf-8") as handle:
             push = json.load(handle)["push"]
         self.assertEqual(
@@ -33,7 +33,7 @@ class LandingGateSettings(unittest.TestCase):
             "not have, so the landing gate cannot push on a box whose sh is dash" % (push[0],))
         self.assertTrue(any(part.endswith("push.sh") for part in push), push)
 
-    def test_a_leftover_planted_fault_makes_the_selftest_refuse(self):
+    def test_a_leftover_planted_fault_is_refused(self):
         with open(BREAK, "w", encoding="utf-8") as handle:
             handle.write('"""leftover planted fault; this test removes it"""\n')
         try:
