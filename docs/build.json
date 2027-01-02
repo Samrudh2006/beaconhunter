@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T07:01:42Z",
+ "built": "2027-01-02T07:02:13Z",
  "built_from": "the published commit",
- "commit": "89caa12b27cf5b27981112ff75beb44c376a0bfb",
- "html_sha256": "42a6780c14a9e2d58231f22e6b3b412715d65a7b7569d9f2ed76a7ddc4315452",
+ "commit": "463db38a7e307699a2b3cd7fd3f888b68cdf89d4",
+ "html_sha256": "50d493aa83626dfcd8664431bb7ce2c87231c29846bd53ba223ac700ba4ebbfb",
  "pages": {
-  "docs/demo/index.html": "6feb297526c98f2c89a6ad77a9cddde70365a0a50d7d6a77dcc16310922cbc00",
-  "docs/facts.html": "45858fe9214221bb66f74aea5e366bb9cc3138a1cdecefa7d58c0ddd504aff0c",
-  "docs/index.html": "42a6780c14a9e2d58231f22e6b3b412715d65a7b7569d9f2ed76a7ddc4315452"
+  "docs/demo/index.html": "bbf7a52fcdc4e7647f46548beec9a32d6663296661ab4d16d4176bb213f54407",
+  "docs/facts.html": "b67a2625154a93c7b7fcd76a0b5bad9d94eac4ea1d8e6a96f38b3f51a24a6fed",
+  "docs/index.html": "50d493aa83626dfcd8664431bb7ce2c87231c29846bd53ba223ac700ba4ebbfb"
  },
- "short": "89caa12",
- "subject": "Name 8efa26a as the commit that retired the two function names"
+ "short": "463db38",
+ "subject": "Retarget the two declared removals at the rebased commit that retires the names"
 }
