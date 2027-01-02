@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T08:46:52Z",
+ "built": "2027-01-02T08:47:20Z",
  "built_from": "the published commit",
- "commit": "9431e99184383b6e8ff12fc51534e19cedfe3087",
- "html_sha256": "9a240ec92f46fb93db5957833ee8b06eca91e4e967938b0e47460d1512dc89c4",
+ "commit": "ff4fab2262dffdcb4728d59ba6839258005c66ed",
+ "html_sha256": "66b2dc237d4d57f5b9413e98dc117e9fdd72d1e8f15d0ff627fb6bf8b3072f76",
  "pages": {
-  "docs/demo/index.html": "b171be6580a5b41778eaf0d2ab3ac2a69cb25c7d0e1f4c85cd5c2e1170090ad2",
-  "docs/facts.html": "f975712a07850077fc587cf6d8c3fb35c7a311918d04801f73a253a8a4a92ac3",
-  "docs/index.html": "9a240ec92f46fb93db5957833ee8b06eca91e4e967938b0e47460d1512dc89c4"
+  "docs/demo/index.html": "a9a8c72b39619592f78f0bdb394ec37d1978bda3c9b4cbf8e25c8ae5e1527e2d",
+  "docs/facts.html": "5e9e7593440f8a768fefbd657af65d50836e947d16f599517ae875c7d7414889",
+  "docs/index.html": "66b2dc237d4d57f5b9413e98dc117e9fdd72d1e8f15d0ff627fb6bf8b3072f76"
  },
- "short": "9431e99",
- "subject": "The slow-beat floor is six check-ins, swept rather than assumed, with the caveat on the page"
+ "short": "ff4fab2",
+ "subject": "Redraw the two charts the floor move changed"
 }
