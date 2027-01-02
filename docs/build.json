@@ -1,13 +1,13 @@
 {
- "built": "2027-01-01T23:51:03Z",
+ "built": "2027-01-02T00:10:38Z",
  "built_from": "the published commit",
- "commit": "401eb429bc8f8e46229833c8235700a7ab9ffd66",
- "html_sha256": "cf381a1ca8e2f67fe756880717f851ca8133025eb2e7f71c08e23d79e747f14b",
+ "commit": "d70fbda5005d60588684b0e3078d1a1f5b2dadd0",
+ "html_sha256": "3e7a5f627a7730dbd6953c88b1c9578bfd758e9057ffbca718a08691a15d987a",
  "pages": {
-  "docs/demo/index.html": "0d5c3e8cdcc492057964c344e32fc81e0158cdbee7ea72a9704d0e06116cce81",
-  "docs/facts.html": "a568b9a10b9525d010f591676ba4ff648dc1033dcd6f58e09d95dc7d348172c4",
-  "docs/index.html": "cf381a1ca8e2f67fe756880717f851ca8133025eb2e7f71c08e23d79e747f14b"
+  "docs/demo/index.html": "9a7249fd8d6b199c967f08b66f9e2efe52d0428c3b7aba39aeebae425b73ef03",
+  "docs/facts.html": "c3e280ac7b1784915b42cc59d40e4ccda3e84e9254336c25c7a630418c10641c",
+  "docs/index.html": "3e7a5f627a7730dbd6953c88b1c9578bfd758e9057ffbca718a08691a15d987a"
  },
- "short": "401eb42",
- "subject": "measure the slow-beat shape, and leave the decision open"
+ "short": "d70fbda",
+ "subject": "beacon: the slow beat gets a floor, and the page counts three buckets"
 }
