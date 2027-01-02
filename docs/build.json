@@ -2,11 +2,11 @@
  "built": "2027-01-02T07:01:42Z",
  "built_from": "the published commit",
  "commit": "89caa12b27cf5b27981112ff75beb44c376a0bfb",
- "html_sha256": "66a8785463c0af280d45c066d6fe31e4236df3f14cbb54542a941a5bdc78f161",
+ "html_sha256": "42a6780c14a9e2d58231f22e6b3b412715d65a7b7569d9f2ed76a7ddc4315452",
  "pages": {
-  "docs/demo/index.html": "215ad063d9bb7dd726bfdf758890aaceafe2ffbca075a9d7f1c703f58e38075d",
-  "docs/facts.html": "90ffc4e819b18a099d181b901fb89bca2cac882c75908d4f4d505eb169c68340",
-  "docs/index.html": "66a8785463c0af280d45c066d6fe31e4236df3f14cbb54542a941a5bdc78f161"
+  "docs/demo/index.html": "6feb297526c98f2c89a6ad77a9cddde70365a0a50d7d6a77dcc16310922cbc00",
+  "docs/facts.html": "45858fe9214221bb66f74aea5e366bb9cc3138a1cdecefa7d58c0ddd504aff0c",
+  "docs/index.html": "42a6780c14a9e2d58231f22e6b3b412715d65a7b7569d9f2ed76a7ddc4315452"
  },
  "short": "89caa12",
  "subject": "Name 8efa26a as the commit that retired the two function names"

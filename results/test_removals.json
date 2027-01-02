@@ -7,12 +7,12 @@
   },
   {
    "test": "tests/test_land_gate_settings.py::test_a_leftover_planted_fault_makes_the_selftest_refuse",
-   "commit": "8efa26a8ee1733310babeea5d43d298ece1c5f8a",
+   "commit": "608817c126d01f64625a08c2137ec1cd6af47720",
    "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_a_leftover_planted_fault_is_refused"
   },
   {
    "test": "tests/test_land_gate_settings.py::test_the_push_command_names_an_interpreter_that_can_run_push_sh",
-   "commit": "8efa26a8ee1733310babeea5d43d298ece1c5f8a",
+   "commit": "608817c126d01f64625a08c2137ec1cd6af47720",
    "reason": "moved into a unittest TestCase so CI's unittest runner collects it; the same assertion now runs as LandingGateSettings::test_push_command_runs_under_bash"
   }
  ],
