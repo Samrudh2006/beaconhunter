@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T05:54:12Z",
+ "built": "2027-01-02T06:52:11Z",
  "built_from": "the published commit",
- "commit": "f454ff3505fbcfe07d61bbd6dbfdac43619b8eb9",
- "html_sha256": "93385de49f5ff7d0fe588a10f0731a42df62d62f5ac080de33c2adec419b57f1",
+ "commit": "34ebb689e3083dc064646a7e394a25c144c8fccd",
+ "html_sha256": "f8012c2b50dbdfc5f20712799520b8a76254c3d040028810b711d1e7e68ea2e2",
  "pages": {
-  "docs/demo/index.html": "aa874554cb844a0a061baab7d9653be9e68425b5c44881a5f392b34b1188bf47",
-  "docs/facts.html": "b90f03ca484e13db7a2a8aac1b483fc74da325cae4a5d46c4b6f6c686daa5bd6",
-  "docs/index.html": "93385de49f5ff7d0fe588a10f0731a42df62d62f5ac080de33c2adec419b57f1"
+  "docs/demo/index.html": "d3a7c80bdcdc3e9c4cbc40735fcbe6ee50c61d20936db26e3f86b709b599a6f8",
+  "docs/facts.html": "c75ef795d3a8f8b81a581d2c41384035836b8aab2de233591174df0fafaa7875",
+  "docs/index.html": "f8012c2b50dbdfc5f20712799520b8a76254c3d040028810b711d1e7e68ea2e2"
  },
- "short": "f454ff3",
- "subject": "The slow-beat sweep derives its shape from the engine, so the record cannot describe a rule that never ran"
+ "short": "34ebb68",
+ "subject": "The record's 24 is the benchmark's captures, not the corpus's, and the page's 25 is right"
 }
