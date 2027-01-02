@@ -311,6 +311,11 @@ CASES = [
     # than a literal replaced, so the case cannot rot when the sweep's counts change.
     ("scripts/measure_slow_beat.py", [
         ("json_field", "results/slow_beat_rule.json", "would_be_flagged", 99)]),
+    # The beacon-miss census: a stored count that no longer matches a fresh read is a decision
+    # recorded against a corpus the tree no longer describes. The field is set rather than a literal
+    # replaced, so the case cannot rot when the census moves.
+    ("scripts/measure_beacon_misses.py", [
+        ("json_field", "results/beacon_misses.json", "beacon_caught", 99)]),
     ("scripts/check_candidate_cap.py", [
         ("replace", "beaconhunter/evaluate.py",
          "BEACON_ARCHIVE_CAP = 40", "BEACON_ARCHIVE_CAP = 5")]),
