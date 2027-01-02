@@ -91,21 +91,6 @@ def is_text(data: bytes) -> bool:
     return True
 
 
-def dirty() -> set:
-    """Paths git already reports as modified or staged - those are visible.
-
-    The silent case is a file git calls clean whose content differs from the blob,
-    so a file git is already reporting is not this guard's business.
-    """
-    out = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "-z"],
-                         capture_output=True, check=True)
-    names = set()
-    for entry in out.stdout.decode().split("\0"):
-        if len(entry) > 3:
-            names.add(entry[3:])
-    return names
-
-
 def main() -> int:
     if shutil.which("git") is None:
         # git is the instrument this guard reads the repository with. Without it the guard
@@ -114,16 +99,25 @@ def main() -> int:
         print("cannot decide: git is not on PATH, so this guard cannot look")
         return 3
     blobs = index_blobs()
-    visible = dirty()
+    listed = tracked()
     problems = []
     checked = 0
+    deleted = 0
     line_endings_only = 0
-    for path in tracked():
-        if path in visible:
-            continue
+    # Every tracked path, not the ones git says changed. This guard used to skip whatever
+    # `git status` already reported, on the reasoning that a file git is complaining about is
+    # visible and therefore not this guard's business. That reasoning hid the fault the guard
+    # exists for: a path whose index blob is not the bytes on disk IS a path git reports, so it was
+    # the one path never compared. Measured on 2027-01-02 - the guard counted 527 tracked files on a
+    # clean tree and 526 with the fault planted, because it silently stopped counting the file it
+    # could not explain. A guard whose population shrinks when something goes wrong can never fail.
+    for path in listed:
         full = os.path.join(ROOT, path)
         if not os.path.exists(full):
-            continue  # a deletion is a different question, and git reports it
+            # A deletion is a different question and git reports it, but it is counted, so the
+            # population is accounted for rather than quietly smaller.
+            deleted += 1
+            continue
         want = blobs.get(path)
         if not want:
             continue
@@ -139,6 +133,13 @@ def main() -> int:
                 line_endings_only += 1
                 continue
             problems.append(path)
+    # The population is the assertion: every path git lists is either compared or a deletion.
+    if checked + deleted != len(listed):
+        print("cannot decide: git lists %d tracked path(s), this run compared %d and counted %d "
+              "deletion(s), so %d path(s) went unexamined - a guard that drops a path when it "
+              "cannot explain it is a guard that cannot fail"
+              % (len(listed), checked, deleted, len(listed) - checked - deleted))
+        return 3
     if problems:
         for path in problems[:10]:
             print("drift: %s differs from the blob in the index, and git calls it clean" % path)
@@ -148,7 +149,8 @@ def main() -> int:
         return 1
     tail = (" (%d matched after normalising CRLF to LF)" % line_endings_only
             if line_endings_only else "")
-    print("worktree matches the index: %d tracked files hashed and compared%s" % (checked, tail))
+    print("worktree matches the index: %d of %d tracked file(s) hashed and compared%s"
+          % (checked, len(listed), tail))
     return 0
 
 

@@ -311,6 +311,12 @@ CASES = [
     # than a literal replaced, so the case cannot rot when the sweep's counts change.
     ("scripts/measure_slow_beat.py", [
         ("json_field", "results/slow_beat_rule.json", "would_be_flagged", 99)]),
+    # The index holding a blob that is not the bytes on disk. The guard skipped exactly this path
+    # until 2027-01-02, because git reports it as changed and the guard treated a reported path as
+    # visible and therefore not its business; it counted 527 files on a clean tree and 526 with the
+    # fault planted, silently dropping the one it could not explain.
+    ("scripts/check_worktree_matches_index.py", [
+        ("index_stale", "README.md")]),
     ("scripts/check_candidate_cap.py", [
         ("replace", "beaconhunter/evaluate.py",
          "BEACON_ARCHIVE_CAP = 40", "BEACON_ARCHIVE_CAP = 5")]),
@@ -828,6 +834,18 @@ def apply(root: str, mutation) -> str:
         # Consumed where the case commits: the message is the fault, so there is nothing to write
         # in a file and nothing for the byte comparison below to see.
         return "trailer"
+    if kind == "index_stale":
+        # The fault the worktree/index guard exists for: the index holds a blob that is not the
+        # bytes on disk, so what a commit would carry is not what the worktree shows. The empty
+        # blob is staged for a file that has content, which is the shape a write that never landed
+        # leaves behind.
+        empty = subprocess.run(["git", "-C", root, "hash-object", "-t", "blob", "--stdin"],
+                               input=b"", capture_output=True, check=False)
+        sha = empty.stdout.decode().strip()
+        subprocess.run(["git", "-C", root, "update-index", "--cacheinfo",
+                        "100644,%s,%s" % (sha, mutation[1])],
+                       capture_output=True, check=False)
+        return "index blob that is not the bytes on disk"
     if kind == "assume_unchanged":
         subprocess.run(["git", "update-index", "--assume-unchanged", mutation[1]], cwd=root,
                        capture_output=True, check=False)
