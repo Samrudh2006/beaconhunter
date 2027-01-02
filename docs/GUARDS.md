@@ -118,3 +118,12 @@ one temporary root per run (`tests/temp_root.py`, `_RUN_ROOT`) and one numbered 
 under it, removed once when the process exits - so a case that calls `tempfile.mkdtemp()` directly
 is the thing to fix, not the machine. Measured on 2 Jan: 776 tests in four batches leave one
 `tmp*.json` behind and nothing from the cases.
+
+## The landing path
+
+`python3 scripts/land.py "<message>" <paths...>` is this repository's landing path. Its last step
+runs the push command named in `scripts/land.json`, and that command is `/workspace/push.sh`: the
+fleet's one landing script, whose record lives in soc-suite at `tools/push.sh` and is copied to
+`/workspace/push.sh` on a fresh box (`cp tools/push.sh /workspace/push.sh && chmod +x`). The path
+used to name a wrapper that no longer existed, so a landing gated, committed and then died at the
+push step with nothing to push it (found 2027-01-02).
