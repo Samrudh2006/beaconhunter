@@ -35,7 +35,7 @@
     "combined.tp"
    ],
    "computed": 22,
-   "note": "24 captures, 22 labelled endpoints",
+   "note": "25 captures, 22 labelled endpoints",
    "derivable": true
   },
   {
@@ -114,16 +114,15 @@
    "derivable": true
   },
   {
-   "name": "Corpus captures",
+   "name": "Bench captures",
    "value": "24",
    "file": "results/bench.json",
    "keys": [
     "totals.captures"
    ],
    "computed": 24,
-   "note": "the corpus the cutoffs were tuned on",
-   "derivable": true,
-   "hub_name": "Captures evaluated"
+   "note": "the captures the benchmark ran on: the corpus is 25 and precision and recall are over all 25",
+   "derivable": true
   },
   {
    "name": "Corpus packets",
@@ -324,6 +323,16 @@
    "note": "sum over the rows: 5 Malware Traffic Analysis captures, 15 published labels, each row's found and labelled",
    "derivable": false,
    "hub_name": "External captures, published C2 names found"
+  },
+  {
+   "name": "Captures evaluated",
+   "value": "25",
+   "file": "results/eval.json",
+   "keys": [],
+   "computed": null,
+   "note": "every capture in data/manifest.json, counted from the evaluation's own list",
+   "derivable": false,
+   "hub_name": "Captures evaluated"
   }
  ]
 }

@@ -2,11 +2,11 @@
  "built": "2027-01-02T05:54:12Z",
  "built_from": "the published commit",
  "commit": "f454ff3505fbcfe07d61bbd6dbfdac43619b8eb9",
- "html_sha256": "7a629ee5f191b6eef98f3ed9b8b9eda95da90febabdba2753254590971d8b8b4",
+ "html_sha256": "93385de49f5ff7d0fe588a10f0731a42df62d62f5ac080de33c2adec419b57f1",
  "pages": {
-  "docs/demo/index.html": "697c02e65f2aab08e0439c9c3daafcecc900c0becc6eeffcce08eb659c3c1172",
-  "docs/facts.html": "c147c10ac24f8a2f6c0c1ab5448a6dc662b70a37a2436b84671abbee0664bea1",
-  "docs/index.html": "7a629ee5f191b6eef98f3ed9b8b9eda95da90febabdba2753254590971d8b8b4"
+  "docs/demo/index.html": "aa874554cb844a0a061baab7d9653be9e68425b5c44881a5f392b34b1188bf47",
+  "docs/facts.html": "b90f03ca484e13db7a2a8aac1b483fc74da325cae4a5d46c4b6f6c686daa5bd6",
+  "docs/index.html": "93385de49f5ff7d0fe588a10f0731a42df62d62f5ac080de33c2adec419b57f1"
  },
  "short": "f454ff3",
  "subject": "The slow-beat sweep derives its shape from the engine, so the record cannot describe a rule that never ran"

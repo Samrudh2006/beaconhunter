@@ -79,7 +79,7 @@ SPEC = [
     ("Combined recall", "results/eval.json", ["combined.recall"], _thousandths,
      "per labelled C2 endpoint", True),
     ("Combined true positives", "results/eval.json", ["combined.tp"], _plain,
-     "24 captures, 22 labelled endpoints", True),
+     "25 captures, 22 labelled endpoints", True),
     ("Combined false positives", "results/eval.json", ["combined.fp"], _plain,
      "nine of them on the three benign CIC-IDS2017 prefixes", True),
     ("Combined false negatives", "results/eval.json", ["combined.fn"], _plain,
@@ -99,8 +99,13 @@ SPEC = [
      "computed by the evaluator from the counts: 2TP/(2TP+FP+FN)", True),
     ("Corpus megabytes through the engine", "results/bench.json", ["totals.megabytes"], _mb,
      "24 captures, one core", True),
-    ("Corpus captures", "results/bench.json", ["totals.captures"], _plain,
-     "the corpus the cutoffs were tuned on", True),
+    # The benchmark ran on the 24 captures the corpus held when it was measured; the corpus has
+    # been 25 since the 2026-09-17 web-server capture joined it, and precision and recall are
+    # measured over all 25. The name says which set this is, because "Corpus captures: 24" beside
+    # a page that says "Captures evaluated: 25" read as two answers to one question.
+    ("Bench captures", "results/bench.json", ["totals.captures"], _plain,
+     "the captures the benchmark ran on: the corpus is 25 and precision and recall are over all "
+     "25", True),
     ("Corpus packets", "results/bench.json", ["totals.packets"], _comma,
      "the same 24 captures", True),
     ("Corpus flows", "results/bench.json", ["totals.flows"], _comma,
@@ -147,6 +152,10 @@ EXTRA = [
     ("External published names found", "results/external.json", "4 of 15",
      "sum over the rows: 5 Malware Traffic Analysis captures, 15 published labels, "
      "each row's found and labelled"),
+    # The number the pages publish as "Captures evaluated", owned by the record that measured it:
+    # the evaluation's own list of captures, counted rather than typed.
+    ("Captures evaluated", "results/eval.json", "",
+     "every capture in data/manifest.json, counted from the evaluation's own list"),
 ]
 
 
@@ -154,7 +163,7 @@ EXTRA = [
 # rather than matched fuzzily: a fuzzy match paired "Flows parsed" with "Corpus
 # packets", and a wrong mapping is worse than a missing one.
 HUB = {
-    "Corpus captures": "Captures evaluated",
+    "Captures evaluated": "Captures evaluated",
     "Corpus packets": "Packets parsed",
     "Corpus flows": "Flows parsed",
     "Held-out F1": "Leave-one-capture-out F1",
@@ -188,6 +197,8 @@ def figures() -> list:
                        if kinds.get(c["id"]) == "malware"
                        and c.get("first_finding_at_capture_s") is not None]
             value = "%d s to %s s" % (round(min(seconds)), format(round(max(seconds)), ","))
+        elif rel == "results/eval.json":
+            value = str(len(rows["captures"]))
         elif rel == "results/destination_class_audit.json":
             counts, cdn = rows["counts"], rows["cdn_range"]
             value = "%d of %d" % (cdn["fp_in_cdn_range"], counts["fp"])
