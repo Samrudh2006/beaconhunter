@@ -237,12 +237,17 @@ def main() -> int:
     # so the README states the rate as well, and both come from the same file.
     rate = load("results", "fp_rate.json")
     benign = rate["benign"]
-    m = c.find(r"they cost the number its shine: (\d+), (\d+) and (\d+) beacon findings",
+    # The count of CIC captures in the corpus has moved twice - three, then five - and the pattern
+    # that named exactly three numbers stopped matching rather than failing, which is worse: a
+    # guard whose pattern no longer matches reports "not found" and checks nothing. It reads the
+    # list the sentence states and compares it with as many captures as the corpus holds.
+    m = c.find(r"they cost the number its shine: ([0-9][0-9, ]*(?:and [0-9]+)?) beacon findings",
                "CIC finding counts")
     if m:
         cic = [cap for cap in ev["captures"] if cap["id"].startswith("cic-ids2017")]
         cic.sort(key=lambda cap: cap["id"])
-        stated = [m.group(1), m.group(2), m.group(3)]
+        stated = [part.strip() for part in m.group(1).replace(" and ", ", ").split(",")
+                  if part.strip()]
         actual = [str(sum(1 for b in cap.get("beacons", []) if b.get("score", 0) >= 55))
                   for cap in cic]
         c.equal("CIC beacon findings", ", ".join(stated), ", ".join(actual))
@@ -252,10 +257,12 @@ def main() -> int:
         c.equal("prose tp", m.group(2), str(ev["combined"]["tp"]))
         c.equal("prose fp", m.group(3), str(ev["combined"]["fp"]))
         c.equal("prose fn", m.group(4), str(ev["combined"]["fn"]))
-    m = c.find(r"Over the (\d+) captures the corpus labels benign - (\d+) MB of traffic", "rate sentence")
+    m = c.find(r"Over the (\d+) captures the corpus labels benign - ([\d,]+) MB of traffic",
+               "rate sentence")
     if m:
         c.equal("benign capture count", m.group(1), str(benign["capture_count"]))
-        c.equal("benign megabytes", m.group(2), "%d" % round(benign["bytes"] / 1e6))
+        c.equal("benign megabytes", m.group(2).replace(",", ""),
+                "%d" % round(benign["bytes"] / 1e6))
     m = c.find(r"the tool makes (\d+) findings: \*\*([0-9.]+) findings per gigabyte", "rate")
     if m:
         c.equal("benign findings", m.group(1), str(benign["findings"]))

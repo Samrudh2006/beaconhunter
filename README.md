@@ -268,7 +268,7 @@ The rate is measured on 24 of the 27 captures - the set the benchmark was run on
 |---|---:|---:|---:|---:|---:|---:|---|
 | periodic beacons | 55 | 12 | 5 | **0.706** | 0.455 | 9 / 17 | `results/eval.json` -> `beacons` |
 | sustained sessions | 50 | 18 | 0 | **1.000** | 0.818 | 15 / 17 | `results/eval.json` -> `sessions` |
-| both detectors | – | 22 | 0 | **0.815** | **1.000** | 17 / 17 | `results/eval.json` -> `combined` |
+| both detectors | – | 22 | 3 | **0.815** | **1.000** | 17 / 17 | `results/eval.json` -> `combined` |
 | DNS tunnelling | 50 | 1 | 7 | **1.000** | 1.000 | 1 / 1 | `results/eval.json` -> `dns` |
 
 ![Precision and recall per detector](https://raw.githubusercontent.com/Samrudh2006/beaconhunter/main/docs/charts/precision-recall.svg)
@@ -277,9 +277,9 @@ What exactly is counted: precision is per flagged finding; recall is per labelle
 
 The page counts three things, and they are not the same thing: the labelled C2 endpoints this tool found (22 of 22), the flags that sit on an address no publisher labelled (2, both inside the Matanbuchus capture, none on benign traffic), and the false positives on benign traffic (0). Precision 0.815 counts the unlabelled two as false, which is the stricter reading; 22 of 22 is what is left when a flag on an address nobody labelled is treated as unknown rather than wrong. The slow-beat rule does not reach the two unnamed Azure check-ins in other captures: it requires the beat to land on the beat, at 0.7 coverage or better, and 104.208.203.90 lands half its gaps on the median. That is a limit stated in the tool's own words, and it is the right way round - a rule that calls a scattered series regular because two of its gaps sit near the median flags ordinary traffic, which is worse than missing an unusual beacon.
 
-**The benign side is real traffic, and it is where the false positives are.** Three captures from CSE-CIC-IDS2017 (Monday, Tuesday and Wednesday working hours, each the first 200 MB of the publisher's pcap, fetched by HTTP range request) joined the corpus on 24 December. They are 2017 corporate traffic and that limits what the rate means, but they are the first benign traffic this project has scored that was not chosen by a malware publisher, and they cost the number its shine: 0, 0 and 0 beacon findings at the cutoff of 55 today, after 7, 2 and 0 before 1 January, every one of those a single HTTP connection refreshing on a fixed interval; those nine made up nine of the eleven false positives the row above used to carry. They are gone as of 1 January: the beacon score now treats a single connection carrying a well-formed HTTP request as a web fetch rather than a check-in schedule, which took the benign captures to 0 findings and the combined row to precision 0.815, 22 TP / 0 FP / 0 FN and 2 ambiguous flows. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md) names them.
+**The benign side is real traffic, and it is where the false positives are.** Five captures from CSE-CIC-IDS2017 (Monday to Friday working hours, each the first 200 MB of the publisher's pcap, fetched by HTTP range request; Thursday and Friday joined on 2 January) are in the corpus. They are 2017 corporate traffic and that limits what the rate means, but they are the first benign traffic this project has scored that was not chosen by a malware publisher, and they cost the number its shine: 0, 0, 3, 0 and 0 beacon findings at the cutoff of 55 today, after 7, 2 and 0 before 1 January, every one of those a single HTTP connection refreshing on a fixed interval; those nine made up nine of the eleven false positives the row above used to carry. They are gone as of 1 January: the beacon score now treats a single connection carrying a well-formed HTTP request as a web fetch rather than a check-in schedule, which took the benign captures to 0 findings and the combined row to precision 0.815, 22 TP / 3 FP / 0 FN and 2 ambiguous flows. [docs/FALSE-POSITIVES.md](https://github.com/Samrudh2006/beaconhunter/blob/main/docs/FALSE-POSITIVES.md) names them.
 
-**And as a rate, because a count depends on the corpus.** Over the 7 captures the corpus labels benign - 805 MB of traffic with no labelled command and control in it - the tool makes 0 findings: **0.0 findings per gigabyte scanned**. The 2 remaining false positives sit inside malware captures and are not part of that rate. It is a rate over "traffic with no C2 in it", not over a quiet office network, because three of those six captures are the CIC ones above, which carry scans and attacks. [`results/fp_rate.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/fp_rate.json) is recomputed from the per-capture results by `scripts/measure_fp_rate.py`, and `scripts/check_fp_rate.py` fails when it drifts.
+**And as a rate, because a count depends on the corpus.** Over the 9 captures the corpus labels benign - 1,224 MB of traffic with no labelled command and control in it - the tool makes 3 findings: **2.5 findings per gigabyte scanned**, all three on the Thursday prefix and all three described in the paragraph above. The 2 remaining false positives sit inside malware captures and are not part of that rate. It is a rate over "traffic with no C2 in it", not over a quiet office network, because three of those six captures are the CIC ones above, which carry scans and attacks. [`results/fp_rate.json`](https://github.com/Samrudh2006/beaconhunter/blob/main/results/fp_rate.json) is recomputed from the per-capture results by `scripts/measure_fp_rate.py`, and `scripts/check_fp_rate.py` fails when it drifts.
 
 Two earlier layers of the paragraph above are now history rather than current, and they are kept because they are the reason the intel table changed: when the CIC captures first joined they cost 8, 3 and 0 findings and took the combined row from 0.900 to 0.618 (21 TP / 13 FP), and before the intel table moved to the full 1M-row Tranco list they produced 20, 18 and 0 findings.
 
@@ -329,8 +329,8 @@ The threshold was picked by looking at all 27 captures, which is tuning on the t
 
 | detector | threshold picked per fold | tuned on all 27 captures | held out |
 |---|---|---|---|
-| **either detector, which is what the tool ships** | chosen per fold; session 50 in all 25 | 22 TP / 0 FP / 0 FN, precision 0.706, recall 1.000 | **22 TP / 0 FP / 0 FN, precision 0.815, recall 1.000, F1 0.898; the 2 unlabelled flags counted false** |
-| periodic beacons, alone | 55 in 27 folds | 10 TP / 2 FP / 12 FN, precision 0.833, recall 0.455 | 10 TP / 2 FP / 12 FN, precision 0.833, recall 0.455 |
+| **either detector, which is what the tool ships** | chosen per fold; session 50 in all 27 | 22 TP / 3 FP / 0 FN, precision 0.815, recall 1.000 | **22 TP / 3 FP / 0 FN, precision 0.815, recall 1.000, F1 0.898; the 2 unlabelled flags counted false** |
+| periodic beacons, alone | 55 in 27 folds | 10 TP / 5 FP / 12 FN, precision 0.667, recall 0.455 | 10 TP / 5 FP / 12 FN, precision 0.667, recall 0.455 |
 | sustained sessions | 50 in all 24 folds | 18 TP / 0 FP / 4 FN, precision 1.000, recall 0.818 | 18 TP / 0 FP / 4 FN, precision 1.000, recall 0.818 |
 
 **This parameter was fitted on all 27 captures.** `BENIGN_DISCOUNT` was chosen by measuring 0.51, 0.55 and 0.60 over the whole corpus, so for this one parameter the held-out rows below are in-sample and should be read as such. The detector's own thresholds are still chosen per fold; the discount is not. The F1 of 1.000 is a fitted number, not a held-out one. **And the split says the corpus cannot choose.** Choosing the discount on one half of the captures and scoring the other half (`scripts/measure_discount_split.py`, halves by manifest order, 8 to 9 malware and 3 benign per side) gives every candidate the same score on both fitting halves: at the published cutoffs of beacon 55 and session 50, 0.45, 0.51, 0.55 and 0.60 all produce 14 TP / 7 FP on one half and 14 TP / 4 FP on the other. Re-measured over the 24 captures the corpus holds now, that is the whole of what the split says: the four candidates are still indistinguishable, so the corpus cannot choose between them, and each half now carries false positives of its own - 7 and 4 - where the 18-capture corpus gave zero. 0.55 is kept with that label rather than presented as a fitted number. 0.55 is kept with that label; the alternative reading, reverting to 0.45 and naming the two findings again, is recorded in `results/discount_split.json`.
@@ -341,12 +341,19 @@ Each miss now says what kind of miss it is, because the three kinds point at dif
 
 ### The false positives, and the exclusion that removes half of them
 
-13 findings at the published cutoffs. Eleven are on the three CIC working-hours
-captures - 8 on Monday, 3 on Tuesday - and two are on the 2024-06-17 capture, the
-Windows telemetry endpoints whose names never appear in their own traffic. All
-eleven on the CIC captures are unnamed addresses: `72.21.91.29`, `23.208.92.71`,
-`64.34.226.94`, `104.27.175.43`, `23.194.108.45`, `124.39.4.138`, `65.39.202.99`,
-`52.84.26.228`, `104.28.6.120`, `104.28.12.116`. None is malware.
+5 findings at the published cutoffs. Three are on the Thursday CIC working-hours
+prefix - `152.163.56.2`, `151.101.1.181`, `23.15.4.8`, unnamed, plain HTTP on port 80,
+a ten-second rhythm inside a single connection - and two are on the 2024-06-17 capture,
+the Windows telemetry endpoints whose names never appear in their own traffic. None is
+malware.
+
+The Friday prefix, which the corpus carries since the wider benign measurement, produces
+none: its eighteen candidates were all named destinations (ad-tech hosts such as
+`conversionlogic.net`, `mdotm.com`, `adbrn.com`) with a rhythm faster than 30 s inside one
+connection, and the rule refuses that shape by name and says why - a check-in implies
+reconnection, and a rhythm inside one connection to a destination the client named is not
+reconnecting to anything. The three Thursday findings are the honest remainder: unnamed,
+so the rule cannot tell them apart from the corpus's own IP-literal command and control.
 
 Half of the 25 findings the previous measurement carried came from one class: a
 browser polling an ad or analytics endpoint on a fixed interval. Twelve of the 25
