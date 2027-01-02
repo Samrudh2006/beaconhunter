@@ -1,5 +1,7 @@
 # How a guard in this repository is proved, and how the harness that proves it behaves
 
+FLEET-GATE-REFERENCE: docs/check-all-timings.md - the fleet reference for what a gate costs, what a green is worth, and the three outcomes (red, cannot-decide, green). Canonical copy: https://github.com/Samrudh2006/soc-suite/blob/main/docs/check-all-timings.md. This repository carries a pointer, not a copy.
+
 The gate answers one question: is the tree clean right now. It cannot answer the other one -
 can this guard fail - because a guard that runs and passes has only ever been seen passing. A
 guard whose refusal has never been taken is a guard nobody has tested, and it can be wrong in
