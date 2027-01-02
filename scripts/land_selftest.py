@@ -33,6 +33,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -40,6 +41,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETTINGS = os.path.join(ROOT, "scripts", "land.json")
 BREAK = os.path.join(ROOT, "tests", "test_land_selftest_break.py")
 UNDECIDED = os.path.join(ROOT, "scripts", "check_land_selftest_undecided.py")
+
+# The two files this script plants, and the settings file it narrows. A run that is killed
+# between planting and its finally leaves the fault in the tree, and the next gate goes red on
+# the fault rather than on the code: measured on 2027-01-02, a 100 s call cap killed this script
+# mid-plant and left tests/test_land_selftest_break.py plus a scripts/land.json narrowed to
+# --only scripts/check_throughput.py, and the next gate failed on a test count of 780 against a
+# README that says 779. So the tree is restored on SIGTERM and SIGINT, and a run that starts with
+# a leftover refuses rather than planting a second fault on top of the first.
+PLANTED = (BREAK, UNDECIDED)
+_ORIGINAL_SETTINGS = None
 
 
 def narrow(only: str, no_suite: bool) -> dict:
@@ -55,6 +66,42 @@ def narrow(only: str, no_suite: bool) -> dict:
         json.dump(conf, handle, indent=1)
         handle.write("\n")
     return original
+
+
+def leftover_paths() -> list:
+    """Every planted file still sitting in the tree, plus a narrowed settings file."""
+    found = [path for path in PLANTED if os.path.exists(path)]
+    if _ORIGINAL_SETTINGS is not None:
+        try:
+            with open(SETTINGS, encoding="utf-8") as handle:
+                current = handle.read()
+            if current != _ORIGINAL_SETTINGS:
+                found.append(SETTINGS + " (narrowed by a run that did not finish)")
+        except OSError:
+            found.append(SETTINGS)
+    return found
+
+
+def cleanup() -> None:
+    """Put the tree back the way this script found it, whatever killed it."""
+    for path in PLANTED:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+    if _ORIGINAL_SETTINGS is not None:
+        try:
+            with open(SETTINGS, "w", encoding="utf-8") as handle:
+                handle.write(_ORIGINAL_SETTINGS)
+        except OSError:
+            pass
+
+
+def _on_signal(signum, _frame):
+    cleanup()
+    sys.stderr.write("land_selftest: killed by signal %d; the planted fault was removed\n" % signum)
+    signal.signal(signum, signal.SIG_DFL)
+    os.kill(os.getpid(), signum)
 
 
 def restore(original: dict) -> None:
@@ -153,6 +200,18 @@ def main() -> int:
     parser.add_argument("--full", action="store_true",
                         help="also prove the browser half")
     args = parser.parse_args()
+    global _ORIGINAL_SETTINGS
+    with open(SETTINGS, encoding="utf-8") as handle:
+        _ORIGINAL_SETTINGS = handle.read()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, _on_signal)
+    stuck = [path for path in PLANTED if os.path.exists(path)]
+    if stuck:
+        print("cannot decide: %s is in the tree, left by a run that was killed before its "
+              "finally. Nothing was planted and no fault was proved. Remove it "
+              "(git checkout -- %s, rm -f %s) and run again."
+              % (", ".join(stuck), SETTINGS, " ".join(stuck)))
+        return 3
     print("landing gate selftest: the gate is narrowed to the guard under test, so this costs a "
           "minute rather than a full sweep; scripts/land.json is restored in a finally")
     problems = suite_half() + undecided_half()
