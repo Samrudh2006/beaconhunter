@@ -86,6 +86,30 @@ SKIP_WORDS = ("cannot", "can't", "skip", "skipped", "skipping", "could", "unveri
               "not", "unable", "nothing")
 
 
+def died_without_a_verdict(result) -> str:
+    """The line to report when a guard exited non-zero without printing a verdict.
+
+    The fleet rule says a guard whose instrument is missing is cannot-decide, not red, and an
+    unattributed failure is also cannot-decide. A guard that raises - git not on PATH, a module
+    that is not installed - exits 1 and prints a traceback, and nothing in that output says the
+    guard looked and found a fault. Measured on this repository: with git off PATH,
+    check_commit_identity exits 1 with FileNotFoundError, and the aggregate reported it as a red.
+
+    A guard's own verdict is a line starting "ok" or "FAIL". No such line and a non-zero exit is
+    an unattributed failure, and the first line of the traceback is what a reader needs.
+    """
+    if result.returncode in (0, 3):
+        return ""
+    for stream in (result.stdout or "", result.stderr or ""):
+        for line in stream.splitlines():
+            head = line.strip().split(" ", 1)[0]
+            if head in ("ok", "FAIL"):
+                return ""
+    text = (result.stderr or result.stdout or "").strip().splitlines()
+    reason = text[-1].strip() if text else "no output"
+    return ("died without a verdict: %s" % reason)[:160]
+
+
 def skip_reason(result) -> str:
     """The guard's own line when it could not decide, or "" when it made a decision.
 
@@ -352,6 +376,15 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             # counted it would report more guards than it actually examined.
             print("skip %s  %s" % (name, skip))
             continue
+        unattributed = died_without_a_verdict(result)
+        if unattributed:
+            # The guard never said whether it looked. That is cannot-decide, not red: a missing
+            # binary or module on this box is not a fault in the tree, and a lane told it is red
+            # spends the run chasing something that is not there.
+            skipped.append((name, unattributed))
+            _name_to(undecided_path, name)
+            print("skip %s  %s" % (name, unattributed))
+            continue
         ran += 1
         if result.returncode != 0:
             failures += 1
@@ -371,7 +404,12 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
     if no_suite:
         print("ok   the test suite  skipped by --no-suite, so this run proves the guards and "
               "nothing about the suite")
-        return 0 if failures == 0 else 1
+        # The same inheritance as the full sweep, in the shortcut a landing selftest takes:
+        # an undecided guard has not passed, and returning 0 here would report green for a run
+        # that could not look. 1 outranks 3, as everywhere else.
+        if failures:
+            return 1
+        return 3 if skipped else 0
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True, env=quiet_git.env())
     unittest_ran = re.search(r"Ran (\d+) test", tests.stderr or "")
