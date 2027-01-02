@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T13:14:00Z",
+ "built": "2027-01-02T13:59:29Z",
  "built_from": "the published commit",
- "commit": "2469551dc2a41f12546482a89ffda22f79851bc2",
- "html_sha256": "60d87a699cde79766ac46892d14610a5bccff8c949cc635659d3a0171385c33c",
+ "commit": "b0abafb4b300ad85932081dd8b214614a51a0c94",
+ "html_sha256": "13be74931ed6075738526458da5dc04aab987bfb11ff6da725d14a25c319e4b7",
  "pages": {
-  "docs/demo/index.html": "ec21c42b80da69ff58bc7c7d1708bb73be3b007a2af52878eb4c04fd32985ed5",
-  "docs/facts.html": "79cca6b168677cc13d82be8d79021726889a3b77ee77c1fdfb9373962b990086",
-  "docs/index.html": "60d87a699cde79766ac46892d14610a5bccff8c949cc635659d3a0171385c33c"
+  "docs/demo/index.html": "c14ccf0ca11abe664a99caf5f2c4691822713973ccb2622dc52d1bb74e2485c9",
+  "docs/facts.html": "ff36a5b6b1a2b6e3dea0338f9cb067bde1c1d24fbf0f0277946b669c98ce4e52",
+  "docs/index.html": "13be74931ed6075738526458da5dc04aab987bfb11ff6da725d14a25c319e4b7"
  },
- "short": "2469551",
- "subject": "Record that one false positive sits inside a CDN range, and price the refusal"
+ "short": "b0abafb",
+ "subject": "Twenty-three pages, stylesheets, fonts and records are not programs: 100755 to 100644"
 }
