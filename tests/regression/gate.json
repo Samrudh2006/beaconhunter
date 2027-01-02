@@ -199,10 +199,18 @@
    },
    "published": "README's per-detector row and docs/facts.html, re-measured after the slow-beat rule closed the corpus's last miss",
    "why": "the beacon detector now finds one more labelled endpoint and scores two fewer false positives on the 25-capture corpus"
+  },
+  {
+   "after": {
+    "beacon_precision": 0.857,
+    "beacon_recall": 0.455
+   },
+   "published": "README's per-detector row, now citing results/eval.json's beacons block",
+   "why": "the slow-beat floor moved from eight check-ins to six, which is one more in-sample true positive on the beacon detector alone; the held-out row is unchanged, which is the expected shape of a floor chosen against this corpus"
   }
  ],
  "minimum": {
-  "beacon_precision": 0.846,
+  "beacon_precision": 0.857,
   "beacon_recall": 0.455,
   "session_precision": 1.0,
   "session_recall": 0.818,
