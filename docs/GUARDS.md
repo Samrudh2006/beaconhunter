@@ -19,6 +19,12 @@ render_eval_table.py, render_declared_section.py, render_hero.py, stamp_facts.py
 never to hand-merge the text. A generated file has no merge semantics; the only correct resolution
 is the one that regenerates it.
 
+A rebase is the same fault one level out. It rewrites every commit sha, so every record that
+names a commit - the build stamp on the pages, the bench's "measured at", the evaluation's
+engine digest - is invalidated by the rebase itself, not by the conflict. Expect that before
+the guard says it: after a rebase, re-derive the records that name a commit as well as resolving
+the files git reported.
+
 ## Running the gate on a working copy
 
     env -u SOURCE_DATE_EPOCH ./scripts/gate.sh --restart
