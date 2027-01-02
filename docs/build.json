@@ -2,11 +2,11 @@
  "built": "2027-01-02T09:02:20Z",
  "built_from": "the published commit",
  "commit": "5112cda86e9067f16b5c93f2e121ad8d7f2e1898",
- "html_sha256": "afdd1bde69f44019d599a6a48c9693b2009183b8484ef6d9e4a7d6f569cff183",
+ "html_sha256": "4776d2ea7fd1e543263e9ffc88596978ff5823f86c2afee277663ab1c41a228d",
  "pages": {
   "docs/demo/index.html": "20568c41c79f31d666da1e780768aaf0629f1f2e5b6171ca894c0834d907369b",
   "docs/facts.html": "753d9f089ae1c69f6b289b5e0869c645e090ca034562f93919a2cb8ee3715f04",
-  "docs/index.html": "afdd1bde69f44019d599a6a48c9693b2009183b8484ef6d9e4a7d6f569cff183"
+  "docs/index.html": "4776d2ea7fd1e543263e9ffc88596978ff5823f86c2afee277663ab1c41a228d"
  },
  "short": "5112cda",
  "subject": "Re-bench and re-derive every surface on the engine with the beacon aggregate"
