@@ -8,6 +8,17 @@ the most expensive direction: green on the fault it exists to catch.
 `scripts/check_guards_fail.py` is the harness. It has three modes, and each has rules about
 what it may touch.
 
+## A conflict in a generated file is resolved by regenerating it
+
+docs/index.html, docs/facts.html and docs/demo/index.html are written by scripts. When two
+lanes re-stamp them at once, git will offer a three-way merge of HTML that has no meaning: the
+merged file parses, ships, and names a build commit that may not be in the history any more, so
+nothing fails until a reader follows the stamp. The resolution is to take either side and re-derive
+the page from its source - build_static.py, render_llms.py, charts.py, header.py, render_figures.py,
+render_eval_table.py, render_declared_section.py, render_hero.py, stamp_facts.py, stamp_build.py -
+never to hand-merge the text. A generated file has no merge semantics; the only correct resolution
+is the one that regenerates it.
+
 ## Running the gate on a working copy
 
     env -u SOURCE_DATE_EPOCH ./scripts/gate.sh --restart

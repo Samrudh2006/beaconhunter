@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T02:43:20Z",
+ "built": "2027-01-02T02:51:28Z",
  "built_from": "the published commit",
- "commit": "3232258030e2b441a44fd5f5ea3cb87cb6b7669a",
- "html_sha256": "2e34714f7f5ef28f43211b56a51e63e4cdcb31769835fd7205567b1a265571b1",
+ "commit": "0f6f2522b5405869bd53e00718dc92aba6c4ac1e",
+ "html_sha256": "b5ad3f27280decb6ec1e9aadcd84969677f76148ae655fd2779d1958935f8e60",
  "pages": {
-  "docs/demo/index.html": "c72333d1bc03d6315bbc9da2798342695cdc46ae3a986629eb08bd4b71114db1",
-  "docs/facts.html": "06fc3c2b789a8cd88dc215476483ad9c335ea3cc094aaa68e994eb9d5c02941b",
-  "docs/index.html": "2e34714f7f5ef28f43211b56a51e63e4cdcb31769835fd7205567b1a265571b1"
+  "docs/demo/index.html": "83c57d7f5ad17a2c7fe06f067a8a6bb272b97c23e354b1fab86a166052bd46b9",
+  "docs/facts.html": "f8d2ee2866b34e93f75ba50b4076ced8295db5288566edf4b2d92c1d7b6f5679",
+  "docs/index.html": "b5ad3f27280decb6ec1e9aadcd84969677f76148ae655fd2779d1958935f8e60"
  },
- "short": "3232258",
+ "short": "0f6f252",
  "subject": "throughput: benched on the committed engine"
 }
