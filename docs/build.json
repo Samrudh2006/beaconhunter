@@ -2,11 +2,11 @@
  "built": "2027-01-02T00:12:16Z",
  "built_from": "the published commit",
  "commit": "0bf9a78675a37f7f3adf78cec678f51b5006a98b",
- "html_sha256": "9facfc398a00293330cb2c0f077d4da0323149228c4288aa3cf8531007cd9df2",
+ "html_sha256": "14f7d885e49ecabf608a52fb3c17ae0f5a9dffe92126fb8320905bf31d18f2c7",
  "pages": {
-  "docs/demo/index.html": "c96fd7ceb8517b4384b107a4d14235acfb6de85d4e3a27e074a169727af25403",
-  "docs/facts.html": "365e106fa3442b860538e44e356a0be33e4ba2a69173543dca3a7cc610346bb8",
-  "docs/index.html": "9facfc398a00293330cb2c0f077d4da0323149228c4288aa3cf8531007cd9df2"
+  "docs/demo/index.html": "def5fbc157a2246e19e1fe8bc3566cad9990ce1eb9fb973c8cebe9833ce847b0",
+  "docs/facts.html": "ab9f01ac9ea396e3184ef17964a31c80bbc2db734b310761c302e70d9df7e1e5",
+  "docs/index.html": "14f7d885e49ecabf608a52fb3c17ae0f5a9dffe92126fb8320905bf31d18f2c7"
  },
  "short": "0bf9a78",
  "subject": "header: the capture note follows the count, and the picture is redrawn"
