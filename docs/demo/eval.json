@@ -6,7 +6,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "d07d14e9088949159efea5f6bdf5177c62b8ff70"
+  "commit": "24216092513b618f7c88e688bb900db2910ae8ad"
  },
  "combined": {
   "threshold": 55.0,
@@ -264,6 +264,18 @@
     }
    ]
   }
+ },
+ "beacons": {
+  "threshold": 55.0,
+  "tp": 12,
+  "fp": 2,
+  "fn": 12,
+  "endpoints_matched": 10,
+  "endpoints_total": 22,
+  "captures_detected": 9,
+  "malware_captures": 17,
+  "precision": 0.857,
+  "recall": 0.455
  },
  "sessions": {
   "threshold": 50.0,
@@ -4109,8 +4121,8 @@
   }
  ],
  "provenance": {
-  "engine_digest": "da858b32f74eb3eb5b36ff6d70c8978c20f01360d5ec127a65c5c3528c20d765",
-  "commit": "d07d14e",
+  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "2421609",
   "measured_at": "2027-01-02"
  }
 }

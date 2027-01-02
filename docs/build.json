@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T08:54:00Z",
+ "built": "2027-01-02T09:00:12Z",
  "built_from": "the published commit",
- "commit": "4ac36318e53d6c3e65d831ef13dbc915b524488b",
- "html_sha256": "d73d5f8be6d46a8443344a6646adfc198136b1f889c881ca5ed15cca23a6895d",
+ "commit": "1fcaa1a4baf986cd1c3e555d66e3ca3a9a53dfc8",
+ "html_sha256": "d93807f0325edf6a5739dd65a2a2d5c165883ee149dd2e4469733662174bb935",
  "pages": {
-  "docs/demo/index.html": "46f3024623c4631b03e15424d6af18c077e9e3ac43249883f70ee84b92323091",
-  "docs/facts.html": "6847eb739b879d1ab9d4a080f4d6279b8cb6d3d5bf074a0da7f9abd5f06ce750",
-  "docs/index.html": "d73d5f8be6d46a8443344a6646adfc198136b1f889c881ca5ed15cca23a6895d"
+  "docs/demo/index.html": "3c7591bedb3baf4e0dc0924e3b2ac1ef6c24a1301f322ca3e6f361957543e6d6",
+  "docs/facts.html": "7fcc5dc9c0848f04be109df8e74da13bea7af27e1cf932b3ab46854b8f117ffe",
+  "docs/index.html": "d93807f0325edf6a5739dd65a2a2d5c165883ee149dd2e4469733662174bb935"
  },
- "short": "4ac3631",
- "subject": "Redraw the header from the re-benched record, proved by moving the record"
+ "short": "1fcaa1a",
+ "subject": "The beacon detector gets its own aggregate, because a published row pointed at a record that did not carry it"
 }

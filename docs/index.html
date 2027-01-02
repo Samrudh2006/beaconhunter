@@ -205,7 +205,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "Throughput megabytes per second",
-   "value": "48.0"
+   "value": "48.7"
   }
  ],
  "subjectOf": {
@@ -281,8 +281,8 @@ section.stats{display:flex;flex-wrap:wrap}
 .hero-axis{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1}
 .hero-cut{stroke:var(--line2);stroke-dasharray:3 4}
 .hero-cut-label{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1;text-anchor:end}
-</style><meta name="beaconhunter-data" content="res-1244efaf1925">
-<meta name="build" content="4ac36318e53d6c3e65d831ef13dbc915b524488b">
+</style><meta name="beaconhunter-data" content="res-1d261b9dd112">
+<meta name="build" content="1fcaa1a4baf986cd1c3e555d66e3ca3a9a53dfc8">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
@@ -521,11 +521,11 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.917</b> and recall <b>1.000</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 25 captures: <b>181</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.917</b> and recall <b>1.000</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
   1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>6b885a38a75eddd4</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>5856f79b5ec5f35a</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 
@@ -596,7 +596,7 @@ sample-beacon.pcap  (23m, 0.0 MB, 144 packets, 24 flows, 10.0.0.5)
   </div></section>
 
   <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-    <p style="margin:0"><span style="white-space:nowrap">beaconhunter &middot; MIT</span> &middot; <span style="white-space:nowrap">Python 3.10+</span> &middot; <span style="white-space:nowrap">measured 2026-12-24</span> &middot; <span style="white-space:nowrap">build <code data-build>4ac3631</code></span></p>
+    <p style="margin:0"><span style="white-space:nowrap">beaconhunter &middot; MIT</span> &middot; <span style="white-space:nowrap">Python 3.10+</span> &middot; <span style="white-space:nowrap">measured 2026-12-24</span> &middot; <span style="white-space:nowrap">build <code data-build>1fcaa1a</code></span></p>
     <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/beaconhunter">github.com/Samrudh2006/beaconhunter</a> &middot; corpus and labels committed</p>
   </div></footer>
 </main>
