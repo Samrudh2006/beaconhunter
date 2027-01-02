@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +45,15 @@ def run(*args):
 
 
 class TheLandingScriptTakesRepoMessagePaths(unittest.TestCase):
+    def setUp(self):
+        if sys.platform.startswith("win"):
+            # Measured on windows-latest, 2027-01-02: `bash` there resolves to WSL, which answers
+            # "Windows Subsystem for Linux has no installed distributions" - the script cannot be run
+            # on that job at all, so a case there would test the absence of bash, not the contract.
+            # The shape is still checked on the five jobs that can run it, and the skip says so rather
+            # than passing quietly.
+            raise unittest.SkipTest("windows-latest has no bash: `bash` resolves to WSL with no "
+                                    "installed distribution, so scripts/push.sh cannot run there")
     def test_it_refuses_to_run_with_no_arguments(self):
         done = run()
         self.assertNotEqual(done.returncode, 0,
