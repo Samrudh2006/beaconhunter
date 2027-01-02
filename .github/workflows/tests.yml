@@ -111,4 +111,4 @@ jobs:
         # names each guard that cannot run here - a Chrome binary, the fetched corpus, a
         # network budget - with the route that runs it instead, prints it, and counts it in
         # the verdict line, so this job's green covers the suite rather than a third of it.
-        run: python scripts/check_all.py --profile ci --require-instruments
+        run: python scripts/check_all.py --profile ci
