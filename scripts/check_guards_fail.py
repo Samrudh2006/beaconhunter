@@ -60,6 +60,13 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _held_out_beacon_tp() -> int:
+    """The beacon detector's held-out true positives, which the page's proof line states."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "holdout.json"), encoding="utf-8") as handle:
+        return json.load(handle)["held_out"]["beacons"]["tp"]
+
+
 def _endpoints_matched() -> int:
     """The combined endpoints found, as results/eval.json states it."""
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -201,7 +208,8 @@ CASES = [
     # A document that quotes a result file: the number moves, the document does not.
     # A summary tile on the page against the result files it is generated from.
     ("scripts/check_summary_claims.py", [
-        ("replace", "docs/index.html", "beacons 9 TP", "beacons 8 TP")]),
+        ("replace", "docs/index.html", "beacons %d TP" % _held_out_beacon_tp(),
+         "beacons 8 TP")]),
     # A rate that is a sentence on the page, recomputed from the per-capture results.
     ("scripts/check_fp_rate.py", [
         ("replace", "results/fp_rate.json", '"findings": 0', '"findings": 1')]),
