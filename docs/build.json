@@ -2,11 +2,11 @@
  "built": "2027-01-02T00:17:08Z",
  "built_from": "the published commit",
  "commit": "f830b8a16566916b08abb9bc24c7936fe01453ca",
- "html_sha256": "4b96712bbdc09218298203786846cf2dc610fa3783f4dd7dc5ab696103f77aff",
+ "html_sha256": "19e88cdd111e7ae63574474afa993a0eb02ee50a3b501a26eee2dc1d529de11f",
  "pages": {
-  "docs/demo/index.html": "6f584c5ed10f7c95978125a619aa783095351691bfe217c8c054b4707c127032",
-  "docs/facts.html": "ce1d45783b23fe4a81f3821af1df0131af0902dbb9d91517c47e1e02bb878b1d",
-  "docs/index.html": "4b96712bbdc09218298203786846cf2dc610fa3783f4dd7dc5ab696103f77aff"
+  "docs/demo/index.html": "4cc113bba44ed07b1d2c3bb51862e746eebb92746295bf2bab9f24d85b442b4d",
+  "docs/facts.html": "2f01fdab86c9bccc384808607a4d35b11d682d6725f78050865736e5d578343b",
+  "docs/index.html": "19e88cdd111e7ae63574474afa993a0eb02ee50a3b501a26eee2dc1d529de11f"
  },
  "short": "f830b8a",
  "subject": "throughput: re-benched on the engine that carries the slow-beat rule"
