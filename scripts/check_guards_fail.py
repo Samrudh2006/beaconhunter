@@ -60,6 +60,13 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _endpoints_matched() -> int:
+    """The combined endpoints found, as results/eval.json states it."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "eval.json"), encoding="utf-8") as handle:
+        return json.load(handle)["combined"]["endpoints_matched"]
+
+
 def _beacon_recall() -> str:
     """The beacon detector's published recall as the chart draws it: three decimals."""
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -177,7 +184,8 @@ CASES = [
     ("scripts/render_llms.py", [
         ("append", "docs/llms.txt", "an extra line the renderer did not write\n")]),
     ("scripts/render_eval_table.py", [
-        ("replace", "results/eval.json", '"endpoints_matched": 21', '"endpoints_matched": 20')]),
+        ("replace", "results/eval.json", '"endpoints_matched": %d' % _endpoints_matched(),
+          '"endpoints_matched": 20')]),
     # json_field, not replace: the corpus count is a measured value that moves when the corpus
     # does, and a literal here rots the moment it moves - the harness then reports the rotted
     # literal as a failure of the guard it was meant to prove.
