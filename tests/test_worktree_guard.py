@@ -176,7 +176,6 @@ class CrlfCheckout(unittest.TestCase):
             with mock.patch.object(guard, "ROOT", folder), \
                     mock.patch.object(guard, "tracked", lambda: ["data/capture.bin"]), \
                     mock.patch.object(guard, "index_blobs", lambda: {"data/capture.bin": "deadbeef"}), \
-                    mock.patch.object(guard, "dirty", lambda: set()), \
                     mock.patch.object(guard, "blob_bytes", lambda _sha: b"\x00\x01\n\n\x02\x03"):
                 code = guard.main()
             self.assertEqual(code, 1, "a binary that differs only by CRLF must be drift")
@@ -201,7 +200,6 @@ class CrlfCheckout(unittest.TestCase):
             with mock.patch.object(guard, "ROOT", folder), \
                     mock.patch.object(guard, "tracked", lambda: ["data/sample.csv"]), \
                     mock.patch.object(guard, "index_blobs", lambda: {"data/sample.csv": "deadbeef"}), \
-                    mock.patch.object(guard, "dirty", lambda: set()), \
                     mock.patch.object(guard, "blob_bytes",
                                       lambda _sha: b"host,port\n10.0.0.5,443\n"):
                 code = guard.main()
