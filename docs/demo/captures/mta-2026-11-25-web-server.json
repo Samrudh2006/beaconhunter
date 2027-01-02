@@ -10,11 +10,11 @@
  "start_ts": 1795046400.013,
  "end_ts": 1795651198.812,
  "duration_s": 604798.8,
- "elapsed_s": 8.7,
+ "elapsed_s": 8.4,
  "timing": {
-  "ingest_s": 7.994,
-  "scoring_s": 0.667,
-  "total_s": 8.661
+  "ingest_s": 7.845,
+  "scoring_s": 0.598,
+  "total_s": 8.444
  },
  "monitored_hosts": [
   "141.98.83.48",
@@ -275,6 +275,71 @@
      "count": 2
     }
    ]
+  },
+  {
+   "client": "141.98.83.48",
+   "server": "203.161.44.208",
+   "server_port": 56666,
+   "proto": "UDP",
+   "method": "reconnect",
+   "sessions": 6,
+   "first_seen": 1795137450.337,
+   "last_seen": 1795137450.337,
+   "packets": 1,
+   "bytes": 29,
+   "ja3": null,
+   "ja3s": null,
+   "ja4s": null,
+   "ja4h": null,
+   "quic": false,
+   "sni": null,
+   "alpn": [],
+   "benign_evidence": 0.0,
+   "benign_reasons": [],
+   "asn": {
+    "asn": 22612,
+    "org": "NAMECHEAP-NET - Namecheap, Inc."
+   },
+   "timeline": [
+    0.0
+   ],
+   "score": 11.2,
+   "tier": "none",
+   "interval_median": 85859.79,
+   "jitter_pct": 0.2,
+   "events": 6,
+   "span_seconds": 431552.1,
+   "beat_coverage": 0.8,
+   "payload_consistency": 1.0,
+   "components": {
+    "regularity": 0.917,
+    "volume": 0.377,
+    "payload": 1.0,
+    "rarity": 0.161,
+    "anomaly": 0.55,
+    "burst": 0.0,
+    "slow_beat": 1.0
+   },
+   "reasons": [
+    "6 events over 119.9 h, median gap 85859.8s",
+    "80% of gaps land on a multiple of the median",
+    "jitter 0.2% of the interval",
+    "client payload sizes are near-constant",
+    "slow beat: 6 check-ins at a 85860s median, 0.2% jitter, 21 bytes of client payload each, so the score is the 58-point floor for this shape",
+    "non-standard destination port 56666",
+    "destination contacted on 15 ports (scanner-like)",
+    "check-in interval longer than an hour"
+   ],
+   "histogram": [
+    {
+     "beats": 1,
+     "count": 4
+    },
+    {
+     "beats": 2,
+     "count": 1
+    }
+   ]
   }
  ],
  "exclusions": {
@@ -422,7 +487,7 @@
   {
    "host": "141.98.83.48",
    "flows": 184,
-   "beacons": 4,
+   "beacons": 5,
    "max_score": 19.2,
    "dns_tunnels": 0
   },
@@ -715,7 +780,7 @@
    "session": 50.0,
    "dns": 55.0
   },
-  "commit": "0087617f76d08252caa47d820081bcbb6a0d207b"
+  "commit": "d07d14e9088949159efea5f6bdf5177c62b8ff70"
  },
  "linktypes": [
   1

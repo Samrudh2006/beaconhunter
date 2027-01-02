@@ -88,7 +88,7 @@
    "duration_s": 4465.5,
    "flows": 245,
    "packets": 45281,
-   "flagged_beacons": 1,
+   "flagged_beacons": 2,
    "flagged_sessions": 2,
    "flagged_dns": 0,
    "top_score": 72.4,
