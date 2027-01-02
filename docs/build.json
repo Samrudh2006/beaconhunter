@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T09:57:30Z",
+ "built": "2027-01-02T10:32:10Z",
  "built_from": "the published commit",
- "commit": "0dd1bf6ec9bd7e403e1bc5460a6fcfc64602a59f",
- "html_sha256": "5404f10cf6ec86d6142f7059f41e6c881ea24f13fd8c76d500f32f8a5f61cc83",
+ "commit": "0ec7238bf69a0bcbf9d78e1bfbcf8efd036d284d",
+ "html_sha256": "5a7b205f3726209dcfe75b0cfaeed768a4acc20bdeb5e3b7254e4548fed74ef3",
  "pages": {
-  "docs/demo/index.html": "edcf99712309560485c7ded3698f66b1e058151c490e262b34351235912bfc5f",
-  "docs/facts.html": "21dcdd4c625bde7515fd22a1fa0d742ce5c196ea44b699fdf9f2d443d6738402",
-  "docs/index.html": "5404f10cf6ec86d6142f7059f41e6c881ea24f13fd8c76d500f32f8a5f61cc83"
+  "docs/demo/index.html": "e32975600c53e1efaf94dfec0c55707c113869ca0bd66891075b582df7dfb651",
+  "docs/facts.html": "f04a3a942dbaef25736d252b959c5364e0b0cec2795c17e95c484416e87cba31",
+  "docs/index.html": "5a7b205f3726209dcfe75b0cfaeed768a4acc20bdeb5e3b7254e4548fed74ef3"
  },
- "short": "0dd1bf6",
- "subject": "Write the floor rule down as a principle, with the case that produced it"
+ "short": "0ec7238",
+ "subject": "Two harness rules, from a case that passed without the guard running"
 }
