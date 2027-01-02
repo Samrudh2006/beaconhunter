@@ -122,8 +122,9 @@ is the thing to fix, not the machine. Measured on 2 Jan: 776 tests in four batch
 ## The landing path
 
 `python3 scripts/land.py "<message>" <paths...>` is this repository's landing path. Its last step
-runs the push command named in `scripts/land.json`, and that command is `/workspace/push.sh`: the
-fleet's one landing script, whose record lives in soc-suite at `tools/push.sh` and is copied to
-`/workspace/push.sh` on a fresh box (`cp tools/push.sh /workspace/push.sh && chmod +x`). The path
-used to name a wrapper that no longer existed, so a landing gated, committed and then died at the
-push step with nothing to push it (found 2027-01-02).
+runs the push command named in `scripts/land.json`, and that command is this repository's own
+`scripts/push.sh` - a byte-identical copy of the fleet's landing script, whose canonical record
+lives in soc-suite at `tools/push.sh`. `scripts/check_push_copy.py` hashes the copy against the
+constant in that guard, so a copy that drifts is a red by name, and a clone can land itself with
+nothing outside its own tree. Before 2027-01-02 the path named a wrapper outside the repository
+that no longer existed, so a landing gated, committed and then died at the push step.
