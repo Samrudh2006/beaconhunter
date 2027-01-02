@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T13:00:04Z",
+ "built": "2027-01-02T13:02:41Z",
  "built_from": "the published commit",
- "commit": "1947333ce46f26f6e86db6b53731b6aeb65d7f77",
- "html_sha256": "876323cdc372d4f9c604357042af025fe835202dc186312a382620483ed17382",
+ "commit": "14178d606ddb1111b5b972fcb390ddf349182b80",
+ "html_sha256": "c86f4d46367b970f2fb672c55de6f5ffbb92093781014ff33276d1e602e1d4dd",
  "pages": {
-  "docs/demo/index.html": "248707be4a792f6e8056b552becb1f9741c6c8e4af62eeb97aba1c7daf0f4f69",
-  "docs/facts.html": "c4905d96f59ff705c1c2013a179e60ef12666b0e88e07d756e1fd1d2ea4ad028",
-  "docs/index.html": "876323cdc372d4f9c604357042af025fe835202dc186312a382620483ed17382"
+  "docs/demo/index.html": "078ef3fa18d99c73aa332781421f364099ab61db223d742e95e11d2c94c2a838",
+  "docs/facts.html": "83eb986e9746439f9ee96927010a7569f4fde5a9750d52799bad4ad67ed05dbb",
+  "docs/index.html": "c86f4d46367b970f2fb672c55de6f5ffbb92093781014ff33276d1e602e1d4dd"
  },
- "short": "1947333",
- "subject": "Point at the canonical fleet notes"
+ "short": "14178d6",
+ "subject": "Re-point the bench at its rebased commit, and prove the engine is byte-identical"
 }
