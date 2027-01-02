@@ -125,6 +125,12 @@ CASES = [
     ("scripts/charts.py", [
         ("replace", "docs/charts/precision-recall.svg",
          'font-weight="400">%s</text>' % _beacon_recall(), 'font-weight="400">0.410</text>')]),
+    # The landing script is a copy of the fleet's canonical file and its whole subject is drift: one
+    # line added to the copy changes the bytes, so the hash no longer matches the recorded literal and
+    # the guard has to say so by name. The fault goes in the copy, not in the literal - the copy is
+    # what a person edits by accident.
+    ("scripts/check_push_copy.py", [
+        ("replace", "scripts/push.sh", "#!/bin/bash\n", "#!/bin/bash\n# a line nobody reviewed\n")]),
     ("scripts/check_detection_canary.py", [
         ("replace", "bench/positive-detection.json", '"score": 70.1', '"score": 70.2')]),
     # The extension list hashed in the order the server sent it, not sorted. With one extension
