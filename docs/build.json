@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T09:02:20Z",
+ "built": "2027-01-02T09:26:12Z",
  "built_from": "the published commit",
- "commit": "5112cda86e9067f16b5c93f2e121ad8d7f2e1898",
- "html_sha256": "7871c0c6e4c6e5a0d7a15f4dcfe2db6f7d9bf8990999ec4e126b7de0631b75c0",
+ "commit": "34c8a5718d13b4150b469fb5949937da8352e100",
+ "html_sha256": "20c0031caf3133f9d3cd0cafe86b2290efe31814a1caf37e14d7bcb775c55a2b",
  "pages": {
-  "docs/demo/index.html": "bd1c4fefe11766e04787e21e8d731dd3d0f04358843d72b13d61379855d24a6b",
-  "docs/facts.html": "338d108817be0eec94cbbd4404fe4456aa8df5a5a0ffd95adad045f9921811d4",
-  "docs/index.html": "7871c0c6e4c6e5a0d7a15f4dcfe2db6f7d9bf8990999ec4e126b7de0631b75c0"
+  "docs/demo/index.html": "eac97c73e50c91293fbd85a879fea109e4d90846b3a9c04fbf819292451f463b",
+  "docs/facts.html": "1870f78f0a158c993fbc84173f39e2ccc8dee17ea83ee4eedd40f460ec22993c",
+  "docs/index.html": "20c0031caf3133f9d3cd0cafe86b2290efe31814a1caf37e14d7bcb775c55a2b"
  },
- "short": "5112cda",
- "subject": "Re-bench and re-derive every surface on the engine with the beacon aggregate"
+ "short": "34c8a57",
+ "subject": "Re-run the destination-class audit on the engine that ships six check-ins"
 }
