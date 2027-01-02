@@ -521,7 +521,7 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.846</b> and recall <b>0.955</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 25 captures: <b>180</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.913</b> and recall <b>0.955</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
   1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
