@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T01:01:22Z",
+ "built": "2027-01-02T01:04:08Z",
  "built_from": "the published commit",
- "commit": "97115dd293d367a81c009c4d87c15dce2e2621a6",
- "html_sha256": "dbbc9255eef199dd2310a15261efbe25b15a6e5f8c44b0619d91898235f47e09",
+ "commit": "572d0805c394d36058c3a4d05ee13d29ed63e244",
+ "html_sha256": "b805c32a2736680d07b66c9623e775eeb8590c9e5cc5a173e7b19057067c8201",
  "pages": {
-  "docs/demo/index.html": "ae4229788e1ac055ebaa15f174eeebd24ec740adfe11d9d1ec92b4ed1c87e3f2",
-  "docs/facts.html": "17750cf95fcc5cf67437515bc5ad30b0ca2e73cae570e67ec730fe2d9e39c6f7",
-  "docs/index.html": "dbbc9255eef199dd2310a15261efbe25b15a6e5f8c44b0619d91898235f47e09"
+  "docs/demo/index.html": "307cceb328ce8fb2099e04f3c327155d735d9fe21ae65ef5b58432520ef294ca",
+  "docs/facts.html": "6335ddac82b0cb5f7c0dd3e74210e70474d09ff576ff7ec208556d9bf0a09201",
+  "docs/index.html": "b805c32a2736680d07b66c9623e775eeb8590c9e5cc5a173e7b19057067c8201"
  },
- "short": "97115dd",
- "subject": "beacon: the slow beat must land on the beat, and the page says what it misses"
+ "short": "572d080",
+ "subject": "throughput: re-benched on the engine with the coverage floor"
 }
