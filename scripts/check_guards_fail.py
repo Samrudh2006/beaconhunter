@@ -60,6 +60,14 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _combined_precision() -> str:
+    """The combined precision as results/eval.json spells it, so a case cannot rot when it moves."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "eval.json"), encoding="utf-8") as handle:
+        value = json.load(handle)["combined"]["precision"]
+    return json.dumps(value)
+
+
 def _corpus_captures() -> int:
     """The corpus size the pages are measured on, read from the result file that owns it."""
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -135,9 +143,9 @@ CASES = [
     ("scripts/check_test_count.py", [
         ("decrement", "README.md", r"\*\*(\d+) tests\*\*")]),
     ("scripts/check_figures.py", [
-        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.914')]),
+        ("replace", "results/eval.json", '"precision": ' + _combined_precision(), '"precision": 0.914')]),
     ("scripts/render_figures.py", [
-        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.914')]),
+        ("replace", "results/eval.json", '"precision": ' + _combined_precision(), '"precision": 0.914')]),
     ("scripts/check_asset_stamps.py", [
         ("append", "docs/theme.css", "\n/* a byte the stamp does not know about */\n")]),
     ("scripts/check_page_complete.py", [
@@ -392,7 +400,7 @@ HISTORY_CASES = [
         ("replace", "docs/facts.html", "Every fact on this page is generated",
          "Every fact on this page describes commit <code>8a5b4a2</code> and is generated")]),
     ("scripts/stamp_facts.py", [
-        ("replace", "results/eval.json", '"precision": 0.913', '"precision": 0.912')]),
+        ("replace", "results/eval.json", '"precision": ' + _combined_precision(), '"precision": 0.912')]),
     # The build stamp names a commit a reader can check. It reads that commit from git, so a
     # copy with no .git would decide nothing and pass: the case belongs here, against the
     # repository, and the fault is a page naming a different commit than the newest published
