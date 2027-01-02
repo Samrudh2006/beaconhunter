@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T04:23:31Z",
+ "built": "2027-01-02T04:31:09Z",
  "built_from": "the published commit",
- "commit": "5ad15ce4e4c3a7bbb3b646920a69c6baa5c2ec1a",
- "html_sha256": "4e5488063bb185ff468614b8aa4f7b95cda8956c2e4fc355f96206b24fa6ae0e",
+ "commit": "6b9b4c9438c6def06699578582f218865360d793",
+ "html_sha256": "7c2ffabe4fd914741fe4f9aa34a3154023ebb700acdc715ae5986d4da2b9fd2f",
  "pages": {
-  "docs/demo/index.html": "0bdbb7976b6789a97abb68a228c7dc9c50e351e98907d42d6160e4cd0b1dab93",
-  "docs/facts.html": "c3fe6357be4cd720d74c4057b9b74deaf4ff8c1170f0446e8a05df9b69155ead",
-  "docs/index.html": "4e5488063bb185ff468614b8aa4f7b95cda8956c2e4fc355f96206b24fa6ae0e"
+  "docs/demo/index.html": "010852698150231824497cd6dacc335a9cdda89fd26d732dd3fbf050f2ebe70b",
+  "docs/facts.html": "29c4ed7b816454e110789d1a7b1ea50eac263adb0e233d5650d696a384f9c105",
+  "docs/index.html": "7c2ffabe4fd914741fe4f9aa34a3154023ebb700acdc715ae5986d4da2b9fd2f"
  },
- "short": "5ad15ce",
+ "short": "6b9b4c9",
  "subject": "guards: point at the fleet reference for what a gate costs"
 }
