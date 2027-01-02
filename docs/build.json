@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T01:38:29Z",
+ "built": "2027-01-02T02:02:46Z",
  "built_from": "the published commit",
- "commit": "e80409b22598355a1fef001635973c9af704b669",
- "html_sha256": "1cb582aadb9492a0a8ac4e8ab626f01c3b39b24c431a05ca46bb09a3e2193e48",
+ "commit": "8d1e17518c7c86a8937b311a23e7263a9b3cb552",
+ "html_sha256": "156556878ace750772576ecfb8e1aee862c5d08d7f506b565e9c716165945340",
  "pages": {
-  "docs/demo/index.html": "42f7ff0a118cff441d42f10f91fc79b6977c78148cb19a07dd8115cefa5dc24b",
-  "docs/facts.html": "3cbd103b8a7f40d6ad97fc6f04daabc270ff3cb45f70cf4e4641de17d7f7beef",
-  "docs/index.html": "1cb582aadb9492a0a8ac4e8ab626f01c3b39b24c431a05ca46bb09a3e2193e48"
+  "docs/demo/index.html": "8cbffe399fad15d889474957c91a658d26f4718f9f68ca3dd44aca3b04121949",
+  "docs/facts.html": "9897cd7f2c7eaace23131132bd636fab56124b63a861e989c4902da8bc7612dc",
+  "docs/index.html": "156556878ace750772576ecfb8e1aee862c5d08d7f506b565e9c716165945340"
  },
- "short": "e80409b",
- "subject": "tests: one temporary root per run and one directory per case under it (37 mkdtemp sites across 23 files), and the Too-many-links symptom in docs/GUARDS.md"
+ "short": "8d1e175",
+ "subject": "land.json: the landing path names /workspace/push.sh, the one landing script with a record, instead of a wrapper that no longer exists"
 }
