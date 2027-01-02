@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T00:10:38Z",
+ "built": "2027-01-02T00:10:52Z",
  "built_from": "the published commit",
- "commit": "d70fbda5005d60588684b0e3078d1a1f5b2dadd0",
- "html_sha256": "e1e24b4597cda2995e2614d74c6333f1d0b0716bbbb38080425e716a7e35da81",
+ "commit": "e3d72cd85f419e07f643fcca4f7afb49969a14b5",
+ "html_sha256": "5eea2c7d8e6d998e484f745c2a2ebff169ab854ce7f31979a9bbe33da19d2cc7",
  "pages": {
-  "docs/demo/index.html": "9a7249fd8d6b199c967f08b66f9e2efe52d0428c3b7aba39aeebae425b73ef03",
-  "docs/facts.html": "c3e280ac7b1784915b42cc59d40e4ccda3e84e9254336c25c7a630418c10641c",
-  "docs/index.html": "e1e24b4597cda2995e2614d74c6333f1d0b0716bbbb38080425e716a7e35da81"
+  "docs/demo/index.html": "aa3c1e8552b323479e08301f93af2eaeed34b9ec05a28600f96f4f5ac2d3a4a2",
+  "docs/facts.html": "50e0458504c1478c6db6d9fdb604c0c18a3383fedec4aae866ce8caf444ae254",
+  "docs/index.html": "5eea2c7d8e6d998e484f745c2a2ebff169ab854ce7f31979a9bbe33da19d2cc7"
  },
- "short": "d70fbda",
- "subject": "beacon: the slow beat gets a floor, and the page counts three buckets"
+ "short": "e3d72cd",
+ "subject": "charts: redrawn on the re-measured evaluation"
 }
