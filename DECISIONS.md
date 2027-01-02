@@ -941,3 +941,26 @@ held out and is not.
 **Cost.** 0.55 stands on the fold-level evidence only, and a reader is entitled to
 prefer reverting to 0.45 and naming the two findings again. That alternative is
 recorded in the result file and on the page rather than argued away.
+
+## The console probe measured nothing for a while, and said so quietly (2027-01-02)
+
+`scripts/console_probe.mjs` drives the demo console over Chrome's own protocol and hands back what
+the page rendered. Two things had gone stale under it, and neither produced an error:
+
+- **Its default captures were gone.** CAPS defaulted to `plain-demo,declared-demo`; the demo now
+  carries `cic-ids2017-*-prefix`, `dns-tunnel-iodine` and `elastic-dns-tunnel-iodine`. A run with no
+  CAPS therefore measured nothing and returned `rendered:false` with empty strings.
+- **The console stopped opening a capture from the URL.** The hash route still parses
+  (`#/<anything>/<capture>/<tab>/<row>`), but the page now lands on its empty state and waits for a
+  visitor to press "Load sample capture". The probe waited 17 seconds for a table that was never
+  going to appear and reported `rendered:false`.
+
+Both are repaired: the default capture is the one the recorded drive used, and a failed wait now
+opens the capture the way a visitor does - the page's own button - and then waits with an explicit
+timeout that names what it was waiting for and for how long.
+
+**The proof the repair did not change the measurement** is that a repaired run reproduces the seven
+numbers PROVEN.json records for this console: 438 packets, 1 flow (0 TCP, 1 UDP), 25 s, host
+10.0.2.30, 1 finding, 76.7 on 10.0.2.30 -> pirate.sea port 53, 222 queries for 222 unique names.
+A repair that reproduced them is a repair that still measures the same thing; one that changed a
+number would have been a change of instrument, not a repair of it.

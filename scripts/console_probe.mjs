@@ -9,7 +9,10 @@
 //     node scripts/console_probe.mjs > probe.json
 const PORT = process.env.PORT || "9333";
 const BASE = process.env.BASE || "http://127.0.0.1:8812";
-const CAPS = (process.env.CAPS || "plain-demo,declared-demo").split(",");
+// The old defaults named captures the demo no longer carries (plain-demo, declared-demo), so a
+// run with no CAPS measured nothing and said rendered:false rather than erroring. Default to the
+// capture the recorded drive used; override with CAPS.
+const CAPS = (process.env.CAPS || "dns-tunnel-iodine").split(",");
 const ROWS = (process.env.ROWS || "0").split(",").map(Number);
 const TAB = process.env.TAB || "beacons";
 
@@ -52,18 +55,38 @@ async function main() {
   };
   const text = (sel) => ev("(document.querySelector(" + JSON.stringify(sel) + ")||{innerText:''}).innerText");
 
-  const open = async (url) => {
-    await cdp.send("Page.navigate", { url: "about:blank" });
-    await sleep(120);
-    await cdp.send("Page.navigate", { url });
-    for (let i = 0; i < 140; i++) {
-      const ready = await ev("(function(){var t=document.querySelector('#table-wrap');"
-        + "var p=document.querySelector('#detail-panel');"
-        + "return !!(t&&t.querySelector('tbody tr')&&p&&p.innerText.trim().length>0);})()");
-      if (ready) return true;
+  const READY = "(function(){var t=document.querySelector('#table-wrap');"
+    + "var p=document.querySelector('#detail-panel');"
+    + "return !!(t&&t.querySelector('tbody tr')&&p&&p.innerText.trim().length>0);})()";
+  const waitFor = async (ms) => {
+    for (let i = 0; i < Math.ceil(ms / 120); i++) {
+      if (await ev(READY)) return true;
       await sleep(120);
     }
     return false;
+  };
+  // The console stopped opening a capture from the URL on its own: the route it takes is
+  // #/<anything>/<capture>/<tab>/<row> and that still parses, but the page now lands on its empty
+  // state and waits for a visitor to press "Load sample capture". Measured 2027-01-02: the URL
+  // opened the shell (title, hero numbers, "engine idle") and never a table, and the old probe
+  // reported rendered:false with no reason. So the same capture is opened the way a visitor opens
+  // it - the page's own button - and the readiness condition is unchanged.
+  const open = async (url, label) => {
+    await cdp.send("Page.navigate", { url: "about:blank" });
+    await sleep(120);
+    await cdp.send("Page.navigate", { url });
+    if (await waitFor(20000)) return true;
+    const pressed = await ev("(function(){var b=Array.from(document.querySelectorAll('button'))"
+      + ".find(function(x){return /load sample capture/i.test(x.textContent||'');});"
+      + "if(!b) return false; b.click(); return true;})()");
+    if (!pressed) {
+      throw new Error("console did not open " + label + " from the URL and this page has no "
+        + "'Load sample capture' button to open it with: waited 20s for #table-wrap tbody tr and "
+        + "#detail-panel at " + url);
+    }
+    if (await waitFor(60000)) return true;
+    throw new Error("console did not render " + label + " within 60s of pressing 'Load sample "
+      + "capture': waited for #table-wrap tbody tr and #detail-panel at " + url);
   };
 
   const SHOT = process.env.SHOT || "";
@@ -77,7 +100,7 @@ async function main() {
     out.captures[cap] = {};
     for (const i of ROWS) {
       const url = BASE + "/index.html#/console/" + cap + "/" + TAB + "/" + i;
-      const rendered = await open(url);
+      const rendered = await open(url, cap);
       if (SHOT && i === ROWS[0]) {
         if (process.env.SCROLL) {
           await ev("(function(){var el=document.querySelector(" + JSON.stringify(process.env.SCROLL) + ");if(el)el.scrollIntoView({block:'center'});return true;})()");
