@@ -66,6 +66,30 @@ def labelled(manifest: dict, capture_id: str) -> set[tuple[str, int | None]]:
     return set()
 
 
+def matches(row: dict, min_events: int = MIN_EVENTS) -> bool:
+    """Does this candidate have the shape, at the given floor on the number of check-ins?
+
+    One predicate for the shipped floor and for the sweep below it, so a sweep of the floor is a
+    sweep of the same rule rather than of a second copy of it.
+    """
+    events = row.get("events") or 0
+    jitter = row.get("jitter_pct")
+    coverage = row.get("beat_coverage")
+    median = row.get("interval_median") or 0.0
+    if not (min_events <= events <= MAX_EVENTS):
+        return False
+    if median < MIN_INTERVAL or jitter is None or jitter > MAX_JITTER_PCT:
+        return False
+    # The coverage clause is the one the old copy did not have: a series that lands most of its
+    # gaps on a multiple of the median is on the beat, and one that lands half of them is a scan
+    # or a retry loop whatever its jitter says.
+    if coverage is None or coverage < MIN_BEAT_COVERAGE:
+        return False
+    if (row.get("benign_evidence") or 0.0) >= 1.0:
+        return False
+    return (row.get("bytes") or 0) / max(1, events) >= MIN_BYTES_PER_EVENT
+
+
 def sweep() -> dict:
     with open(os.path.join(ROOT, "data", "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
@@ -75,24 +99,13 @@ def sweep() -> dict:
             capture = json.load(fh)
         marks = labelled(manifest, capture["id"])
         for row in capture.get("beacons") or []:
+            if not matches(row):
+                continue
             events = row.get("events") or 0
             jitter = row.get("jitter_pct")
             coverage = row.get("beat_coverage")
             median = row.get("interval_median") or 0.0
-            if not (MIN_EVENTS <= events <= MAX_EVENTS):
-                continue
-            if median < MIN_INTERVAL or jitter is None or jitter > MAX_JITTER_PCT:
-                continue
-            # The coverage clause is the one the old copy did not have: a series that lands most
-            # of its gaps on a multiple of the median is on the beat, and one that lands half of
-            # them is a scan or a retry loop whatever its jitter says.
-            if coverage is None or coverage < MIN_BEAT_COVERAGE:
-                continue
-            if (row.get("benign_evidence") or 0.0) >= 1.0:
-                continue
             per_event = (row.get("bytes") or 0) / max(1, events)
-            if per_event < MIN_BYTES_PER_EVENT:
-                continue
             is_c2 = any(row["server"] == ip and (port is None or port == row.get("server_port"))
                         for ip, port in marks)
             fires.append({
@@ -131,7 +144,49 @@ def sweep() -> dict:
             1 for f in would if not f["labelled_c2"] and f["kind"] == "malware"),
         "in_benign_captures": sum(1 for f in would if f["kind"] == "benign"),
         "fires": fires,
+        "floor_sweep": floor_sweep(manifest),
     }
+
+
+def floor_sweep(manifest: dict) -> list:
+    """What a different floor on the number of check-ins would find, and what it would cost.
+
+    The floor is 8 because the corpus's first example of the shape had nine check-ins; nothing
+    about the shape depends on 8 rather than 6. This sweeps it so the trade is measured rather
+    than argued: each row is the same rule with only that floor moved.
+    """
+    rows = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "results", "captures", "*.json"))):
+        with open(path, encoding="utf-8") as fh:
+            capture = json.load(fh)
+        marks = labelled(manifest, capture["id"])
+        for row in capture.get("beacons") or []:
+            rows.append((capture, marks, row))
+    out = []
+    for floor in (4, 5, 6, 7, 8, 10, 12):
+        fired = []
+        for capture, marks, row in rows:
+            if not matches(row, min_events=floor):
+                continue
+            is_c2 = any(row["server"] == ip and (port is None or port == row.get("server_port"))
+                        for ip, port in marks)
+            fired.append({"capture": capture["id"], "kind": capture.get("kind"),
+                          "server": row["server"], "port": row.get("server_port"),
+                          "events": row.get("events"), "labelled_c2": is_c2,
+                          "score_now": row.get("score"),
+                          "would_be_flagged": (row.get("score") or 0) < CUTOFF})
+        would = [f for f in fired if f["would_be_flagged"]]
+        out.append({
+            "min_events": floor,
+            "candidates_matching_the_shape": len(fired),
+            "would_be_flagged": len(would),
+            "labelled_c2_lifted": sum(1 for f in would if f["labelled_c2"]),
+            "unlabelled_in_malware_captures": sum(
+                1 for f in would if not f["labelled_c2"] and f["kind"] == "malware"),
+            "in_benign_captures": sum(1 for f in would if f["kind"] == "benign"),
+            "labelled_c2_in_shape": sum(1 for f in fired if f["labelled_c2"]),
+        })
+    return out
 
 
 def main(argv: list[str]) -> int:
