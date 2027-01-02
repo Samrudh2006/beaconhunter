@@ -48,6 +48,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -164,6 +165,12 @@ def expected() -> dict:
 
 
 def main(argv: list[str]) -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="verify instead of writing")
     args = parser.parse_args(argv)

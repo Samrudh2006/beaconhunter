@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -207,6 +208,12 @@ def staged_identity() -> List[str]:
 
 
 def main(argv=None) -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     parser = argparse.ArgumentParser(description="fail when a commit is not his")
     parser.add_argument("--limit", type=int, default=None,
                         help="only this many commits; the default is every commit in the history")

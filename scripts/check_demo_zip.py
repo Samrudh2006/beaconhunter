@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -40,6 +41,12 @@ def digest(data: bytes) -> str:
 
 
 def main() -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     if not os.path.exists(ZIP):
         print("the demo zip is missing; run scripts/build_static.py")
         return 1

@@ -100,6 +100,12 @@ def declaration_problems(entries: list, root: str) -> list:
 
 
 def main(argv: list) -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", default=ROOT,
                         help="the tree to check; the previous commit is read from it")

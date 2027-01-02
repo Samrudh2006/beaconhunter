@@ -27,6 +27,7 @@ reaches; land.py sets gc.auto=0 and maintenance.auto=false and reads them back.
 from __future__ import annotations
 
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -44,6 +45,12 @@ def source(name: str) -> str:
 
 
 def main() -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     problems = []
     sweep = source("check_all.py")
     # The guard runner and the suite are the two places a sweep starts a child that runs git.

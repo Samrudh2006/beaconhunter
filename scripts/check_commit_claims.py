@@ -26,6 +26,7 @@ results content hashes (res-83d10fc2315e) are not commit claims and are skipped 
 from __future__ import annotations
 
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -128,6 +129,12 @@ def problems(root: str = ROOT):
 
 
 def main() -> int:
+    if shutil.which("git") is None:
+        # git is the instrument this guard reads the repository with. Without it the guard
+        # has not looked, so it cannot decide: 3, with the reason named, rather than a
+        # traceback the aggregate would have to guess at.
+        print("cannot decide: git is not on PATH, so this guard cannot look")
+        return 3
     found, examined, unseen = problems()
     if found:
         for line in found:
