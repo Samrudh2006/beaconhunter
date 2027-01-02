@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T07:02:13Z",
+ "built": "2027-01-02T08:35:05Z",
  "built_from": "the published commit",
- "commit": "463db38a7e307699a2b3cd7fd3f888b68cdf89d4",
- "html_sha256": "50d493aa83626dfcd8664431bb7ce2c87231c29846bd53ba223ac700ba4ebbfb",
+ "commit": "d4348bc93ab0c6fafed834218bf847ee8e31b333",
+ "html_sha256": "7b8e84cd4d8154a94d60cb8f4439b9f9a3b7880e3dbd527654a82749ed606670",
  "pages": {
-  "docs/demo/index.html": "bbf7a52fcdc4e7647f46548beec9a32d6663296661ab4d16d4176bb213f54407",
-  "docs/facts.html": "b67a2625154a93c7b7fcd76a0b5bad9d94eac4ea1d8e6a96f38b3f51a24a6fed",
-  "docs/index.html": "50d493aa83626dfcd8664431bb7ce2c87231c29846bd53ba223ac700ba4ebbfb"
+  "docs/demo/index.html": "72881d784d0276f5db90c382ee8776b8f9adfdf2c7788592d87c7cd6e352db43",
+  "docs/facts.html": "d68fc7ba189cba2e9b2bccf4bb80242ca791f0cf48e2f944984aed8c7ec87046",
+  "docs/index.html": "7b8e84cd4d8154a94d60cb8f4439b9f9a3b7880e3dbd527654a82749ed606670"
  },
- "short": "463db38",
- "subject": "Retarget the two declared removals at the rebased commit that retires the names"
+ "short": "d4348bc",
+ "subject": "Sweep the slow-beat event floor, so moving it is a measured trade and not an argument"
 }
