@@ -12,7 +12,7 @@
  ],
  "skip": "scripts/land_skip.json",
  "push": [
-  "/workspace/push.sh",
+  "sh", "scripts/push.sh",
   "{root}"
  ],
  "push_env": {},
