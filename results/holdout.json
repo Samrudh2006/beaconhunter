@@ -5,13 +5,13 @@
    "ok": true,
    "eval": [
     10,
-    2,
+    5,
     12
    ],
    "eval_findings": 12,
    "here": [
     10,
-    2,
+    5,
     12
    ]
   },
@@ -23,7 +23,7 @@
   }
  ],
  "corpus": {
-  "captures": 25,
+  "captures": 27,
   "labelled_endpoints": 22
  },
  "thresholds_scanned": [
@@ -44,11 +44,11 @@
   "beacons": {
    "threshold": 55,
    "tp": 10,
-   "fp": 2,
+   "fp": 5,
    "fn": 12,
-   "precision": 0.833,
+   "precision": 0.667,
    "recall": 0.455,
-   "f1": 0.588
+   "f1": 0.541
   },
   "sessions": {
    "threshold": 50,
@@ -63,24 +63,24 @@
  "held_out": {
   "beacons": {
    "detector": "beacons",
-   "folds": 25,
+   "folds": 27,
    "tp": 10,
-   "fp": 2,
+   "fp": 5,
    "fn": 12,
-   "precision": 0.833,
+   "precision": 0.667,
    "recall": 0.455,
-   "f1": 0.588,
+   "f1": 0.541,
    "threshold_min": 55,
    "threshold_max": 55,
    "threshold_median": 55,
    "threshold_counts": {
-    "55": 25
+    "55": 27
    },
    "per_fold": [
     {
      "held_out": "mta-2026-01-22-remcos",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -99,7 +99,7 @@
     {
      "held_out": "mta-2026-01-29-njrat",
      "threshold": 55,
-     "train_f1": 0.562,
+     "train_f1": 0.514,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -108,7 +108,7 @@
     {
      "held_out": "mta-2026-02-02-ghostweaver",
      "threshold": 55,
-     "train_f1": 0.625,
+     "train_f1": 0.571,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -136,7 +136,7 @@
     {
      "held_out": "mta-2026-03-12-remcos",
      "threshold": 55,
-     "train_f1": 0.562,
+     "train_f1": 0.514,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -145,7 +145,7 @@
     {
      "held_out": "mta-2026-05-22-netsupport",
      "threshold": 55,
-     "train_f1": 0.533,
+     "train_f1": 0.485,
      "tp": 2,
      "fp": 0,
      "fn": 0,
@@ -154,7 +154,7 @@
     {
      "held_out": "mta-2026-05-27-netsupport",
      "threshold": 55,
-     "train_f1": 0.581,
+     "train_f1": 0.529,
      "tp": 1,
      "fp": 0,
      "fn": 1,
@@ -173,7 +173,7 @@
     {
      "held_out": "mta-2026-08-06-remcos",
      "threshold": 55,
-     "train_f1": 0.562,
+     "train_f1": 0.514,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -182,7 +182,7 @@
     {
      "held_out": "mta-2026-08-12-two-rats",
      "threshold": 55,
-     "train_f1": 0.625,
+     "train_f1": 0.571,
      "tp": 0,
      "fp": 0,
      "fn": 2,
@@ -210,7 +210,7 @@
     {
      "held_out": "mta-2026-09-08-xworm",
      "threshold": 55,
-     "train_f1": 0.562,
+     "train_f1": 0.514,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -219,7 +219,7 @@
     {
      "held_out": "mta-2026-09-15-meshagent",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -238,7 +238,7 @@
     {
      "held_out": "mta-2026-09-30-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -257,7 +257,7 @@
     {
      "held_out": "mta-2026-11-12-cncmachinerms",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -276,7 +276,7 @@
     {
      "held_out": "mta-2026-11-16-netsupport",
      "threshold": 55,
-     "train_f1": 0.562,
+     "train_f1": 0.514,
      "tp": 1,
      "fp": 0,
      "fn": 0,
@@ -285,7 +285,7 @@
     {
      "held_out": "mta-2026-12-01-downthedrain",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -304,7 +304,7 @@
     {
      "held_out": "mta-2026-08-06-initial-download",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -313,7 +313,7 @@
     {
      "held_out": "mta-2026-11-25-web-server",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -322,7 +322,7 @@
     {
      "held_out": "mta-2026-12-04-web-server",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -331,7 +331,7 @@
     {
      "held_out": "elastic-dns-tunnel-iodine",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -340,7 +340,7 @@
     {
      "held_out": "mta-2024-06-17-matanbuchus",
      "threshold": 55,
-     "train_f1": 0.6,
+     "train_f1": 0.545,
      "tp": 1,
      "fp": 2,
      "fn": 0,
@@ -349,7 +349,7 @@
     {
      "held_out": "cic-ids2017-monday-prefix",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -358,7 +358,7 @@
     {
      "held_out": "cic-ids2017-tuesday-prefix",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -367,7 +367,7 @@
     {
      "held_out": "cic-ids2017-wednesday-prefix",
      "threshold": 55,
-     "train_f1": 0.588,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -376,7 +376,7 @@
     {
      "held_out": "mta-2026-12-09-smartapesg",
      "threshold": 55,
-     "train_f1": 0.581,
+     "train_f1": 0.529,
      "tp": 1,
      "fp": 0,
      "fn": 1,
@@ -395,7 +395,7 @@
     {
      "held_out": "mta-2026-12-10-downthedrain",
      "threshold": 55,
-     "train_f1": 0.606,
+     "train_f1": 0.556,
      "tp": 0,
      "fp": 0,
      "fn": 1,
@@ -414,7 +414,25 @@
     {
      "held_out": "mta-2026-09-17-web-server-scans",
      "threshold": 55,
+     "train_f1": 0.541,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "misses": []
+    },
+    {
+     "held_out": "cic-ids2017-thursday-prefix",
+     "threshold": 55,
      "train_f1": 0.588,
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "misses": []
+    },
+    {
+     "held_out": "cic-ids2017-friday-prefix",
+     "threshold": 55,
+     "train_f1": 0.541,
      "tp": 0,
      "fp": 0,
      "fn": 0,
@@ -424,7 +442,7 @@
   },
   "sessions": {
    "detector": "sessions",
-   "folds": 25,
+   "folds": 27,
    "tp": 18,
    "fp": 0,
    "fn": 4,
@@ -435,7 +453,7 @@
    "threshold_max": 50,
    "threshold_median": 50,
    "threshold_counts": {
-    "50": 25
+    "50": 27
    },
    "per_fold": [
     {
@@ -702,21 +720,39 @@
      "fp": 0,
      "fn": 0,
      "misses": []
+    },
+    {
+     "held_out": "cic-ids2017-thursday-prefix",
+     "threshold": 50,
+     "train_f1": 0.9,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "misses": []
+    },
+    {
+     "held_out": "cic-ids2017-friday-prefix",
+     "threshold": 50,
+     "train_f1": 0.9,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "misses": []
     }
    ]
   }
  },
  "held_out_combined": {
   "detector": "beacons or sessions",
-  "folds": 25,
+  "folds": 27,
   "tp": 22,
-  "fp": 0,
+  "fp": 3,
   "fp_ambiguous": 2,
   "fn": 0,
-  "precision": 0.917,
-  "precision_benign_denominator": 1.0,
+  "precision": 0.815,
+  "precision_benign_denominator": 0.88,
   "recall": 1.0,
-  "f1": 0.957,
+  "f1": 0.898,
   "per_fold": [
    {
     "held_out": "mta-2026-01-22-remcos",
@@ -912,6 +948,22 @@
    },
    {
     "held_out": "mta-2026-09-17-web-server-scans",
+    "beacon_threshold": 55,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   {
+    "held_out": "cic-ids2017-thursday-prefix",
+    "beacon_threshold": 55,
+    "session_threshold": 50,
+    "tp": 0,
+    "fp": 3,
+    "fn": 0
+   },
+   {
+    "held_out": "cic-ids2017-friday-prefix",
     "beacon_threshold": 55,
     "session_threshold": 50,
     "tp": 0,

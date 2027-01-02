@@ -1704,7 +1704,7 @@ all of that scores the 58-point floor rather than the weighted sum.
 what the floor does. It derives the shape from the engine rather than restating it, and that
 is a fix rather than a style: the copy it used to carry said jitter at or under 1% and had
 no coverage clause, so the record it wrote described a rule the engine never ran - a
-measurement of one rule, published beside the other. On the 25 captures the sweep now reads
+measurement of one rule, published beside the other. On the 27 captures the sweep now reads
 five candidates, and exactly one of them sits below the cutoff today: 104.208.203.88 in the
 2026-11-12 CNCmachineRMS capture, an unlabelled Azure address checking in fourteen times at
 a 245 s median. So the whole cost of the floor on this corpus is one unlabelled flag, and it

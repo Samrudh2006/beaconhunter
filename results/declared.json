@@ -1,6 +1,6 @@
 {
- "captures": 25,
- "captures_with_identical_counts": 25,
+ "captures": 27,
+ "captures_with_identical_counts": 27,
  "cli": {
   "capture": "monday-prefix.pcap",
   "declarations_file": "operator-infrastructure.json",
@@ -9,15 +9,27 @@
    "  1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)"
   ]
  },
- "combined_precision": 0.917,
+ "combined_precision": 0.815,
  "combined_recall": 1.0,
  "corpus": {
   "captures": [
    {
     "bytes": 209715200,
+    "file": "friday-prefix.pcap",
+    "id": "cic-ids2017-friday-prefix",
+    "sha256": "ca8ecaa045be02c268e20b952e1130afc02c56c0667ecf105826be3746c322ee"
+   },
+   {
+    "bytes": 209715200,
     "file": "monday-prefix.pcap",
     "id": "cic-ids2017-monday-prefix",
     "sha256": "1fb612c220758059c736cc3549f5d545d553cf2a620326b2b4fbadda3d66ad4a"
+   },
+   {
+    "bytes": 209715200,
+    "file": "thursday-prefix.pcap",
+    "id": "cic-ids2017-thursday-prefix",
+    "sha256": "ea3309043f52a39f74f0e795c585efaa064d6d7d9bdf15ac238447ec39b8dc99"
    },
    {
     "bytes": 209715200,
@@ -164,7 +176,7 @@
     "sha256": "abce979c7cbb3db71287a612957c767d2e8fb2edc75277db121278951f4d6db0"
    }
   ],
-  "digest": "e7565f63aefd7c4ae3c5d05d86d154ad2762411e5574d4f081a9c764fef754da",
+  "digest": "e5bbde06ed83674ae53452f24abfbf5aeea6f0c4061654afb1b45b5857ec66e9",
   "directory": "BH_CORPUS"
  },
  "export": {
@@ -173,27 +185,27 @@
   "stix_carries_declaration": true,
   "stix_pattern_unchanged": true
  },
- "findings_annotated": 181,
+ "findings_annotated": 257,
  "flagged_after": {
-  "beacons": 14,
-  "dns": 3,
+  "beacons": 17,
+  "dns": 7,
   "sessions": 18
  },
  "flagged_before": {
-  "beacons": 14,
-  "dns": 3,
+  "beacons": 17,
+  "dns": 7,
   "sessions": 18
  },
  "identical_across_runs": true,
  "measured_at": "2027-01-02",
  "note": "Declared infrastructure is annotated, never suppressed: the counts, the scores, the order, the Sigma detection block and the STIX pattern are the same with and without a declarations file.",
  "printed": [
-  "25 captures, 181 findings annotated, 25 with identical counts, 0 with a changed ranking",
-  "flagged before {'beacons': 14, 'sessions': 18, 'dns': 3}, after {'beacons': 14, 'sessions': 18, 'dns': 3}",
-  "combined precision 0.917, recall 1.000 (results/eval.json)",
+  "27 captures, 257 findings annotated, 27 with identical counts, 0 with a changed ranking",
+  "flagged before {'beacons': 17, 'sessions': 18, 'dns': 7}, after {'beacons': 17, 'sessions': 18, 'dns': 7}",
+  "combined precision 0.815, recall 1.000 (results/eval.json)",
   "export: {\"sigma_rule_unchanged_apart_from_the_note\": true, \"sigma_carries_declaration\": true, \"stix_pattern_unchanged\": true, \"stix_carries_declaration\": true}"
  ],
  "ranking_changes": 0,
  "runs": 2,
- "sha256": "5856f79b5ec5f35a995ec58f769a206d9da798a1806b623e2922b508e4be7b49"
+ "sha256": "aed731fe62cb75dc15478bf2aaf108141440001bc6a3be4d63ad5fc9d8f75b2b"
 }

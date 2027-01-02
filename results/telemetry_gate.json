@@ -1,11 +1,11 @@
 {
   "rule": "drop a held-out finding whose destination ASN is in beaconhunter.asn.TELEMETRY_ASNS",
-  "measured_on": "leave-one-capture-out over the 25 committed captures, thresholds picked per fold",
+  "measured_on": "leave-one-capture-out over the 27 committed captures, thresholds picked per fold",
   "gated": {
     "tp": 21,
-    "fp": 2,
+    "fp": 3,
     "fn": 1,
-    "precision": 0.913,
+    "precision": 0.875,
     "recall": 0.955
   },
   "dropped": [
@@ -16,6 +16,22 @@
       "asn": 396982,
       "org": "GOOGLE-CLOUD-PLATFORM - Google LLC",
       "was_a_labelled_endpoint": true
+    },
+    {
+      "capture": "cic-ids2017-thursday-prefix",
+      "server": "151.101.1.181",
+      "score": 55.5,
+      "asn": 54113,
+      "org": "FASTLY - Fastly, Inc.",
+      "was_a_labelled_endpoint": false
+    },
+    {
+      "capture": "cic-ids2017-thursday-prefix",
+      "server": "23.15.4.8",
+      "score": 55.4,
+      "asn": 20940,
+      "org": "AKAMAI-ASN1 Akamai International B.V.",
+      "was_a_labelled_endpoint": false
     }
   ],
   "labelled_endpoint_asns": {

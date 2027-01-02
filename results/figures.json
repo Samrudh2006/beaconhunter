@@ -3,16 +3,16 @@
  "tool": "beaconhunter",
  "version": "1.0.1",
  "measurement_generated": "2026-12-29",
- "engine_commit": "24216092513b618f7c88e688bb900db2910ae8ad",
+ "engine_commit": "345d6fdf55d0e983ea3e3a446d70e7a21810a361",
  "figures": [
   {
    "name": "Combined precision",
-   "value": "0.917",
+   "value": "0.815",
    "file": "results/eval.json",
    "keys": [
     "combined.precision"
    ],
-   "computed": 0.917,
+   "computed": 0.815,
    "note": "per flagged finding, at beacon 55 / session 50",
    "derivable": true
   },
@@ -40,12 +40,12 @@
   },
   {
    "name": "Combined false positives",
-   "value": "0",
+   "value": "3",
    "file": "results/eval.json",
    "keys": [
     "combined.fp"
    ],
-   "computed": 0,
+   "computed": 3,
    "note": "nine of them on the three benign CIC-IDS2017 prefixes",
    "derivable": true
   },
@@ -92,12 +92,12 @@
   },
   {
    "name": "Held-out F1",
-   "value": "0.957",
+   "value": "0.898",
    "file": "results/eval.json",
    "keys": [
     "combined.f1"
    ],
-   "computed": 0.957,
+   "computed": 0.898,
    "note": "computed by the evaluator from the counts: 2TP/(2TP+FP+FN)",
    "derivable": true,
    "hub_name": "Leave-one-capture-out F1"
@@ -150,12 +150,12 @@
   },
   {
    "name": "Engine run time",
-   "value": "30.35 s",
+   "value": "30.3 s",
    "file": "results/bench.json",
    "keys": [
     "totals.seconds"
    ],
-   "computed": 30.35,
+   "computed": 30.3,
    "note": "whole corpus, one core, Python 3.10",
    "derivable": true
   },
@@ -173,12 +173,12 @@
   },
   {
    "name": "Median capture time",
-   "value": "0.4",
+   "value": "0.396",
    "file": "results/bench.json",
    "keys": [
     "totals.median_capture_seconds"
    ],
-   "computed": 0.4,
+   "computed": 0.396,
    "note": "half the captures finish faster than this",
    "derivable": true
   },
@@ -195,34 +195,34 @@
   },
   {
    "name": "Findings per GB on benign traffic",
-   "value": "0.0",
+   "value": "2.5",
    "file": "results/fp_rate.json",
    "keys": [
     "benign.findings_per_gb"
    ],
-   "computed": 0.0,
+   "computed": 2.5,
    "note": "9 findings over 751 MB of traffic the project did not choose",
    "derivable": true
   },
   {
    "name": "Benign findings",
-   "value": "0",
+   "value": "3",
    "file": "results/fp_rate.json",
    "keys": [
     "benign.findings"
    ],
-   "computed": 0,
+   "computed": 3,
    "note": "six benign captures, three of them publisher controls",
    "derivable": true
   },
   {
    "name": "Held-out beacon precision",
-   "value": "0.833",
+   "value": "0.667",
    "file": "results/holdout.json",
    "keys": [
     "held_out.beacons.precision"
    ],
-   "computed": 0.833,
+   "computed": 0.667,
    "note": "24 folds, cutoff 55 chosen in every fold",
    "derivable": true
   },
@@ -276,23 +276,23 @@
   },
   {
    "name": "Telemetry-gated false positives",
-   "value": "2",
+   "value": "3",
    "file": "results/telemetry_gate.json",
    "keys": [
     "gated.fp"
    ],
-   "computed": 2,
+   "computed": 3,
    "note": "a measured rule, not a shipped detector change",
    "derivable": true
   },
   {
    "name": "Telemetry-gated precision",
-   "value": "0.913",
+   "value": "0.875",
    "file": "results/telemetry_gate.json",
    "keys": [
     "gated.precision"
    ],
-   "computed": 0.913,
+   "computed": 0.875,
    "note": "same rule",
    "derivable": true
   },
@@ -307,7 +307,7 @@
   },
   {
    "name": "CDN range filter coverage",
-   "value": "0 of 2",
+   "value": "1 of 5",
    "file": "results/destination_class_audit.json",
    "keys": [],
    "computed": null,
@@ -316,7 +316,7 @@
   },
   {
    "name": "External published names found",
-   "value": "4 of 15",
+   "value": "3 of 15",
    "file": "results/external.json",
    "keys": [],
    "computed": null,
@@ -326,7 +326,7 @@
   },
   {
    "name": "Captures evaluated",
-   "value": "25",
+   "value": "27",
    "file": "results/eval.json",
    "keys": [],
    "computed": null,

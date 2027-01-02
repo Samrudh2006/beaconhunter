@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T10:42:59Z",
+ "built": "2027-01-02T11:09:04Z",
  "built_from": "the published commit",
- "commit": "bd330b64c6c046cdd24bc4194ef919920689bf8d",
- "html_sha256": "7ce34f866cf5d916e37130d1fa4db4764d46552d75387b6bf024eeb6e24b970f",
+ "commit": "8709f0ee36edd617bddcefeacee052ffbc5ff8eb",
+ "html_sha256": "6765521d1716cddf88a312193fbd43182f70459ef68b3b6aecdfd60bb5e90642",
  "pages": {
-  "docs/demo/index.html": "029c873b49e8b032e348b2c6a45db66bf6cf40b4c8fdab4278614820d5754365",
-  "docs/facts.html": "63beb5510e74a7f7c0a5967076ca23ea46d79a46a3112447aab1328391520d84",
-  "docs/index.html": "7ce34f866cf5d916e37130d1fa4db4764d46552d75387b6bf024eeb6e24b970f"
+  "docs/demo/index.html": "6938b1b19fe5de5c290d475cd72ba3e93cf424d54b75e070f6280cb2e753c7ca",
+  "docs/facts.html": "3dc65804923a622e2d1edc3f2db224b3f0b099edc3cacda102fac5653ce6fea5",
+  "docs/index.html": "6765521d1716cddf88a312193fbd43182f70459ef68b3b6aecdfd60bb5e90642"
  },
- "short": "bd330b6",
- "subject": "Count what the beacon path misses before writing a rule for it"
+ "short": "8709f0e",
+ "subject": "Two more real benign captures, and a rule for the shape they exposed"
 }

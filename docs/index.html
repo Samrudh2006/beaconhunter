@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeaconHunter - C2 detection measured on traffic it did not choose</title>
-<meta name="description" content="BeaconHunter finds C2 beacons, sustained sessions and DNS tunnels in packet captures, with precision and recall measured on 25 public captures, 7 of them benign.">
+<meta name="description" content="BeaconHunter finds C2 beacons, sustained sessions and DNS tunnels in packet captures, with precision and recall measured on 27 public captures, 9 of them benign.">
 <link rel="stylesheet" href="fonts/fonts.css?c=ac05500df791">
 <link rel="stylesheet" href="theme.css?c=90681cefc15b">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?c=d182bd8ecb46">
@@ -165,7 +165,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "Captures evaluated",
-   "value": "25"
+   "value": "27"
   },
   {
    "@type": "PropertyValue",
@@ -185,7 +185,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "Combined precision",
-   "value": "0.917"
+   "value": "0.815"
   },
   {
    "@type": "PropertyValue",
@@ -195,7 +195,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   {
    "@type": "PropertyValue",
    "name": "External captures, published names found",
-   "value": "4 of 15"
+   "value": "3 of 15"
   },
   {
    "@type": "PropertyValue",
@@ -281,8 +281,8 @@ section.stats{display:flex;flex-wrap:wrap}
 .hero-axis{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1}
 .hero-cut{stroke:var(--line2);stroke-dasharray:3 4}
 .hero-cut-label{fill:var(--muted);font-family:var(--mono);font-size:var(--fs-11);line-height:1;text-anchor:end}
-</style><meta name="beaconhunter-data" content="res-e5c917cb54de">
-<meta name="build" content="bd330b64c6c046cdd24bc4194ef919920689bf8d">
+</style><meta name="beaconhunter-data" content="res-7332357e4e90">
+<meta name="build" content="8709f0ee36edd617bddcefeacee052ffbc5ff8eb">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
@@ -296,181 +296,257 @@ section.stats{display:flex;flex-wrap:wrap}
   <section class="hero">
     <div class="hero-copy">
       <h1 style="font-weight:500;font-size:var(--fs-34);line-height:1.15;font-family:var(--sans);font-style:normal;margin:0 0 12px;max-width:22ch">C2 detection, measured on traffic the tool did not choose</h1>
-      <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 25 public captures, seven of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
+      <p style="max-width:64ch">BeaconHunter scores packet captures for periodic command and control: beacons, sustained sessions, DNS tunnels and TLS fingerprints. Every number below comes from 27 public captures, nine of them ordinary benign traffic, and the false positives are on the page next to the recall.</p>
       <p style="max-width:78ch;margin:16px 0 0;font-size:var(--fs-13);line-height:1.6;font-family:var(--mono);font-style:normal;color:var(--muted)">Upload a file, and <a href="https://samrudh2006.github.io/soc-suite/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">the SOC workspace page</a> runs the same engine in your browser and keeps nothing. The hosted case workspace that used to sit behind this link is offline while its backend is suspended.</p>
       <p class="cta" style="margin:20px 0 0"><a href="./demo/?sample" style="display:inline-block;font-weight:500;font-size:var(--fs-13);line-height:1;font-family:var(--sans);font-style:normal;padding:12px 16px;background:var(--accent);color:var(--cta-ink);text-decoration:none;border-radius:2px">Use now</a></p>
       <p class="cta-note" style="font-size:var(--fs-11);line-height:1.6;font-family:var(--mono);font-style:normal;color:var(--muted);margin:8px 0 0">Use now opens the console: load the sample capture and read the flows it flags, in this tab.</p>
     </div>
     <figure class="shot">
       <picture><source media="(max-width: 700px)" srcset="img/console-390.png"><img src="img/console.png?c=8f7d66292570" width="1280" height="900" alt="The BeaconHunter console on the sample capture: the capture list on the left, the iodine DNS tunnel open on the right with one finding scored 76.7, and the header reading 21 of 22 C2 endpoints, 16 of 17 captures hit, precision 0.66, 1 of 1 DNS tunnels."></picture>
-      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>25 captures &middot; 17 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-29</figcaption>
+      <figcaption>the console on the sample capture, run in this tab &middot; one finding, scored 76.7<br>27 captures &middot; 17 malware &middot; 7 benign &middot; 1 DNS tunnel &middot; 504,864 flows &middot; 2.60 M packets &middot; measured 2026-12-29</figcaption>
     </figure>
     <!-- hero-mark:start -->
     <figure class="hero-mark">
       <div class="hero-mark-frame">
-<svg class="hero-mark-svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="154 scored destinations from results/eval.json, plotted by median check-in interval against score; the 15 the corpus labels as command and control are filled in the accent colour and the rest are hollow">
+<svg class="hero-mark-svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="230 scored destinations from results/eval.json, plotted by median check-in interval against score; the 15 the corpus labels as command and control are filled in the accent colour and the rest are hollow">
   <line x1="8" y1="77.1" x2="1192" y2="77.1" class="hero-cut"/>
   <text x="1188" y="72.1" class="hero-cut-label">cutoff 55</text>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>142.250.113.157 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>142.251.186.139 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>142.250.26.91 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>142.251.186.156 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>142.250.113.105 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="150.9" r="2.5"><title>192.178.220.95 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="151.4" r="2.5"><title>142.250.113.149 mta-2026-01-22-remcos, 45.0 s, 14.5</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="152.1" r="2.5"><title>18.160.156.89 mta-2026-01-22-remcos, 45.0 s, 14.1</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="152.7" r="2.5"><title>173.194.208.95 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="152.7" r="2.5"><title>142.250.113.113 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="153.2" r="2.5"><title>142.251.186.97 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
-  <circle class="hero-dot" cx="404.1" cy="153.2" r="2.5"><title>142.250.114.94 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
-  <circle class="hero-c2" cx="152.1" cy="53.3" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 4.0 s, 68.0</title></circle>
-  <circle class="hero-c2" cx="36.7" cy="64.8" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 1.3 s, 61.7</title></circle>
-  <circle class="hero-dot" cx="110.6" cy="147.4" r="2.5"><title>132.226.8.169 mta-2026-02-02-ghostweaver, 2.7 s, 16.7</title></circle>
-  <circle class="hero-c2" cx="226.6" cy="147.6" r="4.2"><title>173.232.146.62 mta-2026-02-02-ghostweaver, 8.2 s, 16.6</title></circle>
-  <circle class="hero-dot" cx="296.6" cy="157.1" r="2.5"><title>142.250.114.154 mta-2026-02-02-ghostweaver, 16.1 s, 11.4</title></circle>
-  <circle class="hero-dot" cx="295.5" cy="157.1" r="2.5"><title>142.250.113.95 mta-2026-02-02-ghostweaver, 15.9 s, 11.4</title></circle>
-  <circle class="hero-dot" cx="293.1" cy="157.1" r="2.5"><title>142.250.138.132 mta-2026-02-02-ghostweaver, 15.5 s, 11.4</title></circle>
-  <circle class="hero-dot" cx="296.6" cy="158.9" r="2.5"><title>142.251.116.97 mta-2026-02-02-ghostweaver, 16.1 s, 10.4</title></circle>
-  <circle class="hero-dot" cx="288.8" cy="158.9" r="2.5"><title>192.178.220.139 mta-2026-02-02-ghostweaver, 14.9 s, 10.4</title></circle>
-  <circle class="hero-dot" cx="377.3" cy="159.3" r="2.5"><title>142.250.115.101 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
-  <circle class="hero-dot" cx="377.2" cy="159.3" r="2.5"><title>142.250.114.102 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
-  <circle class="hero-dot" cx="370.5" cy="159.3" r="2.5"><title>142.250.26.138 mta-2026-02-02-ghostweaver, 32.6 s, 10.2</title></circle>
-  <circle class="hero-c2" cx="18.8" cy="70.5" r="4.2"><title>193.178.170.155 mta-2026-03-12-remcos, 1.1 s, 58.6</title></circle>
-  <circle class="hero-dot" cx="79.3" cy="145.4" r="2.5"><title>107.180.27.68 mta-2026-03-12-remcos, 2.0 s, 17.8</title></circle>
-  <circle class="hero-c2" cx="319.2" cy="41.9" r="4.2"><title>89.110.110.119 mta-2026-05-22-netsupport, 20.0 s, 74.2</title></circle>
-  <circle class="hero-c2" cx="471.4" cy="70.9" r="4.2"><title>194.180.191.223 mta-2026-05-22-netsupport, 85.9 s, 58.4</title></circle>
-  <circle class="hero-dot" cx="505.3" cy="109.2" r="2.5"><title>104.208.203.90 mta-2026-05-22-netsupport, 118.8 s, 37.5</title></circle>
-  <circle class="hero-c2" cx="181.9" cy="45.2" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 5.3 s, 72.4</title></circle>
-  <circle class="hero-c2" cx="701.6" cy="71.6" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 780.2 s, 58.0</title></circle>
-  <circle class="hero-dot" cx="580.8" cy="100.6" r="2.5"><title>104.208.203.89 mta-2026-05-27-netsupport, 245.0 s, 42.2</title></circle>
-  <circle class="hero-c2" cx="361.8" cy="21.9" r="4.2"><title>185.14.92.102 mta-2026-08-06-remcos, 30.0 s, 85.1</title></circle>
-  <circle class="hero-c2" cx="127.3" cy="53.3" r="4.2"><title>43.228.157.141 mta-2026-09-08-xworm, 3.2 s, 68.0</title></circle>
-  <circle class="hero-dot" cx="580.8" cy="96.6" r="2.5"><title>104.208.203.88 mta-2026-11-12-cncmachinerms, 245.1 s, 44.4</title></circle>
-  <circle class="hero-dot" cx="236.3" cy="114.2" r="2.5"><title>150.171.27.11 mta-2026-11-12-cncmachinerms, 9.0 s, 34.8</title></circle>
-  <circle class="hero-dot" cx="8.0" cy="125.5" r="2.5"><title>54.171.217.6 mta-2026-11-12-cncmachinerms, 1.0 s, 28.6</title></circle>
-  <circle class="hero-dot" cx="207.1" cy="156.2" r="2.5"><title>172.253.156.102 mta-2026-11-12-cncmachinerms, 6.8 s, 11.9</title></circle>
-  <circle class="hero-c2" cx="434.2" cy="10.0" r="4.2"><title>93.152.209.36 mta-2026-11-16-netsupport, 60.1 s, 91.6</title></circle>
-  <circle class="hero-dot" cx="580.8" cy="124.3" r="2.5"><title>104.208.203.89 mta-2026-11-16-netsupport, 244.9 s, 29.3</title></circle>
-  <circle class="hero-dot" cx="602.0" cy="126.5" r="2.5"><title>52.123.128.14 mta-2026-11-16-netsupport, 300.3 s, 28.1</title></circle>
-  <circle class="hero-c2" cx="10.0" cy="140.2" r="4.2"><title>83.141.88.113 mta-2026-12-01-downthedrain, 1.0 s, 20.6</title></circle>
-  <circle class="hero-dot" cx="289.4" cy="141.5" r="2.5"><title>208.95.112.1 mta-2026-12-01-downthedrain, 15.0 s, 19.9</title></circle>
-  <circle class="hero-dot" cx="730.4" cy="142.8" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 1027.5 s, 19.2</title></circle>
-  <circle class="hero-dot" cx="612.3" cy="143.2" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 331.4 s, 19.0</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>142.250.113.157 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>142.251.186.139 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>142.250.26.91 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>142.251.186.156 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>142.250.113.105 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="150.9" r="2.5"><title>192.178.220.95 mta-2026-01-22-remcos, 45.0 s, 14.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="151.4" r="2.5"><title>142.250.113.149 mta-2026-01-22-remcos, 45.0 s, 14.5</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="152.1" r="2.5"><title>18.160.156.89 mta-2026-01-22-remcos, 45.0 s, 14.1</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="152.7" r="2.5"><title>173.194.208.95 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="152.7" r="2.5"><title>142.250.113.113 mta-2026-01-22-remcos, 45.0 s, 13.8</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="153.2" r="2.5"><title>142.251.186.97 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
+  <circle class="hero-dot" cx="402.7" cy="153.2" r="2.5"><title>142.250.114.94 mta-2026-01-22-remcos, 45.0 s, 13.5</title></circle>
+  <circle class="hero-c2" cx="150.3" cy="53.3" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 4.0 s, 68.0</title></circle>
+  <circle class="hero-c2" cx="34.7" cy="64.8" r="4.2"><title>104.248.130.195 mta-2026-01-29-njrat, 1.3 s, 61.7</title></circle>
+  <circle class="hero-dot" cx="108.7" cy="147.4" r="2.5"><title>132.226.8.169 mta-2026-02-02-ghostweaver, 2.7 s, 16.7</title></circle>
+  <circle class="hero-c2" cx="224.9" cy="147.6" r="4.2"><title>173.232.146.62 mta-2026-02-02-ghostweaver, 8.2 s, 16.6</title></circle>
+  <circle class="hero-dot" cx="295.0" cy="157.1" r="2.5"><title>142.250.114.154 mta-2026-02-02-ghostweaver, 16.1 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="293.9" cy="157.1" r="2.5"><title>142.250.113.95 mta-2026-02-02-ghostweaver, 15.9 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="291.6" cy="157.1" r="2.5"><title>142.250.138.132 mta-2026-02-02-ghostweaver, 15.5 s, 11.4</title></circle>
+  <circle class="hero-dot" cx="295.0" cy="158.9" r="2.5"><title>142.251.116.97 mta-2026-02-02-ghostweaver, 16.1 s, 10.4</title></circle>
+  <circle class="hero-dot" cx="287.3" cy="158.9" r="2.5"><title>192.178.220.139 mta-2026-02-02-ghostweaver, 14.9 s, 10.4</title></circle>
+  <circle class="hero-dot" cx="375.9" cy="159.3" r="2.5"><title>142.250.115.101 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
+  <circle class="hero-dot" cx="375.8" cy="159.3" r="2.5"><title>142.250.114.102 mta-2026-02-02-ghostweaver, 34.8 s, 10.2</title></circle>
+  <circle class="hero-dot" cx="369.1" cy="159.3" r="2.5"><title>142.250.26.138 mta-2026-02-02-ghostweaver, 32.6 s, 10.2</title></circle>
+  <circle class="hero-c2" cx="16.8" cy="70.5" r="4.2"><title>193.178.170.155 mta-2026-03-12-remcos, 1.1 s, 58.6</title></circle>
+  <circle class="hero-dot" cx="77.3" cy="145.4" r="2.5"><title>107.180.27.68 mta-2026-03-12-remcos, 2.0 s, 17.8</title></circle>
+  <circle class="hero-c2" cx="317.7" cy="41.9" r="4.2"><title>89.110.110.119 mta-2026-05-22-netsupport, 20.0 s, 74.2</title></circle>
+  <circle class="hero-c2" cx="470.2" cy="70.9" r="4.2"><title>194.180.191.223 mta-2026-05-22-netsupport, 85.9 s, 58.4</title></circle>
+  <circle class="hero-dot" cx="504.1" cy="109.2" r="2.5"><title>104.208.203.90 mta-2026-05-22-netsupport, 118.8 s, 37.5</title></circle>
+  <circle class="hero-c2" cx="180.2" cy="45.2" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 5.3 s, 72.4</title></circle>
+  <circle class="hero-c2" cx="700.8" cy="71.6" r="4.2"><title>89.110.110.119 mta-2026-05-27-netsupport, 780.2 s, 58.0</title></circle>
+  <circle class="hero-dot" cx="579.7" cy="100.6" r="2.5"><title>104.208.203.89 mta-2026-05-27-netsupport, 245.0 s, 42.2</title></circle>
+  <circle class="hero-c2" cx="360.3" cy="21.9" r="4.2"><title>185.14.92.102 mta-2026-08-06-remcos, 30.0 s, 85.1</title></circle>
+  <circle class="hero-c2" cx="125.5" cy="53.3" r="4.2"><title>43.228.157.141 mta-2026-09-08-xworm, 3.2 s, 68.0</title></circle>
+  <circle class="hero-dot" cx="579.8" cy="96.6" r="2.5"><title>104.208.203.88 mta-2026-11-12-cncmachinerms, 245.1 s, 44.4</title></circle>
+  <circle class="hero-dot" cx="234.6" cy="114.2" r="2.5"><title>150.171.27.11 mta-2026-11-12-cncmachinerms, 9.0 s, 34.8</title></circle>
+  <circle class="hero-dot" cx="205.4" cy="156.2" r="2.5"><title>172.253.156.102 mta-2026-11-12-cncmachinerms, 6.8 s, 11.9</title></circle>
+  <circle class="hero-c2" cx="432.9" cy="10.0" r="4.2"><title>93.152.209.36 mta-2026-11-16-netsupport, 60.1 s, 91.6</title></circle>
+  <circle class="hero-dot" cx="579.7" cy="124.3" r="2.5"><title>104.208.203.89 mta-2026-11-16-netsupport, 244.9 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="601.0" cy="126.5" r="2.5"><title>52.123.128.14 mta-2026-11-16-netsupport, 300.3 s, 28.1</title></circle>
+  <circle class="hero-c2" cx="8.0" cy="140.2" r="4.2"><title>83.141.88.113 mta-2026-12-01-downthedrain, 1.0 s, 20.6</title></circle>
+  <circle class="hero-dot" cx="287.9" cy="141.5" r="2.5"><title>208.95.112.1 mta-2026-12-01-downthedrain, 15.0 s, 19.9</title></circle>
+  <circle class="hero-dot" cx="729.6" cy="142.8" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 1027.5 s, 19.2</title></circle>
+  <circle class="hero-dot" cx="611.3" cy="143.2" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 331.4 s, 19.0</title></circle>
   <circle class="hero-dot" cx="1190.5" cy="153.6" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 84603.9 s, 13.3</title></circle>
-  <circle class="hero-dot" cx="1121.0" cy="156.4" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 43472.8 s, 11.8</title></circle>
+  <circle class="hero-dot" cx="1120.9" cy="156.4" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 43472.8 s, 11.8</title></circle>
   <circle class="hero-dot" cx="1192.0" cy="157.5" r="2.5"><title>203.161.44.208 mta-2026-11-25-web-server, 85859.8 s, 11.2</title></circle>
-  <circle class="hero-dot" cx="515.2" cy="34.8" r="2.5"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 130.7 s, 78.1</title></circle>
-  <circle class="hero-dot" cx="548.7" cy="49.4" r="2.5"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 180.0 s, 70.1</title></circle>
-  <circle class="hero-c2" cx="550.9" cy="71.6" r="4.2"><title>34.130.217.52 mta-2024-06-17-matanbuchus, 184.0 s, 58.0</title></circle>
-  <circle class="hero-dot" cx="394.3" cy="131.2" r="2.5"><title>192.229.211.108 mta-2024-06-17-matanbuchus, 41.0 s, 25.5</title></circle>
-  <circle class="hero-dot" cx="588.4" cy="136.2" r="2.5"><title>52.113.194.132 mta-2024-06-17-matanbuchus, 263.4 s, 22.8</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="83.0" r="2.5"><title>152.163.56.2 cic-ids2017-monday-prefix, 10.2 s, 51.8</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="91.2" r="2.5"><title>52.85.100.25 cic-ids2017-monday-prefix, 10.2 s, 47.3</title></circle>
-  <circle class="hero-dot" cx="248.7" cy="92.0" r="2.5"><title>52.3.180.56 cic-ids2017-monday-prefix, 10.2 s, 46.9</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="92.5" r="2.5"><title>23.208.150.118 cic-ids2017-monday-prefix, 10.0 s, 46.6</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="93.4" r="2.5"><title>204.93.43.11 cic-ids2017-monday-prefix, 10.0 s, 46.1</title></circle>
-  <circle class="hero-dot" cx="248.2" cy="94.4" r="2.5"><title>165.254.34.249 cic-ids2017-monday-prefix, 10.1 s, 45.6</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="103.9" r="2.5"><title>23.208.92.71 cic-ids2017-monday-prefix, 10.0 s, 40.4</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="106.7" r="2.5"><title>192.35.249.127 cic-ids2017-monday-prefix, 10.2 s, 38.9</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="115.3" r="2.5"><title>23.61.187.27 cic-ids2017-monday-prefix, 10.0 s, 34.2</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="116.2" r="2.5"><title>204.237.173.17 cic-ids2017-monday-prefix, 10.0 s, 33.7</title></circle>
-  <circle class="hero-dot" cx="247.8" cy="116.9" r="2.5"><title>54.192.37.28 cic-ids2017-monday-prefix, 10.1 s, 33.3</title></circle>
-  <circle class="hero-dot" cx="249.1" cy="117.3" r="2.5"><title>23.210.202.27 cic-ids2017-monday-prefix, 10.2 s, 33.1</title></circle>
-  <circle class="hero-dot" cx="247.8" cy="117.3" r="2.5"><title>139.104.188.6 cic-ids2017-monday-prefix, 10.1 s, 33.1</title></circle>
-  <circle class="hero-dot" cx="248.0" cy="118.0" r="2.5"><title>172.217.9.225 cic-ids2017-monday-prefix, 10.1 s, 32.7</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="118.0" r="2.5"><title>23.194.108.218 cic-ids2017-monday-prefix, 10.0 s, 32.7</title></circle>
-  <circle class="hero-dot" cx="249.0" cy="118.4" r="2.5"><title>52.44.176.49 cic-ids2017-monday-prefix, 10.2 s, 32.5</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="119.1" r="2.5"><title>172.217.6.226 cic-ids2017-monday-prefix, 10.0 s, 32.1</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="120.0" r="2.5"><title>34.195.103.229 cic-ids2017-monday-prefix, 10.1 s, 31.6</title></circle>
-  <circle class="hero-dot" cx="246.2" cy="120.2" r="2.5"><title>63.144.176.33 cic-ids2017-monday-prefix, 9.9 s, 31.5</title></circle>
-  <circle class="hero-dot" cx="248.2" cy="120.6" r="2.5"><title>38.93.140.72 cic-ids2017-monday-prefix, 10.1 s, 31.3</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="120.6" r="2.5"><title>23.203.96.169 cic-ids2017-monday-prefix, 10.0 s, 31.3</title></circle>
-  <circle class="hero-dot" cx="247.8" cy="121.3" r="2.5"><title>208.185.118.98 cic-ids2017-monday-prefix, 10.1 s, 30.9</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="121.7" r="2.5"><title>172.217.10.46 cic-ids2017-monday-prefix, 10.0 s, 30.7</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="122.4" r="2.5"><title>52.84.26.228 cic-ids2017-monday-prefix, 10.0 s, 30.3</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="122.6" r="2.5"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="122.6" r="2.5"><title>104.16.24.216 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
-  <circle class="hero-dot" cx="247.9" cy="122.6" r="2.5"><title>38.69.238.8 cic-ids2017-monday-prefix, 10.1 s, 30.2</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="122.8" r="2.5"><title>216.58.217.100 cic-ids2017-monday-prefix, 10.0 s, 30.1</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="123.0" r="2.5"><title>172.217.11.14 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
-  <circle class="hero-dot" cx="248.0" cy="123.0" r="2.5"><title>23.203.78.65 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="123.0" r="2.5"><title>172.217.10.138 cic-ids2017-monday-prefix, 10.0 s, 30.0</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="123.2" r="2.5"><title>130.211.198.204 cic-ids2017-monday-prefix, 10.1 s, 29.9</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="123.3" r="2.5"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.1 s, 29.8</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="123.3" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="123.3" r="2.5"><title>216.58.219.238 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
-  <circle class="hero-dot" cx="248.2" cy="123.5" r="2.5"><title>172.217.11.2 cic-ids2017-monday-prefix, 10.1 s, 29.7</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="123.5" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.2 s, 29.7</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="123.9" r="2.5"><title>23.210.202.42 cic-ids2017-monday-prefix, 10.2 s, 29.5</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="124.1" r="2.5"><title>23.50.75.27 cic-ids2017-monday-prefix, 10.0 s, 29.4</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="124.3" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.3</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="87.4" r="2.5"><title>23.194.180.207 cic-ids2017-tuesday-prefix, 10.1 s, 49.4</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="92.5" r="2.5"><title>204.93.43.35 cic-ids2017-tuesday-prefix, 10.0 s, 46.6</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="94.2" r="2.5"><title>209.48.71.168 cic-ids2017-tuesday-prefix, 10.1 s, 45.7</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="101.9" r="2.5"><title>129.146.14.98 cic-ids2017-tuesday-prefix, 10.0 s, 41.5</title></circle>
-  <circle class="hero-dot" cx="296.9" cy="107.9" r="2.5"><title>104.17.162.9 cic-ids2017-tuesday-prefix, 16.1 s, 38.2</title></circle>
-  <circle class="hero-dot" cx="365.0" cy="110.7" r="2.5"><title>208.84.244.40 cic-ids2017-tuesday-prefix, 31.0 s, 36.7</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="111.6" r="2.5"><title>23.194.141.170 cic-ids2017-tuesday-prefix, 10.1 s, 36.2</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="113.6" r="2.5"><title>184.84.243.218 cic-ids2017-tuesday-prefix, 10.1 s, 35.1</title></circle>
-  <circle class="hero-dot" cx="249.2" cy="116.2" r="2.5"><title>23.210.202.42 cic-ids2017-tuesday-prefix, 10.2 s, 33.7</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="116.4" r="2.5"><title>52.94.234.174 cic-ids2017-tuesday-prefix, 10.1 s, 33.6</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="117.8" r="2.5"><title>66.61.168.121 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
-  <circle class="hero-dot" cx="96.5" cy="117.8" r="2.5"><title>208.84.244.103 cic-ids2017-tuesday-prefix, 2.4 s, 32.8</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="117.8" r="2.5"><title>172.217.12.202 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
-  <circle class="hero-dot" cx="249.0" cy="120.6" r="2.5"><title>23.210.202.27 cic-ids2017-tuesday-prefix, 10.2 s, 31.3</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="120.6" r="2.5"><title>172.217.10.130 cic-ids2017-tuesday-prefix, 10.0 s, 31.3</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.0" r="2.5"><title>172.217.7.228 cic-ids2017-tuesday-prefix, 10.1 s, 31.1</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="121.1" r="2.5"><title>172.217.12.170 cic-ids2017-tuesday-prefix, 10.0 s, 31.0</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.3" r="2.5"><title>54.192.37.5 cic-ids2017-tuesday-prefix, 10.1 s, 30.9</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="121.3" r="2.5"><title>172.217.10.3 cic-ids2017-tuesday-prefix, 10.0 s, 30.9</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.5" r="2.5"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.1 s, 30.8</title></circle>
-  <circle class="hero-dot" cx="247.0" cy="121.5" r="2.5"><title>35.157.188.223 cic-ids2017-tuesday-prefix, 10.0 s, 30.8</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.9" r="2.5"><title>172.217.9.234 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.9" r="2.5"><title>104.88.89.135 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.9" r="2.5"><title>216.58.219.226 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="121.9" r="2.5"><title>23.194.142.60 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
-  <circle class="hero-dot" cx="248.2" cy="121.9" r="2.5"><title>52.11.164.190 cic-ids2017-tuesday-prefix, 10.1 s, 30.6</title></circle>
-  <circle class="hero-dot" cx="181.1" cy="122.1" r="2.5"><title>172.217.6.230 cic-ids2017-tuesday-prefix, 5.3 s, 30.5</title></circle>
-  <circle class="hero-dot" cx="248.6" cy="122.2" r="2.5"><title>87.240.165.80 cic-ids2017-tuesday-prefix, 10.1 s, 30.4</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="122.2" r="2.5"><title>172.217.11.10 cic-ids2017-tuesday-prefix, 10.0 s, 30.4</title></circle>
-  <circle class="hero-dot" cx="247.6" cy="122.2" r="2.5"><title>151.101.208.68 cic-ids2017-tuesday-prefix, 10.0 s, 30.4</title></circle>
-  <circle class="hero-dot" cx="249.2" cy="122.4" r="2.5"><title>54.192.233.88 cic-ids2017-tuesday-prefix, 10.2 s, 30.3</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="122.6" r="2.5"><title>23.203.93.172 cic-ids2017-tuesday-prefix, 10.0 s, 30.2</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="122.8" r="2.5"><title>192.229.163.25 cic-ids2017-tuesday-prefix, 10.0 s, 30.1</title></circle>
-  <circle class="hero-dot" cx="248.1" cy="123.0" r="2.5"><title>91.236.51.134 cic-ids2017-tuesday-prefix, 10.1 s, 30.0</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="123.0" r="2.5"><title>172.217.7.196 cic-ids2017-tuesday-prefix, 10.0 s, 30.0</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="123.2" r="2.5"><title>172.217.11.14 cic-ids2017-tuesday-prefix, 10.1 s, 29.9</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="123.3" r="2.5"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="123.3" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="123.7" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.6</title></circle>
-  <circle class="hero-dot" cx="247.4" cy="124.3" r="2.5"><title>173.222.141.21 cic-ids2017-tuesday-prefix, 10.0 s, 29.3</title></circle>
-  <circle class="hero-dot" cx="248.3" cy="115.3" r="2.5"><title>2.16.4.144 cic-ids2017-wednesday-prefix, 10.1 s, 34.2</title></circle>
-  <circle class="hero-dot" cx="247.7" cy="116.2" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.1 s, 33.7</title></circle>
-  <circle class="hero-dot" cx="247.5" cy="122.2" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 30.4</title></circle>
-  <circle class="hero-dot" cx="335.0" cy="122.8" r="2.5"><title>198.41.215.182 cic-ids2017-wednesday-prefix, 23.2 s, 30.1</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="125.2" r="2.5"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.2 s, 28.8</title></circle>
-  <circle class="hero-dot" cx="247.0" cy="126.6" r="2.5"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.0 s, 28.0</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="128.3" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.2 s, 27.1</title></circle>
-  <circle class="hero-dot" cx="249.6" cy="129.8" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.2 s, 26.3</title></circle>
-  <circle class="hero-dot" cx="247.0" cy="133.2" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 24.4</title></circle>
-  <circle class="hero-dot" cx="216.7" cy="135.3" r="2.5"><title>134.170.51.247 cic-ids2017-wednesday-prefix, 7.5 s, 23.3</title></circle>
-  <circle class="hero-dot" cx="177.7" cy="138.4" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 5.1 s, 21.6</title></circle>
-  <circle class="hero-dot" cx="105.0" cy="139.1" r="2.5"><title>23.15.4.24 cic-ids2017-wednesday-prefix, 2.6 s, 21.2</title></circle>
-  <circle class="hero-c2" cx="35.1" cy="71.6" r="4.2"><title>45.84.222.15 mta-2026-12-09-smartapesg, 1.3 s, 58.0</title></circle>
-  <circle class="hero-dot" cx="415.0" cy="151.0" r="2.5"><title>104.197.108.2 mta-2026-12-09-smartapesg, 50.0 s, 14.7</title></circle>
-  <circle class="hero-dot" cx="356.8" cy="81.9" r="2.5"><title>17.57.144.93 mta-2026-12-10-downthedrain, 28.6 s, 52.4</title></circle>
-  <circle class="hero-c2" cx="31.9" cy="103.0" r="4.2"><title>83.141.88.113 mta-2026-12-10-downthedrain, 1.3 s, 40.9</title></circle>
-  <circle class="hero-dot" cx="289.4" cy="141.5" r="2.5"><title>208.95.112.1 mta-2026-12-10-downthedrain, 15.0 s, 19.9</title></circle>
-  <circle class="hero-dot" cx="711.5" cy="148.3" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 857.2 s, 16.2</title></circle>
+  <circle class="hero-dot" cx="514.1" cy="34.8" r="2.5"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 130.7 s, 78.1</title></circle>
+  <circle class="hero-dot" cx="547.6" cy="49.4" r="2.5"><title>194.67.193.206 mta-2024-06-17-matanbuchus, 180.0 s, 70.1</title></circle>
+  <circle class="hero-c2" cx="549.8" cy="71.6" r="4.2"><title>34.130.217.52 mta-2024-06-17-matanbuchus, 184.0 s, 58.0</title></circle>
+  <circle class="hero-dot" cx="392.9" cy="131.2" r="2.5"><title>192.229.211.108 mta-2024-06-17-matanbuchus, 41.0 s, 25.5</title></circle>
+  <circle class="hero-dot" cx="587.3" cy="136.2" r="2.5"><title>52.113.194.132 mta-2024-06-17-matanbuchus, 263.4 s, 22.8</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="83.0" r="2.5"><title>152.163.56.2 cic-ids2017-monday-prefix, 10.2 s, 51.8</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="91.2" r="2.5"><title>52.85.100.25 cic-ids2017-monday-prefix, 10.2 s, 47.3</title></circle>
+  <circle class="hero-dot" cx="247.1" cy="92.0" r="2.5"><title>52.3.180.56 cic-ids2017-monday-prefix, 10.2 s, 46.9</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="92.5" r="2.5"><title>23.208.150.118 cic-ids2017-monday-prefix, 10.0 s, 46.6</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="93.4" r="2.5"><title>204.93.43.11 cic-ids2017-monday-prefix, 10.0 s, 46.1</title></circle>
+  <circle class="hero-dot" cx="246.6" cy="94.4" r="2.5"><title>165.254.34.249 cic-ids2017-monday-prefix, 10.1 s, 45.6</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="103.9" r="2.5"><title>23.208.92.71 cic-ids2017-monday-prefix, 10.0 s, 40.4</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="106.7" r="2.5"><title>192.35.249.127 cic-ids2017-monday-prefix, 10.2 s, 38.9</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="115.3" r="2.5"><title>23.61.187.27 cic-ids2017-monday-prefix, 10.0 s, 34.2</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="116.2" r="2.5"><title>204.237.173.17 cic-ids2017-monday-prefix, 10.0 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="116.9" r="2.5"><title>54.192.37.28 cic-ids2017-monday-prefix, 10.1 s, 33.3</title></circle>
+  <circle class="hero-dot" cx="247.5" cy="117.3" r="2.5"><title>23.210.202.27 cic-ids2017-monday-prefix, 10.2 s, 33.1</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="117.3" r="2.5"><title>139.104.188.6 cic-ids2017-monday-prefix, 10.1 s, 33.1</title></circle>
+  <circle class="hero-dot" cx="246.3" cy="118.0" r="2.5"><title>172.217.9.225 cic-ids2017-monday-prefix, 10.1 s, 32.7</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="118.0" r="2.5"><title>23.194.108.218 cic-ids2017-monday-prefix, 10.0 s, 32.7</title></circle>
+  <circle class="hero-dot" cx="247.4" cy="118.4" r="2.5"><title>52.44.176.49 cic-ids2017-monday-prefix, 10.2 s, 32.5</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="119.1" r="2.5"><title>172.217.6.226 cic-ids2017-monday-prefix, 10.0 s, 32.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="120.0" r="2.5"><title>34.195.103.229 cic-ids2017-monday-prefix, 10.1 s, 31.6</title></circle>
+  <circle class="hero-dot" cx="244.6" cy="120.2" r="2.5"><title>63.144.176.33 cic-ids2017-monday-prefix, 9.9 s, 31.5</title></circle>
+  <circle class="hero-dot" cx="246.6" cy="120.6" r="2.5"><title>38.93.140.72 cic-ids2017-monday-prefix, 10.1 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="120.6" r="2.5"><title>23.203.96.169 cic-ids2017-monday-prefix, 10.0 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="121.3" r="2.5"><title>208.185.118.98 cic-ids2017-monday-prefix, 10.1 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="121.7" r="2.5"><title>172.217.10.46 cic-ids2017-monday-prefix, 10.0 s, 30.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.4" r="2.5"><title>52.84.26.228 cic-ids2017-monday-prefix, 10.0 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.6" r="2.5"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.6" r="2.5"><title>104.16.24.216 cic-ids2017-monday-prefix, 10.0 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="246.2" cy="122.6" r="2.5"><title>38.69.238.8 cic-ids2017-monday-prefix, 10.1 s, 30.2</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="122.8" r="2.5"><title>216.58.217.100 cic-ids2017-monday-prefix, 10.0 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="123.0" r="2.5"><title>172.217.11.14 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="246.3" cy="123.0" r="2.5"><title>23.203.78.65 cic-ids2017-monday-prefix, 10.1 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="123.0" r="2.5"><title>172.217.10.138 cic-ids2017-monday-prefix, 10.0 s, 30.0</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="123.2" r="2.5"><title>130.211.198.204 cic-ids2017-monday-prefix, 10.1 s, 29.9</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="123.3" r="2.5"><title>172.217.12.206 cic-ids2017-monday-prefix, 10.1 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="123.3" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="123.3" r="2.5"><title>216.58.219.238 cic-ids2017-monday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="246.6" cy="123.5" r="2.5"><title>172.217.11.2 cic-ids2017-monday-prefix, 10.1 s, 29.7</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.5" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.2 s, 29.7</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="123.9" r="2.5"><title>23.210.202.42 cic-ids2017-monday-prefix, 10.2 s, 29.5</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="124.1" r="2.5"><title>23.50.75.27 cic-ids2017-monday-prefix, 10.0 s, 29.4</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="124.3" r="2.5"><title>72.21.91.29 cic-ids2017-monday-prefix, 10.0 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="92.5" r="2.5"><title>204.93.43.35 cic-ids2017-tuesday-prefix, 10.0 s, 46.6</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="94.2" r="2.5"><title>209.48.71.168 cic-ids2017-tuesday-prefix, 10.1 s, 45.7</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="101.9" r="2.5"><title>129.146.14.98 cic-ids2017-tuesday-prefix, 10.0 s, 41.5</title></circle>
+  <circle class="hero-dot" cx="363.6" cy="110.7" r="2.5"><title>208.84.244.40 cic-ids2017-tuesday-prefix, 31.0 s, 36.7</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="113.6" r="2.5"><title>184.84.243.218 cic-ids2017-tuesday-prefix, 10.1 s, 35.1</title></circle>
+  <circle class="hero-dot" cx="247.6" cy="116.2" r="2.5"><title>23.210.202.42 cic-ids2017-tuesday-prefix, 10.2 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="116.4" r="2.5"><title>52.94.234.174 cic-ids2017-tuesday-prefix, 10.1 s, 33.6</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="117.8" r="2.5"><title>66.61.168.121 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="117.8" r="2.5"><title>172.217.12.202 cic-ids2017-tuesday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="247.4" cy="120.6" r="2.5"><title>23.210.202.27 cic-ids2017-tuesday-prefix, 10.2 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="120.6" r="2.5"><title>172.217.10.130 cic-ids2017-tuesday-prefix, 10.0 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="121.1" r="2.5"><title>172.217.12.170 cic-ids2017-tuesday-prefix, 10.0 s, 31.0</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="121.3" r="2.5"><title>172.217.10.3 cic-ids2017-tuesday-prefix, 10.0 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="121.5" r="2.5"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.1 s, 30.8</title></circle>
+  <circle class="hero-dot" cx="245.4" cy="121.5" r="2.5"><title>35.157.188.223 cic-ids2017-tuesday-prefix, 10.0 s, 30.8</title></circle>
+  <circle class="hero-dot" cx="247.6" cy="122.4" r="2.5"><title>54.192.233.88 cic-ids2017-tuesday-prefix, 10.2 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="122.8" r="2.5"><title>192.229.163.25 cic-ids2017-tuesday-prefix, 10.0 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="123.2" r="2.5"><title>172.217.11.14 cic-ids2017-tuesday-prefix, 10.1 s, 29.9</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="123.3" r="2.5"><title>172.217.12.206 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="123.3" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.8</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="123.7" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 29.6</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="124.3" r="2.5"><title>173.222.141.21 cic-ids2017-tuesday-prefix, 10.0 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="124.3" r="2.5"><title>104.28.6.120 cic-ids2017-tuesday-prefix, 10.0 s, 29.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="124.4" r="2.5"><title>23.50.75.27 cic-ids2017-tuesday-prefix, 10.0 s, 29.2</title></circle>
+  <circle class="hero-dot" cx="245.0" cy="124.6" r="2.5"><title>216.3.50.19 cic-ids2017-tuesday-prefix, 9.9 s, 29.1</title></circle>
+  <circle class="hero-dot" cx="245.2" cy="125.0" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.0 s, 28.9</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="125.7" r="2.5"><title>23.50.75.27 cic-ids2017-tuesday-prefix, 10.0 s, 28.5</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="126.3" r="2.5"><title>172.217.11.14 cic-ids2017-tuesday-prefix, 10.2 s, 28.2</title></circle>
+  <circle class="hero-dot" cx="437.6" cy="126.5" r="2.5"><title>162.213.33.50 cic-ids2017-tuesday-prefix, 62.9 s, 28.1</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="126.8" r="2.5"><title>184.25.102.75 cic-ids2017-tuesday-prefix, 10.2 s, 27.9</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="128.1" r="2.5"><title>104.16.28.216 cic-ids2017-tuesday-prefix, 10.0 s, 27.2</title></circle>
+  <circle class="hero-dot" cx="156.8" cy="128.7" r="2.5"><title>172.217.11.46 cic-ids2017-tuesday-prefix, 4.3 s, 26.9</title></circle>
+  <circle class="hero-dot" cx="319.3" cy="129.0" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 20.3 s, 26.7</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="129.4" r="2.5"><title>72.21.91.29 cic-ids2017-tuesday-prefix, 10.2 s, 26.5</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="129.6" r="2.5"><title>104.16.26.216 cic-ids2017-tuesday-prefix, 10.0 s, 26.4</title></circle>
+  <circle class="hero-dot" cx="39.3" cy="129.9" r="2.5"><title>54.192.36.242 cic-ids2017-tuesday-prefix, 1.4 s, 26.2</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="130.3" r="2.5"><title>104.16.28.216 cic-ids2017-tuesday-prefix, 10.0 s, 26.0</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="131.0" r="2.5"><title>172.217.11.14 cic-ids2017-tuesday-prefix, 10.1 s, 25.6</title></circle>
+  <circle class="hero-dot" cx="21.3" cy="131.4" r="2.5"><title>104.28.12.116 cic-ids2017-tuesday-prefix, 1.2 s, 25.4</title></circle>
+  <circle class="hero-dot" cx="245.6" cy="132.9" r="2.5"><title>104.16.24.216 cic-ids2017-tuesday-prefix, 10.0 s, 24.6</title></circle>
+  <circle class="hero-dot" cx="246.7" cy="115.3" r="2.5"><title>2.16.4.144 cic-ids2017-wednesday-prefix, 10.1 s, 34.2</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="116.2" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.1 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.2" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 30.4</title></circle>
+  <circle class="hero-dot" cx="333.5" cy="122.8" r="2.5"><title>198.41.215.182 cic-ids2017-wednesday-prefix, 23.2 s, 30.1</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="125.2" r="2.5"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.2 s, 28.8</title></circle>
+  <circle class="hero-dot" cx="245.4" cy="126.6" r="2.5"><title>184.84.243.199 cic-ids2017-wednesday-prefix, 10.0 s, 28.0</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="128.3" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.2 s, 27.1</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="129.8" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 10.2 s, 26.3</title></circle>
+  <circle class="hero-dot" cx="245.4" cy="133.2" r="2.5"><title>72.21.91.29 cic-ids2017-wednesday-prefix, 10.0 s, 24.4</title></circle>
+  <circle class="hero-dot" cx="215.0" cy="135.3" r="2.5"><title>134.170.51.247 cic-ids2017-wednesday-prefix, 7.5 s, 23.3</title></circle>
+  <circle class="hero-dot" cx="176.0" cy="138.4" r="2.5"><title>172.217.11.46 cic-ids2017-wednesday-prefix, 5.1 s, 21.6</title></circle>
+  <circle class="hero-dot" cx="103.1" cy="139.1" r="2.5"><title>23.15.4.24 cic-ids2017-wednesday-prefix, 2.6 s, 21.2</title></circle>
+  <circle class="hero-c2" cx="33.1" cy="71.6" r="4.2"><title>45.84.222.15 mta-2026-12-09-smartapesg, 1.3 s, 58.0</title></circle>
+  <circle class="hero-dot" cx="413.6" cy="151.0" r="2.5"><title>104.197.108.2 mta-2026-12-09-smartapesg, 50.0 s, 14.7</title></circle>
+  <circle class="hero-dot" cx="355.4" cy="81.9" r="2.5"><title>17.57.144.93 mta-2026-12-10-downthedrain, 28.6 s, 52.4</title></circle>
+  <circle class="hero-c2" cx="29.9" cy="103.0" r="4.2"><title>83.141.88.113 mta-2026-12-10-downthedrain, 1.3 s, 40.9</title></circle>
+  <circle class="hero-dot" cx="287.8" cy="141.5" r="2.5"><title>208.95.112.1 mta-2026-12-10-downthedrain, 15.0 s, 19.9</title></circle>
+  <circle class="hero-dot" cx="710.6" cy="148.3" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 857.2 s, 16.2</title></circle>
   <circle class="hero-dot" cx="1189.9" cy="154.2" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 84171.2 s, 13.0</title></circle>
   <circle class="hero-dot" cx="1191.4" cy="155.8" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 85392.5 s, 12.1</title></circle>
-  <circle class="hero-dot" cx="1120.2" cy="156.5" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 43144.2 s, 11.7</title></circle>
-  <text x="434.1" y="194" class="hero-axis">1 min</text>
-  <text x="861.1" y="194" class="hero-axis">1 h</text>
+  <circle class="hero-dot" cx="1120.1" cy="156.5" r="2.5"><title>203.161.44.208 mta-2026-09-17-web-server-scans, 43144.2 s, 11.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="69.2" r="2.5"><title>152.163.56.2 cic-ids2017-thursday-prefix, 10.0 s, 59.3</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="76.2" r="2.5"><title>151.101.1.181 cic-ids2017-thursday-prefix, 10.0 s, 55.5</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="76.4" r="2.5"><title>23.15.4.8 cic-ids2017-thursday-prefix, 10.0 s, 55.4</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="79.3" r="2.5"><title>23.192.74.53 cic-ids2017-thursday-prefix, 10.0 s, 53.8</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="83.4" r="2.5"><title>192.229.163.249 cic-ids2017-thursday-prefix, 10.1 s, 51.6</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="83.7" r="2.5"><title>52.71.196.79 cic-ids2017-thursday-prefix, 10.1 s, 51.4</title></circle>
+  <circle class="hero-dot" cx="247.0" cy="91.2" r="2.5"><title>195.93.42.2 cic-ids2017-thursday-prefix, 10.1 s, 47.3</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="92.5" r="2.5"><title>23.15.4.9 cic-ids2017-thursday-prefix, 10.0 s, 46.6</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="94.2" r="2.5"><title>204.93.43.11 cic-ids2017-thursday-prefix, 10.0 s, 45.7</title></circle>
+  <circle class="hero-dot" cx="10.0" cy="96.2" r="2.5"><title>104.16.109.231 cic-ids2017-thursday-prefix, 1.1 s, 44.6</title></circle>
+  <circle class="hero-dot" cx="54.7" cy="96.6" r="2.5"><title>23.15.4.17 cic-ids2017-thursday-prefix, 1.6 s, 44.4</title></circle>
+  <circle class="hero-dot" cx="245.5" cy="97.7" r="2.5"><title>23.15.4.10 cic-ids2017-thursday-prefix, 10.0 s, 43.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="100.2" r="2.5"><title>104.97.71.91 cic-ids2017-thursday-prefix, 10.0 s, 42.4</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="100.2" r="2.5"><title>69.169.86.38 cic-ids2017-thursday-prefix, 10.0 s, 42.4</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="101.2" r="2.5"><title>35.186.244.130 cic-ids2017-thursday-prefix, 10.1 s, 41.9</title></circle>
+  <circle class="hero-dot" cx="246.5" cy="101.9" r="2.5"><title>207.200.74.133 cic-ids2017-thursday-prefix, 10.1 s, 41.5</title></circle>
+  <circle class="hero-dot" cx="245.5" cy="106.3" r="2.5"><title>129.146.14.98 cic-ids2017-thursday-prefix, 10.0 s, 39.1</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="113.8" r="2.5"><title>151.101.194.2 cic-ids2017-thursday-prefix, 10.0 s, 35.0</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="116.0" r="2.5"><title>184.84.243.199 cic-ids2017-thursday-prefix, 10.0 s, 33.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="116.0" r="2.5"><title>184.50.238.241 cic-ids2017-thursday-prefix, 10.0 s, 33.8</title></circle>
+  <circle class="hero-dot" cx="245.9" cy="116.2" r="2.5"><title>172.217.10.14 cic-ids2017-thursday-prefix, 10.0 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="116.2" r="2.5"><title>184.50.238.241 cic-ids2017-thursday-prefix, 10.1 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="116.2" r="2.5"><title>52.7.149.164 cic-ids2017-thursday-prefix, 10.1 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="116.2" r="2.5"><title>69.169.86.39 cic-ids2017-thursday-prefix, 10.0 s, 33.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="116.7" r="2.5"><title>104.88.69.146 cic-ids2017-thursday-prefix, 10.0 s, 33.4</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="117.3" r="2.5"><title>23.15.4.18 cic-ids2017-thursday-prefix, 10.0 s, 33.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="117.8" r="2.5"><title>204.237.173.153 cic-ids2017-thursday-prefix, 10.1 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="117.8" r="2.5"><title>172.217.10.14 cic-ids2017-thursday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="118.0" r="2.5"><title>184.50.238.233 cic-ids2017-thursday-prefix, 10.0 s, 32.7</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="118.2" r="2.5"><title>151.101.0.249 cic-ids2017-thursday-prefix, 10.0 s, 32.6</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="118.6" r="2.5"><title>23.15.4.11 cic-ids2017-thursday-prefix, 10.0 s, 32.4</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="119.5" r="2.5"><title>151.101.130.2 cic-ids2017-thursday-prefix, 10.0 s, 31.9</title></circle>
+  <circle class="hero-dot" cx="245.6" cy="120.4" r="2.5"><title>34.200.64.30 cic-ids2017-thursday-prefix, 10.0 s, 31.4</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="120.6" r="2.5"><title>23.208.165.24 cic-ids2017-thursday-prefix, 10.0 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="121.0" r="2.5"><title>74.121.138.148 cic-ids2017-thursday-prefix, 10.0 s, 31.1</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="121.0" r="2.5"><title>151.101.2.49 cic-ids2017-thursday-prefix, 10.0 s, 31.1</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="121.1" r="2.5"><title>151.101.2.2 cic-ids2017-thursday-prefix, 10.0 s, 31.0</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="121.3" r="2.5"><title>216.200.232.216 cic-ids2017-thursday-prefix, 10.1 s, 30.9</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="121.7" r="2.5"><title>72.21.91.29 cic-ids2017-thursday-prefix, 10.0 s, 30.7</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="121.7" r="2.5"><title>23.15.4.17 cic-ids2017-thursday-prefix, 10.0 s, 30.7</title></circle>
+  <circle class="hero-dot" cx="429.5" cy="79.5" r="2.5"><title>104.16.66.157 cic-ids2017-friday-prefix, 58.2 s, 53.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="94.2" r="2.5"><title>204.93.43.11 cic-ids2017-friday-prefix, 10.0 s, 45.7</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="114.7" r="2.5"><title>23.15.4.17 cic-ids2017-friday-prefix, 10.0 s, 34.5</title></circle>
+  <circle class="hero-dot" cx="45.9" cy="115.1" r="2.5"><title>198.41.215.183 cic-ids2017-friday-prefix, 1.5 s, 34.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="116.0" r="2.5"><title>184.84.243.218 cic-ids2017-friday-prefix, 10.0 s, 33.8</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="116.0" r="2.5"><title>184.84.243.199 cic-ids2017-friday-prefix, 10.0 s, 33.8</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="116.6" r="2.5"><title>216.58.219.206 cic-ids2017-friday-prefix, 10.1 s, 33.5</title></circle>
+  <circle class="hero-dot" cx="246.1" cy="117.8" r="2.5"><title>184.25.102.48 cic-ids2017-friday-prefix, 10.1 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="117.8" r="2.5"><title>216.58.219.206 cic-ids2017-friday-prefix, 10.0 s, 32.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="119.3" r="2.5"><title>184.84.243.218 cic-ids2017-friday-prefix, 10.0 s, 32.0</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="120.6" r="2.5"><title>216.58.219.206 cic-ids2017-friday-prefix, 10.1 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="120.6" r="2.5"><title>216.58.219.206 cic-ids2017-friday-prefix, 10.1 s, 31.3</title></circle>
+  <circle class="hero-dot" cx="245.0" cy="121.0" r="2.5"><title>172.217.6.238 cic-ids2017-friday-prefix, 9.9 s, 31.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="121.1" r="2.5"><title>34.192.19.190 cic-ids2017-friday-prefix, 10.1 s, 31.0</title></circle>
+  <circle class="hero-dot" cx="290.6" cy="121.5" r="2.5"><title>104.17.61.91 cic-ids2017-friday-prefix, 15.4 s, 30.8</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.4" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 10.0 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="122.4" r="2.5"><title>216.58.219.206 cic-ids2017-friday-prefix, 10.0 s, 30.3</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="123.2" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 10.0 s, 29.9</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="123.7" r="2.5"><title>23.50.75.27 cic-ids2017-friday-prefix, 10.0 s, 29.6</title></circle>
+  <circle class="hero-dot" cx="245.8" cy="123.7" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 10.0 s, 29.6</title></circle>
+  <circle class="hero-dot" cx="245.7" cy="123.7" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 10.0 s, 29.6</title></circle>
+  <circle class="hero-dot" cx="191.3" cy="124.6" r="2.5"><title>104.16.26.216 cic-ids2017-friday-prefix, 6.0 s, 29.1</title></circle>
+  <circle class="hero-dot" cx="102.3" cy="124.6" r="2.5"><title>172.217.6.238 cic-ids2017-friday-prefix, 2.5 s, 29.1</title></circle>
+  <circle class="hero-dot" cx="246.0" cy="125.5" r="2.5"><title>23.208.165.24 cic-ids2017-friday-prefix, 10.1 s, 28.6</title></circle>
+  <circle class="hero-dot" cx="99.4" cy="126.1" r="2.5"><title>23.50.75.27 cic-ids2017-friday-prefix, 2.5 s, 28.3</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="126.1" r="2.5"><title>23.210.202.27 cic-ids2017-friday-prefix, 10.2 s, 28.3</title></circle>
+  <circle class="hero-dot" cx="333.4" cy="130.7" r="2.5"><title>198.41.215.186 cic-ids2017-friday-prefix, 23.2 s, 25.8</title></circle>
+  <circle class="hero-dot" cx="122.8" cy="130.7" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 3.1 s, 25.8</title></circle>
+  <circle class="hero-dot" cx="429.5" cy="131.0" r="2.5"><title>104.16.25.235 cic-ids2017-friday-prefix, 58.2 s, 25.6</title></circle>
+  <circle class="hero-dot" cx="248.0" cy="131.8" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 10.2 s, 25.2</title></circle>
+  <circle class="hero-dot" cx="245.6" cy="132.1" r="2.5"><title>104.16.27.216 cic-ids2017-friday-prefix, 10.0 s, 25.0</title></circle>
+  <circle class="hero-dot" cx="180.0" cy="136.0" r="2.5"><title>23.15.4.24 cic-ids2017-friday-prefix, 5.3 s, 22.9</title></circle>
+  <circle class="hero-dot" cx="451.5" cy="143.7" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 71.8 s, 18.7</title></circle>
+  <circle class="hero-dot" cx="430.0" cy="144.1" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 58.4 s, 18.5</title></circle>
+  <circle class="hero-dot" cx="278.5" cy="144.6" r="2.5"><title>72.21.91.29 cic-ids2017-friday-prefix, 13.7 s, 18.2</title></circle>
+  <circle class="hero-dot" cx="415.4" cy="146.5" r="2.5"><title>23.15.4.10 cic-ids2017-friday-prefix, 50.8 s, 17.2</title></circle>
+  <circle class="hero-dot" cx="405.0" cy="153.6" r="2.5"><title>198.41.214.183 cic-ids2017-friday-prefix, 46.0 s, 13.3</title></circle>
+  <text x="432.7" y="194" class="hero-axis">1 min</text>
+  <text x="860.6" y="194" class="hero-axis">1 h</text>
 </svg>
         <canvas class="hero-canvas" width="1200" height="200" aria-hidden="true"></canvas>
       </div>
-      <figcaption>every scored destination in the corpus, by check-in interval and score &middot; 154 marks from <code>results/eval.json</code>, 15 of them labelled command and control</figcaption>
+      <figcaption>every scored destination in the corpus, by check-in interval and score &middot; 230 marks from <code>results/eval.json</code>, 15 of them labelled command and control</figcaption>
     </figure>
     <!-- hero-mark:end -->
   </section>
@@ -484,9 +560,9 @@ section.stats{display:flex;flex-wrap:wrap}
   <p style="font-size:var(--fs-11);line-height:1.6;font-family:var(--mono);font-style:normal;color:var(--muted);max-width:80ch;margin:0 0 8px">The chain is one real finding from the corpus (2026-08-06 Remcos), drawn as a chain. A finding needs a repeated schedule and the flow facts behind it; a schedule alone is printed with its components and can be read as ordinary traffic.</p>
 
   <section class="stats">
-    <div class="stat"><b>0.917</b><span>precision on 24 flagged<br>flows, 22 TP / 2 unlabelled</span></div>
+    <div class="stat"><b>0.815</b><span>precision on 24 flagged<br>flows, 22 TP / 2 unlabelled</span></div>
     <div class="stat"><b>1.000</b><span>recall, 22 of 22<br>labelled C2 endpoints</span></div>
-    <div class="stat"><b>0.917</b><span>precision held out<br>across 25 folds</span></div>
+    <div class="stat"><b>0.815</b><span>precision held out<br>across 27 folds</span></div>
     <div class="stat"><b>13</b><span>false positives, all<br>named on this page</span></div>
   </section>
 
@@ -502,16 +578,16 @@ section.stats{display:flex;flex-wrap:wrap}
     <div class="mech-hud" id="mech-hud">
       <span class="stage">stage <b id="hud-stage">1</b> / 6</span>
       <span class="seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="live"><span class="wide">25 captures, 7 of them benign</span><span class="narrow">25 captures, 7 benign</span></span>
+      <span class="live"><span class="wide">27 captures, 9 of them benign</span><span class="narrow">27 captures, 9 benign</span></span>
     </div>
     <ol class="mech">
-      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.917 / 1.000 held out</div></li>
-      <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 10 TP / 2 FP / 12 FN held out, precision 0.833</div></li>
+      <li><div><h3>Held-out cutoff</h3><p>the cutoff is chosen on the other twenty-three captures, not the one being scored.</p></div><div class="proof">0.815 / 1.000 held out</div></li>
+      <li><div><h3>Per-detector scoring</h3><p>each detector is scored alone, so a combined row cannot hide the weak one.</p></div><div class="proof">beacons 10 TP / 5 FP / 12 FN held out, precision 0.667</div></li>
       <li class="beat"><p>But the beacon detector is the small one.</p></li>
       <li><div><h3>Live path</h3><p>a finding lands as each connection closes, not at the end of the file.</p></div><div class="proof">45 s to 4,228 s on malware</div></li>
       <li><div><h3>Port, not a verdict</h3><p>the RITA scoring rule is ported and measured, with its own limits named.</p></div><div class="proof">272 flags &middot; precision 0.014</div></li>
       <li class="beat"><p>Now the part it decided not to do.</p></li>
-      <li><div><h3>Refused suppression</h3><p>a CDN range filter was measured against the findings, then refused.</p></div><div class="proof">0 of 2 &middot; 0 of 12 covered</div></li>
+      <li><div><h3>Refused suppression</h3><p>a CDN range filter was measured against the findings, then refused.</p></div><div class="proof">1 of 5 &middot; 0 of 12 covered</div></li>
       <li><div><h3><a href="https://sigmahq.io/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Sigma</a> in CI</h3><p>the export is parsed by the official toolchain, so it cannot rot.</p></div><div class="proof">.github/workflows/sigma.yml &middot; sigma-cli</div></li>
     </ol>
   
@@ -522,27 +598,27 @@ section.stats{display:flex;flex-wrap:wrap}
   <section id="declared"><div class="rtype">DECLARED</div><div>
     <h2>Your own infrastructure, annotated and not suppressed</h2>
     <p>A per-deployment declarations file names the hosts and destinations an operator knows are theirs. A finding that matches is annotated with who declared it and when, and nothing else happens: no score moves, no band moves, no row leaves the ranking. The count is printed twice - once in total, once with the declared findings named separately - so a reader can always see the whole number, and the declared list travels inside the artefact rather than staying in the terminal.</p>
-    <p class="declared-numbers">Measured on all 25 captures: <b>181</b> findings annotated, <b>25 of 25</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.917</b> and recall <b>1.000</b>, unchanged.</p>
+    <p class="declared-numbers">Measured on all 27 captures: <b>257</b> findings annotated, <b>27 of 27</b> captures with identical flagged counts, <b>0</b> ranking changes. Combined precision <b>0.815</b> and recall <b>1.000</b>, unchanged.</p>
     <pre class="term"><b>$ python -m beaconhunter analyze monday-prefix.pcap --declared operator-infrastructure.json</b>
   1 finding(s) flagged, 1 of them on infrastructure you declared (operator-infrastructure.json)
 <i>the flagged count is printed whole, and the declared findings are named under it rather than taken out of it</i></pre>
-    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>5856f79b5ec5f35a</code>. Every number above that varies between runs carries a median and a spread instead.</p>
+    <p class="cta-note" style="font:11px/1.6 var(--mono);color:var(--muted);margin:8px 0 0">numbers from <code>results/declared.json</code>, written by <code>scripts/measure_declared.py</code>; the Sigma rule and the STIX indicator carry the note, and their detection block and pattern are byte-identical with and without it. This one is a determinism claim, not a timing, so a spread would mean nothing: the measurement was run 2 times and the two files are byte-identical, sha256 <code>aed731fe62cb75dc</code>. Every number above that varies between runs carries a median and a spread instead.</p>
   </div></section>
 <!-- declared:end -->
 
   <section id="measured"><div class="rtype">MEASURED</div><div>
     <h2>The measurement, and the benign traffic that set it</h2>
-    <p>At the shipped cutoffs the combined row is 22 true positives, 0 false positives, 0 false negatives, precision <b>0.917</b> counting the 2 unlabelled flags as false (1.000 on a denominator that counts only flows the labels assert are benign) and recall <b>1.000</b>; chosen on the other twenty-four captures and repeated over 25 folds it is the same, F1 <b>0.957</b>. Every detector is scored alone first, then together. The table below is written from the result files by <span class="mono">scripts/render_eval_table.py</span>, so it cannot drift from them.</p>
+    <p>At the shipped cutoffs the combined row is 22 true positives, 3 false positives, 0 false negatives, precision <b>0.815</b> counting the 2 unlabelled flags as false (1.000 on a denominator that counts only flows the labels assert are benign) and recall <b>1.000</b>; chosen on the other twenty-four captures and repeated over 27 folds it is the same, F1 <b>0.898</b>. Every detector is scored alone first, then together. The table below is written from the result files by <span class="mono">scripts/render_eval_table.py</span>, so it cannot drift from them.</p>
     <!-- eval-table:start -->
     <table class="cut">
       <caption>results/eval.json, results/holdout.json and comparison/results.json</caption>
       <thead><tr><th scope="col">scored alone</th><th scope="col">cutoff</th><th scope="col">endpoints found</th><th scope="col">flags</th><th scope="col">precision</th><th scope="col">recall</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Beacon detector alone</th><td data-label="cutoff">55</td><td data-label="endpoints found">10 of 22 endpoints</td><td data-label="flags">12 true, 2 false</td><td data-label="precision">0.857</td><td data-label="recall">0.455</td></tr>
+      <tr><th scope="row">Beacon detector alone</th><td data-label="cutoff">55</td><td data-label="endpoints found">10 of 22 endpoints</td><td data-label="flags">12 true, 5 false</td><td data-label="precision">0.706</td><td data-label="recall">0.455</td></tr>
       <tr><th scope="row">Sustained sessions alone</th><td data-label="cutoff">50</td><td data-label="endpoints found">18 of 22 endpoints</td><td data-label="flags">18 true, 0 false</td><td data-label="precision">1.000</td><td data-label="recall">0.818</td></tr>
-      <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">3 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
-      <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">22 of 22 endpoints</td><td data-label="flags">22 true, 0 false, 0 missed</td><td data-label="precision">0.917</td><td data-label="recall">1.000</td></tr>
-      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">25 folds</td><td data-label="endpoints found">22 of 22 endpoints</td><td data-label="flags">22 true, 0 false, 0 missed</td><td data-label="precision">0.917</td><td data-label="recall">1.000</td></tr>
+      <tr><th scope="row">DNS tunnelling</th><td data-label="cutoff">50</td><td data-label="endpoints found">1 of 1 capture</td><td data-label="flags">7 benign flagged</td><td data-label="precision">n/a</td><td data-label="recall">1.000</td></tr>
+      <tr><th scope="row">Combined, shipped cutoffs</th><td data-label="cutoff">55 + 50</td><td data-label="endpoints found">22 of 22 endpoints</td><td data-label="flags">22 true, 3 false, 0 missed</td><td data-label="precision">0.815</td><td data-label="recall">1.000</td></tr>
+      <tr><th scope="row">Combined, cutoff chosen on the other 23</th><td data-label="cutoff">27 folds</td><td data-label="endpoints found">22 of 22 endpoints</td><td data-label="flags">22 true, 3 false, 0 missed</td><td data-label="precision">0.815</td><td data-label="recall">1.000</td></tr>
       <tr><th scope="row">RITA v5 scoring, ported</th><td data-label="cutoff">50</td><td data-label="endpoints found">4 of 22 endpoints</td><td data-label="flags">272 false</td><td data-label="precision">0.014</td><td data-label="recall">0.182</td></tr>
       </tbody>
     </table>
@@ -579,7 +655,7 @@ section.stats{display:flex;flex-wrap:wrap}
     <p><b>The benign traffic is 2017.</b> Corporate working hours from eight years ago are not a modern network, and the ad-tech destinations that dominate the false positives have changed since.</p>
     <p><b>The held-out beacon row is 0.450.</b> Tuned on everything it is 0.476; the difference is the cost of choosing a cutoff, and it is published rather than smoothed.</p><p><b>A capture with no handshakes looks clean and is not.</b> Sessions are built from TCP handshake evidence, so a capture started mid-stream, trimmed, or reassembled into flows has no session boundaries: sixty-five check-ins to one address, sixty seconds apart, come back as <b>0 findings</b> with nothing said about the sessions that were never visible. The same traffic with a handshake and teardown per connection scores <b>69.0</b>, method reconnect. <code>scripts/measure_no_handshake.py</code> records all three shapes (<code>results/no_handshake.json</code>); the fixtures are constructed, not corpus traffic.</p>
   
-    <figure class="chart"><picture><source media="(max-width: 700px)" srcset="demo/charts/mobile/threshold-sweep.svg"><img src="demo/charts/threshold-sweep.svg?c=3db2037c0160" alt="Line chart of precision and recall against the beacon cutoff from 0 to 100, recomputed from the committed per-capture scores."></picture><figcaption>precision and recall against the cutoff, recomputed from the committed scores</figcaption></figure>
+    <figure class="chart"><picture><source media="(max-width: 700px)" srcset="demo/charts/mobile/threshold-sweep.svg"><img src="demo/charts/threshold-sweep.svg?c=e870f66633fa" alt="Line chart of precision and recall against the beacon cutoff from 0 to 100, recomputed from the committed per-capture scores."></picture><figcaption>precision and recall against the cutoff, recomputed from the committed scores</figcaption></figure>
   </div></section>
 
   <section id="run"><div class="rtype">RUN</div><div>
@@ -597,7 +673,7 @@ sample-beacon.pcap  (23m, 0.0 MB, 144 packets, 24 flows, 10.0.0.5)
   </div></section>
 
   <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-    <p style="margin:0"><span style="white-space:nowrap">beaconhunter &middot; MIT</span> &middot; <span style="white-space:nowrap">Python 3.10+</span> &middot; <span style="white-space:nowrap">measured 2026-12-24</span> &middot; <span style="white-space:nowrap">build <code data-build>bd330b6</code></span></p>
+    <p style="margin:0"><span style="white-space:nowrap">beaconhunter &middot; MIT</span> &middot; <span style="white-space:nowrap">Python 3.10+</span> &middot; <span style="white-space:nowrap">measured 2026-12-24</span> &middot; <span style="white-space:nowrap">build <code data-build>8709f0e</code></span></p>
     <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/beaconhunter">github.com/Samrudh2006/beaconhunter</a> &middot; corpus and labels committed</p>
   </div></footer>
 </main>

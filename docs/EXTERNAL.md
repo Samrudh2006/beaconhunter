@@ -22,7 +22,7 @@ python scripts/external_check.py --dir /tmp/beaconhunter-external
 
 Measured 2026-12-29 by `python scripts/external_check.py --dir /tmp/external --out results/external.json`.
 `results/external.json` is the record: one row per capture, one entry per published
-label with the score of its closest candidate. **4 of 15 published names found**
+label with the score of its closest candidate. **3 of 15 published names found**
 across 5 captures.
 
 | capture | measured | names found | precision |

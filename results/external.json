@@ -1,13 +1,13 @@
 [
  {
   "measured": "2027-01-02",
-  "commit": "2421609",
-  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "8709f0e",
+  "engine_digest": "c2f28885e3c2595ffedb10e2867d16c96bf450208e917c53e72bf2cfd72a5abe",
   "id": "clearfake-windows-2026-11-13",
   "packets": 51294,
   "flows": 95,
   "duration_s": 391.8,
-  "findings": 2,
+  "findings": 1,
   "labels": [
    {
     "label": "socket.hollowick.cc",
@@ -17,9 +17,9 @@
    },
    {
     "label": "edge.wickenfell.cc",
-    "found": true,
-    "score": 62.6,
-    "detector": "beacon"
+    "found": false,
+    "score": null,
+    "detector": null
    },
    {
     "label": "we.datanode.in.net",
@@ -40,15 +40,15 @@
     "detector": null
    }
   ],
-  "found": 1,
+  "found": 0,
   "labelled": 5,
-  "precision": 0.5,
+  "precision": 0.0,
   "unmatched_finding_score": 50.0
  },
  {
   "measured": "2027-01-02",
-  "commit": "2421609",
-  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "8709f0e",
+  "engine_digest": "c2f28885e3c2595ffedb10e2867d16c96bf450208e917c53e72bf2cfd72a5abe",
   "id": "clearfake-macos-2026-11-12",
   "packets": 17831,
   "flows": 155,
@@ -69,8 +69,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "2421609",
-  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "8709f0e",
+  "engine_digest": "c2f28885e3c2595ffedb10e2867d16c96bf450208e917c53e72bf2cfd72a5abe",
   "id": "amos-macos-2026-10-02",
   "packets": 27893,
   "flows": 759,
@@ -121,8 +121,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "2421609",
-  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "8709f0e",
+  "engine_digest": "c2f28885e3c2595ffedb10e2867d16c96bf450208e917c53e72bf2cfd72a5abe",
   "id": "smartapesg-2026-12-09",
   "packets": 95775,
   "flows": 73,
@@ -149,8 +149,8 @@
  },
  {
   "measured": "2027-01-02",
-  "commit": "2421609",
-  "engine_digest": "7c959387ca5ae6fd7102ea5dfb76796a8a80bd8b6188e221c5edb7405b855587",
+  "commit": "8709f0e",
+  "engine_digest": "c2f28885e3c2595ffedb10e2867d16c96bf450208e917c53e72bf2cfd72a5abe",
   "id": "smartapesg-2026-12-02",
   "packets": 4724,
   "flows": 1,

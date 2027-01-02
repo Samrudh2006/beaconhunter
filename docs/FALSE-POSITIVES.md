@@ -132,7 +132,7 @@ any held-out finding whose destination ASN is in `TELEMETRY_ASNS`:
 | rule | TP | FP | FN | precision | recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | either detector, as shipped | 21 | 11 | 1 | 0.656 | 0.955 |
-| with the telemetry gate | 21 | 2 | 1 | 0.913 | 0.955 |
+| with the telemetry gate | 21 | 3 | 1 | 0.875 | 0.955 |
 
 Five findings dropped, all five false positives, none a labelled endpoint - four CDN edges on the CIC captures and one Akamai address on Monday. Every
 labelled endpoint in the corpus is on a hosting provider (VDSINA, MivoCloud,
@@ -246,16 +246,16 @@ per check-in.
 | | true positives (10) | false positives (11) |
 |---|---|---|
 | port | 443 in 7, 7007, 7492, 10042 in the rest; none on 80 | 80 in 9, 443 and 59619 in the rest |
-| TLS fingerprint recorded (JA3 or JA3S) | 2 of 12 | 1 of 2 |
-| destination named (SNI or Host) | 1 of 12 | 1 of 2 |
+| TLS fingerprint recorded (JA3 or JA3S) | 2 of 12 | 1 of 5 |
+| destination named (SNI or Host) | 1 of 12 | 1 of 5 |
 | network | hosting and VPS providers: DigitalOcean, VDSINA, MivoCloud, BlatantHost, Omniline | content delivery and consumer ISPs: Akamai, CloudFront, Cloudflare, Aptum, Ucom |
 | connections per destination | 1 in 7, 6, 12, 97 in the rest | 1 in 9, 10, 15 in the rest |
-| bytes per check-in | 5 to 3,199,144, median 299 | 108 to 73,955, median 37,032 |
+| bytes per check-in | 5 to 3,199,144, median 299 | 108 to 73,955, median 172 |
 
 Read plainly: **none of the timing or volume signals separates them.** Connections
 per destination overlaps (both sides have one-connection and many-connection
 beacons), bytes per check-in overlaps, payload consistency overlaps, and the
-absence of a name is true of 11 of 12 true positives and 1 of 2 false positives -
+absence of a name is true of 11 of 12 true positives and 4 of 5 false positives -
 so "unnamed destination" cannot be the rule. A rule on any of those would have
 dropped true positives to remove false positives, and the held-out split says the
 same thing.
@@ -268,7 +268,7 @@ rather than argued (`scripts/destination_class_audit.py`, committed output in
 
 | public source | true positives it covers | false positives it covers |
 |---|---:|---:|
-| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 12 | 0 of 2 |
+| CDN ranges Cloudflare and Fastly publish for themselves (`data/cdn-ranges.json`) | 0 of 12 | 1 of 5 |
 | PeeringDB network type, class `Content` (`data/peeringdb-info-types.json`) | 5 of 12 | 0 of 2 |
 | PeeringDB, every other class | 7 of 12 | 2 of 2 |
 

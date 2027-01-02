@@ -1,6 +1,48 @@
 {
  "findings": [
   {
+   "capture": "cic-ids2017-thursday-prefix",
+   "server": "152.163.56.2",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "",
+   "asn": 395954,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 18,
+   "bytes_per_check_in": 172.5
+  },
+  {
+   "capture": "cic-ids2017-thursday-prefix",
+   "server": "151.101.1.181",
+   "port": 80,
+   "kind": "fp",
+   "cdn": "Fastly",
+   "info_type": "",
+   "asn": 54113,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 32,
+   "bytes_per_check_in": 1385.03125
+  },
+  {
+   "capture": "cic-ids2017-thursday-prefix",
+   "server": "23.15.4.8",
+   "port": 80,
+   "kind": "fp",
+   "cdn": null,
+   "info_type": "Content",
+   "asn": 20940,
+   "named": false,
+   "fingerprint": false,
+   "sessions": 1,
+   "events": 17,
+   "bytes_per_check_in": 158.88235294117646
+  },
+  {
    "capture": "mta-2024-06-17-matanbuchus",
    "server": "194.67.193.206",
    "port": 59619,
@@ -199,18 +241,20 @@
  ],
  "cdn_range": {
   "tp_in_cdn_range": 0,
-  "fp_in_cdn_range": 0,
-  "sources": []
+  "fp_in_cdn_range": 1,
+  "sources": [
+   "Fastly"
+  ]
  },
  "peeringdb": {
   "classes": {
    "": {
     "tp": 6,
-    "fp": 0
+    "fp": 2
    },
    "Content": {
     "tp": 5,
-    "fp": 0
+    "fp": 1
    },
    "Educational/Research": {
     "tp": 0,
@@ -241,16 +285,17 @@
    }
   },
   "fp": {
-   "findings": 2,
+   "findings": 5,
    "named": 1,
    "fingerprint": 1,
    "connections": {
+    "1": 3,
     "10": 1,
     "15": 1
    },
    "bytes_per_check_in": {
     "min": 108.2,
-    "median": 37031.6,
+    "median": 172.5,
     "max": 73955.0
    }
   }
@@ -262,7 +307,7 @@
   "bytes_per_check_in": "the finding's bytes divided by its events"
  },
  "counts": {
-  "fp": 2,
+  "fp": 5,
   "tp": 12
  }
 }

@@ -1,5 +1,5 @@
 {
- "measured_on": "23 labelled endpoints across 25 committed captures",
+ "measured_on": "23 labelled endpoints across 27 committed captures",
  "thresholds": {
   "beacon": 55.0,
   "session": 50.0

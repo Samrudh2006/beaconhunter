@@ -65,7 +65,7 @@ the same as a result and is not printed as one.
 |---|---:|---:|---:|---:|---:|---:|
 | **RITA v5 binary** (`activecm/rita` at `bf1a126`) | 50 (base) | **not run in this environment** | - | - | - | - |
 | RITA v5 scoring, ported line by line into Python (`bf1a126`) | 50 (base) | 4 / 22 | 4 / 17 | 272 | **0.014** | **0.182** |
-| **BeaconHunter (beacons + sessions)** | 55 / 50 | 22 / 22 | 17 / 17 | 2 unlabelled, 0 on label-asserted benign traffic | **0.917** | **1.000** |
+| **BeaconHunter (beacons + sessions)** | 55 / 50 | 22 / 22 | 17 / 17 | 2 unlabelled, 0 on label-asserted benign traffic | **0.815** | **1.000** |
 
 Why the binary is not in the table: RITA v5 is a Go program that imports captures
 into MongoDB and analyses them there. This build environment has no root, no

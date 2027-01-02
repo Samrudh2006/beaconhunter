@@ -124,6 +124,13 @@ def main() -> int:
     want_total = ("%g" % totals["seconds"])
     want_median = "%.2f" % totals["median_capture_seconds"]
     want_peak = ("%g" % totals["peak_memory_mb"])
+    # The split between the bench and the corpus is derived, not typed: the bench measures the set
+    # it was run on, the evaluation measures every capture, and a guard carrying "24 of the 25" went
+    # stale the moment the corpus grew.
+    benched = int(totals.get("captures") or 0)
+    with open(os.path.join(ROOT, "results", "eval.json"), encoding="utf-8") as handle:
+        corpus = len(json.load(handle)["captures"])
+    want_benched_phrase = "%d of the %d" % (benched, corpus)
 
     problems, rates, checked = [], {}, 0
 
@@ -236,9 +243,9 @@ def main() -> int:
             continue
         with open(path, encoding="utf-8") as handle:
             body = handle.read()
-        if "MB/s" in body and "24 of the 25" not in body:
-            problems.append("%s states a throughput but not that it is measured on 24 of the 25 "
-                            "captures" % os.path.relpath(path, ROOT))
+        if "MB/s" in body and want_benched_phrase not in body:
+            problems.append("%s states a throughput but not that it is measured on %d of the %d "
+                            "captures" % (os.path.relpath(path, ROOT), benched, corpus))
 
     # Every peak-memory figure on every surface. This block used to sit outside the loop over
     # surfaces, reading whatever file the calibration pass had opened last: a peak memory changed

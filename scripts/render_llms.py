@@ -57,6 +57,8 @@ def render() -> str:
     malware, benign = kinds.count("malware"), kinds.count("benign")
     tunnels = kinds.count("dnstunnel")
     totals = bench["totals"]
+    benched = int(totals.get("captures") or 0)
+    corpus = len(ev["captures"])
     combined, sessions, dns = ev["combined"], ev["sessions"], ev["dns"]
     matched = combined["endpoints_matched"]
     endpoints = combined["endpoints_total"]
@@ -116,7 +118,7 @@ Part of the SOC analyst suite: https://samrudh2006.github.io/soc-suite/
 - DNS tunnelling: the one labelled domain in the corpus, cutoff {dns_cutoff}. {dns_line}
 - External captures, not in the corpus: {ext_n} Malware Traffic Analysis captures measured {ext_dates}, {ext_labels} published C2 names. {ext_found} of {ext_labels} names found ({ext_rate:.3f} of the published labels). The misses are one-shot fetches, short POST check-ins and payload transfers with no timing shape. results/external.json carries each label and the score of its closest candidate.
 - Declared infrastructure, measured on all {decl['captures']} captures: {decl['findings_annotated']} findings annotated, {decl['captures_with_identical_counts']} of {decl['captures']} captures with identical flagged counts, {decl['ranking_changes']} ranking changes, combined precision and recall unchanged. The Sigma rule is identical apart from its description and the STIX pattern is unchanged. results/declared.json carries the measurement.
-- Throughput: {totals['megabytes']:,.1f} MB, {totals['packets']:,} packets, one CPU, Python {python}. {totals['seconds']:g} s total, {totals['megabytes_per_second']:.1f} MB/s, median capture {totals['median_capture_seconds']:.2f} s, peak memory {totals['peak_memory_mb']:g} MB. The rate is measured on 24 of the 25 captures - the set the benchmark was run on before the corpus grew - while precision and recall are quoted over all 25; the twenty-fifth is seven days of web-server scans, 216,726 extra flows for 53 MB, so a bench that included it would report a lower rate as a property of scan traffic.
+- Throughput: {totals['megabytes']:,.1f} MB, {totals['packets']:,} packets, one CPU, Python {python}. {totals['seconds']:g} s total, {totals['megabytes_per_second']:.1f} MB/s, median capture {totals['median_capture_seconds']:.2f} s, peak memory {totals['peak_memory_mb']:g} MB. The rate is measured on {benched} of the {corpus} captures - the set the benchmark was run on before the corpus grew - while precision and recall are quoted over all {corpus}; the captures the bench does not carry are seven days of web-server scans, which is flow-dense at 216,726 extra flows for 53 MB, and the first 200 MB of two more CIC-IDS2017 working hours, so a bench that included them would report a lower rate as a property of scan and daytime traffic.
 
 ## What it does not do
 

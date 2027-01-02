@@ -143,7 +143,7 @@ The same rule applies to any recorded expectation that is meant to ratchet: a ce
 a count, a pinned digest. If the new entry cannot say why the new value is the true one, the
 change has not been justified yet, whatever the suite says afterwards.
 
-Worked example, because the shape recurs: a detector's precision floor sat at 0.846. A rule
+Worked example, because the shape recurs: a detector's precision floor sat at 0.706. A rule
 change moved the measured value to 0.857 on the tuning corpus and left the held-out figure
 untouched. The entry that moved the floor said so - one in-sample true positive, no held-out
 movement, which is the expected shape of a rule chosen against that corpus and not a recall
