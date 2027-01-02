@@ -60,6 +60,15 @@ NO_CASE = {
 # (guard, [(mutation, ...)]), where a mutation is one of
 #   ("replace", path, old, new) ("append", path, text) ("empty", path)
 #   ("insert_before", path, anchor, text)
+def _combined_recall() -> str:
+    """The combined recall as results/eval.json spells it, for the picture's text node."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "eval.json"), encoding="utf-8") as handle:
+        value = json.load(handle)["combined"]["recall"]
+    # The picture draws three decimals, so the literal it is matched against has three.
+    return "%.3f" % value
+
+
 def _combined_precision() -> str:
     """The combined precision as results/eval.json spells it, so a case cannot rot when it moves."""
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -435,7 +444,9 @@ HISTORY_CASES = [
     # A figure drawn into the header image that no longer matches the results: the picture claims
     # 0.914 precision while every result file says 0.913, and 0.914 is absent from the results.
     ("scripts/check_svg_claims.py", [
-        ("replace", "docs/img/beaconhunter-header.svg", ">0.913 / 0.955<", ">0.914 / 0.955<")]),
+        ("replace", "docs/img/beaconhunter-header.svg",
+         ">%s / %s<" % (_combined_precision().strip('"'), _combined_recall().strip('"')),
+         ">0.914 / 0.955<")]),
     # A figure in the README's results table changed to one no result file carries: 0.481 appears
     # nowhere in results/, so the guard has to call the row stale. It reads the row at HEAD, which
     # the clone makes possible.
