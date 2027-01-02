@@ -298,6 +298,7 @@ def _tree_state() -> str:
 def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = False,
             profile: str = "full", failed_path: str | None = None,
             undecided_path: str | None = None, only: str | None = None,
+            require_instruments: bool = False,
             no_suite: bool = False) -> int:
     failures = 0
     ran = 0
@@ -367,6 +368,15 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
         skip = skip_reason(result)
         if skip:
             skipped.append((name, skip))
+            if require_instruments:
+                # In CI every instrument is meant to be installed, so a guard that could not
+                # look is a fault in the job, not a fact about the box: red here, cannot-decide
+                # on a workstation that legitimately lacks one.
+                failures += 1
+                record("fail", name)
+                _name_to(failed_path, name)
+                print("FAIL %s  undecided, and this run requires every instrument: %s"
+                      % (name, skip), file=sys.stderr)
             # A guard that could not decide has not passed. The sweep still continues - one
             # undecided guard should not hide the rest - but the landing gate is told the name,
             # and at that gate it refuses unless the lane has declared it in land_skip.json.
@@ -383,7 +393,14 @@ def run_all(verbose: bool = True, state_path: str | None = None, resume: bool = 
             # spends the run chasing something that is not there.
             skipped.append((name, unattributed))
             _name_to(undecided_path, name)
-            print("skip %s  %s" % (name, unattributed))
+            if require_instruments:
+                failures += 1
+                record("fail", name)
+                _name_to(failed_path, name)
+                print("FAIL %s  undecided, and this run requires every instrument: %s"
+                      % (name, unattributed), file=sys.stderr)
+            else:
+                print("skip %s  %s" % (name, unattributed))
             continue
         ran += 1
         if result.returncode != 0:
@@ -624,6 +641,10 @@ def main(argv=None) -> int:
                         help="run only these guards, comma separated; the suite still runs unless "
                              "--no-suite is given. For a landing gate's selftest, which has to "
                              "prove the refusal path in a minute rather than in five")
+    parser.add_argument("--require-instruments", action="store_true",
+                        help="CI only: an undecided guard is a failure here, because this "
+                             "environment was built to have every instrument. On a box that "
+                             "legitimately lacks one, cannot-decide (3) is the honest answer")
     parser.add_argument("--no-suite", action="store_true",
                         help="skip the test suite; only meaningful beside --only")
     parser.add_argument("--failed-file", metavar="PATH", default=None,
@@ -639,7 +660,8 @@ def main(argv=None) -> int:
         return self_test()
     return run_all(verbose=not args.quiet, state_path=args.state, resume=args.resume,
                    profile=args.profile, failed_path=args.failed_file,
-                   undecided_path=args.undecided_file, only=args.only, no_suite=args.no_suite)
+                   undecided_path=args.undecided_file, only=args.only, no_suite=args.no_suite,
+                   require_instruments=args.require_instruments)
 
 
 if __name__ == "__main__":

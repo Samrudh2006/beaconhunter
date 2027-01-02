@@ -23,6 +23,33 @@ def guard_names():
     return [os.path.relpath(path, ROOT) for path, _extra in check_all.guards()]
 
 
+class RequiringInstruments(unittest.TestCase):
+    """CI has every instrument, so a guard that could not look there is a fault in the job.
+
+    The distinction the fleet rule draws: 3 - cannot-decide - is the honest answer on a box that
+    legitimately lacks git or a browser, and it is a red in the environment that was built to
+    have them. Measured before this: with git off PATH, check_commit_identity exited 1 on a
+    traceback and the sweep called it a fault in the tree; after, it returns 3 with the reason
+    named, and --require-instruments turns that 3 into a failure.
+
+    The CI workflow line that passes the flag is NOT asserted here: this repository's deploy
+    token cannot push a change under .github/workflows (it lacks the workflow scope), so the
+    wiring is a separate landing made by a token that has it.
+    """
+
+    def test_an_undecided_guard_becomes_a_failure_under_the_flag(self):
+        # The escalation lives in the runner, so it is asserted on the source rather than by
+        # running a guard that cannot decide: the guards that could be made to fail this way
+        # need a broken environment, and a test that breaks its own PATH proves less than it
+        # costs. What is asserted is the pairing - the flag and the count it raises.
+        with open(os.path.join(ROOT, "scripts", "check_all.py"), encoding="utf-8") as fh:
+            source = fh.read()
+        self.assertIn("--require-instruments", source)
+        self.assertIn("undecided, and this run requires every instrument", source)
+        self.assertEqual(source.count("undecided, and this run requires every instrument"), 2,
+                         "both the decided-cannot and the unattributed path escalate")
+
+
 class Profiles(unittest.TestCase):
     def test_the_full_profile_excludes_nothing(self):
         self.assertEqual(check_all.PROFILES["full"], {})
