@@ -311,12 +311,6 @@ CASES = [
     # than a literal replaced, so the case cannot rot when the sweep's counts change.
     ("scripts/measure_slow_beat.py", [
         ("json_field", "results/slow_beat_rule.json", "would_be_flagged", 99)]),
-    # The index holding a blob that is not the bytes on disk. The guard skipped exactly this path
-    # until 2027-01-02, because git reports it as changed and the guard treated a reported path as
-    # visible and therefore not its business; it counted 527 files on a clean tree and 526 with the
-    # fault planted, silently dropping the one it could not explain.
-    ("scripts/check_worktree_matches_index.py", [
-        ("index_stale", "README.md")]),
     ("scripts/check_candidate_cap.py", [
         ("replace", "beaconhunter/evaluate.py",
          "BEACON_ARCHIVE_CAP = 40", "BEACON_ARCHIVE_CAP = 5")]),
@@ -408,6 +402,14 @@ HISTORY_CASES = [
     # The identity guard reads the commit fields, the tag objects and the messages. Each fault is
     # planted where it lives: an annotated tag written by a tool, which no commit check covers,
     # and a commit message crediting somebody else while both identity fields stay clean.
+    # The index holding a blob that is not the bytes on disk. The guard skipped exactly this path
+    # until 2027-01-02, because git reports it as changed and the guard treated a reported path as
+    # visible and therefore not its business: it counted 527 files on a clean tree and 526 with the
+    # fault planted, silently dropping the one it could not explain. It runs here rather than in a
+    # file copy because a copy has no index to plant anything in, and the guard says so - which is
+    # how its two older cases came to be counted as undecided rather than proved.
+    ("scripts/check_worktree_matches_index.py", [
+        ("index_stale", "README.md")]),
     ("scripts/check_commit_identity.py", [
         ("annotated_tag", "v-case", "Instinct Agent", "agent@instinct.com")]),
     ("scripts/check_commit_identity.py", [

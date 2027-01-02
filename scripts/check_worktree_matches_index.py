@@ -39,14 +39,22 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+class NoRepository(Exception):
+    """git cannot read a repository here, so this guard has no instrument to read."""
+
+
 def tracked() -> list[str]:
-    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True, check=True)
+    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True)
+    if out.returncode != 0:
+        raise NoRepository(out.stderr.decode().strip()[:200])
     return [name for name in out.stdout.decode().split("\0") if name]
 
 
 def index_blobs() -> dict:
     """path -> blob sha, for everything the index holds."""
-    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-s", "-z"], capture_output=True, check=True)
+    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-s", "-z"], capture_output=True)
+    if out.returncode != 0:
+        raise NoRepository(out.stderr.decode().strip()[:200])
     blobs = {}
     for entry in out.stdout.decode().split("\0"):
         if not entry:
@@ -98,8 +106,15 @@ def main() -> int:
         # traceback the aggregate would have to guess at.
         print("cannot decide: git is not on PATH, so this guard cannot look")
         return 3
-    blobs = index_blobs()
-    listed = tracked()
+    try:
+        blobs = index_blobs()
+        listed = tracked()
+    except NoRepository as why:
+        # A copy of the tree with no .git is not a repository, and a guard that cannot read one has
+        # not looked. It used to raise a traceback here, which reads as a failure and is worse: the
+        # harness counts a crash as a refusal, so the case "passed" without the guard ever running.
+        print("cannot decide: git cannot read a repository at %s (%s)" % (ROOT, why))
+        return 3
     problems = []
     checked = 0
     deleted = 0
