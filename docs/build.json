@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T01:04:08Z",
+ "built": "2027-01-02T02:40:37Z",
  "built_from": "the published commit",
- "commit": "572d0805c394d36058c3a4d05ee13d29ed63e244",
- "html_sha256": "7d953f41546205613de23de17f8d2d6ce91a441c585761a9a2daf7b23d7a8e3d",
+ "commit": "414436ce304878d401423d7661affedcf2665770",
+ "html_sha256": "84273e61c6a821ad6d8241e42a99731643baf783c14fc0af31b46b82de6dfbf2",
  "pages": {
-  "docs/demo/index.html": "59d97c464ec90d4ee433b4743b78daa62dbf55cf0d2c271baabf68866d413219",
-  "docs/facts.html": "91894494d7c62e947e03c37bdf292d8884c2d30529a462fc9b033300549f6516",
-  "docs/index.html": "7d953f41546205613de23de17f8d2d6ce91a441c585761a9a2daf7b23d7a8e3d"
+  "docs/demo/index.html": "28a72173b0ec861fe0a1705f8b4a72ba75ee4c7ca766bf03cb0b4aec4f65ac50",
+  "docs/facts.html": "7a05a1be02af4cee513d4030afecda3c06e23156898ba2ab034458695c2e1e3a",
+  "docs/index.html": "84273e61c6a821ad6d8241e42a99731643baf783c14fc0af31b46b82de6dfbf2"
  },
- "short": "572d080",
- "subject": "throughput: re-benched on the engine with the coverage floor"
+ "short": "414436c",
+ "subject": "beacon: a finding says when its score is the slow-beat floor"
 }
