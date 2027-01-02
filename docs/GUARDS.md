@@ -94,7 +94,18 @@ stamp from the history writes nothing and hides.
    passes, rather than something every local run pays for. Run it by hand after a kill.
 5. **A crash is not a refusal.** A guard that falls over has decided nothing - the same failure
    as refusing everything, from the other side. The harness separates the two.
-6. **A case whose fault the guard is not about proves only that the guard ignores that fault.**
+6. **Scaffolding can undo the fault.** The harness's own setup runs after the fault is planted and
+   before the guard looks. On 2027-01-02 an `index_stale` case reported "passed with the fault
+   planted" because the harness commits with `git commit -a` to give a history-reading guard
+   something to read, and `-a` restages every modified path from the worktree - restoring exactly
+   the bytes the fault withholds. Every harness needs to say what its own setup writes, and a case
+   whose fault lives in the thing the setup rewrites has to skip that step.
+7. **A mock of the function under test is not a test.** Two tests in this repository patched the
+   guard's `dirty()` helper so it would stay quiet about files git already reports. When `dirty()`
+   was removed for being the defect - deciding which paths not to look at - the mocks were the only
+   thing still asserting the old behaviour, and they had been written to test around the fault
+   rather than at it. A test that mocks the decision the guard makes is asserting its own mock.
+8. **A case whose fault the guard is not about proves only that the guard ignores that fault.**
    Two of these cases passed for exactly that reason before they were corrected: one left a
    modification that git already reports, when the guard's subject is the silent case where git
    calls the file clean; the other changed the page when the guard stamps the result files.
