@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T07:01:38Z",
+ "built": "2027-01-02T07:01:42Z",
  "built_from": "the published commit",
- "commit": "2fa2e99abb7c66538a7a4e035bb65274abd0e2df",
- "html_sha256": "171b9c32f911a7867b0fef72c8ddbc015b3212530cc5368fc4ffb8e800e26c6f",
+ "commit": "89caa12b27cf5b27981112ff75beb44c376a0bfb",
+ "html_sha256": "66a8785463c0af280d45c066d6fe31e4236df3f14cbb54542a941a5bdc78f161",
  "pages": {
-  "docs/demo/index.html": "68d6a92adc38bc465b0202a74de65224d035cb5966b83920b8d801774e68a6b7",
-  "docs/facts.html": "c0d669e83e902496a875d84c1abbe316c46e59e6463279791e2aff1cbf725280",
-  "docs/index.html": "171b9c32f911a7867b0fef72c8ddbc015b3212530cc5368fc4ffb8e800e26c6f"
+  "docs/demo/index.html": "215ad063d9bb7dd726bfdf758890aaceafe2ffbca075a9d7f1c703f58e38075d",
+  "docs/facts.html": "90ffc4e819b18a099d181b901fb89bca2cac882c75908d4f4d505eb169c68340",
+  "docs/index.html": "66a8785463c0af280d45c066d6fe31e4236df3f14cbb54542a941a5bdc78f161"
  },
- "short": "2fa2e99",
- "subject": "Declare the two test names the unittest move retired, and stamp the pages to 468633e"
+ "short": "89caa12",
+ "subject": "Name 8efa26a as the commit that retired the two function names"
 }
