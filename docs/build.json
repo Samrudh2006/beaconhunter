@@ -2,11 +2,11 @@
  "built": "2027-01-02T02:40:37Z",
  "built_from": "the published commit",
  "commit": "414436ce304878d401423d7661affedcf2665770",
- "html_sha256": "84273e61c6a821ad6d8241e42a99731643baf783c14fc0af31b46b82de6dfbf2",
+ "html_sha256": "47ce932d2fd1e20592c75bf1ebf2d06e3bb1b9a918250bbf5f85b17075a4aa6f",
  "pages": {
-  "docs/demo/index.html": "28a72173b0ec861fe0a1705f8b4a72ba75ee4c7ca766bf03cb0b4aec4f65ac50",
-  "docs/facts.html": "7a05a1be02af4cee513d4030afecda3c06e23156898ba2ab034458695c2e1e3a",
-  "docs/index.html": "84273e61c6a821ad6d8241e42a99731643baf783c14fc0af31b46b82de6dfbf2"
+  "docs/demo/index.html": "95f3e68356662039f4dd1e62a3a74d40da36d1871dd12b9579f21dfa8d45da46",
+  "docs/facts.html": "632f5936c1b66464ffff142d0aa194f2dc837c7e918ddb55903397a3c7143f85",
+  "docs/index.html": "47ce932d2fd1e20592c75bf1ebf2d06e3bb1b9a918250bbf5f85b17075a4aa6f"
  },
  "short": "414436c",
  "subject": "beacon: a finding says when its score is the slow-beat floor"
