@@ -2,11 +2,11 @@
  "built": "2027-01-02T06:52:11Z",
  "built_from": "the published commit",
  "commit": "34ebb689e3083dc064646a7e394a25c144c8fccd",
- "html_sha256": "f8012c2b50dbdfc5f20712799520b8a76254c3d040028810b711d1e7e68ea2e2",
+ "html_sha256": "2f5fad8fd45bb99ccb425c6addc6dd4496eab72036680e86336e79150218538a",
  "pages": {
-  "docs/demo/index.html": "d3a7c80bdcdc3e9c4cbc40735fcbe6ee50c61d20936db26e3f86b709b599a6f8",
-  "docs/facts.html": "c75ef795d3a8f8b81a581d2c41384035836b8aab2de233591174df0fafaa7875",
-  "docs/index.html": "f8012c2b50dbdfc5f20712799520b8a76254c3d040028810b711d1e7e68ea2e2"
+  "docs/demo/index.html": "38274ff7b35a798dcb8a809c22f7f4f7ba45f42e7d8173362a85e3d2855c37d5",
+  "docs/facts.html": "aaf0e3c4e4b6caed8a1af0da7d78bf340cc22884bb4ac42225fdaeaa352bef79",
+  "docs/index.html": "2f5fad8fd45bb99ccb425c6addc6dd4496eab72036680e86336e79150218538a"
  },
  "short": "34ebb68",
  "subject": "The record's 24 is the benchmark's captures, not the corpus's, and the page's 25 is right"
