@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T08:35:05Z",
+ "built": "2027-01-02T08:46:52Z",
  "built_from": "the published commit",
- "commit": "d4348bc93ab0c6fafed834218bf847ee8e31b333",
- "html_sha256": "3159a73117a0448c73dd90e282aaae1302425e9883ad8c4c79ef1820f9de19b2",
+ "commit": "9431e99184383b6e8ff12fc51534e19cedfe3087",
+ "html_sha256": "9a240ec92f46fb93db5957833ee8b06eca91e4e967938b0e47460d1512dc89c4",
  "pages": {
-  "docs/demo/index.html": "d766d0b59746de72be99093d8c208d140159c69637fd98b49c4c6b49d1f90ae7",
-  "docs/facts.html": "4ff9b3d6990f5bcb665f0878f8fbe9b5cb383f59e021b91f5bc981936c9a5d03",
-  "docs/index.html": "3159a73117a0448c73dd90e282aaae1302425e9883ad8c4c79ef1820f9de19b2"
+  "docs/demo/index.html": "b171be6580a5b41778eaf0d2ab3ac2a69cb25c7d0e1f4c85cd5c2e1170090ad2",
+  "docs/facts.html": "f975712a07850077fc587cf6d8c3fb35c7a311918d04801f73a253a8a4a92ac3",
+  "docs/index.html": "9a240ec92f46fb93db5957833ee8b06eca91e4e967938b0e47460d1512dc89c4"
  },
- "short": "d4348bc",
- "subject": "Sweep the slow-beat event floor, so moving it is a measured trade and not an argument"
+ "short": "9431e99",
+ "subject": "The slow-beat floor is six check-ins, swept rather than assumed, with the caveat on the page"
 }
