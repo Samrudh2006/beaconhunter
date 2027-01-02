@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T04:38:57Z",
+ "built": "2027-01-02T05:54:12Z",
  "built_from": "the published commit",
- "commit": "dc7f9cb8df93cc921fa5d4fb35da4dbb71fb9346",
- "html_sha256": "28012791e308ac0bc933200080e9f5585c26802c1508917cdafbbe477b40e004",
+ "commit": "f454ff3505fbcfe07d61bbd6dbfdac43619b8eb9",
+ "html_sha256": "7a629ee5f191b6eef98f3ed9b8b9eda95da90febabdba2753254590971d8b8b4",
  "pages": {
-  "docs/demo/index.html": "2d48f2bc090e06b54635b72233323e8fc6e0b96716939a9795ab10862cb0a193",
-  "docs/facts.html": "928f85842d0855df26e27a155974a6529f6cb5f7ae7bc5d50d75b257cd1250a7",
-  "docs/index.html": "28012791e308ac0bc933200080e9f5585c26802c1508917cdafbbe477b40e004"
+  "docs/demo/index.html": "697c02e65f2aab08e0439c9c3daafcecc900c0becc6eeffcce08eb659c3c1172",
+  "docs/facts.html": "c147c10ac24f8a2f6c0c1ab5448a6dc662b70a37a2436b84671abbee0664bea1",
+  "docs/index.html": "7a629ee5f191b6eef98f3ed9b8b9eda95da90febabdba2753254590971d8b8b4"
  },
- "short": "dc7f9cb",
- "subject": "pages: an empty .nojekyll, because the deploy is the legacy branch builder"
+ "short": "f454ff3",
+ "subject": "The slow-beat sweep derives its shape from the engine, so the record cannot describe a rule that never ran"
 }
