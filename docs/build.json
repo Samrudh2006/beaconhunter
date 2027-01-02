@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T00:42:30Z",
+ "built": "2027-01-02T01:01:22Z",
  "built_from": "the published commit",
- "commit": "b4d1205c44b06c69f8a52858a2c7a18e9833e2ee",
- "html_sha256": "839257a4f758d31b47fbf7a2a75ec561f220d5e303d36304ba3849839df92053",
+ "commit": "97115dd293d367a81c009c4d87c15dce2e2621a6",
+ "html_sha256": "d8c7b3ab0bf03365741143ecb4627706eb795b88ca1e5d7267564f578530e5a8",
  "pages": {
-  "docs/demo/index.html": "98945b2f79021d40a6bf2a2966034362a0ae2b4fe100ec2cf821e63292837254",
-  "docs/facts.html": "1f0e3b184eaa1a1530d771709dc8db636a1b7169cf609872e2f290e36a63e336",
-  "docs/index.html": "839257a4f758d31b47fbf7a2a75ec561f220d5e303d36304ba3849839df92053"
+  "docs/demo/index.html": "46368deed5f9f6ffa5f96748cee1bd095b5953cdeb7cdb8bb2eacb0ec571f319",
+  "docs/facts.html": "0599d0c7840df5d788d9de10876e9b8aaf4e476a6368011d9409c1fb52f6b6f8",
+  "docs/index.html": "d8c7b3ab0bf03365741143ecb4627706eb795b88ca1e5d7267564f578530e5a8"
  },
- "short": "b4d1205",
- "subject": "declared: the annotation record re-measured on the slow-beat engine"
+ "short": "97115dd",
+ "subject": "beacon: the slow beat must land on the beat, and the page says what it misses"
 }
