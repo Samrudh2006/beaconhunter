@@ -110,6 +110,35 @@ The ceiling counts guards that have no case and could have one. Moving a guard o
 list that was never counted, and a ceiling that drops when nothing got safer is a number that
 flatters the work.
 
+## A floor moves only for a reason about the new value
+
+A recorded floor is the one place in a repository that remembers what a number used to be, which
+is why it is the only thing that can notice the number moving. A published figure is checked
+against its record and passes whether or not it changed; the floor is checked against its history
+and fails the moment it does.
+
+That power is also the way it rots. "If the movement is intended, update the file and its history"
+is one routine edit away from "make the test pass", and after that the floor records whatever the
+code last produced. The protection is the content of the history entry, not the act of updating
+it:
+
+- A floor moves in a change that explains **why the new value is right**: which measurement moved,
+  on what data, and why that movement is the correct behaviour rather than a regression.
+- A floor does not move in a change that only explains **that the old value failed**. "The suite
+  went red after the change, so the floor was updated" is a description of the edit, not a reason
+  for the number, and it is indistinguishable from silencing the guard.
+
+The same rule applies to any recorded expectation that is meant to ratchet: a ceiling, a minimum,
+a count, a pinned digest. If the new entry cannot say why the new value is the true one, the
+change has not been justified yet, whatever the suite says afterwards.
+
+Worked example, because the shape recurs: a detector's precision floor sat at 0.846. A rule
+change moved the measured value to 0.857 on the tuning corpus and left the held-out figure
+untouched. The entry that moved the floor said so - one in-sample true positive, no held-out
+movement, which is the expected shape of a rule chosen against that corpus and not a recall
+improvement - and the page said the same thing in the same words. A change that had written
+"precision moved to 0.857" and stopped there would have moved a floor without justifying it.
+
 ## A page script runs in the stub, so it can remove the build line
 
 `scripts/check_build_reader.py` loads a page's own `<script src>` tags in document order into a
