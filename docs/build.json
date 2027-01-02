@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T02:51:28Z",
+ "built": "2027-01-02T02:53:44Z",
  "built_from": "the published commit",
- "commit": "0f6f2522b5405869bd53e00718dc92aba6c4ac1e",
- "html_sha256": "b5ad3f27280decb6ec1e9aadcd84969677f76148ae655fd2779d1958935f8e60",
+ "commit": "fe6a856d114e073445fc52f25eff80c003781951",
+ "html_sha256": "a9f6cbb465f95c4d3a979872cedbf4ddd6c2112a5a01c89a515f1b3b9d7a0760",
  "pages": {
-  "docs/demo/index.html": "83c57d7f5ad17a2c7fe06f067a8a6bb272b97c23e354b1fab86a166052bd46b9",
-  "docs/facts.html": "f8d2ee2866b34e93f75ba50b4076ced8295db5288566edf4b2d92c1d7b6f5679",
-  "docs/index.html": "b5ad3f27280decb6ec1e9aadcd84969677f76148ae655fd2779d1958935f8e60"
+  "docs/demo/index.html": "ba2f4a3b8c7441b28a9720f2eccea720b7c76c1b037617948571ab686f8e4b65",
+  "docs/facts.html": "4d8fe05c398f6ab42b3a0d8f3f5a2f577cc0157492774811b939fc4272267a9d",
+  "docs/index.html": "a9f6cbb465f95c4d3a979872cedbf4ddd6c2112a5a01c89a515f1b3b9d7a0760"
  },
- "short": "0f6f252",
- "subject": "throughput: benched on the committed engine"
+ "short": "fe6a856",
+ "subject": "rebase: regenerate the three generated pages, and write the rule down"
 }
