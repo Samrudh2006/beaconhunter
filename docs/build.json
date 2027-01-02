@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T09:00:12Z",
+ "built": "2027-01-02T09:02:20Z",
  "built_from": "the published commit",
- "commit": "1fcaa1a4baf986cd1c3e555d66e3ca3a9a53dfc8",
- "html_sha256": "d93807f0325edf6a5739dd65a2a2d5c165883ee149dd2e4469733662174bb935",
+ "commit": "5112cda86e9067f16b5c93f2e121ad8d7f2e1898",
+ "html_sha256": "afdd1bde69f44019d599a6a48c9693b2009183b8484ef6d9e4a7d6f569cff183",
  "pages": {
-  "docs/demo/index.html": "3c7591bedb3baf4e0dc0924e3b2ac1ef6c24a1301f322ca3e6f361957543e6d6",
-  "docs/facts.html": "7fcc5dc9c0848f04be109df8e74da13bea7af27e1cf932b3ab46854b8f117ffe",
-  "docs/index.html": "d93807f0325edf6a5739dd65a2a2d5c165883ee149dd2e4469733662174bb935"
+  "docs/demo/index.html": "20568c41c79f31d666da1e780768aaf0629f1f2e5b6171ca894c0834d907369b",
+  "docs/facts.html": "a975491c62c2324e5f923640e93abf1c0e2099b7acb39abece777aec5166b0ce",
+  "docs/index.html": "afdd1bde69f44019d599a6a48c9693b2009183b8484ef6d9e4a7d6f569cff183"
  },
- "short": "1fcaa1a",
- "subject": "The beacon detector gets its own aggregate, because a published row pointed at a record that did not carry it"
+ "short": "5112cda",
+ "subject": "Re-bench and re-derive every surface on the engine with the beacon aggregate"
 }
