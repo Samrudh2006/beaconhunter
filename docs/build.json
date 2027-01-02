@@ -1,13 +1,13 @@
 {
- "built": "2027-01-02T10:32:10Z",
+ "built": "2027-01-02T10:42:59Z",
  "built_from": "the published commit",
- "commit": "0ec7238bf69a0bcbf9d78e1bfbcf8efd036d284d",
- "html_sha256": "5a7b205f3726209dcfe75b0cfaeed768a4acc20bdeb5e3b7254e4548fed74ef3",
+ "commit": "bd330b64c6c046cdd24bc4194ef919920689bf8d",
+ "html_sha256": "7ce34f866cf5d916e37130d1fa4db4764d46552d75387b6bf024eeb6e24b970f",
  "pages": {
-  "docs/demo/index.html": "e32975600c53e1efaf94dfec0c55707c113869ca0bd66891075b582df7dfb651",
-  "docs/facts.html": "ec8e4a22e92466de4d940b284b84dd506c5221e4a050652ceda5971054deb78d",
-  "docs/index.html": "5a7b205f3726209dcfe75b0cfaeed768a4acc20bdeb5e3b7254e4548fed74ef3"
+  "docs/demo/index.html": "029c873b49e8b032e348b2c6a45db66bf6cf40b4c8fdab4278614820d5754365",
+  "docs/facts.html": "8a549088c3abe9d11cb0a713cdfcf08ea32bc18072cfb89e4b45b40d44978ad5",
+  "docs/index.html": "7ce34f866cf5d916e37130d1fa4db4764d46552d75387b6bf024eeb6e24b970f"
  },
- "short": "0ec7238",
- "subject": "Two harness rules, from a case that passed without the guard running"
+ "short": "bd330b6",
+ "subject": "Count what the beacon path misses before writing a rule for it"
 }
